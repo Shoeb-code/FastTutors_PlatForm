@@ -1,0 +1,13 @@
+import dotenv from 'dotenv'
+dotenv.config();
+
+export const env={
+    PORT:process.env.PORT,
+    MONGO_URI:process.env.MONGO_URI,
+    REDIS_URL:process.env.REDIS_URL,
+    JWT_ACCESS_SECRET:process.env.JWT_ACCESS_SECRET,
+    JWT_REFRESH_SECRET:process.env.JWT_REFRESH_SECRET,
+    BREVO_SENDER_NAME:process.env.BREVO_SENDER_NAME,
+    BREVO_SENDER_EMAIL:process.env.BREVO_SENDER_EMAIL,
+    BREVO_API_KEY:process.env.BREVO_API_KEY
+}

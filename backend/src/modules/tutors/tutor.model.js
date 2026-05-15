@@ -1,0 +1,283 @@
+
+import mongoose, { mongo } from "mongoose";
+
+const tutorSchema= new mongoose.Schema({
+    userId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true,
+        unique:true,
+        index: true,
+    },
+    headline:{
+        type:String,
+        trim:true,
+        maxlength:120,
+        default:"",
+    },
+    bio:{
+        type:String,
+        trim:true,
+        maxlength:1500,
+        default:""
+    },
+    profilePhoto:{
+        type:String,
+        default:""
+    },
+    coverPhoto:{
+      type: String,
+      default: "",
+    },
+    gender:{
+        type:String,
+        enum:["male","female",'other'],
+        default:"other",
+    },
+    dateOfBirth:{
+        type:Date,
+    },
+    languages:[{
+        type:String,
+        trim:true
+    }],
+
+     /* ---------------- TEACHING INFO ---------------- */
+     subjects:[{
+        type:String,
+        trim:true,
+        index:true,
+    }],
+
+    teachingModes: [
+        {
+          type: String,
+          enum: ["online", "offline", "hybrid"],
+        },
+      ],
+
+      classes: [
+        {
+          type: String,
+          trim: true,
+        },
+      ],
+
+      expertise: [
+        {
+          type: String,
+          trim: true,
+        },
+      ],
+
+      experience: {
+        type: Number,
+        min: 0,
+        default: 0,
+      },
+
+      /* ---------------- PRICING ---------------- */
+
+      pricing: {
+        hourlyRate: {
+          type: Number,
+          min: 0,
+          default: 0,
+        },
+  
+        monthlyRate: {
+          type: Number,
+          min: 0,
+          default: 0,
+        },
+  
+        freeDemoClass: {
+          type: Boolean,
+          default: false,
+        },
+      },
+
+      education: [
+        {
+          degree: {
+            type: String,
+            trim: true,
+          },
+  
+          institution: {
+            type: String,
+            trim: true,
+          },
+  
+          specialization: {
+            type: String,
+            trim: true,
+          },
+  
+          startYear: Number,
+  
+          endYear: Number,
+        },
+      ],
+  
+
+      workExperience: [
+        {
+          organization: String,
+          role: String,
+          startDate: Date,
+          endDate: Date,
+          currentlyWorking: {
+            type: Boolean,
+            default: false,
+          },
+        },
+      ],
+
+      /* ---------------- AVAILABILITY ---------------- */
+
+    availability: [
+        {
+          day: {
+            type: String,
+            enum: [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday",
+            ],
+          },
+  
+          startTime: String,
+  
+          endTime: String,
+        },
+      ],
+
+      /* ---------------- LOCATION ---------------- */
+
+    location: {
+        city: {
+          type: String,
+          trim: true,
+          index: true,
+        },
+  
+        state: {
+          type: String,
+          trim: true,
+        },
+  
+        country: {
+          type: String,
+          trim: true,
+          default: "India",
+        },
+  
+        pincode: String,
+      },
+
+      
+      /* ---------------- SOCIAL LINKS ---------------- */
+
+    socialLinks: {
+        linkedin: {
+          type: String,
+          default: "",
+        },
+  
+        youtube: {
+          type: String,
+          default: "",
+        },
+  
+        website: {
+          type: String,
+          default: "",
+        },
+      },
+
+
+      /* ---------------- ANALYTICS ---------------- */
+
+    totalStudents: {
+        type: Number,
+        default: 0,
+      },
+  
+      totalClasses: {
+        type: Number,
+        default: 0,
+      },
+  
+      totalReviews: {
+        type: Number,
+        default: 0,
+      },
+  
+      averageRating: {
+        type: Number,
+        default: 0,
+        min: 0,
+        max: 5,
+      },
+  
+      totalEarnings: {
+        type: Number,
+        default: 0,
+      },
+  
+      profileViews: {
+        type: Number,
+        default: 0,
+      },
+
+      /* ---------------- STATUS ---------------- */
+
+    isVerified: {
+        type: Boolean,
+        default: false,
+        index: true,
+      },
+  
+      isProfileCompleted: {
+        type: Boolean,
+        default: false,
+      },
+  
+      isAvailable: {
+        type: Boolean,
+        default: true,
+      },
+  
+      status: {
+        type: String,
+        enum: ["active", "blocked", "pending"],
+        default: "pending",
+        index: true,
+      },
+},{
+    timestamps: true,
+  })
+
+
+  /* ---------------- INDEXES ---------------- */
+
+  tutorSchema.index({
+    subjects: 1,
+    "location.city": 1,
+    averageRating: -1,
+  });
+  
+  tutorSchema.index({
+    userId: 1,
+    isVerified: 1,
+  });
+
+
+const Tutor = mongoose.model("Tutor", tutorSchema);
+
+export default Tutor;
