@@ -5,7 +5,7 @@ import api from "../../../services/api.js";
 export const registerUserApi=async (formData) => {
     console.log("register data",{formData});
     const res= await api.post('/auth/register',formData);
-    console.log("return responese of register-->",res.data)
+    
     return res.data;
 }
 
@@ -18,11 +18,9 @@ export const verifyUserOtp = async (data)=>{
 
 // login 
 export const loginUserApi = async (data) => {
-    const response = await api.post(
-      "/auth/login",
-      data
-    );
   
+    const response = await api.post("/auth/login",data);
+    console.log("return responese of login-->",response.data)
     return response.data;
   };
   
@@ -35,4 +33,9 @@ export const loginUserApi = async (data) => {
     return response.data;
   };
 
-
+// refreshtoken
+  export const refreshTokenApi = async (refreshToken) => {
+    const response = await api.post("/auth/refresh-token", {refreshToken,}
+      );
+    return response.data;
+  };

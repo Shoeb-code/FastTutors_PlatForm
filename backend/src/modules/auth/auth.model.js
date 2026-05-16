@@ -10,7 +10,7 @@ const userSchema= new mongoose.Schema({
         trim: true,
         minlength: 2,
         maxlength: 50,
-    },
+       },
         email: {
             type: String,
             required: true,
@@ -27,16 +27,13 @@ const userSchema= new mongoose.Schema({
             trim: true,
             index: true,
           },
-      
           password: {
             type: String,
             required: true,
             minlength: 6,
             select: false,
           },
-
           /* ---------------- ROLE ---------------- */
-
     role: {
         type: String,
         enum: ["student", "tutor", "admin"],

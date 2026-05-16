@@ -1,7 +1,7 @@
 // src/context/AuthContext.jsx
 
 import {createContext,useContext,useEffect,useState,} from "react";
-  
+import toast from "react-hot-toast";
 import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
   
   const AuthContext = createContext();
@@ -9,11 +9,9 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
   export const AuthProvider = ({ children }) => {
   
     /* ---------------- STATE ---------------- */
-  
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(false);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-  
     /* ---------------- REGISTER ---------------- */
   
     const registerUser = async (formData) => {
@@ -48,19 +46,10 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
   
         /* ---------------- SAVE TOKEN ---------------- */
   
-        localStorage.setItem(
-          "accessToken",
-          accessToken
-        );
-  
+        localStorage.setItem("accessToken",accessToken);
         return response;
-  
       } catch (error) {
-        throw (
-          error.response?.data ||
-          error.message
-        );
-  
+        toast.error(error);
       } finally {
         setLoading(false);
       }
@@ -71,30 +60,29 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
     const loginUser = async (loginData) => {
       try {
         setLoading(true);
-  
         const response = await loginUserApi(loginData);
-  
         const userData = response.data.user;
-  
-        const accessToken =
-          response.data.accessToken;
-  
+        const accessToken = response.data.accessToken;
+     
         /* ---------------- SAVE USER ---------------- */
-  
         setUser(userData);
-  
         setIsAuthenticated(true);
-  
         /* ---------------- SAVE TOKEN ---------------- */
-  
         localStorage.setItem("accessToken",accessToken);
-        return response;
+        toast.success(response.message  || "Login successful");
+        return {
+          success:true,
+          data:response.data,
+          message:response.message,
+        };
       } catch (error) {
-        throw (
-          error.response?.data ||
-          error.message
-        );
-  
+        const errorMessage =error.response?.data?.message ||error.message ||"Login failed";
+
+        toast.error(errorMessage);
+        return {
+          success: false,
+          message: errorMessage,
+        };
       } finally {
         setLoading(false);
       }
@@ -111,9 +99,11 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
         return response;
   
       } catch (error) {
-        throw (
-          error.response?.data ||
-          error.message
+        toast.error(
+          error.response?.data
+            ?.message ||
+          error.message ||
+          "otp failed"
         );
   
       } finally {
@@ -124,11 +114,8 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
     /* ---------------- LOGOUT ---------------- */
   
     const logoutUser = () => {
-  
       localStorage.removeItem("accessToken");
-  
       setUser(null);
-  
       setIsAuthenticated(false);
     };
   

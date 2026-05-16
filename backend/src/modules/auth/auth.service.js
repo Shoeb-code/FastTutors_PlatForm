@@ -4,6 +4,8 @@ import User from './auth.model.js';
 import generateOtp from '../../app/utils/generateOtp.js';
 import redisClient from '../../app/config/redis.js';
 import sendOtpMail from '../../app/utils/sendOtpMail.js';
+import generateTokens from '../../app/utils/generateTokens.js';
+import generateAccessToken from '../../app/utils/generateAccessToken.js';
 
 
 
@@ -67,6 +69,7 @@ import sendOtpMail from '../../app/utils/sendOtpMail.js';
 
      // get Otp session from Redis 
      const otpSession = await redisClient.get(redisKey);
+     console.log("otpSession-->",otpSession);
 
      if(!otpSession){
        throw new Error("Otp Expired or not found ")
@@ -80,6 +83,7 @@ import sendOtpMail from '../../app/utils/sendOtpMail.js';
 
 
     const {userData} =parsedData;
+    console.log("userData-->",userData)
 
     const existingUser= await User.findOne({
       $or:[{email: userData.email},{ phone: userData.phone }]
@@ -90,6 +94,7 @@ import sendOtpMail from '../../app/utils/sendOtpMail.js';
     }
     // create a new user 
     const newUser = await User.create(userData);
+    
       
     // Delete OTP from Redis after successful verification
      await redisClient.del(redisKey);
@@ -106,3 +111,105 @@ import sendOtpMail from '../../app/utils/sendOtpMail.js';
     };
 
  }
+
+
+
+ // auth login service 
+export const loginUserService = async (payload) => {
+  const { email, password } =payload;
+
+  // Validate input
+  if (!email || !password) {
+    throw new Error( "Email and password are required");
+  }
+
+  // Find user
+  const user = await User.findOne({email}).select("+password");
+
+  if (!user) {
+    throw new Error("Invalid email or password");
+  }
+ 
+  // Compare password
+  const isPasswordMatch =await bcrypt.compare(password,user.password);
+
+  if (!isPasswordMatch) {
+    throw new Error("Invalid email or password" );
+  }
+
+  const tokenPayload = {
+    id: user._id,
+    email: user.email,
+    role: user.role,
+  };
+  // Generate JWT Token
+    const tokens = generateTokens(tokenPayload);
+
+    //save refresh token in Redis 
+     await redisClient.setEx(`refresh:${user._id}`,7*24*60*60,tokens.refreshToken)
+    
+  // Return response
+  return {
+    accessToken:tokens.accessToken,
+    refreshToken:tokens.refreshToken,
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      phone:user.phone,
+    },
+  };
+};
+
+
+export const logoutUserService = async (userId) => {
+    const redisKey = `refresh:${userId}`;
+    // delete refresh token
+    await redisClient.del(redisKey);
+    return {
+      message:
+        "Logged out successfully",
+    };
+  };
+
+// refresh token
+export const refreshTokenService =async (payload) => {
+    const { refreshToken,} = payload;
+
+    if ( !refreshToken) {
+      throw new Error("Refresh token required");
+    }
+
+    // Verify refresh token
+    const decoded =jwt.verify(refreshToken,env.JWT_REFRESH_SECRET);
+
+    // Redis key
+    const redisKey = `refresh:${decoded.id}`;
+
+    // get stored token
+    const storedToken = await redisClient.get(redisKey);
+
+    if (!storedToken) {
+      throw new Error("Invalid refresh token");
+    }
+
+    // Match token
+    if ( storedToken !== refreshToken) {
+      throw new Error("Refresh token mismatch");
+    }
+
+    // Find user
+    const user =await User.findById(decoded.id);
+
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    // Generate new access token
+    const accessToken = generateAccessToken(user);
+
+    return {
+      accessToken,
+    };
+  };

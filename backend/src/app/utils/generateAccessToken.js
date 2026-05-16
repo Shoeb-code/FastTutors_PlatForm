@@ -3,10 +3,10 @@ import jwt from 'jsonwebtoken'
 
 import { env } from '../config/env.js'
 
-const generateAccessToken= async (user)=>{
+const generateAccessToken= (user)=>{
      
      const accessToken = jwt.sign(
-         {id:user._id , role:user.role},
+         user,
          env.JWT_ACCESS_SECRET,
          {expiresIn: "15m",}
         );
