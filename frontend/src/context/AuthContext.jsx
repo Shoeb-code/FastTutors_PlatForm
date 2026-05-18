@@ -2,15 +2,13 @@
 
 import {createContext,useContext,useEffect,useState,} from "react";
 import toast from "react-hot-toast";
-import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
+import {getCurrentUserApi, loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
   
   const AuthContext = createContext();
-  
   export const AuthProvider = ({ children }) => {
-  
     /* ---------------- STATE ---------------- */
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     /* ---------------- REGISTER ---------------- */
   
@@ -31,7 +29,6 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
     };
   
     /* ---------------- VERIFY OTP ---------------- */
-  
     const verifyOtp = async (otpData) => {
       try {
         setLoading(true);
@@ -39,13 +36,9 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
         const userData = response.data.user;
         const accessToken = response.data.accessToken;
         /* ---------------- SAVE USER ---------------- */
-  
         setUser(userData);
-  
         setIsAuthenticated(true);
-  
         /* ---------------- SAVE TOKEN ---------------- */
-  
         localStorage.setItem("accessToken",accessToken);
         return response;
       } catch (error) {
@@ -56,19 +49,18 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
     };
   
     /* ---------------- LOGIN ---------------- */
-  
     const loginUser = async (loginData) => {
       try {
         setLoading(true);
         const response = await loginUserApi(loginData);
         const userData = response.data.user;
         const accessToken = response.data.accessToken;
-     
         /* ---------------- SAVE USER ---------------- */
         setUser(userData);
         setIsAuthenticated(true);
         /* ---------------- SAVE TOKEN ---------------- */
         localStorage.setItem("accessToken",accessToken);
+        localStorage.setItem("refreshToken",response.data.refreshToken);
         toast.success(response.message  || "Login successful");
         return {
           success:true,
@@ -93,19 +85,10 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
     const resendOtp = async (email) => {
       try {
         setLoading(true);
-  
         const response = await resendOtpApi(email);
-  
         return response;
-  
       } catch (error) {
-        toast.error(
-          error.response?.data
-            ?.message ||
-          error.message ||
-          "otp failed"
-        );
-  
+        toast.error( error.response?.data?.message ||error.message ||"otp failed");
       } finally {
         setLoading(false);
       }
@@ -115,6 +98,8 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
   
     const logoutUser = () => {
       localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      
       setUser(null);
       setIsAuthenticated(false);
     };
@@ -122,14 +107,24 @@ import {loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modul
     /* ---------------- CHECK AUTH ---------------- */
   
     useEffect(() => {
-  
-      const token =
-        localStorage.getItem("accessToken");
-  
-      if (token) {
-        setIsAuthenticated(true);
-      }
-  
+      const restoreUser = async () => {
+          try {
+            const token = localStorage.getItem("accessToken");
+            if (!token) {
+              setLoading(false)
+              return;
+            }
+            const response = await getCurrentUserApi();
+            setUser(response.user);
+            setIsAuthenticated(true);
+          } catch (error) {
+            console.log("restore auth error",error);
+            logoutUser();
+          }finally {
+            setLoading(false);
+          }
+        };
+      restoreUser();
     }, []);
   
     return (

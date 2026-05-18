@@ -176,11 +176,8 @@ export default function LoginForm({setStep,}) {
 
           <button
                 type="button"
-                onClick={() =>
-                  setStep(
-                    "forgot-password"
-                  )
-                }
+                onClick={() => setStep("forgot-password")}
+                
                 className="text-sm font-semibold hover:cursor-pointer text-blue-400 transition hover:text-blue-700"
               >
                 Forgot Password?
@@ -189,13 +186,10 @@ export default function LoginForm({setStep,}) {
               <input
                 type="checkbox"
                 name="remember"
-                checked={
-                  formData.remember
-                }
+                checked={formData.remember}
                 onChange={handleChange}
                 className="h-4 w-4 rounded border-slate-300 accent-blue-600"
               />
-
               Remember me
             </label>
           </div>
@@ -222,7 +216,9 @@ export default function LoginForm({setStep,}) {
       {/* Footer */}
       <p className="mt-8 text-center text-sm text-slate-500">
         Don&apos;t have an account?{" "}
-        <button className="font-semibold text-blue-600 transition hover:text-blue-700">
+        <button 
+          onClick={()=> navigate('/tutor-register')}
+         className="font-semibold text-blue-600 transition hover:text-blue-700">
           Create account
         </button>
       </p>

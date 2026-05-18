@@ -1,4 +1,5 @@
-import { loginUserService, logoutUserService, refreshTokenService, registerUserService, verifyOtpService } from "./auth.service.js";
+import User from "./auth.model.js";
+import { forgotPasswordService, loginUserService, logoutUserService, refreshTokenService, registerUserService, resetPasswordService, verifyForgotOtpService, verifyOtpService } from "./auth.service.js";
 
 export const registerUser = async(req,res)=>{
   
@@ -24,7 +25,6 @@ export const verifyOtp = async (req, res, next) => {
     try {
       const result = await verifyOtpService(req.body);
        
-
       res.status(200).json({
         success: true,
         message: "Account verified successfully",
@@ -80,5 +80,54 @@ export const verifyOtp = async (req, res, next) => {
     } catch (error) {
       console.log("refresh token error",error);
       next(error);
+    }
+  };
+
+export const getCurrentUser = async(req,res) => {
+  try {
+    const user =await User.findById(req.user.id).select("-password");
+    if (!user) {
+      return res.status(404).json({success:false,message:"User not found",});
+    }
+    return res.status(200).json({success:true, user,});
+  } catch (
+    error
+  ) {
+    console.log("getCurrentUser error ->",error);
+    return res.status(500).json({success:false,message:error.message,});
+  }
+};
+
+export const forgotPassword = async (req, res) => {
+    try {
+      const response = await forgotPasswordService(req.body);
+      res.status(200).json({success: true,...response,});
+    } catch (error) {
+      res.status(400).json({success: false, message:error.message,});
+    }
+  };
+
+  export const verifyForgotOtp =async (req,res) => {
+    try {
+      const response = await verifyForgotOtpService(req.body);
+      res.status(200).json({success: true,...response,});
+    } catch (error) {
+      res.status(400).json({
+        success: false,
+        message:error.message,
+      });
+    }
+  };
+
+  export const resetPassword =async (req,res) => {
+    try {
+      const response =await resetPasswordService(req.body);
+      res.status(200).json({success: true,...response,});
+
+    } catch (error) {
+      res.status(400).json({
+        success: false,
+        message: error.message,
+      });
     }
   };

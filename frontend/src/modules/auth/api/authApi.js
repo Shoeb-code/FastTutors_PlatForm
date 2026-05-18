@@ -23,6 +23,21 @@ export const loginUserApi = async (data) => {
     console.log("return responese of login-->",response.data)
     return response.data;
   };
+
+  export const forgotPasswordApi =async (payload) => {
+    const response =await api.post("/auth/forgot-password",payload);
+    return response.data;
+  };
+
+  export const verifyForgotOtpApi =async (payload) => {
+    const response = await api.post("/auth/verify-forgot-otp",payload);
+    return response.data;
+  };
+
+  export const resetPasswordApi = async (payload) => {
+    const response = await api.post("/auth/reset-password",payload);
+    return response.data;
+  };
   
   export const resendOtpApi = async (email) => {
     const response = await api.post(
@@ -32,6 +47,11 @@ export const loginUserApi = async (data) => {
   
     return response.data;
   };
+
+  export const getCurrentUserApi =async () => {
+       const response = await api.get("/auth/me");
+       return response.data;
+};
 
 // refreshtoken
   export const refreshTokenApi = async (refreshToken) => {

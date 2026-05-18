@@ -1,58 +1,91 @@
 // src/modules/tutors/components/edit-profile/WorkExperienceForm.jsx
 
-import { useState } from "react";
 import {
   Briefcase,
   Plus,
   Trash2,
 } from "lucide-react";
 
-export default function WorkExperienceForm() {
-  const [experiences,setExperiences,] = useState([
-    {
-      organization: "",
-      role: "",
-      startDate: "",
-      endDate: "",
-      currentlyWorking:
-        false,
-    },
-  ]);
+export default function WorkExperienceForm({
+  tutor,
+  setTutor,
+}) {
 
-  const handleChange = (index,field,value) => {
-    const updated =[...experiences];
-    updated[index][field] = value;
+  const handleChange = (
+    index,
+    field,
+    value
+  ) => {
+    setTutor(
+      (prev) => {
 
-    // clear endDate if current working
-    if (field ==="currentlyWorking") {
-      if (value) {
-        updated[index].endDate = "";
+        const updated = [
+          ...(prev.workExperience ||
+            []),
+        ];
+
+        updated[index] = {
+          ...(updated[
+            index
+          ] || {}),
+
+          [field]:
+            value,
+        };
+
+        // clear endDate if currently working
+        if (
+          field ===
+            "currentlyWorking" &&
+          value
+        ) {
+          updated[
+            index
+          ].endDate =
+            "";
+        }
+
+        return {
+          ...prev,
+
+          workExperience:
+            updated,
+        };
       }
-    }
-
-    setExperiences(
-      updated
     );
   };
 
   const addExperience =
     () => {
-      setExperiences(
-        [
-          ...experiences,
+      setTutor(
+        (
+          prev
+        ) => ({
+          ...prev,
 
-          {
-            organization:
-              "",
-            role: "",
-            startDate:
-              "",
-            endDate:
-              "",
-            currentlyWorking:
-              false,
-          },
-        ]
+          workExperience:
+            [
+              ...(prev.workExperience ||
+                []),
+
+              {
+                organization:
+                  "",
+
+                role:
+                  "",
+
+                startDate:
+                  "",
+
+                endDate:
+                  "",
+
+                currentlyWorking:
+                  false,
+              },
+            ],
+        })
       );
     };
 
@@ -60,12 +93,25 @@ export default function WorkExperienceForm() {
     (
       index
     ) => {
-      setExperiences(
-        experiences.filter(
-          (_, i) =>
-            i !==
-            index
-        )
+      setTutor(
+        (
+          prev
+        ) => ({
+          ...prev,
+
+          workExperience:
+            (
+              prev.workExperience ||
+              []
+            ).filter(
+              (
+                _,
+                i
+              ) =>
+                i !==
+                index
+            ),
+        })
       );
     };
 
@@ -82,31 +128,45 @@ export default function WorkExperienceForm() {
         </h2>
 
         <p className="mt-2 text-slate-500">
-          Add your
-          teaching or
-          professional
+          Add your teaching
+          or professional
           experience to
-          build trust
-          with students.
+          build trust with
+          students.
         </p>
       </div>
 
       <div className="space-y-6">
-        {experiences.map(
+
+        {/* Empty State */}
+        {!tutor
+          ?.workExperience
+          ?.length && (
+          <div className="rounded-[30px] border border-dashed border-slate-300 bg-slate-50 p-10 text-center text-slate-500">
+            No work experience added yet
+          </div>
+        )}
+
+        {(tutor?.workExperience ||
+          []).map(
           (
             item,
             index
           ) => (
             <div
               key={
+                item._id ||
                 index
               }
               className="relative overflow-hidden rounded-[36px] border border-slate-200 bg-slate-50 p-6"
             >
               {/* Remove */}
-              {experiences.length >
+              {tutor
+                ?.workExperience
+                ?.length >
                 1 && (
                 <button
+                  type="button"
                   onClick={() =>
                     removeExperience(
                       index
@@ -115,9 +175,7 @@ export default function WorkExperienceForm() {
                   className="absolute right-5 top-5 rounded-2xl bg-red-50 p-3 text-red-500 transition hover:bg-red-100"
                 >
                   <Trash2
-                    size={
-                      18
-                    }
+                    size={18}
                   />
                 </button>
               )}
@@ -127,30 +185,25 @@ export default function WorkExperienceForm() {
                 <div className="rounded-2xl bg-blue-100 p-3">
                   <Briefcase
                     className="text-blue-600"
-                    size={
-                      22
-                    }
+                    size={22}
                   />
                 </div>
 
                 <div>
                   <h3 className="font-bold text-slate-900">
                     Experience{" "}
-                    {
-                      index +
-                      1
-                    }
+                    {index +
+                      1}
                   </h3>
 
                   <p className="text-sm text-slate-500">
                     Add your
-                    professional
-                    role
+                    professional role
                   </p>
                 </div>
               </div>
 
-              {/* Form Grid */}
+              {/* Form */}
               <div className="grid gap-5 md:grid-cols-2">
 
                 {/* Organization */}
@@ -163,7 +216,8 @@ export default function WorkExperienceForm() {
                     type="text"
                     placeholder="e.g. FastTutors"
                     value={
-                      item.organization
+                      item.organization ||
+                      ""
                     }
                     onChange={(
                       e
@@ -171,8 +225,7 @@ export default function WorkExperienceForm() {
                       handleChange(
                         index,
                         "organization",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -190,7 +243,8 @@ export default function WorkExperienceForm() {
                     type="text"
                     placeholder="e.g. Mathematics Tutor"
                     value={
-                      item.role
+                      item.role ||
+                      ""
                     }
                     onChange={(
                       e
@@ -198,8 +252,7 @@ export default function WorkExperienceForm() {
                       handleChange(
                         index,
                         "role",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -217,6 +270,14 @@ export default function WorkExperienceForm() {
                     type="date"
                     value={
                       item.startDate
+                        ? new Date(
+                            item.startDate
+                          )
+                            .toISOString()
+                            .split(
+                              "T"
+                            )[0]
+                        : ""
                     }
                     onChange={(
                       e
@@ -224,8 +285,7 @@ export default function WorkExperienceForm() {
                       handleChange(
                         index,
                         "startDate",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -246,6 +306,14 @@ export default function WorkExperienceForm() {
                     }
                     value={
                       item.endDate
+                        ? new Date(
+                            item.endDate
+                          )
+                            .toISOString()
+                            .split(
+                              "T"
+                            )[0]
+                        : ""
                     }
                     onChange={(
                       e
@@ -253,8 +321,7 @@ export default function WorkExperienceForm() {
                       handleChange(
                         index,
                         "endDate",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -269,7 +336,8 @@ export default function WorkExperienceForm() {
                   <input
                     type="checkbox"
                     checked={
-                      item.currentlyWorking
+                      item.currentlyWorking ||
+                      false
                     }
                     onChange={(
                       e
@@ -277,17 +345,14 @@ export default function WorkExperienceForm() {
                       handleChange(
                         index,
                         "currentlyWorking",
-                        e
-                          .target
+                        e.target
                           .checked
                       )
                     }
                     className="h-5 w-5 accent-blue-600"
                   />
 
-                  Currently
-                  Working
-                  Here
+                  Currently Working Here
                 </label>
               </div>
             </div>
@@ -296,6 +361,7 @@ export default function WorkExperienceForm() {
 
         {/* Add Button */}
         <button
+          type="button"
           onClick={
             addExperience
           }

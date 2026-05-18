@@ -1,138 +1,311 @@
 // src/modules/auth/components/RegisterForm.jsx
 
 import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  User,
+  Mail,
+  Phone,
+  Lock,
+  ArrowRight,
+  Eye,
+  EyeOff,
+} from "lucide-react";
+
 import { useAuth } from "../../../../context/AuthContext";
 import AuthInput from "./AuthInput";
 import AuthAlert from "./AuthAlert";
-import {User,Mail,Phone,Lock,ArrowRight, Eye,EyeOff,} from "lucide-react";
+import { Navigate, useNavigate } from "react-router-dom";
 
-const RegisterForm = ({setStep,setEmail,}) => {
-const { registerUser, loading } = useAuth();
+const RegisterForm = ({
+
+  setStep,
+  setEmail,
+}) => {
+
+  const {
+    registerUser,
+    loading,
+  } = useAuth();
+ 
+  const navigate =useNavigate();
   /* ---------------- STATE ---------------- */
-  const [showPassword, setShowPassword] = useState(false);
-  const [errorMessage, setErrorMessage] =useState("");
-  const [formData, setFormData] =useState({
-      name: "",
-      email: "",
-      phone: "",
-      password: "",
-    });
+
+  const [
+    showPassword,
+    setShowPassword,
+  ] = useState(false);
+
+  const [
+    errorMessage,
+    setErrorMessage,
+  ] = useState("");
+
+  const [
+    formData,
+    setFormData,
+  ] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+  });
 
   /* ---------------- HANDLE CHANGE ---------------- */
 
-  const handleChange = (e) => { 
-    setFormData({ ...formData,[e.target.name]: e.target.value,});
+  const handleChange = (
+    e
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]:
+        e.target.value,
+    });
   };
 
-  /* ---------------- HANDLE SUBMIT ---------------- */
+  /* ---------------- SUBMIT ---------------- */
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      setErrorMessage("");
-      /* ---------------- VALIDATION ---------------- */
-      if ( !formData.name || !formData.email || !formData.phone || !formData.password) {
-        return setErrorMessage( "All fields are required");
-      }
+  const handleSubmit =
+    async (e) => {
 
-      if (formData.password.length < 6) {
-        return setErrorMessage(
-          "Password must be at least 6 characters"
+      e.preventDefault();
+
+      try {
+        setErrorMessage("");
+
+        if (
+          !formData.name ||
+          !formData.email ||
+          !formData.phone ||
+          !formData.password
+        ) {
+          return setErrorMessage(
+            "All fields are required"
+          );
+        }
+
+        if (
+          formData.password
+            .length < 6
+        ) {
+          return setErrorMessage(
+            "Password must be at least 6 characters"
+          );
+        }
+
+        await registerUser({
+          ...formData,
+          role: "tutor",
+        });
+
+        setEmail(
+          formData.email
+        );
+
+        setStep("otp");
+
+      } catch (
+        error
+      ) {
+        setErrorMessage(
+          error.message ||
+            "Something went wrong"
         );
       }
-
-      /* ---------------- REGISTER USER ---------------- */
-
-      await registerUser({...formData,role: "tutor",});
-
-      /* ---------------- NEXT STEP ---------------- */
-      setEmail(formData.email);
-      setStep("otp");
-    } catch (error) {
-
-      setErrorMessage( error.message ||"Something went wrong");
-    }
-  };
+    };
 
   return (
-    <>
-      {/* HEADER */}
-      <div className="mb-8">
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 20,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{
+        duration: 0.5,
+      }}
+    >
 
-        <h2 className="text-4xl font-bold text-slate-900">
+      {/* HEADER */}
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 10,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        className="mb-8"
+      >
+
+        <h2 className="text-4xl font-black tracking-tight text-slate-900">
           Create Tutor Account
         </h2>
-        <p className=" text-slate-500 mt-2 ">
-          Start your teaching journey today
+
+        <p className="mt-2 text-slate-500">
+          Start your teaching
+          journey today
         </p>
-      </div>
+      </motion.div>
 
       {/* FORM */}
-
       <form
-        onSubmit={handleSubmit}
+        onSubmit={
+          handleSubmit
+        }
         className="space-y-5"
       >
 
         {/* ERROR */}
-
-        {
-          errorMessage && (
+        {errorMessage && (
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: -10,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+          >
             <AuthAlert
               type="error"
-              message={errorMessage}
+              message={
+                errorMessage
+              }
             />
-          )
-        }
+          </motion.div>
+        )}
 
-        {/* NAME */}
+        {/* INPUTS */}
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.1,
+          }}
+        >
+          <AuthInput
+            icon={
+              <User
+                size={20}
+              />
+            }
+            placeholder="Full Name"
+            name="name"
+            value={
+              formData.name
+            }
+            onChange={
+              handleChange
+            }
+          />
+        </motion.div>
 
-        <AuthInput
-          icon={<User size={20} />}
-          placeholder="Full Name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-        />
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.15,
+          }}
+        >
+          <AuthInput
+            icon={
+              <Mail
+                size={20}
+              />
+            }
+            placeholder="Email Address"
+            type="email"
+            name="email"
+            value={
+              formData.email
+            }
+            onChange={
+              handleChange
+            }
+          />
+        </motion.div>
 
-        {/* EMAIL */}
-
-        <AuthInput
-          icon={<Mail size={20} />}
-          placeholder="Email Address"
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-        />
-
-        {/* PHONE */}
-
-        <AuthInput
-          icon={<Phone size={20} />}
-          placeholder="Phone Number"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-        />
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.2,
+          }}
+        >
+          <AuthInput
+            icon={
+              <Phone
+                size={20}
+              />
+            }
+            placeholder="Phone Number"
+            name="phone"
+            value={
+              formData.phone
+            }
+            onChange={
+              handleChange
+            }
+          />
+        </motion.div>
 
         {/* PASSWORD */}
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.25,
+          }}
+          className="
+            flex
+            items-center
+            rounded-2xl
+            border
+            border-slate-200
+            bg-white
+            px-4
+            py-4
+            shadow-sm
+            transition-all
+            focus-within:border-black
+            focus-within:shadow-md
+          "
+        >
 
-        <div className="
-          flex
-          items-center
-          border
-          border-slate-200
-          rounded-2xl
-          px-4
-          py-4
-        ">
-
-          <div className="
-            text-slate-400
-            mr-3
-          ">
-            <Lock size={20} />
+          <div className="mr-3 text-slate-400">
+            <Lock
+              size={20}
+            />
           </div>
 
           <input
@@ -142,11 +315,15 @@ const { registerUser, loading } = useAuth();
                 : "password"
             }
             name="password"
-            value={formData.password}
-            onChange={handleChange}
+            value={
+              formData.password
+            }
+            onChange={
+              handleChange
+            }
             placeholder="Password"
             autoComplete="off"
-            className=" w-full  outline-none text-black bg-transparent "
+            className="w-full bg-transparent text-black outline-none"
           />
 
           <button
@@ -156,66 +333,155 @@ const { registerUser, loading } = useAuth();
                 !showPassword
               )
             }
+            className="text-slate-500 transition hover:text-black"
           >
-            {
-              showPassword
-                ? <EyeOff size={20} />
-                : <Eye size={20} />
-            }
+            {showPassword ? (
+              <EyeOff
+                size={20}
+              />
+            ) : (
+              <Eye
+                size={20}
+              />
+            )}
           </button>
-        </div>
+        </motion.div>
 
         {/* TERMS */}
-
-        <div className="flex  items-start  gap-3 ">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.3,
+          }}
+          className="
+            flex
+            items-start
+            gap-3
+            rounded-2xl
+            border
+            border-slate-200
+            bg-slate-50
+            p-4
+            transition
+            hover:border-slate-300
+          "
+        >
 
           <input
             type="checkbox"
             required
-            className="mt-1 accent-black"
+            id="terms"
+            className="
+              mt-1
+              h-5
+              w-5
+              cursor-pointer
+              accent-black
+            "
           />
 
-          <p className="
-            text-sm
-            text-slate-500
-          ">
-            I agree to Terms &
-            Conditions and Privacy Policy
-          </p>
-        </div>
+          <label
+            htmlFor="terms"
+            className="
+              text-sm
+              leading-6
+              text-slate-600
+            "
+          >
+            I agree to{" "}
+
+            <a
+              href="/terms-and-conditions"
+              className="font-semibold text-black underline underline-offset-4"
+            >
+              Terms &
+              Conditions
+            </a>{" "}
+
+            and{" "}
+
+            <a
+              href="/privacy-policy"
+              className="font-semibold text-black underline underline-offset-4"
+            >
+              Privacy
+              Policy
+            </a>
+          </label>
+        </motion.div>
 
         {/* BUTTON */}
-
-        <button
+        <motion.button
+          whileHover={{
+            scale: 1.02,
+          }}
+          whileTap={{
+            scale: 0.98,
+          }}
           type="submit"
           disabled={loading}
-          className=" w-full bg-black text-white  py-4 rounded-2xl font-semibold text-lg  flex items-center  justify-center  gap-2 hover:opacity-90 transition-all  disabled:opacity-70 disabled:cursor-not-allowed "
+          className="
+            flex
+            w-full
+            items-center
+            justify-center
+            gap-2
+            rounded-2xl
+            bg-black
+            py-4
+            text-lg
+            font-semibold
+            text-white
+            transition-all
+            hover:bg-slate-900
+            disabled:cursor-not-allowed
+            disabled:opacity-70
+          "
         >
 
-          {
-            loading
-              ? "Sending OTP..."
-              : (
-                <>
-                  Continue with OTP
-                  <ArrowRight size={20} />
-                </>
-              )
-          }
+          {loading ? (
+            "Sending OTP..."
+          ) : (
+            <>
+              Continue with OTP
 
-        </button>
+              <ArrowRight
+                size={20}
+              />
+            </>
+          )}
+        </motion.button>
       </form>
 
       {/* LOGIN */}
+      <motion.p
+        initial={{
+          opacity: 0,
+        }}
+        animate={{
+          opacity: 1,
+        }}
+        transition={{
+          delay: 0.5,
+        }}
+        className="mt-8 text-center text-slate-500"
+      >
+        Already have an
+        account?
 
-      <p className=" text-center text-slate-500 mt-8">
-        Already have an account?
-
-        <span className=" text-black font-semibold ml-2 cursor-pointer ">
+        <span onClick={()=> navigate('/login')}
+         className="ml-2 cursor-pointer font-semibold text-black transition hover:underline">
           Login
         </span>
-      </p>
-    </>
+      </motion.p>
+    </motion.div>
   );
 };
 

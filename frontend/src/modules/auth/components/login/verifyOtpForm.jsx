@@ -14,17 +14,8 @@ const LoginVerifyOtpForm = ({email,setStep,}) => {
 
   /* ---------------- STATES ---------------- */
 
-  const [otp, setOtp] = useState([
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-  ]);
-
+  const [otp, setOtp] = useState(["","","","","","",]);
   const [timer, setTimer] = useState(60);
-
   const inputRefs = useRef([]);
 
   /* ---------------- TIMER ---------------- */

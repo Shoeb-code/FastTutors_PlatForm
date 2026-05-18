@@ -1,17 +1,8 @@
 // src/modules/tutors/components/TutorTeachingProfile.jsx
 
-import {
-    BookOpen,
-    Briefcase,
-    Laptop,
-    GraduationCap,
-    Sparkles,
-    CheckCircle2,
-  } from "lucide-react";
+import {BookOpen,Briefcase,Laptop,GraduationCap,Sparkles,CheckCircle2,} from "lucide-react";
   
-  export default function TutorTeachingProfile({
-    tutor = {},
-  }) {
+  export default function TutorTeachingProfile({tutor = {},}) {
     const strengths = [
       "Personalized Learning",
       "Exam Preparation",
@@ -86,9 +77,7 @@ import {
                   </p>
   
                   <h3 className="font-semibold text-slate-900">
-                    {
-                      tutor.teachingMode
-                    }
+                    {tutor?.teachingModes?.length? tutor.teachingModes.join( ", "): "Online"}
                   </h3>
                 </div>
               </div>
@@ -110,9 +99,7 @@ import {
                   </p>
   
                   <h3 className="font-semibold text-slate-900">
-                    {
-                      tutor.highestQualification
-                    }
+                    {tutor.highestQualification}
                   </h3>
                 </div>
               </div>
@@ -142,19 +129,12 @@ import {
             </div>
   
             <div className="mt-5 flex flex-wrap gap-3">
-              {tutor.subjects?.map(
-                (
-                  subject
-                ) => (
+              {tutor.subjects?.map((subject) => (
                   <span
-                    key={
-                      subject
-                    }
+                    key={subject}
                     className="rounded-full border border-blue-100 bg-white px-5 py-3 text-sm font-semibold text-blue-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    {
-                      subject
-                    }
+                    { subject }
                   </span>
                 )
               )}
@@ -184,14 +164,9 @@ import {
             </div>
   
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {strengths.map(
-                (
-                  strength
-                ) => (
+              {strengths.map((strength) => (
                   <div
-                    key={
-                      strength
-                    }
+                    key={strength}
                     className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm"
                   >
                     <CheckCircle2
@@ -200,9 +175,7 @@ import {
                     />
   
                     <span className="font-medium text-slate-700">
-                      {
-                        strength
-                      }
+                      {strength}
                     </span>
                   </div>
                 )

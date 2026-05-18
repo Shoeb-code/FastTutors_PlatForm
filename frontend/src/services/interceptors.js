@@ -1,52 +1,48 @@
-import axios from "axios";
+// src/services/interceptors.js
 
-import {refreshTokenApi,} from "../modules/auth/api/authApi";
+import api from "./api";
 
-const api = axios.create({baseURL:import.meta.env.VITE_API_URL,});
+import { refreshTokenApi,} from "../modules/auth/api/authApi";
 
-/* REQUEST */
-api.interceptors.request.use(
-  (config) => {const token =localStorage.getItem( "accessToken");
+/* REQUEST INTERCEPTOR */
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("accessToken");
 
     if (token) {
-      config.headers.Authorization =`Bearer ${token}`;
-    }
-
+  config.headers.Authorization =`Bearer ${token}`; }
     return config;
-  }
+  }, (error) =>Promise.reject(error)
 );
 
-/* RESPONSE */
-api.interceptors.response.use((response) =>response,
+/* RESPONSE INTERCEPTOR */
+api.interceptors.response.use((response) =>response, async (error) => {
+  const originalRequest =error.config;
 
-  async (error) => {
-    const originalRequest = error.config;
+    const isUnauthorized = error.response ?.status === 401;
+    const isRefreshRoute =originalRequest.url?.includes("/auth/refresh-token");
 
-    // token expired
-    if ( error.response?.status ===401 && !originalRequest._retry) {
-      originalRequest._retry =true;
+    if ( isUnauthorized && !originalRequest._retry && !isRefreshRoute) {
+      originalRequest._retry = true;
 
       try {
-        const refreshToken =localStorage.getItem( "refreshToken" );
-        const response = await refreshTokenApi( refreshToken );
 
-        const newAccessToken =response.data.accessToken;
+        const response = await refreshTokenApi();
+        const newAccessToken =response.data.data.accessToken;
 
-        // save new token
-        localStorage.setItem("accessToken", newAccessToken );
+        /* SAVE TOKEN */
+        localStorage.setItem("accessToken", newAccessToken);
 
-        // retry request
+        /* RETRY REQUEST */
         originalRequest.headers.Authorization =`Bearer ${newAccessToken}`;
 
         return api(originalRequest);
-      } catch (
-        refreshError
-      ) {
-        // logout
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
-        window.location.href = "/login";
 
+      } catch ( refreshError) {
+
+        /* LOGOUT */
+        localStorage.removeItem("accessToken" );
+        localStorage.removeItem("refreshToken" );
+        window.location.href ="/login";
         return Promise.reject(refreshError);
       }
     }

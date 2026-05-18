@@ -8,14 +8,12 @@ export const getTutorProfileService =async (userId) => {
     if (!user) {
       throw new Error("User not found");
     }
-
     // Find tutor profile
-    const tutor = await Tutor.findOne({userId,});
-
+    const tutor = await Tutor.findOne({userId:userId,});
+    
     if (!tutor) {
       throw new Error("Tutor profile not found");
     }
-
     // merge user + tutor data
     return {
       id: user._id,
@@ -25,13 +23,13 @@ export const getTutorProfileService =async (userId) => {
       role: user.role,
       isEmailVerified:user.isEmailVerified,
       status: user.status,
-      avatar: tutor.profilePhoto ||"",
+      profilePhoto: tutor.profilePhoto ||"",
       coverPhoto: tutor.coverPhoto,
       headline: tutor.headline,
       bio:tutor.bio,
       gender:tutor.gender,
       dateOfBirth: tutor.dateOfBirth,
-      languages: tutor.languages ||[],
+      languages: tutor.languages ||["Marathi"],
       subjects:tutor.subjects || [],
       teachingModes: tutor.teachingModes ||[],
       classes: tutor.classes || [],
@@ -64,13 +62,13 @@ export const getTutorProfileService =async (userId) => {
 // tutor update profile
 export const updateTutorProfileService = async (userId,payload) => {
     const tutor = await Tutor.findOne({userId, });
-
+    console.log("tutor payload-->",payload)
     if (!tutor) {
       throw new Error( "Tutor profile not found");
     }
     const updatedTutor = await Tutor.findOneAndUpdate(
         { userId,},
-        { $set: payload, },
+        { $set: payload,},
         { new: true, runValidators: true, }
       );
 

@@ -1,78 +1,35 @@
 // src/modules/tutors/components/edit-profile/AvailabilityForm.jsx
+import {Clock3,Plus,Trash2,CalendarDays,} from "lucide-react";
 
-import { useState } from "react";
-import {
-  Clock3,
-  Plus,
-  Trash2,
-  CalendarDays,
-} from "lucide-react";
+export default function AvailabilityForm({tutor,setTutor}) {
+  
+  const days = ["monday","tuesday","wednesday","thursday",
+    "friday","saturday","sunday",];
 
-export default function AvailabilityForm() {
-  const [availability,
-    setAvailability,
-  ] = useState([
-    {
-      day: "monday",
-      startTime:
-        "",
-      endTime:
-        "",
-    },
-  ]);
-
-  const days = [
-    "monday",
-    "tuesday",
-    "wednesday",
-    "thursday",
-    "friday",
-    "saturday",
-    "sunday",
-  ];
-
-  const handleChange = (
-    index,
-    field,
-    value
-  ) => {
-    const updated =
-      [...availability];
-
-    updated[index][field] =
-      value;
-
-    setAvailability(
-      updated
-    );
+  const handleChange = (index,field,value) => {
+     
+    setTutor((prev)=>{
+      const updated = [...(prev.availability || []),]
+      updated[index]= {...updated[index],[field]:value}
+      
+      return {...prev,availability:updated};
+    })
+   
   };
 
-  const addSlot =
-    () => {
-      setAvailability([
-        ...availability,
-        {
-          day:
-            "monday",
-          startTime:
-            "",
-          endTime:
-            "",
-        },
-      ]);
+  const addSlot = () => {
+         
+    setTutor((prev)=>({...prev,availability:[...(prev.availability || []),{
+      day:"monday",
+      startTime:"",
+      endTime:"",},]
+    })
+  )
     };
 
-  const removeSlot =
-    (
-      index
-    ) => {
-      setAvailability(
-        availability.filter(
-          (_, i) =>
-            i !==
-            index
-        )
-      );
+  const removeSlot = (index) => {
+    setTutor((prev) => ({...prev,availability:(prev.availability ||[]).filter(
+            ( _,i) =>i !==index), }))
     };
 
   return (
@@ -88,41 +45,23 @@ export default function AvailabilityForm() {
         </h2>
 
         <p className="mt-2 text-slate-500">
-          Set when you're
-          available to teach
-          students.
+          Set when you're available to teach students.
         </p>
       </div>
 
       <div className="space-y-6">
 
-        {availability.map(
-          (
-            item,
-            index
-          ) => (
+        {(tutor?.availability || [] ).map((item,index) => (
             <div
-              key={
-                index
-              }
+              key={index}
               className="relative overflow-hidden rounded-[36px] border border-slate-200 bg-slate-50 p-6"
             >
               {/* Remove */}
-              {availability.length >
-                1 && (
-                <button
-                  onClick={() =>
-                    removeSlot(
-                      index
-                    )
-                  }
+              {tutor?.availability?.length >1 && (
+                <button  type="button" onClick={() =>removeSlot(index)}
                   className="absolute right-5 top-5 rounded-2xl bg-red-50 p-3 text-red-500 transition hover:bg-red-100"
                 >
-                  <Trash2
-                    size={
-                      18
-                    }
-                  />
+                  <Trash2 size={18} />
                 </button>
               )}
 
@@ -131,24 +70,17 @@ export default function AvailabilityForm() {
                 <div className="rounded-2xl bg-blue-100 p-3">
                   <CalendarDays
                     className="text-blue-600"
-                    size={
-                      22
-                    }
+                    size={22}
                   />
                 </div>
 
                 <div>
                   <h3 className="font-bold text-slate-900">
-                    Schedule{" "}
-                    {
-                      index +
-                      1
-                    }
+                    Schedule{" "}{index +1 }
                   </h3>
 
                   <p className="text-sm text-slate-500">
-                    Set available
-                    day and timing
+                    Set available day and timing
                   </p>
                 </div>
               </div>
@@ -163,39 +95,12 @@ export default function AvailabilityForm() {
                   </label>
 
                   <select
-                    value={
-                      item.day
-                    }
-                    onChange={(
-                      e
-                    ) =>
-                      handleChange(
-                        index,
-                        "day",
-                        e.target
-                          .value
-                      )
-                    }
+                    value={ item.day || "monday"}
+                    onChange={(e) =>handleChange(index,"day",e.target.value)}
                     className="w-full rounded-[22px] border border-slate-200 bg-white px-5 py-4 capitalize outline-none transition focus:border-blue-500"
                   >
-                    {days.map(
-                      (
-                        day
-                      ) => (
-                        <option
-                          key={
-                            day
-                          }
-                          value={
-                            day
-                          }
-                        >
-                          {
-                            day
-                          }
-                        </option>
-                      )
-                    )}
+                    {days.map((day) => (
+                        <option key={day} value={day}> {day} </option> ) )}
                   </select>
                 </div>
 
@@ -213,20 +118,8 @@ export default function AvailabilityForm() {
 
                     <input
                       type="time"
-                      value={
-                        item.startTime
-                      }
-                      onChange={(
-                        e
-                      ) =>
-                        handleChange(
-                          index,
-                          "startTime",
-                          e
-                            .target
-                            .value
-                        )
-                      }
+                      value={item.startTime || "" }
+                      onChange={(e ) =>handleChange(index,"startTime",e.target.value) }
                       className="w-full rounded-[22px] border border-slate-200 bg-white py-4 pl-12 pr-5 outline-none transition focus:border-blue-500"
                     />
                   </div>
@@ -246,19 +139,8 @@ export default function AvailabilityForm() {
 
                     <input
                       type="time"
-                      value={
-                        item.endTime
-                      }
-                      onChange={(
-                        e
-                      ) =>
-                        handleChange(
-                          index,
-                          "endTime",
-                          e
-                            .target
-                            .value
-                        )
+                      value={item.endTime || ""}
+                      onChange={(e) =>handleChange( index,"endTime",e.target.value)
                       }
                       className="w-full rounded-[22px] border border-slate-200 bg-white py-4 pl-12 pr-5 outline-none transition focus:border-blue-500"
                     />
@@ -271,14 +153,11 @@ export default function AvailabilityForm() {
 
         {/* Add Button */}
         <button
-          onClick={
-            addSlot
-          }
+           type="button"
+          onClick={addSlot}
           className="flex items-center gap-2 rounded-[24px] bg-blue-600 px-6 py-4 font-semibold text-white transition hover:bg-blue-700"
         >
-          <Plus
-            size={18}
-          />
+          <Plus size={18} />
           Add Availability
         </button>
 
@@ -289,33 +168,36 @@ export default function AvailabilityForm() {
           </h3>
 
           <div className="mt-5 space-y-3">
-            {availability.map(
-              (
-                slot,
-                index
-              ) => (
-                <div
-                  key={
-                    index
-                  }
-                  className="flex items-center justify-between rounded-[24px] bg-white/10 px-5 py-4"
-                >
-                  <span className="capitalize font-medium">
-                    {
-                      slot.day
-                    }
-                  </span>
+          {tutor?.availability
+         ?.length ? (
+  tutor.availability.map(
+    (
+      slot,
+      index
+    ) => (
+      <div
+        key={index}
+        className="flex items-center justify-between rounded-[24px] bg-white/10 px-5 py-4"
+      >
+        <span className="capitalize font-medium">
+          {slot.day}
+        </span>
 
-                  <span className="text-slate-300">
-                    {slot.startTime ||
-                      "--:--"}{" "}
-                    -{" "}
-                    {slot.endTime ||
-                      "--:--"}
-                  </span>
-                </div>
-              )
-            )}
+        <span className="text-slate-300">
+          {slot.startTime ||
+            "00:00"}{" "}
+          -{" "}
+          {slot.endTime ||
+            "12:00"}
+        </span>
+      </div>
+    )
+  )
+          ) : (
+       <div className="rounded-[24px] border border-dashed border-white/20 p-6 text-center text-slate-400">
+        No availability added yet
+  </div>
+   )}
           </div>
         </div>
       </div>

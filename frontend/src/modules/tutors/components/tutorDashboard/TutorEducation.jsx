@@ -52,9 +52,7 @@ import {
                 </div>
   
                 <h3 className="mt-5 text-3xl font-bold">
-                  {
-                    tutor.highestQualification
-                  }
+                  {tutor.highestQualification}
                 </h3>
   
                 <p className="mt-2 text-blue-100">
@@ -97,78 +95,60 @@ import {
               <div className="absolute left-[17px] top-0 h-full w-[2px] bg-slate-200" />
   
               <div className="space-y-6">
-                {tutor.education?.map(
-                  (
-                    item,
-                    index
-                  ) => (
-                    <div
-                      key={
-                        index
-                      }
-                      className="relative flex gap-5"
-                    >
-                      {/* Dot */}
-                      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 shadow-lg shadow-blue-200">
-                        <BadgeCheck
-                          size={18}
-                          className="text-white"
-                        />
-                      </div>
-  
-                      {/* Card */}
-                      <div className="flex-1 rounded-[30px] border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:border-slate-300 hover:bg-white hover:shadow-lg">
-  
-                        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-  
-                          <div>
-                            <h4 className="text-lg font-bold text-slate-900">
-                              {
-                                item.degree
-                              }
-                            </h4>
-  
-                            <p className="mt-1 text-slate-600">
-                              {
-                                item.institute
-                              }
-                            </p>
-                          </div>
-  
-                          <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">
-                            <CalendarDays
-                              size={
-                                16
-                              }
-                            />
-  
-                            {
-                              item.year
-                            }
-                          </div>
-                        </div>
-  
-                        {/* Description */}
-                        <p className="mt-4 text-sm leading-7 text-slate-500">
-                          Successfully completed{" "}
-                          {
-                            item.degree
-                          }{" "}
-                          from{" "}
-                          <span className="font-medium text-slate-700">
-                            {
-                              item.institute
-                            }
-                          </span>
-                          , building strong
-                          subject expertise
-                          and analytical
-                          skills.
-                        </p>
-                      </div>
-                    </div>
-                  )
-                )}
+              {tutor?.education?.map(
+  ( item,  index) => (
+    <div
+      key={ item._id || index }
+      className="relative flex gap-5"
+    >
+      {/* Dot */}
+      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 shadow-lg shadow-blue-200">
+        <BadgeCheck
+          size={18}
+          className="text-white"
+        />
+      </div>
+
+      {/* Card */}
+      <div className="flex-1 rounded-[30px] border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:border-slate-300 hover:bg-white hover:shadow-lg">
+
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+
+          <div>
+            <h4 className="text-lg font-bold text-slate-900">
+              {item.degree || "N/A"}
+            </h4>
+
+            <p className="mt-1 text-slate-600">
+              {  item.institution  }
+            </p>
+
+            {item.specialization && (
+              <p className="mt-1 text-sm text-blue-600 font-medium">
+                { item.specialization } </p> )}
+          </div>
+
+          <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">
+            <CalendarDays size={16} />
+            {item.startYear}{" "} -{" "}{item.endYear || "Present"}
+          </div>
+        </div>
+
+        {/* Description */}
+        <p className="mt-4 text-sm leading-7 text-slate-500">
+          Successfully completed{" "}
+          <span className="font-medium text-slate-700">
+            { item.degree  }
+          </span>{" "} from {" "}
+          <span className="font-medium text-slate-700">
+            { item.institution}
+          </span>
+          {item.specialization &&` with specialization in ${item.specialization}`}.
+        </p>
+      </div>
+    </div>
+  )
+)}
               </div>
             </div>
           </div>

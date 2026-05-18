@@ -1,9 +1,9 @@
-import AchievementSection from "../components/AchievementSection";
-import CitiesSection from "../components/CitiesSection";
-import HeroSection from "../components/HeroSection";
-import ModernTestimonials from "../components/ModernTestimonials";
-import TestimonialsSection from "../components/TestimonialsSection";
-import WhyChooseSection from "../components/WhyChooseSection";
+import AchievementSection from "../components/homepage/AchievementSection";
+import CitiesSection from "../components/homepage/CitiesSection";
+import HeroSection from "../components/homepage/HeroSection";
+import ModernTestimonials from "../components/homepage/ModernTestimonials";
+import TestimonialsSection from "../components/homepage/TestimonialsSection";
+import WhyChooseSection from "../components/homepage/WhyChooseSection";
 
 export default function HomePage() {
     return (

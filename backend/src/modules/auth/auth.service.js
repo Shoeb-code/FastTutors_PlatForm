@@ -6,13 +6,13 @@ import redisClient from '../../app/config/redis.js';
 import sendOtpMail from '../../app/utils/sendOtpMail.js';
 import generateTokens from '../../app/utils/generateTokens.js';
 import generateAccessToken from '../../app/utils/generateAccessToken.js';
+import Tutor from '../tutors/tutor.model.js';
+import { env } from '../../app/config/env.js';
 
 
 
  export const registerUserService = async (payload)=>{
-
     const {name, email, phone, password, role } =payload;
-
     if(! name || ! email || ! phone || !password || !role ){
          throw new Error("User info Missing")
     };
@@ -63,43 +63,34 @@ import generateAccessToken from '../../app/utils/generateAccessToken.js';
      if(!email || !otp){
       throw new Error (" Email and OTP are required ")
      }
-
      // Redis Key 
      const redisKey =`otp:${email}`;
-
      // get Otp session from Redis 
      const otpSession = await redisClient.get(redisKey);
-     console.log("otpSession-->",otpSession);
 
      if(!otpSession){
        throw new Error("Otp Expired or not found ")
      }
-
      // parse stored data 
      const parsedData= JSON.parse(otpSession);
-
      // verify otp 
     if(String(parsedData.otp)!==String(otp)) throw new Error("Invalid OTP");
-
-
     const {userData} =parsedData;
-    console.log("userData-->",userData)
 
     const existingUser= await User.findOne({
       $or:[{email: userData.email},{ phone: userData.phone }]
     })
-
     if (existingUser) {
       throw new Error("User already exists");
     }
     // create a new user 
-    const newUser = await User.create(userData);
-    
-      
+    const newUser = await User.create({...userData,isEmailVerified:true});
+    /* CREATE TUTOR PROFILE */
+  if (newUser.role ==="tutor") {
+    await Tutor.create({userId:newUser._id,});
+  } 
     // Delete OTP from Redis after successful verification
      await redisClient.del(redisKey);
-
-
      return {
       user: {
         id: newUser._id,
@@ -207,9 +198,110 @@ export const refreshTokenService =async (payload) => {
     }
 
     // Generate new access token
-    const accessToken = generateAccessToken(user);
+    const accessToken =  generateAccessToken(user);
 
     return {
       accessToken,
     };
+  };
+
+
+  export const forgotPasswordService = async (payload) => {
+    const { email } = payload;
+    if (!email) {
+      throw new Error("Email is required");
+    }
+    const user = await User.findOne({email,});
+    if (!user) {
+      throw new Error( "No account found with this email" );
+    }
+    const otp = generateOtp();
+    // redis key
+    const redisKey =`forgot:${email}`;
+    // check existing otp
+    const existingOtp =await redisClient.get(redisKey);
+
+    if (existingOtp) {
+      throw new Error( "OTP already sent. Please wait before requesting again." );
+    }
+
+    // store otp in redis
+    await redisClient.setEx(redisKey,300, JSON.stringify({otp,email,}));
+
+    // send otp mail
+    await sendOtpMail(email,otp);
+
+    return {message:"OTP sent successfully",email,};
+  };
+
+  export const verifyForgotOtpService = async ( payload ) => {
+
+    const {email,otp,} = payload;
+
+    // validation
+    if (!email ||!otp) {
+      throw new Error( "Email and OTP are required");
+    }
+
+    // redis key
+    const redisKey =`forgot:${email}`;
+
+    // get otp
+    const otpSession = await redisClient.get(redisKey);
+
+    if (!otpSession) {
+      throw new Error( "OTP expired or not found");
+    }
+
+    // parse data
+    const parsedData = JSON.parse(otpSession);
+
+    // verify otp
+    if (String(parsedData.otp) !==String(otp)) {
+      throw new Error("Invalid OTP");
+    }
+    // user exists?
+    const user =await User.findOne({email,});
+    if (!user) {
+      throw new Error("User not found");
+    }
+    return {message:"OTP verified successfully", };
+  };
+
+
+  export const resetPasswordService =async (payload) => {
+
+    const {email,password,} = payload;
+    // validation
+    if (!email ||!password) {
+      throw new Error("Email and password are required");
+    }
+
+    // password validation
+    if (password.length <6) {
+      throw new Error("Password must be at least 6 characters");
+    }
+
+    // redis key
+    const redisKey =`forgot:${email}`;
+
+    // check otp verified session
+    const otpSession = await redisClient.get(redisKey );
+
+    if (!otpSession) {
+      throw new Error("Session expired. Please verify OTP again.");
+    }
+    // user exists
+    const user = await User.findOne({email,}).select("+password");
+    if (!user) {
+      throw new Error("User not found");
+    }
+    // hash new password
+    const hashedPassword = await bcrypt.hash(password,10);
+    // update password
+    user.password =hashedPassword;
+    await user.save();
+    // remove forgot session
+    await redisClient.del( redisKey);
+    return {message:"Password reset successfully",};
   };

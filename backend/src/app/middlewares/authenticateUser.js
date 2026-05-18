@@ -4,7 +4,8 @@ import { env } from "../config/env.js";
 const authenticateUser = (req,res,next) => {
   try {
     const authHeader = req.headers.authorization;
-    if ( !authHeader || !authHeader.startsWith( "Bearer ")) {
+   
+    if ( !authHeader || ! authHeader.startsWith( "Bearer")) {
       return res.status(401).json({
         success:false,
         message:"Unauthorized access",
@@ -17,7 +18,7 @@ const authenticateUser = (req,res,next) => {
     const decoded =jwt.verify(token,env.JWT_ACCESS_SECRET);
     // Attach user
     req.user = decoded;
-
+    
     next();
   } catch (error) {
     return res.status(401).json({

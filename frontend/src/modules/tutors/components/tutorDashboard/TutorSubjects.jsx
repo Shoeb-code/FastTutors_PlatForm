@@ -120,8 +120,31 @@ import { BookOpen, GraduationCap,  Languages, Briefcase, Laptop, IndianRupee,} f
             </div>
   
             <p className="text-slate-600">
-              {tutor.teachingMode || "Online"}
-            </p>
+  {tutor?.teachingModes
+    ?.length ? (
+    tutor.teachingModes.map(
+      (
+        mode,
+        index
+      ) => (
+        <span
+          key={mode}
+          className="text-black"
+        >
+          {mode}
+          {index !==
+            tutor
+              .teachingModes
+              .length -
+              1 &&
+            ", "}
+        </span>
+      )
+    )
+  ) : (
+    "Online"
+  )}
+</p>
           </div>
   
           {/* Hourly Fee */}

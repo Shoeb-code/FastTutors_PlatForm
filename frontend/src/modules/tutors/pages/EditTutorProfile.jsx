@@ -1,6 +1,7 @@
 // src/modules/tutors/pages/EditTutorProfile.jsx
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import {User2,GraduationCap,Briefcase,Clock3,Wallet,Globe,Camera,Save,ChevronRight,Sparkles,ShieldCheck,} from "lucide-react";
 
@@ -12,9 +13,43 @@ import AvailabilityForm from "../components/tutorEditProfile/AvailabilityForm";
 import PricingForm from "../components/tutorEditProfile/PricingForm";
 import SocialLinksForm from "../components/tutorEditProfile/SocialLinksForm";
 import ProfileMediaForm from "../components/tutorEditProfile/ProfileMediaForm";
+import { getTutorProfileApi, updateTutorProfileApi } from "../services/tutorApi.js";
 
 export default function EditTutorProfile() {
   const [activeSection, setActiveSection] =useState("personal");
+
+  const [tutor,setTutor]=useState(null)
+  const [loading, setLoading] =useState(true)
+
+  useEffect(()=>{
+    fetchTutotProfile()
+  },[]);
+
+  const fetchTutotProfile = async ()=>{
+    try {
+           const res=await getTutorProfileApi();
+           setTutor(res.data);
+    } catch (error) {
+      toast.error("Failed to load profile");
+    }
+    finally {
+      setLoading(false);
+    }
+  }
+
+  const handleSave = async () => {
+    try {
+      setLoading(true);
+      await updateTutorProfileApi(tutor);
+      toast.success("Profile updated successfully");
+    } catch (error) {
+      toast.error(error.response?.data?.message ||"Update failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
   const profileCompletion = 72;
   const sections = [
     {
@@ -61,14 +96,14 @@ export default function EditTutorProfile() {
 
   const renderSection = () => {
     switch (activeSection) {
-      case "personal": return <PersonalInfoForm />;
-      case "teaching": return <TeachingInfoForm />;
-      case "education": return <EducationForm />;
-      case "experience":return <WorkExperienceForm />;
-      case "availability": return <AvailabilityForm />;
-      case "pricing":return <PricingForm />;
-      case "social":return <SocialLinksForm />;
-      case "media":return <ProfileMediaForm />;
+      case "personal": return <PersonalInfoForm   tutor={tutor} setTutor={setTutor} />;
+      case "teaching": return <TeachingInfoForm  tutor={tutor} setTutor={setTutor} />;
+      case "education": return <EducationForm  tutor={tutor} setTutor={setTutor} />;
+      case "experience":return <WorkExperienceForm   tutor={tutor} setTutor={setTutor}/>;
+      case "availability": return <AvailabilityForm  tutor={tutor} setTutor={setTutor} />;
+      case "pricing":return <PricingForm   tutor={tutor} setTutor={setTutor} />;
+      case "social":return <SocialLinksForm   tutor={tutor} setTutor={setTutor} />;
+      case "media":return <ProfileMediaForm  tutor={tutor} setTutor={setTutor} />;
       default:return null;
     }
   };
@@ -110,9 +145,22 @@ export default function EditTutorProfile() {
             </div>
 
             {/* Save */}
-            <button className="flex items-center justify-center gap-2 rounded-[24px] bg-slate-900 px-8 py-4 font-semibold text-white transition hover:scale-[1.02] hover:bg-slate-800">
-              <Save size={18} />
-              Save Changes
+            <button
+               onClick={handleSave}
+               disabled={loading}
+             className="flex items-center justify-center gap-2 rounded-[24px] bg-slate-900 px-8 py-4 font-semibold text-white transition hover:scale-[1.02] hover:bg-slate-800">
+
+             {loading ? (
+                  <>
+                      <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        Saving...
+                   </>
+                         ) : (
+                             <>
+                         <Save size={18} />
+                         Save Changes
+                   </>
+                        )}
             </button>
           </div>
         </div>
@@ -219,9 +267,7 @@ export default function EditTutorProfile() {
           {/* Content */}
           <main className="xl:col-span-9">
             <div className="rounded-[40px] border border-slate-200 bg-white p-6 shadow-[0_15px_60px_rgba(15,23,42,0.06)] md:p-8 lg:p-10">
-
               {renderSection()}
-
             </div>
           </main>
         </div>

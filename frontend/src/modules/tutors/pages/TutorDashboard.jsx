@@ -1,5 +1,8 @@
 // src/modules/tutors/pages/TutorDashboard.jsx
 
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+
 import TutorStats from "../components/tutorDashboard/TutorStats.jsx";
 import TutorProfileSidebar from "../components/tutorDashboard/TutorProfileSidebar.jsx";
 import TutorHeroCard from "../components/tutorDashboard/TutorHeroCard.jsx";
@@ -7,64 +10,53 @@ import TutorPersonalInfo from "../components/tutorDashboard/TutorPersonalInfo.js
 import TutorEducation from "../components/tutorDashboard/TutorEducation.jsx";
 import TutorTeachingProfile from "../components/tutorDashboard/TutorTeachingProfile.jsx";
 
+import { getTutorProfileApi } from "../services/tutorApi";
+import TutorWorkExperience from "../components/tutorDashboard/TutorWorkExperience.jsx";
+
 export default function TutorDashboard() {
-  const tutor = {
-    name: "Shoeb Khan",
-    role: "Mathematics Tutor",
-    email: "shoeb@gmail.com",
-    phone: "9536969183",
+  const [tutor, setTutor] = useState(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    fetchTutorProfile();
+  }, []);
 
-    avatar:
-      "https://ui-avatars.com/api/?name=Shoeb+Khan&background=2563eb&color=fff",
+  const fetchTutorProfile =async () => {
+      try {
+        const response =await getTutorProfileApi();
+        setTutor(response.data);
+      console.log("tutors data->",response.data)
+      } catch (error) {
+        toast.error(error.response?.data?.message ||"Failed to load profile");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    address:
-      "Jamia Nagar, Delhi",
+  /* Loading UI */
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f8fc]">
+        <div className="text-center">
+          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
 
-    about:
-      "Passionate tutor helping students master mathematics and science through personalized mentoring and practical learning approaches.",
+          <p className="mt-4 text-slate-500">
+            Loading dashboard...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
-    fastCoins: 1250,
-
-    profileCompletion: 82,
-
-    experience:
-      "3 Years",
-
-    teachingMode:
-      "Online + Offline",
-
-    highestQualification:
-      "B.Tech Mechanical",
-
-    languages: [
-      "English",
-      "Hindi",
-    ],
-
-    subjects: [
-      "Mathematics",
-      "Physics",
-      "Science",
-    ],
-
-    education: [
-      {
-        degree:
-          "B.Tech Mechanical",
-        institute:
-          "Jamia Millia Islamia",
-        year:
-          "2026",
-      },
-    ],
-
-    stats: {
-      students: 128,
-      classes: 342,
-      rating: 4.9,
-      earnings: 24500,
-    },
-  };
+  /* No tutor found */
+  if (!tutor) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <p className="text-slate-500">
+          Tutor profile not found
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f6f8fc]">
@@ -114,9 +106,16 @@ export default function TutorDashboard() {
             </section>
 
             {/* EDUCATION */}
-            <TutorEducation
+            <section className="grid grid-cols-1 gap-8 xl:grid-cols-2">
+
+           <TutorEducation
               tutor={tutor}
             />
+
+           <TutorWorkExperience
+            tutor={tutor}
+            />
+</section>
           </main>
         </div>
       </div>

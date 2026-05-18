@@ -1,6 +1,5 @@
 // src/modules/tutors/components/edit-profile/EducationForm.jsx
 
-import { useState } from "react";
 import {
   GraduationCap,
   School,
@@ -8,68 +7,36 @@ import {
   Plus,
 } from "lucide-react";
 
-export default function EducationForm() {
-  const [
-    education,
-    setEducation,
-  ] = useState([
-    {
-      degree: "",
-      institution:
-        "",
-      specialization:
-        "",
-      startYear:
-        "",
-      endYear:
-        "",
-    },
-  ]);
+export default function EducationForm({tutor,setTutor,}) {
 
-  const handleChange = (
-    index,
-    field,
-    value
-  ) => {
-    const updated =
-      [...education];
+  const handleChange = (index,field,value) => {
+    setTutor((prev) => {const updated = [...(prev.education ||[]), ];
 
-    updated[index][field] =
-      value;
-
-    setEducation(
-      updated
+        updated[index] = {...(updated[index] || {}),[field]: value,};
+        return {...prev,education:updated, };
+      }
     );
   };
 
-  const addEducation =
-    () => {
-      setEducation([
-        ...education,
-        {
-          degree: "",
-          institution:
-            "",
-          specialization:
-            "",
-          startYear:
-            "",
-          endYear:
-            "",
-        },
-      ]);
+  const addEducation =() => {
+      setTutor( (prev) => ({...prev,
+          education:[...(prev.education ||[]),
+              { degree: "",
+                institution: "",
+                specialization:"",
+                startYear:"",
+                endYear:"",
+              },
+            ],
+        })
+      );
     };
 
-  const removeEducation =
-    (
-      index
-    ) => {
-      setEducation(
-        education.filter(
-          (_, i) =>
-            i !==
-            index
-        )
+  const removeEducation =( index) => {
+      setTutor(( prev) => ({
+          ...prev,
+          education:( prev.education ||[]).filter(( _, i) =>i!==index),
+        })
       );
     };
 
@@ -94,7 +61,19 @@ export default function EducationForm() {
       </div>
 
       <div className="space-y-6">
-        {education.map(
+
+        {/* Empty State */}
+        {!tutor
+          ?.education
+          ?.length && (
+          <div className="rounded-[30px] border border-dashed border-slate-300 bg-slate-50 p-10 text-center text-slate-500">
+            No education added yet
+          </div>
+        )}
+
+        {/* Education List */}
+        {(tutor?.education ||
+          []).map(
           (
             item,
             index
@@ -106,9 +85,12 @@ export default function EducationForm() {
               className="relative overflow-hidden rounded-[36px] border border-slate-200 bg-slate-50 p-6"
             >
               {/* Remove */}
-              {education.length >
+              {tutor
+                ?.education
+                ?.length >
                 1 && (
                 <button
+                  type="button"
                   onClick={() =>
                     removeEducation(
                       index
@@ -163,7 +145,8 @@ export default function EducationForm() {
                     type="text"
                     placeholder="e.g. B.Tech"
                     value={
-                      item.degree
+                      item.degree ||
+                      ""
                     }
                     onChange={(
                       e
@@ -171,8 +154,7 @@ export default function EducationForm() {
                       handleChange(
                         index,
                         "degree",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -190,7 +172,8 @@ export default function EducationForm() {
                     type="text"
                     placeholder="e.g. Jamia Millia Islamia"
                     value={
-                      item.institution
+                      item.institution ||
+                      ""
                     }
                     onChange={(
                       e
@@ -198,8 +181,7 @@ export default function EducationForm() {
                       handleChange(
                         index,
                         "institution",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -217,7 +199,8 @@ export default function EducationForm() {
                     type="text"
                     placeholder="e.g. Mechanical Engineering"
                     value={
-                      item.specialization
+                      item.specialization ||
+                      ""
                     }
                     onChange={(
                       e
@@ -225,8 +208,7 @@ export default function EducationForm() {
                       handleChange(
                         index,
                         "specialization",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -234,7 +216,7 @@ export default function EducationForm() {
                   />
                 </div>
 
-                {/* School Type */}
+                {/* Type */}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-slate-700">
                     Type
@@ -264,7 +246,8 @@ export default function EducationForm() {
                     type="number"
                     placeholder="2021"
                     value={
-                      item.startYear
+                      item.startYear ||
+                      ""
                     }
                     onChange={(
                       e
@@ -272,8 +255,7 @@ export default function EducationForm() {
                       handleChange(
                         index,
                         "startYear",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -291,7 +273,8 @@ export default function EducationForm() {
                     type="number"
                     placeholder="2025"
                     value={
-                      item.endYear
+                      item.endYear ||
+                      ""
                     }
                     onChange={(
                       e
@@ -299,8 +282,7 @@ export default function EducationForm() {
                       handleChange(
                         index,
                         "endYear",
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -314,6 +296,7 @@ export default function EducationForm() {
 
         {/* Add Button */}
         <button
+          type="button"
           onClick={
             addEducation
           }

@@ -23,6 +23,6 @@ export default function TutorRegisterPage() {
           />
         )
       }
-    </AuthLayout>
+    </AuthLayout >
   );
 }

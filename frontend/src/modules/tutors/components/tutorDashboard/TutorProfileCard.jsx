@@ -112,8 +112,7 @@ import {
   
                   <h3 className="mt-2 text-4xl font-bold text-white">
                     {
-                      tutor.stats
-                        ?.students
+                      tutor.stats?.students
                     }
                   </h3>
                 </div>

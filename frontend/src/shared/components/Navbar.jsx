@@ -1,36 +1,15 @@
 import { useEffect, useState } from "react";
-import {
-  Link,
-  NavLink,
-  useNavigate,
-} from "react-router-dom";
+import { Link, NavLink, useNavigate,} from "react-router-dom";
 
-import {
-  Menu,
-  X,
-  GraduationCap,
-  ChevronDown,
-  LayoutDashboard,
-  BookOpen,
-  MessageCircle,
-  CalendarDays,
-  Coins,
-  Settings,
-  LogOut,
-  Bell,
-} from "lucide-react";
+import { GraduationCap,ChevronDown,LayoutDashboard,BookOpen,MessageCircle,CalendarDays, Coins,Settings,LogOut, Bell,} from "lucide-react";
 
-import {
-  motion,
-  AnimatePresence,
-} from "framer-motion";
+import { motion,AnimatePresence,} from "framer-motion";
 
 // import auth context/store
 import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function Navbar() {
   const navigate = useNavigate();
-
   const {user,isAuthenticated,logoutUser,} = useAuth();
   const [open, setOpen] = useState(false);
   const [profileOpen,setProfileOpen,] = useState(false);
@@ -100,8 +79,8 @@ export default function Navbar() {
   const navLinks = isAuthenticated && user?.role ==="tutor"? tutorLinks : publicLinks;
 
   const handleLogout =() => {
-      logoutUser();
-      navigate("/");
+     logoutUser();
+     navigate("/");
     };
 
   return (
@@ -175,7 +154,7 @@ export default function Navbar() {
             </Link>
 
             <Link
-              to="/register"
+              to="/tutor-register"
               className="rounded-2xl bg-slate-900 px-6 py-2.5 font-semibold text-white"
             >
               Get Started

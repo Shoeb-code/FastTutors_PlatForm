@@ -1,170 +1,77 @@
-// src/modules/tutors/components/edit-profile/TeachingInfoForm.jsx
+// src/modules/tutors/components/tutorEditProfile/TeachingInfoForm.jsx
 
 import { useState } from "react";
-import {
-  BookOpen,
-  Briefcase,
-  GraduationCap,
-  Plus,
-  X,
-} from "lucide-react";
 
-export default function TeachingInfoForm() {
-  const [formData,
-    setFormData,
-  ] = useState({
-    experience: "",
+import {BookOpen,Briefcase,GraduationCap,Plus,X,} from "lucide-react";
 
-    subjects: [],
+export default function TeachingInfoForm({tutor,setTutor,}) {
 
-    teachingModes:
-      [],
+  const [subjectInput,setSubjectInput,] = useState("");
+  const [classInput,setClassInput,] = useState("");
+  const [expertiseInput,setExpertiseInput,] = useState("");
+  const teachingModeOptions =["online","offline","hybrid",];
 
-    classes: [],
-
-    expertise: [],
-  });
-
-  const [subjectInput,
-    setSubjectInput,
-  ] = useState("");
-
-  const [classInput,
-    setClassInput,
-  ] = useState("");
-
-  const [expertiseInput,
-    setExpertiseInput,
-  ] = useState("");
-
-  const teachingModeOptions =
-    [
-      "online",
-      "offline",
-      "hybrid",
-    ];
-
-  const handleChange =
-    (
-      field,
-      value
-    ) => {
-      setFormData(
-        (
-          prev
-        ) => ({
-          ...prev,
-          [field]:
-            value,
-        })
-      );
+  const handleChange =(field,value) => {
+      setTutor((prev) => ({...prev,[field]:value, }));
     };
+  const addItem = (field,value,setter) => {
+    const trimmed =value.trim();
 
-  const addItem = (
-    field,
-    value,
-    setter
-  ) => {
-    if (
-      !value.trim()
-    )
-      return;
-
-    if (
-      formData[
-        field
-      ].includes(
-        value
-      )
-    )
-      return;
-
-    setFormData(
-      (
-        prev
-      ) => ({
-        ...prev,
-
-        [field]:
-          [
-            ...prev[
-              field
-            ],
-            value,
-          ],
-      })
-    );
-
+    if (!trimmed) return;
+    if (tutor?.[field]?.includes(trimmed))return;
+    setTutor((prev) => ({...prev,
+        [field]:[...(prev[field]|| []),trimmed,],}));
     setter("");
   };
 
-  const removeItem =
-    (
-      field,
-      value
-    ) => {
-      setFormData(
-        (
-          prev
-        ) => ({
-          ...prev,
+  const removeItem =(field, value ) => {
+      setTutor((prev) => ({...prev,
+          [field]:(prev[field] || []).filter(
+              (item) =>item !==value),}));
+};
 
-          [field]:
-            prev[
-              field
-            ].filter(
-              (
-                item
-              ) =>
-                item !==
-                value
-            ),
-        })
-      );
-    };
-
-  const toggleMode =
-    (
-      mode
-    ) => {
-      const exists =
-        formData.teachingModes.includes(
-          mode
-        );
-
+  const toggleMode =(mode) => {
+      const exists =tutor?.teachingModes?.includes(mode);
       if (
         exists
       ) {
-        setFormData(
-          (
-            prev
-          ) => ({
-            ...prev,
-            teachingModes:
-              prev.teachingModes.filter(
-                (
-                  item
-                ) =>
-                  item !==
-                  mode
-              ),
-          })
-        );
+        setTutor((prev ) => ({...prev,
+            teachingModes:(prev.teachingModes || [] ).filter((item ) =>item !==mode),}));
       } else {
-        setFormData(
-          (
-            prev
-          ) => ({
-            ...prev,
-            teachingModes:
-              [
-                ...prev.teachingModes,
-                mode,
-              ],
-          })
-        );
+
+        setTutor((prev) => ({...prev,
+            teachingModes:[...(prev.teachingModes ||[]),mode,],}));
       }
     };
+
+  const sections = [
+    {
+      title:"Subjects",
+      field:"subjects",
+      input:subjectInput,
+      setter:setSubjectInput,
+      placeholder:"e.g. Mathematics",
+      icon:BookOpen,
+    },
+
+    {
+      title:"Classes",
+      field:"classes",
+      input:classInput,
+      setter:setClassInput,
+      placeholder:"e.g. Class 10",
+      icon:GraduationCap,
+    },
+
+    {
+      title:"Expertise",
+      field:"expertise",
+      input:expertiseInput,
+      setter:setExpertiseInput,
+      placeholder:"e.g. JEE Preparation",
+      icon:Briefcase,
+    },
+  ];
 
   return (
     <div>
@@ -191,6 +98,7 @@ export default function TeachingInfoForm() {
         {/* Experience */}
         <div className="rounded-[36px] border border-slate-200 bg-slate-50 p-6">
           <div className="mb-5 flex items-center gap-3">
+
             <div className="rounded-2xl bg-cyan-100 p-3">
               <Briefcase
                 size={22}
@@ -214,15 +122,18 @@ export default function TeachingInfoForm() {
             min="0"
             placeholder="e.g. 3"
             value={
-              formData.experience
+              tutor?.experience ||
+              ""
             }
             onChange={(
               e
             ) =>
               handleChange(
                 "experience",
-                e.target
-                  .value
+                Number(
+                  e.target
+                    .value
+                )
               )
             }
             className="w-full rounded-[24px] border border-slate-200 bg-white px-5 py-4 outline-none focus:border-blue-500"
@@ -231,7 +142,9 @@ export default function TeachingInfoForm() {
 
         {/* Teaching Modes */}
         <div className="rounded-[36px] border border-slate-200 bg-slate-50 p-6">
+
           <div className="mb-5 flex items-center gap-3">
+
             <div className="rounded-2xl bg-violet-100 p-3">
               <GraduationCap
                 size={22}
@@ -255,16 +168,16 @@ export default function TeachingInfoForm() {
               (
                 mode
               ) => {
+
                 const active =
-                  formData.teachingModes.includes(
+                  tutor?.teachingModes?.includes(
                     mode
                   );
 
                 return (
                   <button
-                    key={
-                      mode
-                    }
+                    key={mode}
+                    type="button"
                     onClick={() =>
                       toggleMode(
                         mode
@@ -276,9 +189,7 @@ export default function TeachingInfoForm() {
                         : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
                     }`}
                   >
-                    {
-                      mode
-                    }
+                    {mode}
                   </button>
                 );
               }
@@ -286,56 +197,12 @@ export default function TeachingInfoForm() {
           </div>
         </div>
 
-        {/* Reusable Tag Section */}
-        {[
-          {
-            title:
-              "Subjects",
-            field:
-              "subjects",
-            input:
-              subjectInput,
-            setter:
-              setSubjectInput,
-            placeholder:
-              "e.g. Mathematics",
-            icon:
-              BookOpen,
-          },
-
-          {
-            title:
-              "Classes",
-            field:
-              "classes",
-            input:
-              classInput,
-            setter:
-              setClassInput,
-            placeholder:
-              "e.g. Class 10",
-            icon:
-              GraduationCap,
-          },
-
-          {
-            title:
-              "Expertise",
-            field:
-              "expertise",
-            input:
-              expertiseInput,
-            setter:
-              setExpertiseInput,
-            placeholder:
-              "e.g. JEE Preparation",
-            icon:
-              Briefcase,
-          },
-        ].map(
+        {/* Tags */}
+        {sections.map(
           (
             section
           ) => {
+
             const Icon =
               section.icon;
 
@@ -363,7 +230,6 @@ export default function TeachingInfoForm() {
                   </h3>
                 </div>
 
-                {/* Input */}
                 <div className="flex gap-3">
                   <input
                     type="text"
@@ -377,8 +243,7 @@ export default function TeachingInfoForm() {
                       e
                     ) =>
                       section.setter(
-                        e
-                          .target
+                        e.target
                           .value
                       )
                     }
@@ -386,6 +251,7 @@ export default function TeachingInfoForm() {
                   />
 
                   <button
+                    type="button"
                     onClick={() =>
                       addItem(
                         section.field,
@@ -399,11 +265,10 @@ export default function TeachingInfoForm() {
                   </button>
                 </div>
 
-                {/* Tags */}
                 <div className="mt-5 flex flex-wrap gap-3">
-                  {formData[
+                  {(tutor?.[
                     section.field
-                  ].map(
+                  ] || []).map(
                     (
                       item
                     ) => (
@@ -420,6 +285,7 @@ export default function TeachingInfoForm() {
                         </span>
 
                         <button
+                          type="button"
                           onClick={() =>
                             removeItem(
                               section.field,
@@ -428,9 +294,7 @@ export default function TeachingInfoForm() {
                           }
                         >
                           <X
-                            size={
-                              16
-                            }
+                            size={16}
                             className="text-red-500"
                           />
                         </button>

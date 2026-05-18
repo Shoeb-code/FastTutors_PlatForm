@@ -1,341 +1,228 @@
 // src/modules/auth/components/VerifyOtpForm.jsx
 
-import { useEffect, useRef, useState } from "react";
-
-import { useAuth } from "../../../../context/AuthContext.jsx";
+import {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import toast from "react-hot-toast";
 
-import { ShieldCheck, RotateCcw,} from "lucide-react";
+import {
+  ShieldCheck,
+  RotateCcw,
+  ArrowLeft,
+} from "lucide-react";
 
-const VerifyOtpForm = ({email,setStep,}) => {
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../../../context/AuthContext.jsx";
+import {verifyForgotOtpApi,} from "../../api/authApi";
 
-  const { verifyOtp,resendOtp, loading,} = useAuth();
+const VerifyOtpForm = ({ email,setStep,type = "register",}) => {
+  const navigate = useNavigate();
 
-  /* ---------------- STATES ---------------- */
+  const {verifyOtp,resendOtp,loading,} = useAuth();
 
-  const [otp, setOtp] = useState([
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-  ]);
-
+  /* ---------------- STATE ---------------- */
+  const [otp, setOtp] =useState(["","","","","","",]);
   const [timer, setTimer] = useState(60);
-
-  const inputRefs = useRef([]);
+  const inputRefs =useRef([]);
 
   /* ---------------- TIMER ---------------- */
 
   useEffect(() => {
+ if (timer <= 0) return;
 
-    if (timer <= 0) return;
+    const interval =setInterval(() => {
+        setTimer((prev) => prev - 1);
+       }, 1000);
 
-    const interval = setInterval(() => {
-      setTimer((prev) => prev - 1);
-    }, 1000);
-
-    return () => clearInterval(interval);
-
+    return () =>clearInterval(interval);
   }, [timer]);
 
-  /* ---------------- HANDLE OTP CHANGE ---------------- */
+  /* ---------------- OTP CHANGE ---------------- */
 
-  const handleOtpChange = (
-    value,
-    index
-  ) => {
+  const handleOtpChange = (value,index) => {
+      if (!/^\d?$/.test(value))
+        return;
+      const updatedOtp =[...otp];
+      updatedOtp[index] = value;
+      setOtp(updatedOtp);
+      // focus next
+      if (value &&index < 5) {
+        inputRefs.current[index +1]?.focus();
+      }
+    };
 
-    if (!/^\d?$/.test(value)) return;
+  /* ---------------- BACKSPACE ---------------- */
 
-    const updatedOtp = [...otp];
-
-    updatedOtp[index] = value;
-
-    setOtp(updatedOtp);
-
-    /* ---------------- AUTO FOCUS NEXT ---------------- */
-
-    if (
-      value &&
-      index < 5
-    ) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  /* ---------------- HANDLE BACKSPACE ---------------- */
-
-  const handleKeyDown = (
-    e,
-    index
-  ) => {
-
-    if (
-      e.key === "Backspace" &&
-      !otp[index] &&
-      index > 0
-    ) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  };
+  const handleKeyDown =(e,index) => {
+      if (e.key ==="Backspace" &&!otp[index] && index > 0) {
+        inputRefs.current[index - 1]?.focus();
+      }
+    };
 
   /* ---------------- VERIFY OTP ---------------- */
 
   const handleVerifyOtp = async (e) => {
-    e.preventDefault();
+      e.preventDefault();
+      try {
+        const finalOtp = otp.join("");
+        if (finalOtp.length !== 6) {
+          return toast.error("Enter valid OTP");
+        }
 
-    try {
-
-      const finalOtp = otp.join("");
-
-      if (finalOtp.length !== 6) {
-        return toast.error(
-          "Enter valid OTP"
-        );
+        // REGISTER FLOW
+        if ( type ==="register" ) {
+          await verifyOtp({email,otp:finalOtp,});
+          toast.success("Account verified successfully");
+          navigate("/login" );
+        } else {
+          // FORGOT PASSWORD FLOW
+          const response =await verifyForgotOtpApi({email,otp:finalOtp, });
+          toast.success(response.message || "OTP verified");
+          setStep("create-password");
+        }
+      } catch (error) {
+          toast.error(error.response?.data?.message ||
+            error.message || "Invalid OTP");
       }
-
-      const response = await verifyOtp({
-        email,
-        otp: finalOtp,
-      });
-
-      toast.success(
-        "Account verified successfully"
-      );
-
-      console.log(response);
-
-    } catch (error) {
-
-      toast.error(
-        error.message ||
-        "Invalid OTP"
-      );
-    }
-  };
+    };
 
   /* ---------------- RESEND OTP ---------------- */
 
   const handleResendOtp = async () => {
-    try {
+      try {
+        await resendOtp( email);
+        toast.success("OTP resent successfully");
+        setTimer(60);
 
-      await resendOtp(email);
-
-      toast.success(
-        "OTP resent successfully"
-      );
-
-      setTimer(60);
-
-    } catch (error) {
-
-      toast.error(
-        error.message ||
-        "Failed to resend OTP"
-      );
-    }
-  };
+      } catch ( error ) {
+        toast.error(error.message ||"Failed to resend OTP");
+      }
+    };
 
   return (
-    <>
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 20,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{
+        duration:
+          0.4,
+      }}
+    >
+
       {/* HEADER */}
+      <div className="mb-10 text-center">
 
-      <div className="
-        text-center
-        mb-10
-      ">
+        <motion.div
+          initial={{
+            scale: 0.8,
+            opacity: 0,
+          }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+          }}
+          className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-black text-white shadow-lg"
+        >
+          <ShieldCheck
+            size={34}
+          />
+        </motion.div>
 
-        <div className="
-          w-20
-          h-20
-          bg-black
-          text-white
-          rounded-3xl
-          flex
-          items-center
-          justify-center
-          mx-auto
-          mb-6
-          shadow-lg
-        ">
-          <ShieldCheck size={34} />
-        </div>
-
-        <h2 className="
-          text-4xl
-          font-bold
-          text-slate-900
-        ">
+        <h2 className="text-4xl font-bold text-slate-900">
           Verify OTP
         </h2>
 
-        <p className="
-          text-slate-500
-          mt-3
-          leading-relaxed
-        ">
-          Enter the 6-digit code sent to
+        <p className="mt-3 leading-relaxed text-slate-500">
+          Enter the
+          6-digit code
+          sent to
 
           <br />
 
-          <span className="
-            text-black
-            font-semibold
-          ">
+          <span className="font-semibold text-black">
             {email}
           </span>
         </p>
       </div>
 
       {/* FORM */}
-
-      <form
-        onSubmit={handleVerifyOtp}
+      <form onSubmit={handleVerifyOtp}
         className="space-y-8"
       >
-
         {/* OTP BOXES */}
-
-        <div className="
-          flex
-          items-center
-          justify-center
-          gap-3 text-black
-        ">
-
-          {
-            otp.map((digit, index) => (
-              <input
+        <div className="flex items-center justify-center gap-3 text-black">
+          {otp.map((digit,index) => (
+              <motion.input
+                whileFocus={{scale:1.05, }}
                 key={index}
-                ref={(el) =>
-                  (inputRefs.current[index] = el)
-                }
+                ref={(el) =>(inputRefs.current[index] = el)}
                 type="text"
                 inputMode="numeric"
                 maxLength={1}
                 value={digit}
-                onChange={(e) =>
-                  handleOtpChange(
-                    e.target.value,
-                    index
-                  )
-                }
-                onKeyDown={(e) =>
-                  handleKeyDown(
-                    e,
-                    index
-                  )
-                }
-                className="
-                  w-14
-                  h-16
-                  border
-                  border-slate-200
-                  rounded-2xl
-                  text-center
-                  text-2xl
-                  font-bold
-                  outline-none
-                  focus:border-black
-                  focus:shadow-md
-                  transition-all
-                "
+                onChange={(e) => handleOtpChange(e.target.value,index)}
+                onKeyDown={(e) => handleKeyDown(e,index)}
+                className="h-16 w-14 rounded-2xl border border-slate-200 text-center text-2xl font-bold outline-none transition-all focus:border-black focus:shadow-md"
               />
-            ))
-          }
-
+            )
+          )}
         </div>
 
-        {/* VERIFY BUTTON */}
-
-        <button
+        {/* BUTTON */}
+        <motion.button
+          whileHover={{scale:1.01,}}
+          whileTap={{scale:0.98,}}
           type="submit"
           disabled={loading}
-          className="
-            w-full
-            bg-black
-            text-white
-            py-4
-            rounded-2xl
-            font-semibold
-            text-lg
-            hover:opacity-90
-            transition-all
-            disabled:opacity-70
-            disabled:cursor-not-allowed
-          "
+          className="w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
         >
+          {loading ? "Verifying..." : "Verify OTP"}
+        </motion.button>
 
-          {
-            loading
-              ? "Verifying..."
-              : "Verify OTP"
-          }
-
-        </button>
-
-        {/* TIMER + RESEND */}
-
-        <div className="
-          flex
-          items-center
-          justify-between
-          text-sm
-        ">
+        {/* RESEND */}
+        <div className="flex items-center justify-between text-sm">
 
           <p className="text-slate-500">
-
-            {
-              timer > 0
-                ? `Resend OTP in ${timer}s`
-                : "Didn't receive OTP?"
-            }
-
+            {timer >0 ? `Resend OTP in ${timer}s`: "Didn't receive OTP?"}
           </p>
 
           <button
             type="button"
-            disabled={timer > 0}
+            disabled={timer >0}
             onClick={handleResendOtp}
-            className="
-              flex
-              items-center
-              gap-2
-              text-black
-              font-semibold
-              disabled:opacity-40
-              disabled:cursor-not-allowed
-            "
+            className="flex items-center gap-2 font-semibold text-black disabled:cursor-not-allowed disabled:opacity-40"
           >
-
-            <RotateCcw size={16} />
-
+            <RotateCcw
+              size={16}
+            />
             Resend
-
           </button>
         </div>
 
-        {/* BACK BUTTON */}
-
+        {/* BACK */}
         <button
           type="button"
-          onClick={() =>
-            setStep("register")
-          }
-          className="
-            w-full
-            text-slate-500
-            text-sm
-            pt-2
-          "
+          onClick={() =>setStep(type ==="register"? "register":"forgot-password")}
+
+          className="flex w-full items-center justify-center gap-2 pt-2 text-sm text-slate-500"
         >
-          Back to Registration
+          <ArrowLeft
+            size={16}
+          />
+          Back
         </button>
       </form>
-    </>
+    </motion.div>
   );
 };
 

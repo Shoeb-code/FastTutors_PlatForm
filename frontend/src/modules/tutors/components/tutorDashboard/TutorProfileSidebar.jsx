@@ -2,7 +2,6 @@
 
 import {
     BadgeCheck,
-    Coins,
     Pencil,
     Mail,
     Phone,
@@ -33,7 +32,7 @@ import {
           <div className="-mt-16 flex flex-col items-center">
             <div className="relative">
               <img
-                src={tutor.avatar}
+                src={tutor.profilePhoto}
                 alt={tutor.name}
                 className="h-32 w-32 rounded-full border-[6px] border-white object-cover shadow-xl"
               />
@@ -69,35 +68,7 @@ import {
             </div>
           </div>
   
-          {/* FAST COINS */}
-          <div className="mt-8 overflow-hidden rounded-[30px] bg-gradient-to-br from-amber-500 via-orange-500 to-orange-600 p-5 text-white shadow-lg">
-  
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-white/80">
-                  <Coins
-                    size={18}
-                  />
-  
-                  <span className="text-sm font-medium">
-                    FastCoins
-                  </span>
-                </div>
-  
-                <h3 className="mt-2 text-4xl font-bold">
-                  {
-                    tutor.fastCoins
-                  }
-                </h3>
-              </div>
-  
-              <div className="rounded-2xl bg-white/20 p-4 backdrop-blur-md">
-                <Coins
-                  size={30}
-                />
-              </div>
-            </div>
-          </div>
+          
   
           {/* PROFILE COMPLETION */}
           <div className="mt-7 rounded-[28px] border border-slate-200 bg-slate-50 p-5">
@@ -107,10 +78,7 @@ import {
               </span>
   
               <span className="font-bold text-blue-600">
-                {
-                  tutor.profileCompletion
-                }
-                %
+                {tutor.profileCompletion} %
               </span>
             </div>
   
@@ -226,7 +194,6 @@ import {
           {/* BUTTON */}
           <button 
            onClick={() => navigate("/tutor/edit-profile")}
-
           className="mt-7 flex w-full items-center justify-center gap-2 rounded-[22px] bg-blue-600 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-200">
             <Pencil
               size={18}

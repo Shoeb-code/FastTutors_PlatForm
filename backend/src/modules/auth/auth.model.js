@@ -60,9 +60,6 @@ const userSchema= new mongoose.Schema({
         default: null,
         select: false,
       },
-
-    
-
     status: {
         type: String,
         enum: ["active", "blocked", "suspended"],

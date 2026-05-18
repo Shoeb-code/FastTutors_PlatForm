@@ -3,35 +3,29 @@
 import { useState } from "react";
 import {User2, MapPin,Languages,Plus,X,} from "lucide-react";
 
-export default function PersonalInfoForm() {
-
-  const [formData,setFormData,] = useState({
-    headline:"", bio:"",gender:"other",
-    dateOfBirth:"",languages:[],
-    location: { city: "",state: "",country:"India", pincode:"", },
-  });
+export default function PersonalInfoForm({tutor,setTutor,}) {
   const [languageInput,setLanguageInput,] = useState("");
-  
+
   const handleChange = (field,value) => {
-    setFormData((prev) => ({...prev,[field]:value,}));
+    setTutor((prev) => ({...prev,[field]:value,}));
   };
   const handleLocationChange =(field,value) => {
-      setFormData((prev) => ({ ...prev,location:{ ...prev.location,[field]:value,},}));
+      setTutor((prev) => ({ ...prev,location:{ ...prev.location,[field]:value,},}));
     };
 
   const addLanguage =() => {
-      if (!languageInput.trim())
+    const trimmed = languageInput.trim();
+      if (!trimmed )
         return;
-      if (formData.languages.includes(languageInput))
+      if (tutor?.languages?.includes(trimmed))
         return;
-      setFormData((prev) => ({...prev,languages:[...prev.languages,languageInput,],}));
-
+      setTutor((prev) => ({...prev,languages:[...(prev.languages || []),trimmed,],}));
       setLanguageInput("");
     };
 
   const removeLanguage =(language) => {
-      setFormData((prev) => ({...prev,languages:
-            prev.languages.filter((item) =>item !== language),}));
+      setTutor((prev) => ({...prev,
+        languages:(prev.languages || []).filter((item) =>item !== language),}));
     };
 
   return (
@@ -83,7 +77,7 @@ export default function PersonalInfoForm() {
               <input
                 type="text"
                 placeholder="e.g. Expert Mathematics Tutor"
-                value={ formData.headline }
+                value={tutor?.headline }
                 onChange={(e) =>handleChange("headline",e.target.value)}
 
                 className="w-full rounded-[22px] border border-slate-200 bg-white px-5 py-4 outline-none transition focus:border-blue-500"
@@ -99,7 +93,7 @@ export default function PersonalInfoForm() {
               <textarea
                 rows="5"
                 placeholder="Tell students about yourself..."
-                value={formData.bio}
+                value={tutor?.bio || ""}
                 onChange={(e) => handleChange("bio",e.target.value)}
                 className="w-full resize-none rounded-[22px] border border-slate-200 bg-white px-5 py-4 outline-none transition focus:border-blue-500"
               />
@@ -114,7 +108,7 @@ export default function PersonalInfoForm() {
                 </label>
 
                 <select
-                  value={formData.gender}
+                  value={tutor?.gender || "other"}
                   onChange={(e) =>handleChange("gender",e.target.value)}
                   className="w-full rounded-[22px] border border-slate-200 bg-white px-5 py-4 outline-none focus:border-blue-500"
                 >
@@ -139,7 +133,7 @@ export default function PersonalInfoForm() {
 
                 <input
                   type="date"
-                  value={formData.dateOfBirth}
+                  value={tutor?.dateOfBirth || " "}
                   onChange={(e) =>handleChange("dateOfBirth", e.target.value)
                   }
                   className="w-full rounded-[22px] border border-slate-200 bg-white px-5 py-4 outline-none focus:border-blue-500"
@@ -191,7 +185,7 @@ export default function PersonalInfoForm() {
           </div>
 
           <div className="mt-5 flex flex-wrap gap-3">
-            {formData.languages.map( ( language) => (
+            {tutor?.languages?.map( ( language) => (
                 <div key={language}
                   className="flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm"
                 >
@@ -236,7 +230,7 @@ export default function PersonalInfoForm() {
             ].map((field) => (<input key={field}
                   type="text"
                   placeholder={field}
-                  value={formData.location[field] }
+                  value={tutor?.location?.[field] || "" }
                   onChange={(e) => handleLocationChange(field,e.target.value) }
 
                   className="rounded-[22px] border border-slate-200 bg-white px-5 py-4 capitalize outline-none focus:border-blue-500"
