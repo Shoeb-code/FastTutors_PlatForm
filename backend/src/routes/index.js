@@ -2,7 +2,9 @@
 import express from 'express'
 import authRoutes from "../modules/auth/auth.routes.js";
 import tutorProfile from '../modules/tutors/tutor.routes.js';
-
+ import parentRoutes from '../modules/students/parent.routes.js'
+ import tuitionRoutes from '../modules/tuitions/tuition.routes.js'
+ 
 const router =express.Router()
 router.get('/health',(req,res)=>{
     res.status(200).json({
@@ -13,6 +15,8 @@ router.get('/health',(req,res)=>{
 
 router.use("/auth", authRoutes);
 router.use('/tutor',tutorProfile)
+router.use("/parents",parentRoutes);
+router.use("/tuition",tuitionRoutes);
 
 export default router;
 

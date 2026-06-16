@@ -12,6 +12,7 @@ import router from "./routes/AppRoutes.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import AppToaster from "./shared/ui/AppToaster.jsx";
 
+
 createRoot(
   document.getElementById(
     "root"
@@ -19,8 +20,8 @@ createRoot(
 ).render(
   <StrictMode>
     <AuthProvider>
+      
       <AppToaster />
-
       <RouterProvider
         router={router}
       />

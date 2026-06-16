@@ -1,3 +1,4 @@
+import { env } from "../../app/config/env.js";
 import User from "./auth.model.js";
 import { forgotPasswordService, loginUserService, logoutUserService, refreshTokenService, registerUserService, resetPasswordService, verifyForgotOtpService, verifyOtpService } from "./auth.service.js";
 
@@ -37,15 +38,31 @@ export const verifyOtp = async (req, res, next) => {
     }
   };
 
-  export const loginUser = async (req, res, next) => {
+  export const loginUser = async (req,res,next) => {
     try {
       const result = await loginUserService(req.body);
   
-      res.status(200).json({
-        success: true,
-        message: "Login successful",
-        data: result,
-      });
+      /* ACCESS TOKEN */
+      res.cookie("accessToken",result.accessToken,
+        {
+          httpOnly:true,
+          secure:env.NODE_ENV ==="production",
+          sameSite:"lax",
+          maxAge:15 *60 *1000,
+        }
+      );
+  
+      /* REFRESH TOKEN */
+      res.cookie("refreshToken",result.refreshToken,
+        { httpOnly:true,
+          secure:env.NODE_ENV ==="production",
+          sameSite:"lax",
+          maxAge:30 *24 *60 *60 *1000,
+        }
+      );
+  
+      return res.status(200).json({success:true,
+          message: "Login successful",user:result.user,});
   
     } catch (error) {
       console.log("loginUser error",error);
@@ -69,19 +86,80 @@ export const verifyOtp = async (req, res, next) => {
   };
 
 
-  export const refreshAccessToken = async (req,res,next) => {
-    try {
-      const result = await refreshTokenService(req.body);
-      res.status(200).json({
-        success: true,
-        message:"Token refreshed successfully",
-        data: result,
-      });
-    } catch (error) {
-      console.log("refresh token error",error);
-      next(error);
+  export const refreshAccessToken =
+async (
+  req,
+  res
+) => {
+
+  try {
+
+    const refreshToken =
+      req.cookies
+      ?.refreshToken;
+
+    /* NO TOKEN */
+    if (
+      !refreshToken
+    ) {
+      return res
+        .status(401)
+        .json({
+          success:false,
+          message:
+            "No refresh token",
+        });
     }
-  };
+
+    const result =
+      await refreshTokenService(
+        refreshToken
+      );
+
+    /* NEW ACCESS TOKEN */
+    res.cookie(
+      "accessToken",
+      result.accessToken,
+      {
+        httpOnly:
+          true,
+
+        secure:
+          process.env
+          .NODE_ENV ===
+          "production",
+
+        sameSite:
+          "lax",
+
+        maxAge:
+          15 *
+          60 *
+          1000,
+      }
+    );
+
+    return res
+      .status(200)
+      .json({
+        success:true,
+        message:
+          "Token refreshed",
+      });
+
+  } catch (
+    error
+  ) {
+
+    return res
+      .status(401)
+      .json({
+        success:false,
+        message:
+          "Session expired",
+      });
+  }
+};
 
 export const getCurrentUser = async(req,res) => {
   try {

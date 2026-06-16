@@ -1,59 +1,29 @@
 // src/modules/fastCoins/components/FastCoinsBenefits.jsx
 
-import {
-    Rocket,
-    Search,
-    BadgeCheck,
-    Users,
-    Sparkles,
-    ArrowUpRight,
-  } from "lucide-react";
-  
-  export default function FastCoinsBenefits() {
-  
+import { Rocket,Search,BadgeCheck,Users,Sparkles,ArrowUpRight,} from "lucide-react";
+
+export default function FastCoinsBenefits() {
     const benefits = [
       {
-        title:
-          "Boost Profile Visibility",
-  
-        description:
-          "Appear higher in tutor search results and get discovered faster by parents.",
-  
-        icon:
-          Rocket,
+        title:"Boost Profile Visibility",
+        description:"Appear higher in tutor search results and get discovered faster by parents.",
+        icon:Rocket,
+      },
+      {
+        title:"Featured Search Ranking",
+        description:"Stand out from other tutors with premium ranking placement.",
+        icon:Search,
+      },
+      {
+        title:"Premium Tutor Badge",
+        description:"Build trust instantly with a verified premium tutor badge.",
+        icon:BadgeCheck,
       },
   
       {
-        title:
-          "Featured Search Ranking",
-  
-        description:
-          "Stand out from other tutors with premium ranking placement.",
-  
-        icon:
-          Search,
-      },
-  
-      {
-        title:
-          "Premium Tutor Badge",
-  
-        description:
-          "Build trust instantly with a verified premium tutor badge.",
-  
-        icon:
-          BadgeCheck,
-      },
-  
-      {
-        title:
-          "Priority Parent Leads",
-  
-        description:
-          "Get faster access to serious parent inquiries and tuition requests.",
-  
-        icon:
-          Users,
+        title:"Priority Parent Leads",
+        description:"Get faster access to serious parent inquiries and tuition requests.",
+        icon:Users,
       },
     ];
   
@@ -80,39 +50,25 @@ import {
             </h2>
   
             <p className="mt-2 max-w-2xl text-slate-500">
-              FastCoins help
-              tutors grow faster,
-              get more visibility,
-              and connect with
-              serious students.
+              FastCoins help tutors grow faster, get more visibility, and connect with serious students.
             </p>
           </div>
   
           <button className="inline-flex items-center gap-2 rounded-[22px] border border-slate-200 bg-white px-5 py-3 font-medium text-slate-700 transition hover:bg-slate-50">
             Learn More
   
-            <ArrowUpRight
-              size={18}
-            />
+            <ArrowUpRight size={18} />
           </button>
         </div>
   
         {/* Benefits Grid */}
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
   
-          {benefits.map(
-            (
-              item
-            ) => {
-  
-              const Icon =
-                item.icon;
-  
+          {benefits.map((item) => {
+              const Icon = item.icon;
               return (
                 <div
-                  key={
-                    item.title
-                  }
+                  key={item.title}
                   className="group rounded-[30px] border border-slate-200 bg-slate-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:bg-white hover:shadow-lg"
                 >
   
@@ -126,15 +82,11 @@ import {
   
                   {/* Content */}
                   <h3 className="mt-5 text-lg font-semibold text-slate-900">
-                    {
-                      item.title
-                    }
+                    {item.title}
                   </h3>
   
                   <p className="mt-3 text-sm leading-7 text-slate-500">
-                    {
-                      item.description
-                    }
+                    { item.description }
                   </p>
                 </div>
               );

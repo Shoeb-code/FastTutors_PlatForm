@@ -22,7 +22,7 @@ export default function TutorDashboard() {
 
   const fetchTutorProfile =async () => {
       try {
-        const response =await getTutorProfileApi();
+        const response = await getTutorProfileApi();
         setTutor(response.data);
       console.log("tutors data->",response.data)
       } catch (error) {
@@ -73,8 +73,7 @@ export default function TutorDashboard() {
           {/* LEFT SIDEBAR */}
           <aside className="xl:col-span-3">
             <div className="sticky top-6">
-              <TutorProfileSidebar
-                tutor={tutor}
+              <TutorProfileSidebar tutor={tutor}
               />
             </div>
           </aside>
@@ -115,7 +114,7 @@ export default function TutorDashboard() {
            <TutorWorkExperience
             tutor={tutor}
             />
-</section>
+            </section>
           </main>
         </div>
       </div>

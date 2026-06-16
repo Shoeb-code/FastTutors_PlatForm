@@ -1,53 +1,87 @@
 // src/services/interceptors.js
 
 import api from "./api";
-
-import { refreshTokenApi,} from "../modules/auth/api/authApi";
+import {
+  refreshTokenApi,
+} from "../modules/auth/api/authApi";
 
 /* REQUEST INTERCEPTOR */
-api.interceptors.request.use((config) => {
-    const token = localStorage.getItem("accessToken");
-
-    if (token) {
-  config.headers.Authorization =`Bearer ${token}`; }
+api.interceptors.request.use(
+  (config) => {
     return config;
-  }, (error) =>Promise.reject(error)
+  },
+
+  (error) =>
+    Promise.reject(error)
 );
 
 /* RESPONSE INTERCEPTOR */
-api.interceptors.response.use((response) =>response, async (error) => {
-  const originalRequest =error.config;
+api.interceptors.response.use(
 
-    const isUnauthorized = error.response ?.status === 401;
-    const isRefreshRoute =originalRequest.url?.includes("/auth/refresh-token");
+  (response) =>
+    response,
 
-    if ( isUnauthorized && !originalRequest._retry && !isRefreshRoute) {
-      originalRequest._retry = true;
+  async (error) => {
+
+    /* NETWORK ERROR */
+    if (
+      !error.response
+    ) {
+      return Promise.reject(
+        error
+      );
+    }
+
+    const originalRequest =
+      error.config;
+
+    const isUnauthorized =
+      error.response
+      ?.status === 401;
+
+    const isRefreshRoute =
+      originalRequest
+      ?.url
+      ?.includes(
+        "/auth/refresh-token"
+      );
+
+    /* PREVENT LOOP */
+    if (
+      isUnauthorized &&
+      originalRequest &&
+      !originalRequest
+      ._retry &&
+      !isRefreshRoute
+    ) {
+
+      originalRequest
+        ._retry = true;
 
       try {
 
-        const response = await refreshTokenApi();
-        const newAccessToken =response.data.data.accessToken;
+        /* REFRESH TOKEN */
+        await refreshTokenApi();
 
-        /* SAVE TOKEN */
-        localStorage.setItem("accessToken", newAccessToken);
+        /* RETRY ORIGINAL REQUEST */
+        return api(
+          originalRequest
+        );
 
-        /* RETRY REQUEST */
-        originalRequest.headers.Authorization =`Bearer ${newAccessToken}`;
+      } catch (
+        refreshError
+      ) {
 
-        return api(originalRequest);
-
-      } catch ( refreshError) {
-
-        /* LOGOUT */
-        localStorage.removeItem("accessToken" );
-        localStorage.removeItem("refreshToken" );
-        window.location.href ="/login";
-        return Promise.reject(refreshError);
+        /* SESSION EXPIRED */
+        return Promise.reject(
+          refreshError
+        );
       }
     }
 
-    return Promise.reject(error);
+    return Promise.reject(
+      error
+    );
   }
 );
 

@@ -1,153 +1,159 @@
-// src/context/AuthContext.jsx
-
 import {createContext,useContext,useEffect,useState,} from "react";
+
 import toast from "react-hot-toast";
-import {getCurrentUserApi, loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
+
+import {getCurrentUserApi,loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
+
+import {getCurrentParent,} from "../modules/parent/services/parentApi.js";
+
+const AuthContext =createContext();
+
+export const AuthProvider =({children,}) => {
+
+  /* STATE */
+  const [user,setUser,] = useState(null);
+  const [loading,setLoading,] = useState(true);
+  const [isAuthenticated,setIsAuthenticated,] = useState(false);
+
   
-  const AuthContext = createContext();
-  export const AuthProvider = ({ children }) => {
-    /* ---------------- STATE ---------------- */
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    /* ---------------- REGISTER ---------------- */
-  
-    const registerUser = async (formData) => {
+  const registerUser =async (formData) => {
       try {
         setLoading(true);
-        const response = await registerUserApi(formData);
-        return response;
+        return await registerUserApi(formData);
       } catch (error) {
-        throw (
-          error.response?.data ||
-          error.message
-        );
-  
+        throw (error.response?.data ||error.message );
       } finally {
         setLoading(false);
       }
     };
-  
-    /* ---------------- VERIFY OTP ---------------- */
-    const verifyOtp = async (otpData) => {
+
+  /* VERIFY OTP */
+  const verifyOtp =async ( otpData) => {
       try {
-        setLoading(true);
+        setLoading( true);
         const response = await verifyUserOtp(otpData);
-        const userData = response.data.user;
-        const accessToken = response.data.accessToken;
-        /* ---------------- SAVE USER ---------------- */
-        setUser(userData);
+        setUser(response.user);
         setIsAuthenticated(true);
-        /* ---------------- SAVE TOKEN ---------------- */
-        localStorage.setItem("accessToken",accessToken);
         return response;
-      } catch (error) {
-        toast.error(error);
+      } catch (
+        error
+      ) {
+
+        toast.error(error.message ||"OTP verification failed");
+
       } finally {
         setLoading(false);
       }
     };
-  
-    /* ---------------- LOGIN ---------------- */
-    const loginUser = async (loginData) => {
+
+  /* LOGIN TUTOR */
+  const loginUser =async (loginData) => {
       try {
         setLoading(true);
-        const response = await loginUserApi(loginData);
-        const userData = response.data.user;
-        const accessToken = response.data.accessToken;
-        /* ---------------- SAVE USER ---------------- */
-        setUser(userData);
+        const response = await loginUserApi(loginData );
+        setUser(response.user);
         setIsAuthenticated(true);
-        /* ---------------- SAVE TOKEN ---------------- */
-        localStorage.setItem("accessToken",accessToken);
-        localStorage.setItem("refreshToken",response.data.refreshToken);
-        toast.success(response.message  || "Login successful");
+
+        toast.success(response.message || "Login successful");
+
         return {
           success:true,
-          data:response.data,
-          message:response.message,
+          data: response,
         };
-      } catch (error) {
-        const errorMessage =error.response?.data?.message ||error.message ||"Login failed";
 
-        toast.error(errorMessage);
+      } catch ( error ) {
+        const message = error.response?.data?.message ||"Login failed";
+        toast.error(message);
+
         return {
-          success: false,
-          message: errorMessage,
+          success:false, message,
         };
+
       } finally {
         setLoading(false);
       }
     };
-  
-    /* ---------------- RESEND OTP ---------------- */
-  
-    const resendOtp = async (email) => {
+
+  /* LOGIN PARENT */
+  const loginParent = (parent) => {
+      setUser(parent);
+      setIsAuthenticated(true);
+    };
+
+  /* RESEND OTP */
+  const resendOtp = async (email) => {
       try {
         setLoading(true);
-        const response = await resendOtpApi(email);
-        return response;
+        return await resendOtpApi(email);
+
       } catch (error) {
-        toast.error( error.response?.data?.message ||error.message ||"otp failed");
+        toast.error(error.response?.data?.message || "OTP failed");
       } finally {
         setLoading(false);
       }
     };
-  
-    /* ---------------- LOGOUT ---------------- */
-  
-    const logoutUser = () => {
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("refreshToken");
-      
+
+  /* LOGOUT */
+  const logoutUser = () => {
       setUser(null);
-      setIsAuthenticated(false);
+      setIsAuthenticated(false );
     };
-  
-    /* ---------------- CHECK AUTH ---------------- */
-  
-    useEffect(() => {
-      const restoreUser = async () => {
-          try {
-            const token = localStorage.getItem("accessToken");
-            if (!token) {
-              setLoading(false)
-              return;
-            }
-            const response = await getCurrentUserApi();
-            setUser(response.user);
-            setIsAuthenticated(true);
-          } catch (error) {
-            console.log("restore auth error",error);
-            logoutUser();
-          }finally {
-            setLoading(false);
+
+  /* RESTORE SESSION */
+  useEffect(() => {
+   const restoreUser = async () => {
+        try {
+          /* TRY TUTOR */
+      const tutor = await getCurrentUserApi();
+          if ( tutor?.user) {
+            setUser( tutor.user);
+            setIsAuthenticated( true);
+            return;
           }
-        };
-      restoreUser();
-    }, []);
-  
-    return (
-      <AuthContext.Provider
-        value={{
-          user,
-          loading,
-          isAuthenticated,
-  
-          registerUser,
-          verifyOtp,
-          loginUser,
-          resendOtp,
-          logoutUser,
-        }}
-      >
-        {children}
-      </AuthContext.Provider>
-    );
-  };
-  
-  /* ---------------- CUSTOM HOOK ---------------- */
-  
-  export const useAuth = () => {
-    return useContext(AuthContext);
-  };
+
+        } catch {}
+
+        try {
+          /* TRY PARENT */
+          const parent = await getCurrentParent();
+          if (parent?.parent) {
+            setUser( parent.parent);
+            setIsAuthenticated(true);
+
+            return;
+          }
+
+        } catch {}
+
+        finally {
+          setLoading(false);
+        }
+      };
+
+    restoreUser();
+
+  }, []);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        isAuthenticated,
+
+        registerUser,
+        verifyOtp,
+        loginUser,
+        loginParent,
+        resendOtp,
+        logoutUser,
+      }}
+    >
+      {
+        children
+      }
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => useContext(AuthContext);

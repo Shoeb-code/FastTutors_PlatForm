@@ -36,17 +36,17 @@ const userSchema= new mongoose.Schema({
           /* ---------------- ROLE ---------------- */
     role: {
         type: String,
-        enum: ["student", "tutor", "admin"],
-        required: true,
+        enum: ["student","tutor", "admin"],
+        required:true,
         index: true,
       },
   
       /* ---------------- VERIFICATION ---------------- */
   
-      isEmailVerified: {
-        type: Boolean,
-        default: false,
-        index: true,
+      isEmailVerified:{
+        type:Boolean,
+        default:false,
+        index:true,
       },
   
       otp: {

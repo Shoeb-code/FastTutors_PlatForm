@@ -2,7 +2,7 @@
 
 
 import uploadToCloudinary from "../../app/utils/uploadToCloudinary.js";
-import { getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
+import { getPurchaseHistoryService, getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
 
 export const getTutorProfile =async (req, res, next) => {
     try {
@@ -43,5 +43,15 @@ export const getTutorProfile =async (req, res, next) => {
     } catch (error) {
       console.log("upload error ->",error);
       return res.status(500).json({success:false,message:error.message,});
+    }
+  };
+  
+  export const getPurchaseHistory = async (req,res,next) => {
+    try {
+  const response =await getPurchaseHistoryService(req.user.id);
+      return res.status(200).json({success:true,data:response,});
+  
+    } catch (error) {
+         next(error);
     }
   };

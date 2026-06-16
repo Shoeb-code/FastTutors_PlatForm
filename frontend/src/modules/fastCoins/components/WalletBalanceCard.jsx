@@ -1,14 +1,7 @@
 // src/modules/fastCoins/components/WalletBalanceCard.jsx
 
-import {
-    Coins,
-    ArrowUpRight,
-    TrendingUp,
-  } from "lucide-react";
-  
-  export default function WalletBalanceCard({
-    balance = 0,
-  }) {
+import { Coins, ArrowUpRight, TrendingUp,} from "lucide-react";
+export default function WalletBalanceCard({ balance = 0, }) {
     return (
       <div className="overflow-hidden rounded-[36px] border border-slate-200 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
   

@@ -1,12 +1,8 @@
 // src/modules/fastCoins/components/PricingSection.jsx
 
-import {
-    Coins,
-    Check,
-  } from "lucide-react";
+import { Coins, Check,} from "lucide-react";
   
-  export default function PricingSection() {
-  
+export default function PricingSection() {
     const packages = [
       {
         id: 1,
@@ -47,10 +43,8 @@ import {
           </h2>
   
           <p className="mt-2 text-slate-500">
-            Choose a plan to
-            boost visibility
-            and unlock premium
-            tutor growth.
+            Choose a plan to boost visibility
+            and unlock premium tutor growth.
           </p>
         </div>
   
@@ -58,13 +52,9 @@ import {
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
   
           {packages.map(
-            (
-              item
-            ) => (
+            (item) => (
               <div
-                key={
-                  item.id
-                }
+                key={item.id}
                 className={`relative overflow-hidden rounded-[36px] border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
                   item.popular
                     ? "border-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.12)]"
@@ -89,9 +79,7 @@ import {
   
                 {/* Coins */}
                 <h3 className="mt-6 text-4xl font-bold tracking-tight text-slate-900">
-                  {
-                    item.coins
-                  }
+                  {item.coins}
                 </h3>
   
                 <p className="mt-1 text-sm text-slate-500">
@@ -101,10 +89,7 @@ import {
                 {/* Price */}
                 <div className="mt-6">
                   <span className="text-4xl font-bold text-slate-900">
-                    ₹
-                    {
-                      item.price
-                    }
+                    ₹ {item.price}
                   </span>
   
                   <span className="ml-1 text-slate-500">
@@ -124,27 +109,19 @@ import {
                     "Priority parent leads",
                     "Featured search rank",
                   ].map(
-                    (
-                      feature
-                    ) => (
+                    (feature) => (
                       <div
-                        key={
-                          feature
-                        }
+                        key={feature}
                         className="flex items-center gap-3"
                       >
                         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-white">
                           <Check
-                            size={
-                              14
-                            }
+                            size={14}
                           />
                         </div>
   
                         <span className="text-sm text-slate-600">
-                          {
-                            feature
-                          }
+                          {feature}
                         </span>
                       </div>
                     )

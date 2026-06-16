@@ -1,57 +1,266 @@
-import { createBrowserRouter,} from "react-router-dom";
+import {
+  createBrowserRouter,
+} from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
-import HomePage from "../modules/home/pages/HomePage";
-import RegisterPage from "../modules/auth/pages/RegisterPage";
-import LoginPage from "../modules/auth/pages/LoginPage";
-import TutorDashboard from "../modules/tutors/pages/TutorDashboard";
-import EditTutorProfile from "../modules/tutors/pages/EditTutorProfile";
-import FastCoinsPage from "../modules/fastCoins/pages/FastCoinsPage";
 import ProtectedRoute from "./ProtectedRoute";
+
+/* HOME */
+import HomePage from "../modules/home/pages/HomePage";
 import BecomeTutorPage from "../modules/home/pages/BecomeTutor";
 import AboutPage from "../modules/home/pages/AboutPage";
+import FindTutorsPage from "../modules/home/pages/FindTutorsPage";
+
+/* AUTH */
+import RegisterPage from "../modules/auth/pages/RegisterPage";
+import LoginPage from "../modules/auth/pages/LoginPage";
+
+/* TUTORS */
+import TutorDashboard from "../modules/tutors/pages/TutorDashboard";
+import EditTutorProfile from "../modules/tutors/pages/EditTutorProfile";
+import TutorPublicProfile from "../modules/tutors/pages/TutorPublicProfile";
+
+/* FAST COINS */
+import FastCoinsPage from "../modules/fastCoins/pages/FastCoinsPage";
+
+/* PARENT */
+import PostTuitionPage from "../modules/parent/pages/PostTuitionPage";
+import MyEnquiry from "../modules/parent/pages/MyEnquiry";
+import ParentLoginPage from "../modules/parent/pages/ParentLoginPage";
+
+import ParentDashboardPage from "../modules/parent/pages/ParentDashboardPage";
+import DashboardHome from "../modules/parent/pages/DashboardHome";
+import MyTuitionPosts from "../modules/parent/pages/MyTuitionPosts";
+import ParentProfile from "../modules/parent/pages/ParentProfile";
+import Settings from "../modules/parent/pages/Settings";
+import ParentQuickTuitionPage from "../modules/parent/pages/ParentQuickTuitionPage";
+import RecentTuitionsPage from "../modules/home/pages/RecentTuitionsPage";
+import SubjectTuitionsPage from "../modules/home/pages/SubjectTuitionsPage";
 
 const router = createBrowserRouter([
-    { path: "/",
+    /* ================= HOME ================= */
+    {
+      path: "/",
       element: <MainLayout />,
-      children: [{ index: true, element:<HomePage />,}, ],
-    },
-    { path:"/tutor-register",
-      element: <MainLayout />,
-      children: [ {index:true, element: <RegisterPage />,},],
-    },
-
-    { path:"/login",
-      element:<MainLayout />,
-      children: [{ index:true,element:<LoginPage />,}, ],
-    },
-
-    { path:"/become-tutor",
-      element:<MainLayout />,
-      children: [{ index:true,element:<BecomeTutorPage />,}, ],
-    },
-    { path:"/about",
-      element:<MainLayout />,
-      children: [{ index:true,element:<AboutPage />,}, ],
-    },
-
-    /* PROTECTED TUTOR ROUTES */
-    {element: (<ProtectedRoute allowedRoles={["tutor", ]} /> ),
       children: [
-         { path: "/tutor/dashboard",
-           element: <MainLayout />,
-           children: [{ index: true, element: <TutorDashboard />,}, ],
-           },
-        { path: "/tutor/edit-profile",
+        {
+          index: true,
+          element: <HomePage />,
+        },
+      ],
+    },
+    {
+      path: "/recent-tuitions",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <RecentTuitionsPage />,
+        },
+      ],
+    },
+    {
+      path: "/become-tutor",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <BecomeTutorPage />,
+        },
+      ],
+    },
+    {
+      path: "/about",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <AboutPage />,
+        },
+      ],
+    },
+    {
+      path: "/find-tutors",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <FindTutorsPage />,
+        },
+      ],
+    },
+
+    {
+      path: "/subject/:subject",
+      element:
+        <SubjectTuitionsPage />,
+    },
+
+    /* ================= AUTH ================= */
+    {
+      path: "/tutor-register",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <RegisterPage />,
+        },
+      ],
+    },
+
+    {
+      path: "/login",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <LoginPage />,
+        },
+      ],
+    },
+    {
+      path: "/parent-login",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <ParentLoginPage />,
+        },
+      ],
+    },
+
+    /* ================= TUTOR PROFILE ================= */
+
+    {
+      path: "/tutors/:id",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <TutorPublicProfile />,
+        },
+      ],
+    },
+
+    /* ================= TUITION ================= */
+    {
+      path: "/post-tuition",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <PostTuitionPage />,
+        },
+      ],
+    },
+    {
+      path: "/parent/mytuition",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <MyEnquiry />,
+        },
+      ],
+    },
+
+    /* ================= PARENT PROTECTED ================= */
+    {
+      element: (
+        <ProtectedRoute
+          allowedRoles={[
+            "parent",
+          ]}
+        />
+      ),
+    
+      children: [
+    
+        /* PARENT DASHBOARD */
+        {
+          path:"/parent/dashboard",
+          element:<ParentDashboardPage />,
+          children: [
+    
+            {
+              index: true,
+              element:<DashboardHome />,
+            },
+    
+            {
+              path: "posts",
+              element:<MyTuitionPosts />,
+            },
+    
+            {
+              path:"profile",
+              element:<ParentProfile />,
+            },
+    
+            {
+              path:"settings",
+              element:<Settings />,
+            },
+          ],
+        },
+    
+        /* QUICK TUITION */
+        {
+          path:"/parent/post-tuition",
+          element:<ParentQuickTuitionPage />,
+        },
+    
+        /* EDIT TUITION */
+        {
+          path:"/parent/post-tuition/:id",
+          element: <ParentQuickTuitionPage />,
+        },
+      ],
+    },
+
+    /* ================= TUTOR PROTECTED ================= */
+
+    {
+      element: (
+        <ProtectedRoute
+          allowedRoles={["tutor",]}
+        />
+      ),
+      children: [
+        {
+          path:"/tutor/dashboard",
           element:<MainLayout />,
-          children: [{ index: true, element:<EditTutorProfile />, },],
+          children: [
+            { index: true,
+              element: <TutorDashboard />,
+            },
+          ],
         },
 
-        { path: "/tutors/fastcoins",
+        {
+          path: "/tutor/edit-profile",
+
           element: <MainLayout />,
-          children: [{ index: true, element:  <FastCoinsPage />, }, ],
+
+          children: [
+            { index: true,
+              element: <EditTutorProfile />,
+            },
+          ],
+        },
+
+        {
+          path: "/tutors/fastcoins",
+          element: <MainLayout />,
+          children: [
+            {
+              index: true,
+              element:<FastCoinsPage />,
+            },
+          ],
         },
       ],
     },
   ]);
+
 export default router;

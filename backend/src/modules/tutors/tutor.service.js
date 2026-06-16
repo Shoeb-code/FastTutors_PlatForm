@@ -53,7 +53,7 @@ export const getTutorProfileService =async (userId) => {
       isVerified: tutor.isVerified,
       isProfileCompleted: tutor.isProfileCompleted,
       isAvailable: tutor.isAvailable,
-      fastCoins: 1250,
+      fastCoins: tutor.fastCoins,
     };
   };
 
@@ -74,3 +74,16 @@ export const updateTutorProfileService = async (userId,payload) => {
 
     return updatedTutor;
   };
+
+
+
+
+export const getPurchaseHistoryService = async (userId) => {
+const tutor = await Tutor.findOne({userId,}).select("coinPurchaseHistory");
+  if (!tutor) {
+    throw new Error("Tutor not found");
+  }
+  return (tutor.coinPurchaseHistory ||[]).sort(
+    (a,b) =>new Date(b.purchasedAt) - new Date(a.purchasedAt)
+  );
+};

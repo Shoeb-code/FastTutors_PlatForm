@@ -21,6 +21,7 @@ import {
   } from "lucide-react";
 
   import { useRef } from "react";
+  import { useNavigate } from "react-router-dom";
 
   const categories = [
     {
@@ -94,6 +95,7 @@ import {
   ];
   
   export default function HeroSection() {
+    const navigate = useNavigate();
 
     const sliderRef = useRef(null);
 
@@ -169,9 +171,14 @@ const scrollRight = () => {
 
         return (
           <button
-            key={item.name}
-            className="group flex min-w-[120px] flex-shrink-0 flex-col items-center gap-3 rounded-3xl p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white/80 hover:shadow-xl"
-          >
+          key={item.name}
+          onClick={() =>
+            navigate(
+              `/subject/${item.name}`
+            )
+          }
+          className="group flex min-w-[120px] flex-shrink-0 flex-col items-center gap-3 rounded-3xl p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white/80 hover:shadow-xl"
+        >
             {/* Icon */}
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-sm transition-all duration-300 group-hover:shadow-md">
               <Icon

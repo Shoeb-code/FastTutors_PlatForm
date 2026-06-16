@@ -4,16 +4,11 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import {
-  useNavigate,
-} from "react-router-dom";
+import { useNavigate, } from "react-router-dom";
 
-export default function TutorHeroCard({
-  tutor = {},
-}) {
+export default function TutorHeroCard({ tutor = {}, }) {
 
-  const navigate =
-    useNavigate();
+  const navigate = useNavigate();
 
   return (
     <div className="relative overflow-hidden rounded-[42px] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-8 text-white shadow-[0_25px_80px_rgba(15,23,42,0.18)] lg:p-10">
@@ -86,9 +81,7 @@ export default function TutorHeroCard({
                 </div>
 
                 <h3 className="mt-3 text-5xl font-bold tracking-tight">
-                  {
-                    tutor?.fastCoins ||
-                    0
+                  {tutor?.fastCoins || 0
                   }
                 </h3>
 

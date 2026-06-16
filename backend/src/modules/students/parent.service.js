@@ -1,0 +1,425 @@
+import Parent from "./parent.model.js";
+import Tuition from "../tuitions/tuition.model.js";
+import redisClient from "../../app/config/redis.js";
+import generateOtp from "../../app/utils/generateOtp.js";
+import sendOtpMail from "../../app/utils/sendOtpMail.js";
+import generateTokens from "../../app/utils/generateTokens.js";
+
+export const sendParentOtpService = async (payload) => {
+    const {parentName,email,phone,} = payload;
+    if ( !parentName || !email || !phone) {
+      throw new Error("Parent details are required");
+    }
+    const otp = generateOtp();
+
+    const redisKey =`parent-otp:${email}`;
+
+    await redisClient.set(redisKey,
+    JSON.stringify({otp,tuitionData:payload,}),{EX:120,});
+
+    await sendOtpMail(email,otp);
+    return { message:"OTP sent successfully",};
+  };
+
+export const verifyParentOtpService =async (payload) => {
+    const {email,otp,} = payload;
+    if (!email ||!otp) {
+      throw new Error("Email and OTP are required");
+    }
+    const redisKey = `parent-otp:${email}`;
+
+    const otpSession =await redisClient.get(redisKey);
+    if (!otpSession) {
+      throw new Error("OTP expired or not found");
+    }
+
+    const parsedData =JSON.parse(otpSession);
+    if ( String(parsedData.otp) !== String(otp) ) {
+      throw new Error("Invalid OTP");
+    }
+    const { tuitionData, } = parsedData;
+    let parent = await Parent.findOne({email:tuitionData.email,});
+
+    if (!parent) {
+      parent = await Parent.create(
+          {
+            name:tuitionData.parentName,
+            email:tuitionData.email,
+            phone:tuitionData.phone,
+            city: tuitionData.city,
+            state:tuitionData.state,
+            country:tuitionData.country,
+            pincode:tuitionData.pincode,
+            isEmailVerified:true,
+          }
+        );
+    }
+     
+   const existingTuition = await Tuition.findOne({parentId:parent._id,
+   subject:tuitionData.subject,
+   studentClass:tuitionData.classLevel,
+   createdAt: { $gte: new Date(Date.now() - 5 * 60 * 1000)
+   }
+});
+
+if(existingTuition){
+    throw new Error("Tuition already posted");
+}
+
+    /* CREATE TUITION */
+    const tuition = await Tuition.create(
+        {
+          parentId: parent._id,
+          studentClass:tuitionData.classLevel,
+          board:tuitionData.board,
+          subject: tuitionData.subject,
+          numberOfStudents:tuitionData.numberOfStudents,
+          teachingMode:tuitionData.teachingMode,
+          preferredTutorGender:tuitionData.preferredTutorGender,
+          experienceRequired: tuitionData.experienceRequired,
+          classesPerWeek:tuitionData.classesPerWeek,
+          preferredTime:tuitionData.preferredTime,
+          startDate: tuitionData.startDate,
+          fee:tuitionData.fee,
+          isNegotiable: tuitionData.isNegotiable,
+          description:tuitionData.description,
+          address:
+            {
+              country:tuitionData.country,
+              state:tuitionData.state,
+              city:tuitionData.city,
+              area:tuitionData.area,
+              fullAddress:tuitionData.address,
+              pincode:tuitionData.pincode,
+            },
+        }
+      );
+    // remove otp
+    await redisClient.del( redisKey);
+
+    return {
+      message:"Tuition posted successfully",parent,tuition,
+    };
+  };
+
+
+  export const sendParentLoginOtpService = async ( payload ) => {
+    const {email, } = payload;
+
+    if ( !email ) {
+      throw new Error("Email is required" );
+    }
+
+    /* CHECK PARENT */
+    const parent = await Parent.findOne({email,});
+
+    if (!parent) {
+      throw new Error( "No account found");
+    }
+
+    /* GENERATE OTP */
+    const otp =generateOtp();
+    const redisKey =`parent-login:${email}`;
+
+    await redisClient.set(redisKey,
+      JSON.stringify({ otp, parentId: parent._id,}),
+      { EX: 120, }
+    );
+
+    /* SEND EMAIL */
+
+    await sendOtpMail(email,otp);
+
+    return { message:"OTP sent successfully",};
+  };
+
+
+  export const verifyParentLoginOtpService = async (payload,res) => {
+    const {email,otp,} = payload;
+    if (!email ||!otp
+    ) {
+      throw new Error("Email and OTP required");
+    }
+    const redisKey =`parent-login:${email}`;
+    const otpSession = await redisClient.get(redisKey);
+    if (!otpSession) {
+      throw new Error("OTP expired");
+    }
+    const parsedData =JSON.parse(otpSession );
+
+    if (String(parsedData.otp) !==String(otp)) {
+      throw new Error( "Invalid OTP");
+    }
+    
+    const parent = await Parent.findById(parsedData.parentId);
+    if (!parent) {
+      throw new Error("Parent not found");
+    }
+    
+    const { accessToken, refreshToken,} = generateTokens(
+          {id:parent._id,
+          email:parent.email,
+          role:"parent",
+        }
+      );
+
+    
+
+    /* DELETE OTP */
+
+    await redisClient.del(redisKey );
+
+    return {
+      message:"Login successful",
+
+      accessToken,
+      refreshToken,
+    
+      parent: {
+        id: parent._id,
+        name: parent.name,
+        email: parent.email,
+        phone: parent.phone,
+    
+        city: parent.city,
+        state: parent.state,
+        country: parent.country,
+        pincode: parent.pincode,
+    
+        isEmailVerified:
+          parent.isEmailVerified,
+    
+        createdAt:
+          parent.createdAt,
+    
+        role: "parent",
+      },
+    };
+  };
+
+  export const getCurrentParentService = async (parentId) => {
+    const parent =await Parent.findById(parentId).select("-password");
+    if (!parent) {
+      throw new Error("Parent not found");
+    }
+    return parent;
+  };
+
+
+
+
+export const getParentDashboardService = async (parentId) => {
+
+  const posts = await Tuition.find({parentId,}).sort({createdAt:-1,});
+  const activePosts = posts.filter((post) =>post.status ==="active").length;
+
+  const pendingPosts = posts.filter((post) => post.status ==="pending").length;
+  const tutorResponses =posts.reduce(
+      (total,post) =>total + (post.responses ?.length || 0 ),0);
+
+  const matchedTutors = posts.filter((post) =>post.status ==="matched").length;
+
+  return {
+    stats: { activePosts, tutorResponses, pendingPosts, matchedTutors,},
+    recentPosts: posts.slice( 0,5),
+  };
+};
+
+
+
+export const getParentEnquiriesService = async (parentId) => {
+  const enquiries = await Tuition.find({parentId,}).sort({createdAt:-1,});
+  return enquiries;
+};
+
+
+
+
+/* GET SINGLE */
+export const getTuitionByIdService = async (tuitionId, parentId) => {
+
+  const tuition = await Tuition.findOne({
+      _id: tuitionId,
+      parentId,
+    });
+
+  if (!tuition) {
+    throw new Error("Tuition not found");
+  }
+
+  return tuition;
+};
+
+
+/* UPDATE */
+export const
+updateTuitionService =
+async (
+  tuitionId,
+  parentId,
+  payload
+) => {
+
+  const updateData = {
+
+    subject:
+      payload.subject,
+
+    studentClass:
+      payload.studentClass,
+
+    board:
+      payload.board,
+
+    teachingMode:
+      payload
+        .teachingMode
+        ?.toLowerCase(),
+
+    preferredTutorGender:
+      payload
+        .preferredTutorGender
+        ?.toLowerCase(),
+
+    fee:
+      payload.fee,
+
+    classesPerWeek:
+      payload.classesPerWeek,
+
+    startDate:
+      payload.startDate,
+
+    description:
+      payload.description,
+  };
+
+  const tuition =
+    await Tuition.findOneAndUpdate(
+      {
+        _id:
+          tuitionId,
+
+        parentId,
+      },
+
+      updateData,
+
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+  if (!tuition) {
+
+    throw new Error(
+      "Tuition not found"
+    );
+  }
+
+  return tuition;
+};
+
+
+/* DELETE */
+export const deleteTuitionService = async ( tuitionId,parentId) => {
+
+  const tuition = await Tuition.findOneAndDelete( {_id: tuitionId,parentId,});
+
+  if (!tuition) {
+    throw new Error("Tuition not found");
+  }
+
+  return tuition;
+};
+
+
+
+
+export const createQuickTuitionService = async (parentId,payload) => {
+  const {
+    subject,
+    studentClass,
+    board,
+    teachingMode,
+    preferredTutorGender,
+    fee,
+    classesPerWeek,
+    startDate,
+    description,
+  } = payload;
+
+  /* VALIDATION */
+  if ( !subject || !studentClass ||!board ||!teachingMode ||!fee ) {
+    throw new Error(  "Required fields are missing");
+  }
+
+  /* GET PARENT */
+  const parent = await Parent.findById(parentId);
+
+  if (!parent) {
+    throw new Error( "Parent not found");
+  }
+
+  /* CREATE TUITION */
+  const tuition =
+  await Tuition.create({
+
+    parentId:
+      parent._id,
+
+    subject,
+
+    studentClass,
+
+    board,
+
+    teachingMode:
+      teachingMode
+      ?.toLowerCase(),
+
+    preferredTutorGender:
+      preferredTutorGender
+      ?.toLowerCase() ||
+      "any",
+
+    fee,
+
+    classesPerWeek,
+
+    startDate,
+
+    description,
+
+    address: {
+      city:
+        parent.city,
+
+      state:
+        parent.state,
+
+      country:
+        parent.country,
+
+      pincode:
+        parent.pincode,
+    },
+
+    parentDetails: {
+      name:
+        parent.name,
+
+      email:
+        parent.email,
+
+      phone:
+        parent.phone,
+    },
+
+    status:
+      "active",
+  });
+
+  return tuition;
+};

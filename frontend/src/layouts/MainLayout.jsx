@@ -6,8 +6,9 @@ import ScrollToTop from "../shared/components/ScrollToTop";
 export default function MainLayout() {
   return (
     <div className="min-h-screen  text-white">
-      <ScrollToTop />
+      
       <Navbar />
+        <ScrollToTop />
       <main>
         <Outlet />
       </main>

@@ -4,8 +4,12 @@ import {
     CheckCircle2,
     Users,
   } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
   
   export default function WhyChooseSection() {
+
+    const navigate= useNavigate()
     return (
       <section className="overflow-hidden bg-[#f8f9fb] px-4 py-24 md:px-6">
         <div className="mx-auto grid max-w-7xl items-center gap-20 md:grid-cols-2">
@@ -170,7 +174,9 @@ import {
             </div>
   
             {/* Button */}
-            <button className="mt-12 inline-flex items-center gap-3 rounded-2xl bg-slate-900 px-8 py-4 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-[1.03] hover:bg-slate-800">
+            <button 
+             onClick={()=> navigate('/about')}
+            className="mt-12 inline-flex items-center gap-3 rounded-2xl bg-slate-900 px-8 py-4 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-[1.03] hover:bg-slate-800">
               Learn More
   
               <Users size={20} />

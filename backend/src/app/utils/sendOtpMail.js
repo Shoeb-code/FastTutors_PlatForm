@@ -5,20 +5,13 @@ import apiInstance from "../config/brevo.js";
 const sendOtpMail = async (email, otp) => {
   try {
     const sendSmtpEmail = new SibApiV3Sdk.SendSmtpEmail();
-
     sendSmtpEmail.sender = {
       name:env.BREVO_SENDER_NAME,
       email:env.BREVO_SENDER_EMAIL,
     };
-
-    sendSmtpEmail.to = [
-      {
-        email,
-      },
-    ];
-
+    
+    sendSmtpEmail.to = [{email,},];
     sendSmtpEmail.subject = "FastTutors Email Verification OTP";
-
     sendSmtpEmail.htmlContent = `
       <div style="
         font-family: Arial, sans-serif;
@@ -84,9 +77,7 @@ const sendOtpMail = async (email, otp) => {
 
   } catch (error) {
     console.log("❌ Brevo Email Error");
-
     console.log(error.message);
-
     throw new Error("Failed to send OTP email");
   }
 };

@@ -76,6 +76,71 @@ const tutorSchema= new mongoose.Schema({
         default: 0,
       },
 
+      fastCoins: {
+        type: Number,
+        default: 0,
+        min: 0,
+      },
+
+      coinPurchaseHistory: [
+        {
+          packageName: {
+            type: String,
+            required: true,
+          },
+      
+          coins: {
+            type: Number,
+            required: true,
+          },
+      
+          amount: {
+            type: Number,
+            required: true,
+          },
+      
+          paymentId: {
+            type: String,
+            default: "",
+          },
+      
+          paymentStatus: {
+            type: String,
+            enum: [
+              "pending",
+              "success",
+              "failed",
+            ],
+            default: "pending",
+          },
+      
+          purchasedAt: {
+            type: Date,
+            default: Date.now,
+          },
+        },
+      ],
+
+      appliedTuitions: [
+        {
+          tuitionId: {
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"Tuition",
+            required:true,
+          },
+      
+          appliedAt: {
+            type:Date,
+            default:Date.now,
+          },
+      
+          coinsUsed: {
+            type: Number,
+            default:5,
+          },
+        },
+      ],
+
       /* ---------------- PRICING ---------------- */
 
       pricing: {
@@ -198,6 +263,7 @@ const tutorSchema= new mongoose.Schema({
           type: String,
           default: "",
         },
+
       },
 
 
@@ -252,6 +318,7 @@ const tutorSchema= new mongoose.Schema({
         type: Boolean,
         default: true,
       },
+
   
       status: {
         type: String,
@@ -270,6 +337,15 @@ const tutorSchema= new mongoose.Schema({
     subjects: 1,
     "location.city": 1,
     averageRating: -1,
+  });
+
+  tutorSchema.index({
+    fastCoins: -1,
+  });
+  
+  tutorSchema.index({
+    "appliedTuitions.tuitionId":
+      1,
   });
   
   tutorSchema.index({

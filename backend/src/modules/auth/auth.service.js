@@ -28,13 +28,9 @@ import { env } from '../../app/config/env.js';
     /* ---------------- HASH PASSWORD ---------------- */
 
     const hashedPassword = await bcrypt.hash(password,10);
-
     const otp = generateOtp();
-
     const redisKey = `otp:${email}`;
-
     const existingOtpSession = await redisClient.get(redisKey);
-
     if (existingOtpSession) {
       throw new Error(
         "OTP already sent. Please wait before requesting again."
@@ -108,20 +104,16 @@ import { env } from '../../app/config/env.js';
  // auth login service 
 export const loginUserService = async (payload) => {
   const { email, password } =payload;
-
-  // Validate input
   if (!email || !password) {
     throw new Error( "Email and password are required");
   }
 
-  // Find user
   const user = await User.findOne({email}).select("+password");
 
   if (!user) {
     throw new Error("Invalid email or password");
   }
- 
-  // Compare password
+
   const isPasswordMatch =await bcrypt.compare(password,user.password);
 
   if (!isPasswordMatch) {
@@ -133,13 +125,8 @@ export const loginUserService = async (payload) => {
     email: user.email,
     role: user.role,
   };
-  // Generate JWT Token
-    const tokens = generateTokens(tokenPayload);
-
-    //save refresh token in Redis 
+     const tokens = generateTokens(tokenPayload);
      await redisClient.setEx(`refresh:${user._id}`,7*24*60*60,tokens.refreshToken)
-    
-  // Return response
   return {
     accessToken:tokens.accessToken,
     refreshToken:tokens.refreshToken,
@@ -165,40 +152,38 @@ export const logoutUserService = async (userId) => {
   };
 
 // refresh token
-export const refreshTokenService =async (payload) => {
-    const { refreshToken,} = payload;
-
-    if ( !refreshToken) {
+export const refreshTokenService = async (refreshToken) => {
+    if (!refreshToken) {
       throw new Error("Refresh token required");
     }
+    let decoded;
+    try {
 
-    // Verify refresh token
-    const decoded =jwt.verify(refreshToken,env.JWT_REFRESH_SECRET);
+      decoded =jwt.verify(refreshToken,env.JWT_REFRESH_SECRET);
 
-    // Redis key
-    const redisKey = `refresh:${decoded.id}`;
-
-    // get stored token
-    const storedToken = await redisClient.get(redisKey);
-
-    if (!storedToken) {
-      throw new Error("Invalid refresh token");
+    } catch {
+      throw new Error("Invalid or expired refresh token");
     }
-
-    // Match token
-    if ( storedToken !== refreshToken) {
+    const redisKey =`refresh:${decoded.id}`;
+    const storedToken =await redisClient.get(redisKey);
+    if (!storedToken) {
+      throw new Error( "Invalid refresh token");
+    }
+    if ( storedToken !==refreshToken) {
       throw new Error("Refresh token mismatch");
     }
-
-    // Find user
     const user =await User.findById(decoded.id);
 
     if (!user) {
       throw new Error("User not found");
     }
 
-    // Generate new access token
-    const accessToken =  generateAccessToken(user);
+
+    const accessToken = generateAccessToken({
+        id:user._id,
+        email:user.email,
+        role:user.role,
+      });
 
     return {
       accessToken,
@@ -272,36 +257,31 @@ export const refreshTokenService =async (payload) => {
   export const resetPasswordService =async (payload) => {
 
     const {email,password,} = payload;
-    // validation
+
     if (!email ||!password) {
       throw new Error("Email and password are required");
     }
-
-    // password validation
     if (password.length <6) {
       throw new Error("Password must be at least 6 characters");
     }
-
-    // redis key
     const redisKey =`forgot:${email}`;
 
-    // check otp verified session
     const otpSession = await redisClient.get(redisKey );
 
     if (!otpSession) {
       throw new Error("Session expired. Please verify OTP again.");
     }
-    // user exists
+    
     const user = await User.findOne({email,}).select("+password");
     if (!user) {
       throw new Error("User not found");
     }
-    // hash new password
+    
     const hashedPassword = await bcrypt.hash(password,10);
-    // update password
+  
     user.password =hashedPassword;
     await user.save();
-    // remove forgot session
+    
     await redisClient.del( redisKey);
     return {message:"Password reset successfully",};
   };

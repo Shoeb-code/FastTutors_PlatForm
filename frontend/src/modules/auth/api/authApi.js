@@ -18,9 +18,7 @@ export const verifyUserOtp = async (data)=>{
 
 // login 
 export const loginUserApi = async (data) => {
-  
     const response = await api.post("/auth/login",data);
-    console.log("return responese of login-->",response.data)
     return response.data;
   };
 
@@ -40,10 +38,7 @@ export const loginUserApi = async (data) => {
   };
   
   export const resendOtpApi = async (email) => {
-    const response = await api.post(
-      "/auth/resend-otp",
-      { email }
-    );
+    const response = await api.post("/auth/resend-otp",{ email });
   
     return response.data;
   };
