@@ -15,3 +15,11 @@ export const getTutorProfileApi =async () => {
         
     return response.data;
   };
+
+
+  // tutorApi.js
+
+export const getAppliedTuitions = async () => {
+  const response = await api.get("/tutor/applied-tuitions");
+  return response.data;
+};

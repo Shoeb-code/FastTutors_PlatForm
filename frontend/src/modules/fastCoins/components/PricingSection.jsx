@@ -1,6 +1,8 @@
 // src/modules/fastCoins/components/PricingSection.jsx
 
 import { Coins, Check,} from "lucide-react";
+import { buyFastCoins } from "../services/fastCoinApi";
+import toast from "react-hot-toast";
   
 export default function PricingSection() {
     const packages = [
@@ -32,6 +34,25 @@ export default function PricingSection() {
         popular: false,
       },
     ];
+
+    const handleBuy = async (item) => {
+    try {
+      const payload = {
+          coins:item.coins,
+          amount:item.price,
+          packageName: `${item.coins} Coins Pack`,
+        };
+
+      const response = await buyFastCoins(payload);
+      toast.success(`${item.coins} FastCoins added`);
+      window.location.reload();
+
+    } catch (error) {
+
+      toast.error(error.response?.data?.message ||"Failed to buy coins"
+      );
+    }
+  };
   
     return (
       <div>
@@ -130,6 +151,7 @@ export default function PricingSection() {
   
                 {/* CTA */}
                 <button
+                onClick={() => handleBuy(item) }
                   className={`mt-8 w-full rounded-[22px] px-5 py-4 font-semibold transition ${
                     item.popular
                       ? "bg-slate-900 text-white hover:bg-slate-800"

@@ -36,6 +36,8 @@ import Settings from "../modules/parent/pages/Settings";
 import ParentQuickTuitionPage from "../modules/parent/pages/ParentQuickTuitionPage";
 import RecentTuitionsPage from "../modules/home/pages/RecentTuitionsPage";
 import SubjectTuitionsPage from "../modules/home/pages/SubjectTuitionsPage";
+import AppliedTuitions from "../modules/tutors/pages/AppliedTuitions";
+import AppliedTuitionDetailsPage from "../modules/tutors/pages/AppliedTuitionDetailsPage";
 
 const router = createBrowserRouter([
     /* ================= HOME ================= */
@@ -239,12 +241,25 @@ const router = createBrowserRouter([
 
         {
           path: "/tutor/edit-profile",
-
           element: <MainLayout />,
-
           children: [
             { index: true,
               element: <EditTutorProfile />,
+            },
+          ],
+        },
+
+        {
+          path: "/tutors/applied-tuitions",
+          element: <MainLayout />,
+          children: [
+            {
+              index: true,
+              element: <AppliedTuitions />,
+            },
+            {
+              path: ":id",
+              element: <AppliedTuitionDetailsPage />,
             },
           ],
         },

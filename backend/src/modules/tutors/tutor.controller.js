@@ -2,7 +2,7 @@
 
 
 import uploadToCloudinary from "../../app/utils/uploadToCloudinary.js";
-import { getPurchaseHistoryService, getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
+import { buyFastCoinsService, getAppliedTuitionDetailsService, getAppliedTuitionsService, getPurchaseHistoryService, getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
 
 export const getTutorProfile =async (req, res, next) => {
     try {
@@ -41,7 +41,7 @@ export const getTutorProfile =async (req, res, next) => {
       });
 
     } catch (error) {
-      console.log("upload error ->",error);
+      
       return res.status(500).json({success:false,message:error.message,});
     }
   };
@@ -55,3 +55,49 @@ export const getTutorProfile =async (req, res, next) => {
          next(error);
     }
   };
+
+
+  export const buyFastCoins = async (req,res, next) => {
+
+  try {
+    const response = await buyFastCoinsService( req.user.id,req.body);
+
+    return res.status(200).json({
+        success:true,
+        message:"FastCoins added successfully",
+        data:response,
+      });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+export const getAppliedTuitions = async (req,res,next) => {
+
+  try {
+
+    const data = await getAppliedTuitionsService(req.user.id);
+    res.status(200).json({
+      success: true,
+      data,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAppliedTuitionDetails = async (req,res,next) => {
+  try {
+    const data = await getAppliedTuitionDetailsService(req.user.id,req.params.id);
+    return res.status(200).json({
+      success: true,
+      data,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};

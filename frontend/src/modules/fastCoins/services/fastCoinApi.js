@@ -13,3 +13,10 @@ export const getPurchaseHistory = async () => {
     );
   }
 };
+
+export const buyFastCoins = async(payload)=>{
+  console.log("payload",payload);
+   const response = await api.post('/tutor/coins/buy',payload);
+   console.log("response-->",response);
+   return response.data;
+}

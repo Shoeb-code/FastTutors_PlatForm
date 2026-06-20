@@ -121,6 +121,7 @@ const tutorSchema= new mongoose.Schema({
         },
       ],
 
+      
       appliedTuitions: [
         {
           tuitionId: {

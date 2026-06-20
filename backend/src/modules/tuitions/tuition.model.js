@@ -79,6 +79,30 @@ const tuitionSchema = new mongoose.Schema(
         pincode:String,
       },
 
+      applicants:[
+        {
+          tutor: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Tutor",
+          },
+          appliedAt: {
+            type: Date,
+            default: Date.now,
+          },
+          status: {
+            type: String,
+            enum: ["pending","accepted","rejected",],
+            default: "pending",
+          },
+        },
+       ],
+       
+       fastCoins: {
+        type: Number,
+        required: true,
+        default: 100,
+      },
+      
       status: {
         type: String,
         enum: [ "active","matched","closed",],

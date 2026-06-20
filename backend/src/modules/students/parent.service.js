@@ -4,6 +4,7 @@ import redisClient from "../../app/config/redis.js";
 import generateOtp from "../../app/utils/generateOtp.js";
 import sendOtpMail from "../../app/utils/sendOtpMail.js";
 import generateTokens from "../../app/utils/generateTokens.js";
+import { calculateFastCoins } from "../tuitions/tuition.validation.js";
 
 export const sendParentOtpService = async (payload) => {
     const {parentName,email,phone,} = payload;
@@ -65,7 +66,7 @@ export const verifyParentOtpService =async (payload) => {
 if(existingTuition){
     throw new Error("Tuition already posted");
 }
-
+    const fastCoins= calculateFastCoins(tuitionData.fee);
     /* CREATE TUITION */
     const tuition = await Tuition.create(
         {
@@ -83,6 +84,7 @@ if(existingTuition){
           fee:tuitionData.fee,
           isNegotiable: tuitionData.isNegotiable,
           description:tuitionData.description,
+          fastCoins:fastCoins,
           address:
             {
               country:tuitionData.country,
@@ -238,11 +240,7 @@ export const getParentEnquiriesService = async (parentId) => {
 /* GET SINGLE */
 export const getTuitionByIdService = async (tuitionId, parentId) => {
 
-  const tuition = await Tuition.findOne({
-      _id: tuitionId,
-      parentId,
-    });
-
+  const tuition = await Tuition.findOne({_id: tuitionId,parentId,});
   if (!tuition) {
     throw new Error("Tuition not found");
   }
@@ -252,70 +250,25 @@ export const getTuitionByIdService = async (tuitionId, parentId) => {
 
 
 /* UPDATE */
-export const
-updateTuitionService =
-async (
-  tuitionId,
-  parentId,
-  payload
-) => {
+export const updateTuitionService =async (tuitionId,parentId,payload) => {
 
   const updateData = {
-
-    subject:
-      payload.subject,
-
-    studentClass:
-      payload.studentClass,
-
-    board:
-      payload.board,
-
-    teachingMode:
-      payload
-        .teachingMode
-        ?.toLowerCase(),
-
-    preferredTutorGender:
-      payload
-        .preferredTutorGender
-        ?.toLowerCase(),
-
-    fee:
-      payload.fee,
-
-    classesPerWeek:
-      payload.classesPerWeek,
-
-    startDate:
-      payload.startDate,
-
-    description:
-      payload.description,
+    subject:payload.subject,studentClass:payload.studentClass, board:payload.board,
+    teachingMode:payload.teachingMode?.toLowerCase(),
+    preferredTutorGender:payload.preferredTutorGender?.toLowerCase(),
+    fee:payload.fee,classesPerWeek:payload.classesPerWeek,
+    startDate:payload.startDate,
+    description:payload.description,
   };
 
   const tuition =
     await Tuition.findOneAndUpdate(
-      {
-        _id:
-          tuitionId,
-
-        parentId,
-      },
-
-      updateData,
-
-      {
-        new: true,
-        runValidators: true,
-      }
+      {_id:tuitionId,parentId,},
+      updateData,{ new: true, runValidators: true,}
     );
 
   if (!tuition) {
-
-    throw new Error(
-      "Tuition not found"
-    );
+    throw new Error( "Tuition not found");
   }
 
   return tuition;
@@ -338,17 +291,9 @@ export const deleteTuitionService = async ( tuitionId,parentId) => {
 
 
 export const createQuickTuitionService = async (parentId,payload) => {
-  const {
-    subject,
-    studentClass,
-    board,
-    teachingMode,
-    preferredTutorGender,
-    fee,
-    classesPerWeek,
-    startDate,
-    description,
-  } = payload;
+
+  const {subject,studentClass,board,teachingMode,preferredTutorGender,
+    fee,classesPerWeek,startDate,description, } = payload;
 
   /* VALIDATION */
   if ( !subject || !studentClass ||!board ||!teachingMode ||!fee ) {
@@ -361,65 +306,29 @@ export const createQuickTuitionService = async (parentId,payload) => {
   if (!parent) {
     throw new Error( "Parent not found");
   }
+   const fastCoins= calculateFastCoins(fee);
 
   /* CREATE TUITION */
-  const tuition =
-  await Tuition.create({
+  const tuition = await Tuition.create({
 
-    parentId:
-      parent._id,
-
-    subject,
-
-    studentClass,
-
-    board,
-
-    teachingMode:
-      teachingMode
-      ?.toLowerCase(),
-
-    preferredTutorGender:
-      preferredTutorGender
-      ?.toLowerCase() ||
-      "any",
-
-    fee,
-
-    classesPerWeek,
-
-    startDate,
-
-    description,
-
+    parentId:parent._id,subject,studentClass,board,
+    teachingMode:teachingMode?.toLowerCase(),
+    preferredTutorGender:preferredTutorGender?.toLowerCase() || "any",
+    fee,classesPerWeek,startDate,description,
     address: {
-      city:
-        parent.city,
-
-      state:
-        parent.state,
-
-      country:
-        parent.country,
-
-      pincode:
-        parent.pincode,
+      city:parent.city,
+      state:parent.state,
+      country:parent.country,
+      pincode:parent.pincode,
     },
 
     parentDetails: {
-      name:
-        parent.name,
-
-      email:
-        parent.email,
-
-      phone:
-        parent.phone,
+      name:parent.name,
+      email:parent.email,
+      phone:parent.phone,
     },
-
-    status:
-      "active",
-  });
+    fastCoins:fastCoins,
+    status:"active",});
 
   return tuition;
 };

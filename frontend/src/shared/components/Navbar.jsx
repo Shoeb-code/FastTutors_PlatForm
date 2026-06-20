@@ -41,7 +41,7 @@ export default function Navbar() {
     },
     {
       name: "Applied Tuitions",
-      path: "/students",
+      path: "/tutors/applied-tuitions",
       icon:BookOpen,
     },
 

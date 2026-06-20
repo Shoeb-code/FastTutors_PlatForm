@@ -1,4 +1,4 @@
-import {  getRecentTuitionsService, getTuitionsBySubjectService,} from "./tuition.service.js";
+import {  applyTuitionService, getRecentTuitionsService, getTuitionsBySubjectService,} from "./tuition.service.js";
   
   export const getRecentTuitions = async (req,res,next) => {
     try {
@@ -24,6 +24,23 @@ import {  getRecentTuitionsService, getTuitionsBySubjectService,} from "./tuitio
       message:"Tuitions fetched successfully",
       data:response,
         });
+  
+    } catch (error) {
+      next(error);
+    }
+  };
+
+ 
+  
+  export const applyTuition = async (req,res,next) => {
+    try {
+      
+      const result = await applyTuitionService(req.user.id,req.params.tuitionId);
+      return res.status(200).json({
+        success: true,
+        message: "Applied successfully",
+        data: result,
+      });
   
     } catch (error) {
       next(error);

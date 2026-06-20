@@ -1,5 +1,6 @@
 import Tutor from "./tutor.model.js";
 import User from "../auth/auth.model.js";
+import Tuition from "../tuitions/tuition.model.js";
 
 export const getTutorProfileService =async (userId) => {
 
@@ -62,7 +63,7 @@ export const getTutorProfileService =async (userId) => {
 // tutor update profile
 export const updateTutorProfileService = async (userId,payload) => {
     const tutor = await Tutor.findOne({userId, });
-    console.log("tutor payload-->",payload)
+    
     if (!tutor) {
       throw new Error( "Tutor profile not found");
     }
@@ -86,4 +87,72 @@ const tutor = await Tutor.findOne({userId,}).select("coinPurchaseHistory");
   return (tutor.coinPurchaseHistory ||[]).sort(
     (a,b) =>new Date(b.purchasedAt) - new Date(a.purchasedAt)
   );
+};
+
+export const buyFastCoinsService = async (userId,payload) => {
+
+  const { coins,amount,packageName,} = payload;
+  
+  const tutor = await Tutor.findOne({userId,});
+  if (!tutor) {
+    throw new Error("Tutor not found");
+  }
+
+  /* ADD COINS */
+  tutor.fastCoins += Number(coins);
+
+  /* SAVE PURCHASE */
+  tutor.coinPurchaseHistory.push(
+    {
+      packageName,coins,
+      amount,paymentStatus:"success",
+    }
+  );
+
+  await tutor.save();
+  return { fastCoins:tutor.fastCoins,};
+};
+
+export const getAppliedTuitionsService = async (userId) => {
+
+  const tutor = await Tutor.findOne({userId,}).populate({
+      path: "appliedTuitions.tuitionId",
+      populate: {
+         path: "parentId",
+         select:"name phone email", },
+    });
+
+  if (!tutor) {
+    throw new Error( "Tutor not found");
+  }
+
+  return tutor.appliedTuitions;
+};
+
+export const getAppliedTuitionDetailsService = async (userId,tuitionId) => {
+
+  const tutor = await Tutor.findOne({userId,});
+
+  if (!tutor) {
+    throw new Error("Tutor not found");
+  }
+
+  const applied = tutor.appliedTuitions.find(
+      (item) => item.tuitionId.toString() === tuitionId );
+
+  if (!applied) {
+    throw new Error( "You have not applied for this tuition.");
+  }
+
+  const tuition = await Tuition.findById(tuitionId).populate(
+      "parentId","name phone email");
+
+  if (!tuition) {
+    throw new Error("Tuition not found");
+  }
+
+  return {
+    tuition,
+    application: applied,
+  };
 };

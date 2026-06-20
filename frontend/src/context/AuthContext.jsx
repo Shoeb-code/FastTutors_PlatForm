@@ -101,37 +101,49 @@ export const AuthProvider =({children,}) => {
 
   /* RESTORE SESSION */
   useEffect(() => {
-   const restoreUser = async () => {
+
+    const restoreUser = async () => {
+  
         try {
           /* TRY TUTOR */
-      const tutor = await getCurrentUserApi();
-          if ( tutor?.user) {
-            setUser( tutor.user);
-            setIsAuthenticated( true);
-            return;
+          try {
+            const tutor = await getCurrentUserApi();
+            if (tutor?.user) {
+              setUser(tutor.user);
+              setIsAuthenticated(true);
+              return;
+            }
+  
+          } catch (error) {
+            console.log("Tutor auth failed",error);
           }
-
-        } catch {}
-
-        try {
           /* TRY PARENT */
-          const parent = await getCurrentParent();
-          if (parent?.parent) {
-            setUser( parent.parent);
-            setIsAuthenticated(true);
-
-            return;
+          try {
+            const parent = await getCurrentParent();
+            console.log("parent -->",parent);
+            if (parent?.parent) {
+              setUser(parent.parent);
+              setIsAuthenticated(true);
+              return;
+            }
+  
+          } catch (error) {
+            console.log("Parent auth failed",error);
           }
-
-        } catch {}
-
-        finally {
+          /* NO USER */
+          setUser(null);
+          setIsAuthenticated(false);
+        } catch (error) {
+          console.log(error);
+          setUser(null);
+          setIsAuthenticated(false);
+  
+        } finally {
+          /* ALWAYS RUNS */
           setLoading(false);
         }
       };
-
     restoreUser();
-
   }, []);
 
   return (
