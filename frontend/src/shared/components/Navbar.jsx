@@ -22,11 +22,7 @@ export default function Navbar() {
       };
 
     window.addEventListener("scroll",handleScroll);
-    return () =>window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
-  }, []);
+    return () =>window.removeEventListener("scroll", handleScroll); }, []);
 
   // Role Based Links
   const tutorLinks = [
@@ -123,12 +119,8 @@ export default function Navbar() {
           {navLinks.map(
             (link) => (
               <NavLink
-                key={
-                  link.name
-                }
-                to={
-                  link.path
-                }
+                key={ link.name }
+                to={ link.path }
                 className={({isActive,}) =>
                   `rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
                     isActive
@@ -137,9 +129,7 @@ export default function Navbar() {
                   }`
                 }
               >
-                {
-                  link.name
-                }
+                { link.name }
               </NavLink>
             )
           )}
@@ -166,12 +156,14 @@ export default function Navbar() {
           <div className="hidden items-center gap-4 md:flex">
 
             {/* Coins */}
-            <div className="flex items-center gap-2 rounded-2xl bg-amber-50 px-4 py-3 font-semibold text-amber-700">
-              <Coins
-                size={18}
-              />
-              1,250
-            </div>
+
+            {user?.role==="tutor" && (
+         <div className="flex items-center gap-2 rounded-2xl bg-amber-50 px-4 py-3 font-semibold text-amber-700">
+            <Coins size={18} />
+             <span>{user?.fastCoins ?? 0}</span>
+                 </div>
+                       )}
+            
 
             {/* Notification */}
             <button className="relative rounded-2xl border border-slate-200 p-3 hover:bg-slate-100">
@@ -253,32 +245,18 @@ export default function Navbar() {
   <>
     {/* Overlay */}
     <motion.div
-      initial={{
-        opacity: 0,
-      }}
-      animate={{
-        opacity: 1,
-      }}
-      exit={{
-        opacity: 0,
-      }}
-      onClick={() =>
-        setLoginDrawerOpen(false)
-      }
+      initial={{opacity: 0,}}
+      animate={{ opacity: 1,}}
+      exit={{ opacity: 0, }}
+      onClick={() =>setLoginDrawerOpen(false) }
       className="fixed inset-0 z-[9998] bg-black/50 backdrop-blur-sm"
     />
 
     {/* Drawer */}
     <motion.div
-      initial={{
-        y: "100%",
-      }}
-      animate={{
-        y: 0,
-      }}
-      exit={{
-        y: "100%",
-      }}
+      initial={{ y: "100%",}}
+      animate={{ y: 0,}}
+      exit={{y: "100%",}}
       transition={{
         type: "spring",
         damping: 28,
@@ -309,12 +287,8 @@ export default function Navbar() {
 
           {/* Tutor */}
           <motion.button
-            whileHover={{
-              y: -4,
-            }}
-            whileTap={{
-              scale: 0.98,
-            }}
+            whileHover={{ y: -4, }}
+            whileTap={{ scale: 0.98, }}
             onClick={() => {
               setLoginDrawerOpen(false);
               navigate("/login");
@@ -340,12 +314,8 @@ export default function Navbar() {
 
           {/* Parent */}
           <motion.button
-            whileHover={{
-              y: -4,
-            }}
-            whileTap={{
-              scale: 0.98,
-            }}
+            whileHover={{ y: -4, }}
+            whileTap={{ scale: 0.98,}}
             onClick={() => {
               setLoginDrawerOpen(false);
               navigate("/parent-login");
@@ -364,17 +334,14 @@ export default function Navbar() {
             </h3>
 
             <p className="mt-2 text-sm text-slate-500">
-              Manage tuition requests
-              and tutor responses.
+              Manage tuition requests  and tutor responses.
             </p>
           </motion.button>
         </div>
 
         {/* Cancel */}
         <button
-          onClick={() =>
-            setLoginDrawerOpen(false)
-          }
+          onClick={() => setLoginDrawerOpen(false) }
           className="mt-6 w-full rounded-[24px] border border-slate-200 py-4 font-semibold text-slate-600 transition hover:bg-slate-100"
         >
           Cancel
