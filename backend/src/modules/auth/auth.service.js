@@ -103,30 +103,37 @@ import { env } from '../../app/config/env.js';
 
  // auth login service 
 export const loginUserService = async (payload) => {
-  const { email, password } =payload;
+  const { email, password } = payload;
   if (!email || !password) {
     throw new Error( "Email and password are required");
   }
 
   const user = await User.findOne({email}).select("+password");
+  console.log("My user-->",user);
 
   if (!user) {
     throw new Error("Invalid email or password");
   }
 
-  const isPasswordMatch =await bcrypt.compare(password,user.password);
+  const isPasswordMatch = await bcrypt.compare(password,user.password);
 
   if (!isPasswordMatch) {
     throw new Error("Invalid email or password" );
   }
 
   const tokenPayload = {
-    id: user._id,
+    id:user._id,
     email: user.email,
     role: user.role,
-  };
+  }; 
+     
+  const tutor= await Tutor.findOne({userId: user._id})
+  console.log("My Tutor-->",tutor);
+
      const tokens = generateTokens(tokenPayload);
      await redisClient.setEx(`refresh:${user._id}`,7*24*60*60,tokens.refreshToken)
+
+
   return {
     accessToken:tokens.accessToken,
     refreshToken:tokens.refreshToken,
@@ -136,6 +143,7 @@ export const loginUserService = async (payload) => {
       email: user.email,
       role: user.role,
       phone:user.phone,
+      fastCoins:tutor?.fastCoins ?? 0,
     },
   };
 };
