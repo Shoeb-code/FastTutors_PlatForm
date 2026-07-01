@@ -2,14 +2,9 @@
 
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  GraduationCap,
-  Users,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import aboutHero from "../../../../assets/about/about-hero.png";
+import {ArrowRight,GraduationCap, Users,
+  ShieldCheck,Sparkles,Star,} from "lucide-react";
 
 export default function AboutHero() {
   const stats = [
@@ -45,7 +40,7 @@ export default function AboutHero() {
 
       <div className="relative mx-auto max-w-[1500px] px-5 py-16 md:px-8 lg:py-24">
 
-        <div className="grid items-center gap-14 lg:grid-cols-2">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
 
           {/* LEFT CONTENT */}
           <motion.div
@@ -200,111 +195,152 @@ export default function AboutHero() {
             </motion.div>
           </motion.div>
 
+         
           {/* RIGHT VISUAL */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.95,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-            }}
-            transition={{
-              duration: 0.8,
-            }}
-            className="relative"
-          >
+<motion.div
+  initial={{ opacity: 0, x: 60 }}
+  animate={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.9 }}
+  className="relative flex justify-center mt-12 lg:mt-0"
+>
 
-            {/* Main Glass Card */}
-            <div className="relative overflow-hidden rounded-[42px] border border-white/40 bg-white/70 p-8 shadow-[0_25px_70px_rgba(99,102,241,0.15)] backdrop-blur-2xl">
+  {/* Glow */}
+  <div className="absolute -top-20 -left-12 h-30 w-60 rounded-full bg-indigo-400/20 blur-[100px]" />
+  <div className="absolute -bottom-20 right-0 h-32 w-72 rounded-full bg-sky-400/20 blur-[120px]" />
 
-              {/* Floating Gradient */}
-              <div className="absolute right-0 top-0 h-44 w-44 rounded-full bg-indigo-400/20 blur-[80px]" />
+  {/* Image */}
+  <div
+  className="
+    relative
+    w-full
+    max-w-[520px]
+    overflow-hidden
+    rounded-[28px]
+    md:rounded-[36px]
+    border
+    border-white/50
+    bg-white/30
+    shadow-[0_30px_80px_rgba(99,102,241,0.20)]
+    backdrop-blur-xl
+  "
+>
 
-              {/* Logo Area */}
-              <div className="relative flex items-center gap-5">
+    <img
+      src={aboutHero}
+      alt="FastTutors Student"
+      className="h-80 w-130 sm:h-80
+    md:h-130 lg:h-[560px] lg:w-[470px] xl:h-[620px]
+    xl:w-130 object-cover transition duration-700 hover:scale-105"
+    />
 
-                <motion.div
-                  animate={{
-                    y: [0, -8, 0],
-                  }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 4,
-                  }}
-                  className="flex h-24 w-24 items-center justify-center rounded-[30px] bg-gradient-to-br from-indigo-900 to-violet-800 text-white shadow-xl"
-                >
-                  <GraduationCap
-                    size={42}
-                  />
-                </motion.div>
+    {/* Gradient Overlay */}
+    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
 
-                <div>
-                  <h3 className="text-3xl font-black text-slate-900">
-                    FastTutors
-                  </h3>
+    {/* Badge */}
+    <motion.div
+      animate={{ y: [0, -8, 0] }}
+      transition={{ repeat: Infinity, duration: 4 }}
+      className="absolute
+left-3
+top-3
+sm:left-5
+sm:top-5
+rounded-2xl
+border
+border-white/20
+bg-white/90
+px-3
+py-2
+sm:px-5
+sm:py-4
+shadow-xl
+backdrop-blur-xl"
+    >
+      <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+        Trusted
+      </p>
 
-                  <p className="mt-1 text-slate-500">
-                    Smarter Learning Ecosystem
-                  </p>
-                </div>
-              </div>
+      <h3 className="mt-1 text-base sm:text-lg font-bold text-slate-900">
+        2,000+ Tutors
+      </h3>
+    </motion.div>
 
-              {/* Mission */}
-              <div className="mt-8 rounded-[32px] bg-gradient-to-br from-indigo-600 via-black to-sky-500 p-7 text-white shadow-xl">
+    {/* Rating Card */}
+    <motion.div
+      animate={{ y: [0, 8, 0] }}
+      transition={{ repeat: Infinity, duration: 5 }}
+      className="
+absolute
+right-3
+top-3
+sm:right-5
+sm:top-5
+rounded-2xl
+bg-white/90
+px-3
+py-2
+sm:px-5
+sm:py-4
+shadow-xl
+backdrop-blur-xl
+"
+    >
+      <p className="text-sm text-slate-500">
+        Student Rating
+      </p>
 
-                <p className="text-sm uppercase tracking-[0.25em] text-white/70">
-                  Our Mission
-                </p>
+      <h3 className="mt-1 text-xl sm:text-3xl font-black text-yellow-500">
+        ⭐ 4.9
+      </h3>
+    </motion.div>
 
-                <h2 className="mt-3 text-3xl font-black leading-tight">
-                  Make quality education
-                  accessible to every student.
-                </h2>
-              </div>
+    {/* Bottom Card */}
+    <motion.div
+      animate={{ y: [0, -6, 0] }}
+      transition={{ repeat: Infinity, duration: 6 }}
+      className="
+absolute
+bottom-4
+left-1/2
+w-[92%]
+sm:w-[88%]
+lg:w-[82%]
+-translate-x-1/2
+rounded-2xl
+sm:rounded-3xl
+border
+border-white/20
+bg-white/90
+p-4
+sm:p-6
+shadow-2xl
+backdrop-blur-xl
+"
+    >
+      <div className="flex items-center gap-4">
 
-              {/* Stats */}
-              <div className="mt-8 grid grid-cols-3 gap-4">
+        <div className="flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-600 text-white">
+          <GraduationCap size={28} className="hidden sm:block" />
+        </div>
 
-                {stats.map((item) => {
-                  const Icon =
-                    item.icon;
+        <div>
 
-                  return (
-                    <motion.div
-                      whileHover={{
-                        y: -6,
-                      }}
-                      key={
-                        item.label
-                      }
-                      className="rounded-[28px] bg-slate-50 p-5 text-center shadow-sm"
-                    >
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[18px] bg-indigo-100 text-indigo-600">
+          <h4 className="text-sm sm:text-lg font-bold text-slate-900">
+            Learn from India's Best Tutors
+          </h4>
 
-                        <Icon
-                          size={20}
-                        />
-                      </div>
+          <p className="mt-1 text-xs sm:text-sm text-slate-500">
+            Personalized learning • Verified experts • Online & Offline
+          </p>
 
-                      <h4 className="mt-4 text-2xl font-black text-slate-900">
-                        {
-                          item.value
-                        }
-                      </h4>
+        </div>
 
-                      <p className="text-sm text-slate-500">
-                        {
-                          item.label
-                        }
-                      </p>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
+      </div>
+    </motion.div>
+
+  </div>
+
+</motion.div>
         </div>
       </div>
     </section>
