@@ -1,30 +1,15 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { ArrowUpRight,MapPin, Pencil, Eye,BookOpen,} from "lucide-react";
 
-import {
-  ArrowUpRight,
-  MapPin,
-  Pencil,
-  Eye,
-  BookOpen,
-} from "lucide-react";
+export default function RecentPosts({posts = [],}) {
 
-export default function RecentPosts({
-  posts = [],
-}) {
+  const navigate = useNavigate();
 
-  const navigate =
-    useNavigate();
-
-  const statusColors = {
-    Active:
-      "bg-emerald-50 text-emerald-600",
-
-    Pending:
-      "bg-amber-50 text-amber-600",
-
-    Closed:
-      "bg-red-50 text-red-500",
+  const statusColors = { 
+     Active: "bg-emerald-50 text-emerald-600",
+     Pending:"bg-amber-50 text-amber-600",
+     Closed: "bg-red-50 text-red-500",
   };
 
   return (
@@ -34,23 +19,17 @@ export default function RecentPosts({
       <div className="mb-6 flex items-center justify-between">
 
         <div>
-
           <h2 className="text-2xl font-black text-slate-900">
             Recent Tuition Posts
           </h2>
 
           <p className="mt-1 text-sm text-slate-500">
-            Recently posted
-            tuition enquiries.
+            Recently posted tuition enquiries.
           </p>
         </div>
 
         <button
-          onClick={() =>
-            navigate(
-              "/parent/dashboard/posts"
-            )
-          }
+          onClick={() => navigate( "/parent/dashboard/posts" ) }
           className="flex items-center gap-2 font-semibold text-slate-700 transition hover:text-slate-900"
         >
           View All
@@ -79,17 +58,11 @@ export default function RecentPosts({
           </h3>
 
           <p className="mt-2 text-sm text-slate-500">
-            Start by posting
-            your first tuition
-            enquiry.
+            Start by posting your first tuition enquiry.
           </p>
 
           <button
-            onClick={() =>
-              navigate(
-                "/post-tuition"
-              )
-            }
+            onClick={() => navigate("/post-tuition" ) }
             className="mt-5 rounded-2xl bg-slate-900 px-5 py-3 font-semibold text-white transition hover:bg-slate-800"
           >
             Post Tuition
@@ -99,36 +72,14 @@ export default function RecentPosts({
       ) : (
 
         <div className="space-y-4">
-
-          {posts
-            .slice(0, 4)
-            .map(
-              (
-                post,
-                index
-              ) => (
-
+          {posts.slice(0, 4).map(
+              ( post,index) => (
                 <motion.div
-                  key={
-                    post._id ||
-                    post.id
-                  }
-                  initial={{
-                    opacity: 0,
-                    y: 15,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    delay:
-                      index *
-                      0.05,
-                  }}
-                  whileHover={{
-                    y: -2,
-                  }}
+                  key={ post._id || post.id}
+                  initial={{ opacity: 0,y: 15,}}
+                  animate={{ opacity: 1, y: 0,}}
+                  transition={{delay: index *0.05, }}
+                  whileHover={{ y: -2, }}
                   className="rounded-[28px] border border-slate-200 p-5 transition hover:border-slate-300 hover:shadow-md"
                 >
 
@@ -140,58 +91,36 @@ export default function RecentPosts({
                       <div className="flex flex-wrap items-center gap-3">
 
                         <h3 className="text-xl font-bold text-slate-900">
-                          {
-                            post.subject
-                          }
+                          { post.subject }
                         </h3>
 
                         <span
                           className={`rounded-full px-4 py-1 text-sm font-semibold ${
-                            statusColors[
-                              post
-                                .status
-                            ]
+                            statusColors[ post.status]
                           }`}
                         >
-                          {
-                            post.status
-                          }
+                          {post.status }
                         </span>
                       </div>
 
                       <p className="mt-2 text-slate-600">
-                        {
-                          post.classLevel
-                        }{" "}
-                        •{" "}
-                        {
-                          post.board
-                        }
+                        {post.classLevel} {" "} • {" "} {post.board}
                       </p>
 
                       <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-slate-500">
 
                         <div className="flex items-center gap-2">
 
-                          <MapPin
-                            size={16}
-                          />
-
-                          {
-                            post.city
-                          }
+                          <MapPin size={16} />
+                          {post.city}
                         </div>
 
                         <span>
-                          {
-                            post.budget
-                          }
+                          { post.budget }
                         </span>
 
                         <span>
-                          {
-                            post.responses
-                          }{" "}
+                          {post.responses }{" "}
                           responses
                         </span>
                       </div>
@@ -202,19 +131,13 @@ export default function RecentPosts({
 
                       <button className="flex items-center gap-2 rounded-2xl border border-slate-200 px-4 py-3 font-semibold text-slate-700 transition hover:bg-slate-100">
 
-                        <Eye
-                          size={18}
-                        />
-
+                        <Eye  size={18} />
                         View
                       </button>
 
                       <button className="flex items-center gap-2 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 font-semibold text-blue-600 transition hover:bg-blue-100">
 
-                        <Pencil
-                          size={18}
-                        />
-
+                        <Pencil size={18} />
                         Edit
                       </button>
                     </div>

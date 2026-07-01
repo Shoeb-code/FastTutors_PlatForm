@@ -4,12 +4,12 @@ import Tuition from "../tuitions/tuition.model.js";
 
 export const getTutorProfileService =async (userId) => {
 
-    // Find base user
+    
     const user = await User.findById(userId).select("-password");
     if (!user) {
       throw new Error("User not found");
     }
-    // Find tutor profile
+    
     const tutor = await Tutor.findOne({userId:userId,});
     
     if (!tutor) {

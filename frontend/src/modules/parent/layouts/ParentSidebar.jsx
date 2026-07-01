@@ -1,111 +1,52 @@
-import {
-  NavLink,
-  useNavigate,
-} from "react-router-dom";
-
+import { NavLink,useNavigate,} from "react-router-dom";
 import { motion } from "framer-motion";
-
-import {
-  LayoutDashboard,
-  BookOpen,
-  MessageCircle,
-  User,
-  Settings,
-  LogOut,
-  GraduationCap,
-  ChevronRight,
-  Users,
-  Plus,
-  X,
-} from "lucide-react";
+import { LayoutDashboard,BookOpen,MessageCircle, User,Settings,LogOut,
+  GraduationCap,ChevronRight,Users,Plus,X,} from "lucide-react";
 
 import { useAuth } from "../../../context/AuthContext.jsx";
 
-export default function ParentSidebar({
-  closeSidebar,
-}) {
+export default function ParentSidebar({ closeSidebar,}) {
 
-  const navigate =
-    useNavigate();
-
-  const {
-    user,
-    logoutUser,
-  } = useAuth();
+  const navigate = useNavigate();
+  const {user,logoutUser,} = useAuth();
 
   const navItems = [
     {
-      name:
-        "Dashboard",
-
-      path:
-        "/parent/dashboard",
-
-      icon:
-        LayoutDashboard,
+      name:"Dashboard",
+      path:"/parent/dashboard",
+      icon:LayoutDashboard,
+    },
+    {
+      name:"My Tuition",
+      path:"/parent/posts",
+      icon:BookOpen,
     },
 
     {
-      name:
-        "My Tuition",
-
-      path:
-        "/parent/dashboard/posts",
-
-      icon:
-        BookOpen,
+      name:"Tutor Responses",
+      path:"/parent/responses",
+      icon: Users,
+    },
+    {
+      name:"Messages",
+      path:"/parent/messages",
+      icon:MessageCircle,
+    },
+    {
+      name:"Profile",
+      path:"/parent/profile",
+      icon:User,
     },
 
     {
-      name:
-        "Tutor Responses",
-
-      path:
-        "/parent/dashboard/responses",
-
-      icon:
-        Users,
-    },
-
-    {
-      name:
-        "Messages",
-
-      path:
-        "/parent/dashboard/messages",
-
-      icon:
-        MessageCircle,
-    },
-
-    {
-      name:
-        "Profile",
-
-      path:
-        "/parent/dashboard/profile",
-
-      icon:
-        User,
-    },
-
-    {
-      name:
-        "Settings",
-
-      path:
-        "/parent/dashboard/settings",
-
-      icon:
-        Settings,
+      name:"Settings",
+      path:"/parent/settings",
+      icon:Settings,
     },
   ];
 
-  const handleLogout =
-    () => {
-
+  const handleLogout = () => {
       logoutUser();
-
       navigate("/");
     };
 
@@ -140,9 +81,7 @@ export default function ParentSidebar({
 
           {/* MOBILE CLOSE */}
           <button
-            onClick={
-              closeSidebar
-            }
+            onClick={closeSidebar}
             className="rounded-xl p-2 text-slate-400 transition hover:bg-white/10 lg:hidden"
           >
             <X
@@ -151,85 +90,25 @@ export default function ParentSidebar({
           </button>
         </div>
 
-        {/* USER CARD */}
-        <motion.div
-          whileHover={{
-            y: -2,
-          }}
-          className="mt-5 overflow-hidden rounded-[30px] border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
-        >
-
-          <div className="flex items-center gap-4">
-
-            <img
-              src={
-                user?.avatar ||
-                `https://ui-avatars.com/api/?name=${
-                  user?.name ||
-                  "Parent"
-                }`
-              }
-              alt="profile"
-              className="h-14 w-14 rounded-[20px] border border-white/10 object-cover"
-            />
-
-            <div className="min-w-0 flex-1">
-
-              <h4 className="truncate font-bold text-white">
-                {user?.name ||
-                  "Parent"}
-              </h4>
-
-              <p className="truncate text-sm text-slate-400">
-                {user?.email}
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* CTA */}
-        <button
-          onClick={() =>
-            navigate(
-              "/parent/post-tuition"
-            )
-          }
-          className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-[22px] bg-gradient-to-r from-blue-600 to-indigo-600 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
-        >
-
-          <Plus
-            size={18}
-          />
-
-          Post Tuition
-        </button>
+        
+        
       </div>
 
       {/* NAVIGATION */}
-      <div className="flex-1 overflow-y-auto px-4 py-5">
+      <div className="flex-1 overflow-y-auto px-2 py-1">
 
         <div className="space-y-2">
 
-          {navItems.map(
-            (item) => {
+          {navItems.map((item) => {
 
-              const Icon =
-                item.icon;
+              const Icon = item.icon;
 
               return (
                 <NavLink
-                  key={
-                    item.name
-                  }
-                  to={
-                    item.path
-                  }
-                  onClick={
-                    closeSidebar
-                  }
-                  className={({
-                    isActive,
-                  }) =>
+                  key={ item.name}
+                  to={item.path }
+                  onClick={closeSidebar}
+                  className={({ isActive,}) =>
                     `group relative flex items-center justify-between overflow-hidden rounded-[22px] px-4 py-4 transition-all duration-300 ${
                       isActive
                         ? "bg-white text-slate-900 shadow-xl"
@@ -237,9 +116,7 @@ export default function ParentSidebar({
                     }`
                   }
                 >
-                  {({
-                    isActive,
-                  }) => (
+                  {({ isActive, }) => (
                     <>
                       {/* ACTIVE BAR */}
                       {isActive && (
@@ -250,37 +127,22 @@ export default function ParentSidebar({
                       )}
 
                       <motion.div
-                        whileHover={{
-                          x: 2,
-                        }}
+                        whileHover={{ x: 2, }}
                         className="flex items-center gap-4"
                       >
 
                         <div
-                          className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
-                            isActive
-                              ? "bg-slate-100"
-                              : "bg-white/10"
-                          }`}
+                          className={`flex h-11 w-11 items-center justify-center rounded-2xl ${ isActive ? "bg-slate-100" : "bg-white/10" }`}
                         >
-                          <Icon
-                            size={20}
-                          />
+                          <Icon size={20} />
                         </div>
 
-                        <span className="font-semibold">
-                          {
-                            item.name
-                          }
-                        </span>
+                        <span className="font-semibold"> {item.name} </span>
                       </motion.div>
 
                       <ChevronRight
                         size={18}
-                        className={`transition ${
-                          isActive
-                            ? "opacity-100"
-                            : "opacity-0 group-hover:opacity-100"
+                        className={`transition ${ isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                         }`}
                       />
                     </>
@@ -296,9 +158,7 @@ export default function ParentSidebar({
       <div className="border-t border-white/10 p-4">
 
         <button
-          onClick={
-            handleLogout
-          }
+          onClick={ handleLogout}
           className="flex w-full items-center gap-4 rounded-[22px] bg-red-500/10 px-4 py-4 font-semibold text-red-400 transition hover:bg-red-500/20"
         >
 

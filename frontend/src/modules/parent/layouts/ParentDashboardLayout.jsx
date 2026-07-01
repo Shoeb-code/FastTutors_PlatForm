@@ -2,21 +2,12 @@ import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
-import {
-  Menu,
-  Bell,
-  Search,
-  X,
-} from "lucide-react";
-
+import {Menu,Bell,Search,X,} from "lucide-react";
 import ParentSidebar from "./ParentSidebar";
 
 export default function ParentDashboardLayout() {
 
-  const [
-    sidebarOpen,
-    setSidebarOpen,
-  ] = useState(false);
+  const [sidebarOpen,setSidebarOpen,] = useState(false);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -26,35 +17,19 @@ export default function ParentDashboardLayout() {
         {sidebarOpen && (
           <>
             {/* OVERLAY */}
-            <motion.div
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              exit={{
-                opacity: 0,
-              }}
-              onClick={() =>
-                setSidebarOpen(
-                  false
-                )
-              }
+            <motion.div 
+              initial={{opacity: 0,}}
+              animate={{opacity: 1,}}
+              exit={{ opacity: 0,}}
+              onClick={() => setSidebarOpen(false) }
               className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
             />
 
             {/* DRAWER */}
             <motion.div
-              initial={{
-                x: -320,
-              }}
-              animate={{
-                x: 0,
-              }}
-              exit={{
-                x: -320,
-              }}
+              initial={{ x: -320, }}
+              animate={{ x: 0,}}
+              exit={{x: -320,}}
               transition={{
                 type: "spring",
                 damping: 24,
@@ -72,11 +47,7 @@ export default function ParentDashboardLayout() {
                   </h2>
 
                   <button
-                    onClick={() =>
-                      setSidebarOpen(
-                        false
-                      )
-                    }
+                    onClick={() => setSidebarOpen(false) }
                     className="rounded-xl p-2 transition hover:bg-slate-100"
                   >
                     <X size={22} />
@@ -84,11 +55,7 @@ export default function ParentDashboardLayout() {
                 </div>
 
                 <ParentSidebar
-                  closeSidebar={() =>
-                    setSidebarOpen(
-                      false
-                    )
-                  }
+                  closeSidebar={() => setSidebarOpen(false) }
                 />
               </div>
             </motion.div>
@@ -117,11 +84,7 @@ export default function ParentDashboardLayout() {
 
                 {/* MENU */}
                 <button
-                  onClick={() =>
-                    setSidebarOpen(
-                      true
-                    )
-                  }
+                  onClick={() => setSidebarOpen(true)}
                   className="rounded-2xl border border-slate-200 p-3 transition hover:bg-slate-100 lg:hidden"
                 >
                   <Menu
@@ -184,17 +147,9 @@ export default function ParentDashboardLayout() {
 
           {/* PAGE CONTENT */}
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 10,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.25,
-            }}
+            initial={{ opacity: 0,  y: 10,}}
+            animate={{opacity: 1,y: 0, }}
+            transition={{ duration: 0.25,}}
             className="p-4 md:p-8"
           >
             <Outlet />

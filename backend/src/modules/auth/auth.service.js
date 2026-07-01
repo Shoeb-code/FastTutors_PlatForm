@@ -12,7 +12,9 @@ import { env } from '../../app/config/env.js';
 
 
  export const registerUserService = async (payload)=>{
+
     const {name, email, phone, password, role } =payload;
+
     if(! name || ! email || ! phone || !password || !role ){
          throw new Error("User info Missing")
     };
@@ -81,7 +83,7 @@ import { env } from '../../app/config/env.js';
     }
     // create a new user 
     const newUser = await User.create({...userData,isEmailVerified:true});
-    /* CREATE TUTOR PROFILE */
+    
   if (newUser.role ==="tutor") {
     await Tutor.create({userId:newUser._id,});
   } 

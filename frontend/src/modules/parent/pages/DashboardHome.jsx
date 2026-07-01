@@ -1,137 +1,56 @@
-import {
-  motion,
-} from "framer-motion";
+import { motion, } from "framer-motion";
+import { BookOpen,Users, Clock3,CheckCircle2,Plus,} from "lucide-react";
+import {useEffect, useState,} from "react";
 
-import {
-  BookOpen,
-  Users,
-  Clock3,
-  CheckCircle2,
-  Plus,
-} from "lucide-react";
-
-import {
-  useEffect,
-  useState,
-} from "react";
-
-import {
-  useNavigate,
-} from "react-router-dom";
+import { useNavigate, } from "react-router-dom";
 
 import RecentPosts from "../components/dashboard/RecentPosts";
 import StatsCards from "../components/dashboard/StatsCards";
 
-import {
-  getParentDashboard,
-} from "../services/parentApi.js";
-
+import { getParentDashboard, } from "../services/parentApi.js";
 export default function DashboardHome() {
 
-  const navigate =
-    useNavigate();
-
-  const [
-    loading,
-    setLoading,
-  ] = useState(true);
-
-  const [
-    recentPosts,
-    setRecentPosts,
-  ] = useState([]);
-
-  const [
-    stats,
-    setStats,
-  ] = useState([]);
+  const navigate = useNavigate();
+  const [ loading,setLoading,] = useState(true);
+  const [ recentPosts,setRecentPosts,] = useState([]);
+  const [stats,setStats,] = useState([]);
 
   useEffect(() => {
-
-    const fetchDashboard =
-      async () => {
+    const fetchDashboard = async () => {
 
         try {
-
-          const response =
-            await getParentDashboard();
-
-          const dashboard =
-            response.data;
-
-          setRecentPosts(
-            dashboard
-              .recentPosts ||
-              []
-          );
-
+          const response = await getParentDashboard();
+          const dashboard = response.data;
+          setRecentPosts( dashboard.recentPosts ||[]);
           setStats([
             {
-              title:
-                "Active Posts",
-
-              value:
-                dashboard.stats
-                  ?.activePosts ||
-                0,
-
-              icon:
-                BookOpen,
+              title:"Active Posts",
+              value:dashboard.stats?.activePosts || 0,
+              icon:BookOpen,
             },
 
             {
-              title:
-                "Responses",
-
-              value:
-                dashboard.stats
-                  ?.tutorResponses ||
-                0,
-
-              icon:
-                Users,
+              title:"Responses",
+              value: dashboard.stats?.tutorResponses || 0,
+              icon:Users,
+            },
+            {
+              title: "Pending",
+              value:dashboard.stats?.pendingPosts || 0,
+              icon:Clock3,
             },
 
             {
-              title:
-                "Pending",
-
-              value:
-                dashboard.stats
-                  ?.pendingPosts ||
-                0,
-
-              icon:
-                Clock3,
-            },
-
-            {
-              title:
-                "Matched",
-
-              value:
-                dashboard.stats
-                  ?.matchedTutors ||
-                0,
-
-              icon:
-                CheckCircle2,
+              title:"Matched",
+              value:dashboard.stats ?.matchedTutors || 0,
+              icon:CheckCircle2,
             },
           ]);
 
-        } catch (
-          error
-        ) {
-
-          console.log(
-            error
-          );
-
+        } catch ( error) {
+          console.log(error);
         } finally {
-
-          setLoading(
-            false
-          );
+          setLoading(false);
         }
       };
 
@@ -173,20 +92,14 @@ export default function DashboardHome() {
             </h1>
 
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 sm:text-base">
-              Manage your tuition
-              enquiries, tutor
-              responses and student
+              Manage your tuition enquiries, tutor  responses and student
               requirements easily.
             </p>
           </div>
 
           {/* BUTTON */}
           <button
-            onClick={() =>
-              navigate(
-                "/parent/post-tuition"
-              )
-            }
+            onClick={() => navigate( "/parent/post-tuition" ) }
             className="flex h-14 items-center justify-center gap-2 rounded-[22px] bg-gradient-to-r from-slate-900 to-slate-700 px-6 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
           >
 
@@ -202,41 +115,16 @@ export default function DashboardHome() {
       {/* STATS */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
 
-        {stats.map(
-          (
-            item,
-            index
-          ) => {
-
-            const Icon =
-              item.icon;
-
+        {stats.map((item, index) => {
+            const Icon = item.icon;
             return (
 
               <motion.div
-                key={
-                  item.title
-                }
-
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-
-                transition={{
-                  delay:
-                    index *
-                    0.06,
-                }}
-
-                whileHover={{
-                  y: -4,
-                }}
+                key={ item.title }
+                initial={{ opacity: 0,y: 20,}}
+                animate={{ opacity: 1,y: 0, }}
+                transition={{ delay:index *0.06,}}
+                whileHover={{y: -4,}}
 
                 className="rounded-[28px] border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-lg sm:p-5"
               >
@@ -246,21 +134,17 @@ export default function DashboardHome() {
                   <div>
 
                     <p className="text-xs font-medium text-slate-500 sm:text-sm">
-                      {
-                        item.title
-                      }
+                      {item.title}
                     </p>
 
                     <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
-                      {
-                        item.value
-                      }
+                      { item.value }
                     </h2>
                   </div>
 
                   <div className="flex h-12 w-12 items-center justify-center rounded-[18px] bg-slate-100 sm:h-14 sm:w-14">
 
-                    <Icon
+                    <Icon     
                       size={22}
                       className="text-slate-700"
                     />
@@ -273,10 +157,10 @@ export default function DashboardHome() {
       </div>
 
       {/* RECENT POSTS */}
-      <div className="rounded-[30px] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+
+      {/* <div className="rounded-[30px] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
 
         <div className="mb-5 flex items-center justify-between">
-
           <div>
 
             <h2 className="text-lg font-black text-slate-900 sm:text-xl">
@@ -284,24 +168,17 @@ export default function DashboardHome() {
             </h2>
 
             <p className="text-sm text-slate-500">
-              Latest tuition
-              enquiries created by
+              Latest tuition enquiries created by
               you.
             </p>
           </div>
-        </div>
-
-        <RecentPosts
-          posts={
-            recentPosts
-          }
-        />
-      </div>
-
+        </div> 
+      </div> */}
+              
+      <RecentPosts posts={recentPosts} />
+        
       {/* EXTRA STATS */}
-      <StatsCards
-        stats={stats}
-      />
+      <StatsCards stats={stats} />
     </div>
   );
 }

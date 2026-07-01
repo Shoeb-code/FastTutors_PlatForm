@@ -67,7 +67,7 @@ export const verifyParentLoginOtp = async (email, otp) => {
 
 export const getParentDashboard = async () => {
   try {
-    const response = await api.get( "/parents/dashboard" );
+    const response = await api.get("/parents/dashboard" );
     return response.data;
   } catch (error) {
 

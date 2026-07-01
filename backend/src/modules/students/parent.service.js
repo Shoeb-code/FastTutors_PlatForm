@@ -138,12 +138,12 @@ if(existingTuition){
 
   export const verifyParentLoginOtpService = async (payload,res) => {
     const {email,otp,} = payload;
-    if (!email ||!otp
-    ) {
+    if (!email ||!otp ) {
       throw new Error("Email and OTP required");
     }
     const redisKey =`parent-login:${email}`;
     const otpSession = await redisClient.get(redisKey);
+
     if (!otpSession) {
       throw new Error("OTP expired");
     }
@@ -159,10 +159,7 @@ if(existingTuition){
     }
     
     const { accessToken, refreshToken,} = generateTokens(
-          {id:parent._id,
-          email:parent.email,
-          role:"parent",
-        }
+          {id:parent._id,email:parent.email,role:"parent",}
       );
 
     
@@ -187,14 +184,10 @@ if(existingTuition){
         state: parent.state,
         country: parent.country,
         pincode: parent.pincode,
+        isEmailVerified:parent.isEmailVerified,
+        createdAt:parent.createdAt,
     
-        isEmailVerified:
-          parent.isEmailVerified,
-    
-        createdAt:
-          parent.createdAt,
-    
-        role: "parent",
+        role:"parent",
       },
     };
   };
@@ -213,17 +206,19 @@ if(existingTuition){
 export const getParentDashboardService = async (parentId) => {
 
   const posts = await Tuition.find({parentId,}).sort({createdAt:-1,});
-  const activePosts = posts.filter((post) =>post.status ==="active").length;
 
+  const activePosts = posts.filter((post) =>post.status ==="active").length;
   const pendingPosts = posts.filter((post) => post.status ==="pending").length;
+  
   const tutorResponses =posts.reduce(
-      (total,post) =>total + (post.responses ?.length || 0 ),0);
+      (total,post) => total + (post.responses ?.length || 0 ),0);
 
   const matchedTutors = posts.filter((post) =>post.status ==="matched").length;
 
   return {
-    stats: { activePosts, tutorResponses, pendingPosts, matchedTutors,},
-    recentPosts: posts.slice( 0,5),
+    stats:{
+       activePosts, tutorResponses, pendingPosts, matchedTutors,},
+       recentPosts:posts.slice( 0,5),
   };
 };
 
@@ -261,8 +256,7 @@ export const updateTuitionService =async (tuitionId,parentId,payload) => {
     description:payload.description,
   };
 
-  const tuition =
-    await Tuition.findOneAndUpdate(
+  const tuition = await Tuition.findOneAndUpdate(
       {_id:tuitionId,parentId,},
       updateData,{ new: true, runValidators: true,}
     );

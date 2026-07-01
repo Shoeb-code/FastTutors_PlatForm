@@ -180,12 +180,12 @@ const router = createBrowserRouter([
     
         /* PARENT DASHBOARD */
         {
-          path:"/parent/dashboard",
+          path:"/parent/",
           element:<ParentDashboardPage />,
           children: [
     
             {
-              index: true,
+              path:"dashboard",
               element:<DashboardHome />,
             },
     

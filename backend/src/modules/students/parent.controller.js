@@ -148,14 +148,7 @@ export const createQuickTuition = async (req,res,next) => {
     const response = await createQuickTuitionService(req.user.id,req.body);
 
     return res
-      .status(201)
-      .json({
-        success:true,
-        message:
-          "Tuition posted successfully",
-        data:
-          response,
-      });
+      .status(201) .json({ success:true, message:"Tuition posted successfully",data:response, });
 
   } catch (
     error
