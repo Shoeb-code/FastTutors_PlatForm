@@ -2,21 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import {ArrowLeft,
-  Phone,
-  Mail,
-  MapPin,
-  CalendarDays,
-  GraduationCap,
-  IndianRupee,
-  Clock3,
-  UserRound,
-  Coins,
-  BookOpen,
-  Home,
-  CheckCircle2,
-  BadgeCheck,
-} from "lucide-react";
+import {ArrowLeft,Phone,Mail,MapPin,CalendarDays,GraduationCap,IndianRupee,Clock3,UserRound,Coins,BookOpen,Home,CheckCircle2, BadgeCheck,User,MessageCircle} from "lucide-react";
 
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -30,25 +16,18 @@ export default function AppliedTuitionDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
 
-  useEffect(() => {
+  useEffect(() => { 
     fetchDetails();
-  }, [id]);
+   }, [id]);
 
   const fetchDetails = async () => {
     try {
       const response = await api.get(`/tutor/applied-tuitions/${id}`);
       setData(response.data.data);
     } catch (error) {
-
-      toast.error(
-        error.response?.data?.message ||
-        "Failed to load tuition details"
-      );
-
+      toast.error(error.response?.data?.message ||"Failed to load tuition details");
     } finally {
-
       setLoading(false);
-
     }
   };
 
@@ -97,7 +76,7 @@ export default function AppliedTuitionDetailsPage() {
 
         <button
           onClick={() => navigate(-1)}
-          className="mb-6 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold shadow-sm hover:bg-slate-50"
+          className="mb-6 flex items-center gap-2 rounded-xl border border-slate-700 bg-gray-300 px-4 py-2 text-sm font-semibold shadow-sm text-black hover:bg-slate-50"
         >
           <ArrowLeft size={18} />
           Back
@@ -105,75 +84,68 @@ export default function AppliedTuitionDetailsPage() {
 
         {/* Hero */}
 
-        <motion.div
-
-          initial={{ opacity: 0, y: 20 }}
-
+      <motion.div
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+         className="relative overflow-hidden rounded-3xl border border-slate-700 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-5 sm:p-6 lg:p-8 shadow-2xl"
+         >
+  {/* Glow */}
+  <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-blue-500/15 blur-3xl" />
+  <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" />
 
-          className="overflow-hidden rounded-[30px] bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-8 text-white"
+  <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
 
-        >
+    {/* Left */}
+    <div className="flex-1">
 
-          <div className="flex flex-col justify-between gap-8 lg:flex-row">
+      <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
+        📚 {tuition.subject}
+      </span>
 
-            <div>
+      <h1 className="mt-3 text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
+        {tuition.studentClass}
+        <span className="mx-2 text-blue-400">•</span>
+        {tuition.board}
+      </h1>
 
-              <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider">
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+        {tuition.description}
+      </p>
 
-                {tuition.subject}
+    </div>
 
-              </span>
+    {/* Right */}
+    <motion.div
+      whileHover={{ y: -3 }}
+      className="w-full rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl lg:max-w-xs"
+    >
+      <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
+        Monthly Budget
+      </p>
 
-              <h1 className="mt-5 text-4xl font-black">
+      <h2 className="mt-2 text-3xl font-extrabold text-emerald-400 sm:text-4xl">
+        ₹{tuition.fee}
+      </h2>
 
-                {tuition.studentClass}
+      <div className="mt-5 flex items-center gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/10 p-3">
+        <div className="rounded-lg bg-yellow-500/20 p-2">
+          <Coins size={18} className="text-yellow-400" />
+        </div>
 
-                {" • "}
+        <div>
+          <p className="text-xs text-slate-400">
+            Coins Used
+          </p>
+          <p className="font-semibold text-white">
+            {application.coinsUsed}
+          </p>
+        </div>
+      </div>
+    </motion.div>
 
-                {tuition.board}
-
-              </h1>
-
-              <p className="mt-3 max-w-2xl text-slate-300">
-
-                {tuition.description}
-
-              </p>
-
-            </div>
-
-            <div className="rounded-[28px] bg-white/10 p-6 backdrop-blur-xl">
-
-              <p className="text-xs uppercase tracking-widest text-slate-300">
-
-                Monthly Budget
-
-              </p>
-
-              <h2 className="mt-2 text-5xl font-black">
-
-                ₹{tuition.fee}
-
-              </h2>
-
-              <div className="mt-5 flex items-center gap-2">
-
-                <Coins size={18} />
-
-                <span>
-
-                  {application.coinsUsed} Coins Used
-
-                </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </motion.div>
+  </div>
+</motion.div>
 
         {/* Cards */}
 
@@ -220,11 +192,7 @@ export default function AppliedTuitionDetailsPage() {
               <GridItem
                 icon={CalendarDays}
                 label="Start Date"
-                value={
-                  tuition.startDate
-                    ? new Date(
-                        tuition.startDate
-                      ).toLocaleDateString()
+                value={ tuition.startDate? new Date(tuition.startDate).toLocaleDateString()
                     : "Flexible"
                 }
               />
@@ -265,11 +233,11 @@ export default function AppliedTuitionDetailsPage() {
 
                         <Card title="Location">
 
-<GridItem
-  icon={MapPin}
-  label="City"
-  value={tuition.address?.city}
-/>
+                     <GridItem
+                          icon={MapPin}
+                          label="City"
+                          value={tuition.address?.city}
+                        />
 
 <GridItem
   icon={MapPin}
@@ -300,76 +268,91 @@ export default function AppliedTuitionDetailsPage() {
 {/* Parent */}
 
 <Card title="Parent Details">
+  <div className="space-y-5">
 
-<div className="space-y-4">
+    {/* Parent Name */}
+    <div className="flex items-center gap-3">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100">
+        <User className="h-5 w-5 text-blue-600" />
+      </div>
 
-  <div>
+      <div>
+        <p className="text-xs uppercase tracking-wider text-slate-400">
+          Parent Name
+        </p>
+        <h3 className="font-semibold text-slate-900">
+          {parent?.name}
+        </h3>
+      </div>
+    </div>
 
-    <p className="text-xs uppercase tracking-wide text-slate-400">
-      Parent Name
-    </p>
+    {/* Phone */}
+    <div className="flex items-center gap-3">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-100">
+        <Phone className="h-5 w-5 text-green-600" />
+      </div>
 
-    <h3 className="mt-1 text-lg font-bold text-slate-900">
-      {parent?.name}
-    </h3>
+      <div>
+        <p className="text-xs uppercase tracking-wider text-slate-400">
+          Phone
+        </p>
+        <h3 className="font-medium text-slate-800">
+          {parent?.phone}
+        </h3>
+      </div>
+    </div>
+
+    {/* Email */}
+    <div className="flex items-center gap-3">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-100">
+        <Mail className="h-5 w-5 text-purple-600" />
+      </div>
+
+      <div >
+        <p className="text-xs uppercase tracking-wider text-slate-400">
+          Email
+        </p>
+
+        <h3 className="font-medium text-slate-800">
+          {parent?.email}
+        </h3>
+      </div>
+    </div>
+
 
   </div>
 
-  <div>
+  {/* Divider */}
+  <div className="my-6 h-px bg-slate-200" />
 
-    <p className="text-xs uppercase tracking-wide text-slate-400">
-      Phone
-    </p>
-
-    <h3 className="mt-1 font-semibold text-slate-800">
-      {parent?.phone}
-    </h3>
-
-  </div>
-
-  <div>
-
-    <p className="text-xs uppercase tracking-wide text-slate-400">
-      Email
-    </p>
-
-    <h3 className="mt-1 font-semibold text-slate-800">
-      {parent?.email}
-    </h3>
-
-  </div>
-
-</div>
-
-<div className="mt-6 space-y-3">
-
+  {/* Buttons */}
+  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
   <a
     href={`tel:${parent?.phone}`}
-    className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-green-600 font-semibold text-white transition hover:bg-green-700"
+    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 font-medium text-white transition hover:bg-green-700"
   >
     <Phone size={18} />
-    Call Parent
+    <span>Call</span>
   </a>
 
   <a
     href={`mailto:${parent?.email}`}
-    className="flex h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white font-semibold text-slate-900 hover:bg-slate-50"
+    className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-800 transition hover:bg-slate-50"
   >
     <Mail size={18} />
-    Send Email
+    <span>Email</span>
   </a>
 
   <a
     href={`https://wa.me/91${parent?.phone}`}
     target="_blank"
     rel="noreferrer"
-    className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] font-semibold text-white"
+    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-medium text-white transition hover:brightness-110"
   >
-    WhatsApp
+    <MessageCircle size={18} />
+    <span>WhatsApp</span>
   </a>
-
 </div>
-
 </Card>
 
 {/* Application */}
@@ -380,9 +363,7 @@ export default function AppliedTuitionDetailsPage() {
 
   <StatusItem
     label="Applied On"
-    value={new Date(
-      application.appliedAt
-    ).toLocaleDateString("en-IN")}
+    value={new Date(application.appliedAt).toLocaleDateString("en-IN")}
   />
 
   <StatusItem
@@ -409,37 +390,22 @@ export default function AppliedTuitionDetailsPage() {
 </Card>
 
 </div>
-
+</div>
+</div>
 </div>
 
-</div>
+             );
 
-</div>
-
-);
-
-}
+              }
 
 /* ---------------- COMPONENTS ---------------- */
 
-function Card({
-title,
-children,
-}) {
+function Card({title,children,}) {
 
 return (
-
 <motion.div
-
-initial={{
-opacity: 0,
-y: 15,
-}}
-
-animate={{
-opacity: 1,
-y: 0,
-}}
+initial={{opacity: 0,y: 15,}}
+animate={{opacity: 1,y: 0,}}
 
 className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm"
 
