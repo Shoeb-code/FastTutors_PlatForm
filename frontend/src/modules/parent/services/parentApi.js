@@ -123,3 +123,15 @@ export const updateTuition = async (id,payload) => {
     );
   }
 };
+
+// update Profile 
+
+export const updateParentProfile = async(payload) =>{
+  try {
+          
+          const {data} = await api.put("/parents/update-profile",payload)
+          return data;
+  } catch (error) {
+       throw(error.response?.parent || { message:"Failed to update Profile" })
+  }
+}
