@@ -86,77 +86,41 @@ export const verifyOtp = async (req, res, next) => {
   };
 
 
-  export const refreshAccessToken =
-async (
-  req,
-  res
-) => {
+  export const refreshAccessToken =async (req,res) => {
 
   try {
 
-    const refreshToken =
-      req.cookies
-      ?.refreshToken;
+    const refreshToken = req.cookies?.refreshToken;
 
     /* NO TOKEN */
-    if (
-      !refreshToken
-    ) {
-      return res
-        .status(401)
-        .json({
+    if (!refreshToken) {
+      return res.status(401).json({
           success:false,
-          message:
-            "No refresh token",
+          message:"No refresh token",
         });
     }
 
-    const result =
-      await refreshTokenService(
-        refreshToken
-      );
+    const result = await refreshTokenService(refreshToken);
 
     /* NEW ACCESS TOKEN */
-    res.cookie(
-      "accessToken",
-      result.accessToken,
-      {
-        httpOnly:
-          true,
-
-        secure:
-          process.env
-          .NODE_ENV ===
-          "production",
-
-        sameSite:
-          "lax",
-
-        maxAge:
-          15 *
-          60 *
-          1000,
+    res.cookie("accessToken",result.accessToken,{
+        httpOnly:true,
+        secure:process.env.NODE_ENV ==="production",
+        sameSite:"lax",
+        maxAge:15 * 60 *1000,
       }
     );
 
-    return res
-      .status(200)
-      .json({
+    return res.status(200).json({
         success:true,
-        message:
-          "Token refreshed",
+        message:"Token refreshed",
       });
 
-  } catch (
-    error
-  ) {
+  } catch (error) {
 
-    return res
-      .status(401)
-      .json({
+    return res.status(401).json({
         success:false,
-        message:
-          "Session expired",
+        message:"Session expired",
       });
   }
 };

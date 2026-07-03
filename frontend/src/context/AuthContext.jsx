@@ -58,7 +58,7 @@ export const AuthProvider =({children,}) => {
 
         return {
           success:true,
-          data: response,
+          data:response,
         };
 
       } catch ( error ) {
@@ -120,7 +120,7 @@ export const AuthProvider =({children,}) => {
           /* TRY PARENT */
           try {
             const parent = await getCurrentParent();
-            console.log("parent -->",parent);
+            
             if (parent?.parent) {
               setUser(parent.parent);
               setIsAuthenticated(true);
@@ -156,6 +156,7 @@ export const AuthProvider =({children,}) => {
         registerUser,
         verifyOtp,
         loginUser,
+        setUser,
         loginParent,
         resendOtp,
         logoutUser,

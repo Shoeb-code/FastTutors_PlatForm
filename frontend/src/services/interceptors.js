@@ -1,87 +1,48 @@
 // src/services/interceptors.js
 
 import api from "./api";
-import {
-  refreshTokenApi,
-} from "../modules/auth/api/authApi";
+import { refreshTokenApi,} from "../modules/auth/api/authApi";
 
 /* REQUEST INTERCEPTOR */
-api.interceptors.request.use(
-  (config) => {
+api.interceptors.request.use( (config) => {
     return config;
   },
 
-  (error) =>
-    Promise.reject(error)
+  (error) => Promise.reject(error)
 );
 
 /* RESPONSE INTERCEPTOR */
-api.interceptors.response.use(
-
-  (response) =>
-    response,
-
-  async (error) => {
-
+api.interceptors.response.use((response) =>response,async (error) => {
     /* NETWORK ERROR */
-    if (
-      !error.response
-    ) {
-      return Promise.reject(
-        error
-      );
+    if (!error.response) {
+      return Promise.reject(error);
     }
 
-    const originalRequest =
-      error.config;
+    const originalRequest =error.config;
+    const isUnauthorized = error.response?.status === 401;
 
-    const isUnauthorized =
-      error.response
-      ?.status === 401;
-
-    const isRefreshRoute =
-      originalRequest
-      ?.url
-      ?.includes(
-        "/auth/refresh-token"
-      );
+    const isRefreshRoute =originalRequest
+      ?.url?.includes( "/auth/refresh-token");
 
     /* PREVENT LOOP */
-    if (
-      isUnauthorized &&
-      originalRequest &&
-      !originalRequest
-      ._retry &&
-      !isRefreshRoute
-    ) {
-
-      originalRequest
-        ._retry = true;
-
+    if ( isUnauthorized && originalRequest &&!originalRequest._retry &&!isRefreshRoute)
+       {
+               originalRequest._retry = true;
       try {
 
         /* REFRESH TOKEN */
         await refreshTokenApi();
 
         /* RETRY ORIGINAL REQUEST */
-        return api(
-          originalRequest
-        );
-
-      } catch (
-        refreshError
-      ) {
+        return api(originalRequest);
+      } catch (refreshError) {
 
         /* SESSION EXPIRED */
-        return Promise.reject(
-          refreshError
-        );
+        return Promise.reject(refreshError);
       }
     }
 
-    return Promise.reject(
-      error
-    );
+    return Promise.reject(error);
   }
 );
 

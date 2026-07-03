@@ -170,9 +170,7 @@ const router = createBrowserRouter([
     {
       element: (
         <ProtectedRoute
-          allowedRoles={[
-            "parent",
-          ]}
+          allowedRoles={[ "parent",]}
         />
       ),
     

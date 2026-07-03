@@ -27,8 +27,9 @@ import { useAuth }from "../context/AuthContext";
         <Navigate  to="/login" replace />
       );
     }
-  
+      
     /* Role check */
+  
     if (allowedRoles.length >0 && !allowedRoles.includes(user?.role) ) {
       return (
         <Navigate to="/" replace />

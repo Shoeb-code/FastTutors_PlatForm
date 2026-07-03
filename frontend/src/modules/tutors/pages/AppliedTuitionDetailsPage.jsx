@@ -239,7 +239,7 @@ export default function AppliedTuitionDetailsPage() {
                           value={tuition.address?.city}
                         />
 
-<GridItem
+ <GridItem
   icon={MapPin}
   label="Area"
   value={tuition.address?.area}
