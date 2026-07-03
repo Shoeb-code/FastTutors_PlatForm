@@ -179,14 +179,12 @@ if(existingTuition){
         name: parent.name,
         email: parent.email,
         phone: parent.phone,
-    
         city: parent.city,
         state: parent.state,
         country: parent.country,
         pincode: parent.pincode,
         isEmailVerified:parent.isEmailVerified,
         createdAt:parent.createdAt,
-    
         role:"parent",
       },
     };
@@ -326,3 +324,24 @@ export const createQuickTuitionService = async (parentId,payload) => {
 
   return tuition;
 };
+
+
+export const  updateParentProfileService = async(parentId,data)=>{
+
+     const parent = await Parent.findById(parentId);
+
+     if(!parent){
+           const error= new Error("Parent not found");
+           error.statusCode = 404;
+           throw error;
+     }
+      parent.name = data.name;
+      parent.phone = data.phone;
+      parent.city = data.city;
+      parent.state = data.state;
+      parent.country = data.country;
+      parent.pincode = data.pincode;
+
+      await parent.save();
+      return parent;
+}
