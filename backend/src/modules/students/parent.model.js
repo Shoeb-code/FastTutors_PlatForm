@@ -42,7 +42,12 @@ const parentSchema = new mongoose.Schema(
         type: String,
         default: "India",
       },
-      pincode: { type: String,},
+      role:{
+        type:String,
+        default:"parent",
+      },
+      pincode: 
+      { type: String,},
     },
     {
       timestamps: true,
