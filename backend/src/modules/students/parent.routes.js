@@ -1,6 +1,6 @@
 import express from "express";
 
-import { createQuickTuition, deleteTuition, getCurrentParent, getParentDashboard, getParentEnquiries, getTuitionById, sendParentLoginOtp, sendParentOtp, updateTuition, verifyParentLoginOtp, verifyParentOtp,} from "./parent.controller.js";
+import { createQuickTuition, deleteTuition, getCurrentParent, getParentDashboard, getParentEnquiries, getTuitionById, sendParentLoginOtp, sendParentOtp, updateParentProfile, updateTuition, verifyParentLoginOtp, verifyParentOtp,} from "./parent.controller.js";
 import authenticateUser from "../../app/middlewares/authenticateUser.js";
 
 
@@ -17,6 +17,7 @@ router.post("/login/verify-otp",verifyParentLoginOtp);
 
 router.get("/dashboard",authenticateUser,getParentDashboard);
 router.get("/my-enquiries",authenticateUser,getParentEnquiries);
+router.put("/update-profile",authenticateUser,updateParentProfile)
 
 router.get("/tuition/:id",authenticateUser,getTuitionById);
 router.put( "/tuition/:id",authenticateUser,updateTuition);
