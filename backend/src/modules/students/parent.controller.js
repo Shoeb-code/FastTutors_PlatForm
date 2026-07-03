@@ -1,4 +1,4 @@
-import {createQuickTuitionService, deleteTuitionService, getCurrentParentService, getParentDashboardService, getParentEnquiriesService, getTuitionByIdService, sendParentLoginOtpService, sendParentOtpService,updateTuitionService,verifyParentLoginOtpService,verifyParentOtpService,} from "./parent.service.js";
+import {createQuickTuitionService, deleteTuitionService, getCurrentParentService, getParentDashboardService, getParentEnquiriesService, getTuitionByIdService, sendParentLoginOtpService, sendParentOtpService,updateParentProfileService,updateTuitionService,verifyParentLoginOtpService,verifyParentOtpService,} from "./parent.service.js";
   
   export const sendParentOtp = async (req,res) => {
       try {
@@ -147,8 +147,7 @@ export const createQuickTuition = async (req,res,next) => {
   try {
     const response = await createQuickTuitionService(req.user.id,req.body);
 
-    return res
-      .status(201) .json({ success:true, message:"Tuition posted successfully",data:response, });
+    return res.status(201) .json({ success:true, message:"Tuition posted successfully",data:response, });
 
   } catch (
     error
@@ -157,3 +156,23 @@ export const createQuickTuition = async (req,res,next) => {
     next(error);
   }
 };
+
+// Update parent profile 
+
+export const updateParentProfile = async(req,res)=>{
+  try {
+            const parentId = req.user.id
+             
+            const updatedParent=  await updateParentProfileService(parentId,req.body);
+
+            return res.status(200).json({success:true,message:"Profile Updated Successfully ",parent:updatedParent});
+
+
+  } catch (error) {
+
+        console.log("Update Profile Error:", error);
+        return res.status( error.statusCode || 500 ).json({
+        success: false,
+        message:error.message || "Internal Server Error", });
+  }
+}
