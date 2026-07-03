@@ -1,253 +1,440 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import axios from "axios";
+import toast from "react-hot-toast";
 
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Pencil,
-  ShieldCheck,
-  Globe,
-  Building2,
-  Hash,
-  UserRound,
-} from "lucide-react";
+import { Mail,Phone, MapPin, Pencil, ShieldCheck, Globe,Building2,
+  Hash,UserRound, Save,X, } from "lucide-react";
 
 import { useAuth } from "../../../context/AuthContext";
+import { updateParentProfile } from "../services/parentApi";
 
 export default function ParentProfile() {
+  const { user, token, setUser } = useAuth();
 
-  const { user } =
-    useAuth();
+  const parent = user || {};
 
-  const parent =
-    user || {};
+  const [isEditing, setIsEditing] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    city: "",
+    state: "",
+    country: "",
+    pincode: "",
+  });
+
+  useEffect(() => {
+    setFormData({
+      name: parent?.name || "",
+      phone: parent?.phone || "",
+      city: parent?.city || "",
+      state: parent?.state || "",
+      country: parent?.country || "",
+      pincode: parent?.pincode || "",
+    });
+  }, [parent]);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleCancel = () => {
+    setFormData({
+      name: parent?.name || "",
+      phone: parent?.phone || "",
+      city: parent?.city || "",
+      state: parent?.state || "",
+      country: parent?.country || "",
+      pincode: parent?.pincode || "",
+    });
+
+    setIsEditing(false);
+  };
+
+  const handleSave = async () => {
+    try {
+      setLoading(true);
+      const data  = await  updateParentProfile(formData);
+      toast.success(data.message);
+      setUser(data.parent);
+
+      setIsEditing(false);
+     ;
+    } catch (err) {
+
+      toast.error(err.message || "profile not update");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const infoCards = [
     {
-      icon: Mail,
+      key: "email",
       label: "Email",
-      value:
-        parent?.email,
+      icon: Mail,
+      value: parent.email,
+      editable: false,
     },
-
     {
-      icon: Phone,
+      key: "phone",
       label: "Phone",
-      value:
-        parent?.phone ||
-        "N/A",
+      icon: Phone,
+      value: formData.phone,
+      editable: true,
     },
-
     {
-      icon: Building2,
+      key: "city",
       label: "City",
-      value:
-        parent?.city ||
-        "N/A",
+      icon: Building2,
+      value: formData.city,
+      editable: true,
     },
-
     {
-      icon: MapPin,
+      key: "state",
       label: "State",
-      value:
-        parent?.state ||
-        "N/A",
+      icon: MapPin,
+      value: formData.state,
+      editable: true,
     },
-
     {
-      icon: Globe,
+      key: "country",
       label: "Country",
-      value:
-        parent?.country ||
-        "N/A",
+      icon: Globe,
+      value: formData.country,
+      editable: true,
     },
-
     {
-      icon: Hash,
+      key: "pincode",
       label: "Pincode",
-      value:
-        parent?.pincode ||
-        "N/A",
+      icon: Hash,
+      value: formData.pincode,
+      editable: true,
     },
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5">
+    <div className="mx-auto max-w-7xl space-y-8">
 
-      {/* TOP */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Header */}
+
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
         <div>
 
-          <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">
+          <h1 className="text-3xl font-black text-slate-900">
             My Profile
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
-            Manage your account details
+          <p className="mt-1 text-slate-500">
+            Manage your personal information
           </p>
+
         </div>
 
-        <button className="flex h-11 items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800">
+        {!isEditing ? (
 
-          <Pencil
-            size={16}
-          />
+          <button
+            onClick={() => setIsEditing(true)}
+            className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-6 py-3 font-semibold text-white transition hover:-translate-y-1 hover:bg-slate-800"
+          >
+            <Pencil size={18} />
 
-          Edit
-        </button>
+            Edit Profile
+
+          </button>
+
+        ) : (
+
+          <div className="flex gap-3">
+
+            <button
+              onClick={handleCancel}
+              className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-6 py-3 font-semibold"
+            >
+              <X size={18} />
+
+              Cancel
+
+            </button>
+
+            <button
+              disabled={loading}
+              onClick={handleSave}
+              className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-700"
+            >
+              <Save size={18} />
+
+              {loading ? "Saving..." : "Save"}
+
+            </button>
+
+          </div>
+
+        )}
+
       </div>
 
-      {/* PROFILE CARD */}
+      {/* Premium Profile Card */}
+
       <motion.div
-        initial={{
-          opacity: 0,
-          y: 16,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-sm"
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative overflow-hidden bg-gray-800 rounded-[36px]  p-8 text-white shadow-[0_25px_80px_rgba(0,0,0,.25)]"
       >
 
-        {/* TOP GRADIENT */}
-        <div className="h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500" />
+        <div className="absolute -right-24 top-0 h-72 w-72 rounded-full  blur-[100px]" />
 
-        <div className="p-5 sm:p-6">
+        <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full blur-[100px]" />
 
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
 
-            {/* LEFT */}
-            <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
 
-              <div className="relative">
+            <div className="relative">
 
-                <div className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-slate-100 text-2xl font-black text-slate-900">
+              <div className="flex h-24 w-24 items-center justify-center rounded-[30px] border border-white/20 bg-white/10 text-4xl font-black backdrop-blur-xl">
 
-                  {parent?.name
-                    ?.charAt(0)
-                    ?.toUpperCase() || (
-                    <UserRound />
-                  )}
-                </div>
-
-                {parent?.isEmailVerified && (
-                  <div className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-4 border-white bg-emerald-500 text-white">
-
-                    <ShieldCheck
-                      size={15}
-                    />
-                  </div>
+                {parent?.name?.charAt(0)?.toUpperCase() || (
+                  <UserRound />
                 )}
+
               </div>
 
-              <div>
+              {parent?.isEmailVerified && (
 
-                <h2 className="text-xl font-black text-slate-900 sm:text-2xl">
-                  {parent?.name ||
-                    "Parent"}
+                <div className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500">
+
+                  <ShieldCheck size={18} />
+
+                </div>
+
+              )}
+
+            </div>
+
+            <div>
+
+              {isEditing ? (
+
+                <input
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="rounded-xl bg-white/10 px-4 py-2 text-2xl font-black outline-none backdrop-blur-xl"
+                />
+
+              ) : (
+
+                <h2 className="text-3xl font-black">
+                  {parent?.name}
                 </h2>
 
-                <p className="mt-1 text-sm text-slate-500">
-                  Parent Account
-                </p>
+              )}
 
-                <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-white/80">
+                Parent Account
+              </p>
 
-                  Joined{" "}
+              <p className="mt-2 text-sm text-white/60">
+                Joined{" "}
+                {parent?.createdAt
+                  ? new Date(parent.createdAt).toLocaleDateString(
+                      "en-IN",
+                      {
+                        month: "short",
+                        year: "numeric",
+                      }
+                    )
+                  : "Recently"}
+              </p>
 
-                  {parent?.createdAt
-                    ? new Date(
-                        parent.createdAt
-                      ).toLocaleDateString(
-                        "en-IN",
-                        {
-                          month:
-                            "short",
-                          year:
-                            "numeric",
-                        }
-                      )
-                    : "Recently"}
-                </p>
-              </div>
             </div>
 
-            {/* VERIFIED */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-600">
-
-              <ShieldCheck
-                size={16}
-              />
-
-              Verified
-            </div>
           </div>
+
+          <div className="rounded-full bg-emerald-500/20 px-5 py-3 font-semibold backdrop-blur-xl">
+
+            ✓ Verified Parent
+
+          </div>
+
         </div>
+
+      </motion.div>
+            {/* INFO GRID */}
+
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+
+        {infoCards.map((item, index) => {
+
+          const Icon = item.icon;
+
+          return (
+
+            <motion.div
+              key={item.key}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                delay: index * 0.06,
+              }}
+              whileHover={{
+                y: -5,
+              }}
+              className="group rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-xl"
+            >
+
+              {/* Icon */}
+
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-100 to-sky-100 text-indigo-700 transition group-hover:scale-105">
+
+                <Icon size={22} />
+
+              </div>
+
+              {/* Label */}
+
+              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+
+                {item.label}
+
+              </p>
+
+              {/* Value */}
+
+              {isEditing && item.editable ? (
+
+                <input
+                  name={item.key}
+                  value={item.value}
+                  onChange={handleChange}
+                  placeholder={item.label}
+                  className="  mt-3 w-full rounded-2xl border border-slate-200 bg-slate-50
+                    px-4 py-3 font-semibold text-slate-800 outline-none transition
+                    focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100
+                  "
+                />
+
+              ) : (
+
+                <h3 className="mt-3 break-words text-lg font-bold text-slate-900">
+
+                  {item.value || "N/A"}
+
+                </h3>
+
+              )}
+
+            </motion.div>
+
+          );
+
+        })}
+
+      </div>
+
+      {/* PROFILE COMPLETION */}
+
+      <motion.div
+        initial={{ opacity: 0,}}
+        animate={{ opacity: 1, }}
+        transition={{ delay: 0.5, }}
+        className="overflow-hidden rounded-[30px] border border-slate-200 bg-white p-6 shadow-sm"
+      >
+
+        <div className="flex items-center justify-between">
+
+          <div>
+            <h3 className="text-lg font-bold text-slate-900">
+              Profile Completion
+            </h3>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Complete your profile to improve trust.
+            </p>
+
+          </div>
+
+          <span className="text-2xl font-black text-indigo-600">
+            85%
+          </span>
+
+        </div>
+
+        <div className="mt-6 h-3 overflow-hidden rounded-full bg-slate-200">
+
+          <motion.div
+            initial={{width: 0, }}
+            animate={{ width: "85%", }}
+            transition={{ duration: 1, }}
+            className="h-full rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500"
+          />
+
+        </div>
+
       </motion.div>
 
-      {/* INFO GRID */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      {/* QUICK STATS */}
 
-        {infoCards.map(
-          (
-            item,
-            index
-          ) => {
+      <div className="grid gap-5 md:grid-cols-3">
 
-            const Icon =
-              item.icon;
+        <motion.div
+          whileHover={{ y: -5, }}
+          className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <p className="text-sm text-slate-500">
+            Profile Status
+          </p>
 
-            return (
-              <motion.div
-                key={
-                  item.label
-                }
+          <h3 className="mt-3 text-3xl font-black text-emerald-600">
+            Active
+          </h3>
 
-                initial={{
-                  opacity: 0,
-                  y: 16,
-                }}
+        </motion.div>
 
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
+        <motion.div
+          whileHover={{ y: -5, }}
+          className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm"
+        >
 
-                transition={{
-                  delay:
-                    index *
-                    0.04,
-                }}
+          <p className="text-sm text-slate-500">
+            Email
+          </p>
 
-                whileHover={{
-                  y: -3,
-                }}
+          <h3 className="mt-3 text-3xl font-black text-indigo-600">
 
-                className="rounded-[26px] border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-lg"
-              >
+            {parent?.isEmailVerified ? "Verified" : "Pending"}
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100">
+          </h3>
 
-                  <Icon
-                    size={18}
-                    className="text-slate-700"
-                  />
-                </div>
+        </motion.div>
 
-                <p className="mt-3 text-xs font-medium text-slate-500">
-                  {item.label}
-                </p>
+        <motion.div
+          whileHover={{ y: -5, }}
+          className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <p className="text-sm text-slate-500">
+            Member Since
+          </p>
 
-                <h3 className="mt-1 break-words text-sm font-bold text-slate-900 sm:text-base">
-                  {item.value}
-                </h3>
-              </motion.div>
-            );
-          }
-        )}
+          <h3 className="mt-3 text-3xl font-black text-slate-900">
+
+            {parent?.createdAt ? new Date(parent.createdAt).getFullYear() : "2025"}
+
+          </h3>
+
+        </motion.div>
+
       </div>
+
     </div>
+
   );
+
 }
