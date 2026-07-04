@@ -46,18 +46,18 @@ export const verifyOtp = async (req, res, next) => {
       res.cookie("accessToken",result.accessToken,
         {
           httpOnly:true,
-          secure:env.NODE_ENV ==="production",
+          secure:env.NODE_ENV === "production",
           sameSite:"lax",
-          maxAge:15 *60 *1000,
+          maxAge:2 *60 *1000,
         }
       );
   
       /* REFRESH TOKEN */
       res.cookie("refreshToken",result.refreshToken,
         { httpOnly:true,
-          secure:env.NODE_ENV ==="production",
+          secure:env.NODE_ENV === "production",
           sameSite:"lax",
-          maxAge:30 *24 *60 *60 *1000,
+          maxAge:7 *24 *60 *60 *1000,
         }
       );
   
@@ -117,7 +117,8 @@ export const verifyOtp = async (req, res, next) => {
       });
 
   } catch (error) {
-
+         console.log("===== REFRESH ERROR =====");
+         console.log(error);
     return res.status(401).json({
         success:false,
         message:"Session expired",
