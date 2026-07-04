@@ -8,7 +8,7 @@ const generateAccessToken= (user)=>{
      const accessToken = jwt.sign(
          user,
          env.JWT_ACCESS_SECRET,
-         {expiresIn: "15m",}
+         {expiresIn: "2m",}
         );
         return accessToken;
 };

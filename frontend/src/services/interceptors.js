@@ -21,13 +21,11 @@ api.interceptors.response.use((response) =>response,async (error) => {
     const originalRequest =error.config;
     const isUnauthorized = error.response?.status === 401;
 
-    const isRefreshRoute =originalRequest
-      ?.url?.includes( "/auth/refresh-token");
+    const isRefreshRoute =originalRequest?.url?.includes( "/auth/refresh-token");
 
     /* PREVENT LOOP */
     if ( isUnauthorized && originalRequest &&!originalRequest._retry &&!isRefreshRoute)
-       {
-               originalRequest._retry = true;
+       {  originalRequest._retry = true;
       try {
 
         /* REFRESH TOKEN */

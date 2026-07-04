@@ -16,5 +16,6 @@ router.post("/logout",authenticateUser,logoutUser);
 router.get("/me",authenticateUser,getCurrentUser);
 
 router.post("/refresh-token",refreshAccessToken);
+
 export  default router;
 

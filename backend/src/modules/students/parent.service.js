@@ -159,7 +159,10 @@ if(existingTuition){
     }
     
     const { accessToken, refreshToken,} = generateTokens(
-          {id:parent._id,email:parent.email,role:"parent",}
+          {  id:parent._id,
+            email:parent.email,
+            role:"parent",
+          }
       );
 
     

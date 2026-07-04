@@ -39,10 +39,7 @@ export default function PurchaseHistory() {
           const response =
             await getPurchaseHistory();
 
-          console.log(
-            "purchase history -->",
-            response
-          );
+          
 
           setPurchases(
             response.data ||

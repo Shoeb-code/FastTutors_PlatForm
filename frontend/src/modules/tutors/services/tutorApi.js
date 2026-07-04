@@ -21,5 +21,6 @@ export const getTutorProfileApi =async () => {
 
 export const getAppliedTuitions = async () => {
   const response = await api.get("/tutor/applied-tuitions");
+  console.log("My Applied Tuitions-->", response.data)
   return response.data;
 };

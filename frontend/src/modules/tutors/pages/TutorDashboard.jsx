@@ -14,8 +14,10 @@ import { getTutorProfileApi } from "../services/tutorApi";
 import TutorWorkExperience from "../components/tutorDashboard/TutorWorkExperience.jsx";
 
 export default function TutorDashboard() {
+  
   const [tutor, setTutor] = useState(null);
   const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     fetchTutorProfile();
   }, []);
@@ -24,7 +26,7 @@ export default function TutorDashboard() {
       try {
         const response = await getTutorProfileApi();
         setTutor(response.data);
-      console.log("tutors data->",response.data)
+  
       } catch (error) {
         toast.error(error.response?.data?.message ||"Failed to load profile");
       } finally {

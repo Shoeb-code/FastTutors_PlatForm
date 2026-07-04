@@ -32,10 +32,13 @@ export const applyTuitionService = async (userId,tuitionId) => {
   if (!tutor) {
     throw new Error("Tutor not found");
   }
+
   const tuition = await Tuition.findById(tuitionId);
+  
   if (!tuition) {
     throw new Error("Tuition not found");
   }
+  
 
   /* Already Applied */
   const alreadyApplied = tuition.applicants.some(
@@ -66,9 +69,6 @@ export const applyTuitionService = async (userId,tuitionId) => {
     appliedAt: new Date(),
     status: "pending",
   });
-
- 
-
 
   await tutor.save();
   await tuition.save();
