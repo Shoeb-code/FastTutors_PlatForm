@@ -65,16 +65,16 @@ export default function TutorDashboard() {
       <div className="mx-auto max-w-[1500px] p-4 md:p-6 lg:p-8">
 
         {/* HERO */}
-        <TutorHeroCard
-          tutor={tutor}
-        />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+             <TutorHeroCard tutor={tutor} />
+                  </div>
 
         {/* MAIN GRID */}
         <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
 
           {/* LEFT SIDEBAR */}
           <aside className="xl:col-span-3">
-            <div className="sticky top-6">
+            <div className="sticky top-6  lg:col-span-4 ">
               <TutorProfileSidebar tutor={tutor}
               />
             </div>
