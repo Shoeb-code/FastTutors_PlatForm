@@ -9,7 +9,7 @@ redisClient.on("error",(err)=>{
 });
 
 redisClient.on("connect",()=>{
-    console.log("✅ Redis Connected");
+    console.log("✅ Redism  Connected");
 })
 
 await redisClient.connect();
