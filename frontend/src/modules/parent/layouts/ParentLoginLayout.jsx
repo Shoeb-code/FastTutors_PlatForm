@@ -1,13 +1,7 @@
 import { motion } from "framer-motion";
-import {
-  ShieldCheck,
-  Star,
-  GraduationCap,
-} from "lucide-react";
+import { ShieldCheck,Star,GraduationCap,} from "lucide-react";
 
-export default function ParentLoginLayout({
-  children,
-}) {
+export default function ParentLoginLayout({children,}) {
   return (
     <section className="min-h-screen bg-[#f8fafc]">
 
@@ -15,7 +9,7 @@ export default function ParentLoginLayout({
 
         <div className="grid w-full overflow-hidden rounded-[40px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(15,23,42,0.08)] lg:grid-cols-[0.95fr_0.75fr]">
 
-          {/* LEFT PANEL */}
+
         {/* LEFT PANEL */}
 <div className="relative hidden overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-8 lg:flex lg:flex-col lg:justify-between">
 
@@ -51,15 +45,8 @@ export default function ParentLoginLayout({
   </div>
 
   {/* IMAGE */}
-  <motion.div
-    initial={{
-      opacity: 0,
-      y: 20,
-    }}
-    animate={{
-      opacity: 1,
-      y: 0,
-    }}
+  <motion.div initial={{opacity: 0,y: 20,}}
+    animate={{ opacity: 1, y: 0, }}
     className="mt-8 overflow-hidden rounded-[30px] border border-white/10 bg-white/5 shadow-2xl backdrop-blur-xl"
   >
 
@@ -72,14 +59,8 @@ export default function ParentLoginLayout({
 
   {/* TEXT */}
   <motion.div
-    initial={{
-      opacity: 0,
-      y: 20,
-    }}
-    animate={{
-      opacity: 1,
-      y: 0,
-    }}
+    initial={{ opacity: 0, y: 20,}}
+    animate={{ opacity: 1, y: 0, }}
     className="mt-8 max-w-md"
   >
 
@@ -88,15 +69,11 @@ export default function ParentLoginLayout({
     </span>
 
     <h2 className="mt-5 text-4xl font-black leading-tight text-white">
-      Help your child
-      learn with the
-      right tutor.
+      Help your child learn with the right tutor.
     </h2>
 
     <p className="mt-4 text-sm leading-7 text-slate-300">
-      Find verified tutors
-      near you and receive
-      responses quickly.
+      Find verified tutors near you and receive responses quickly.
     </p>
   </motion.div>
 </div>
@@ -120,14 +97,8 @@ export default function ParentLoginLayout({
           <div className="flex items-center justify-center bg-white p-5 md:p-8 lg:p-10">
 
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0,  y: 20, }}
+              animate={{ opacity: 1, y: 0, }}
               className="w-full max-w-[480px]"
             >
               {children}
@@ -139,10 +110,7 @@ export default function ParentLoginLayout({
   );
 }
 
-function Feature({
-  icon: Icon,
-  text,
-}) {
+function Feature({ icon: Icon, text, }) {
   return (
     <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
 

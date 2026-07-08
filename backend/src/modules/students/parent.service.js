@@ -164,7 +164,8 @@ if(existingTuition){
             role:"parent",
           }
       );
-
+  
+     await redisClient.setEx(`refresh:${parent._id}`,7 * 24 * 60 * 60,refreshToken);
     
 
     /* DELETE OTP */

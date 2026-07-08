@@ -171,8 +171,6 @@ export const logoutUserService = async (userId) => {
 // refresh token
 export const refreshTokenService = async (refreshToken) => {
 
- 
-
   if (!refreshToken) {
     throw new Error("Refresh token required");
   }
@@ -215,7 +213,7 @@ export const refreshTokenService = async (refreshToken) => {
     accessToken: generateAccessToken({
       id: account._id,
       email: account.email,
-      role: account.role,
+      role: account.role,      
     }),
   };
 };

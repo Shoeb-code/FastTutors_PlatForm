@@ -3,34 +3,14 @@
 import { motion } from "framer-motion";
 import TutorCard from "./TutorCard";
 
-export default function TutorGrid({
-  tutors = [],
-}) {
+export default function TutorGrid({ tutors = [], }) {
 
-  if (
-    !tutors.length
-  ) {
+  if ( !tutors.length ) {
     return (
       <motion.div
-        initial={{
-          opacity: 0,
-        }}
-        animate={{
-          opacity: 1,
-        }}
-        className="
-          flex
-          min-h-[400px]
-          items-center
-          justify-center
-          rounded-[40px]
-          border
-          border-dashed
-          border-slate-200
-          bg-white
-          p-10
-          text-center
-        "
+        initial={{ opacity: 0, }}
+        animate={{opacity: 1,  }}
+        className=" flex min-h-[400px] items-center justify-center  rounded-[40px] border border-dashed  border-slate-200  bg-white p-10 text-center "
       >
         <div>
 
@@ -49,53 +29,20 @@ export default function TutorGrid({
 
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-      }}
-      animate={{
-        opacity: 1,
-      }}
-      transition={{
-        duration: 0.5,
-      }}
-      className="
-        grid
-        grid-cols-1
-        gap-6
-        md:grid-cols-2
-        2xl:grid-cols-3
-      "
+      initial={{  opacity: 0, }}
+      animate={{ opacity: 1,}}
+      transition={{  duration: 0.5,}}
+      id="tutors-section"
+      className=" grid  grid-cols-1 gap-6   md:grid-cols-2  2xl:grid-cols-3 "
     >
 
-      {tutors.map(
-        (
-          tutor,
-          index
-        ) => (
+      {tutors.map(( tutor, index ) => (
           <motion.div
-            key={
-              tutor.id
-            }
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              delay:
-                index * 0.06,
-              duration:
-                0.45,
-            }}
-          >
-            <TutorCard
-              tutor={
-                tutor
-              }
-            />
+            key={ tutor.id }
+            initial={{ opacity: 0, y: 30, }}
+            animate={{ opacity: 1, y: 0, }}
+            transition={{ delay: index * 0.06, duration: 0.45, }} >
+            <TutorCard tutor={ tutor } />
           </motion.div>
         )
       )}
