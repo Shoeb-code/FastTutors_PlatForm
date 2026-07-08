@@ -12,7 +12,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const {user,isAuthenticated,logoutUser,} = useAuth();
   const [open, setOpen] = useState(false);
-  const [ loginDrawerOpen,setLoginDrawerOpen] = useState(false);
+  const [loginDrawerOpen,setLoginDrawerOpen] = useState(false);
   const [profileOpen,setProfileOpen,] = useState(false);
   const [scrolled,setScrolled,] = useState(false);
 
@@ -26,6 +26,12 @@ export default function Navbar() {
 
   // Role Based Links
   const tutorLinks = [
+
+   {
+      name:"Home",
+      path: "/",
+    },
+
     {
       name: "Dashboard",
       path: "/tutor/dashboard",
@@ -40,7 +46,28 @@ export default function Navbar() {
       path: "/tutors/applied-tuitions",
       icon:BookOpen,
     },
+  ];
 
+  const parentLinks = [
+    {
+      name: "Dashboard",
+      path: "/parent/dashboard",
+      icon:LayoutDashboard,
+    },
+    {
+      name: "Recent Tuitions",
+      path: "/recent-tuitions",
+    },
+    {
+      name: "My-Tuitions",
+      path: "/parent/posts",
+      icon:BookOpen,
+    },
+
+   {
+      name: "Find Tutors",
+      path:"/find-tutors",
+    },
 
   ];
 
@@ -73,7 +100,11 @@ export default function Navbar() {
     },
   ];
 
-  const navLinks = isAuthenticated && user?.role ==="tutor"? tutorLinks : publicLinks;
+  const navLinks = ! isAuthenticated ? publicLinks : user?.role === "tutor"
+    ? tutorLinks
+    : user?.role === "parent"
+    ? parentLinks
+    : publicLinks;
 
   const handleLogout =() => {
      logoutUser();
@@ -86,10 +117,10 @@ export default function Navbar() {
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-2xl"
-          : "bg-white/70 backdrop-blur-xl"
+          : "bg-white/70 backdrop-blur-xl "
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-4 md:px-6">
+      <div className={`mx-auto flex h-20 max-w-[1500px] items-center justify-between px-4 md:px-6  `}>
 
         {/* Logo */}
         <Link
@@ -115,7 +146,7 @@ export default function Navbar() {
         </Link>
 
         {/* Nav */}
-        <nav className="hidden items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm md:flex">
+        <nav className={`hidden items-center gap-2 rounded-2xl border border-slate-200  ${user?.role=== "parent"? "bg-gray-200 ": user?.role=== "tutor"? "bg-blue-100" : "bg-white"} px-3 py-2 shadow-sm md:flex `}>
           {navLinks.map(
             (link) => (
               <NavLink
@@ -124,7 +155,7 @@ export default function Navbar() {
                 className={({isActive,}) =>
                   `rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
                     isActive
-                      ? "bg-slate-900 text-white"
+                      ? "bg-slate-900 text-white border-2 border-blue-600"
                       : "text-slate-600 hover:bg-slate-100"
                   }`
                 }
@@ -156,13 +187,11 @@ export default function Navbar() {
           <div className="hidden items-center gap-4 md:flex">
 
             {/* Coins */}
-
             {user?.role==="tutor" && (
          <div className="flex items-center gap-2 rounded-2xl bg-amber-50 px-4 py-3 font-semibold text-amber-700">
             <Coins size={18} />
              <span>{user?.fastCoins ?? 0}</span>
-                 </div>
-                       )}
+                 </div> )}
             
 
             {/* Notification */}
@@ -211,14 +240,13 @@ export default function Navbar() {
 
                     className="absolute right-0 mt-3 w-64 rounded-[28px] border border-slate-200 bg-white p-3 shadow-2xl"
                   >
-                    <Link
-                      to="/profile"
-                      className="flex items-center gap-3 rounded-2xl text-black px-4 py-3 hover:bg-slate-100"
-                    >
-                      <Settings
-                        size={18}
-                      />
-                      My Profile
+                   <Link
+                        to={ user?.role === "parent" ?
+                             "/parent/profile" : "/tutor/edit-profile" }
+
+                        className="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-slate-100" >
+                            <Settings size={18} />
+                                 My Profile
                     </Link>
 
                     <button
