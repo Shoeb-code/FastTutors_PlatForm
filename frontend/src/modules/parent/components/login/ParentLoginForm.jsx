@@ -1,18 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  ArrowRight,
-  ShieldCheck,
-} from "lucide-react";
+import { Mail, ArrowRight,ShieldCheck,} from "lucide-react";
 import toast from "react-hot-toast";
 
 import { sendParentLoginOtp } from "../../services/parentApi.js";
 
-export default function ParentLoginForm({
-  setStep,
-  setEmail,
-}) {
+export default function ParentLoginForm({ setStep, setEmail,}) {
   const [email, setEmailInput] = useState("");
   const [loading, setLoading] =useState(false);
 
@@ -26,6 +19,7 @@ export default function ParentLoginForm({
       try {
         setLoading(true);
         const response = await sendParentLoginOtp(email);
+
         toast.success( response.message ||"OTP sent successfully");
         setEmail(email);
 
@@ -39,17 +33,9 @@ export default function ParentLoginForm({
 
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y: 20,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        duration: 0.3,
-      }}
+      initial={{ opacity: 0, y: 20, }}
+      animate={{ opacity: 1, y: 0, }}
+      transition={{ duration: 0.3, }}
       className="w-full"
     >
       <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
@@ -77,16 +63,13 @@ export default function ParentLoginForm({
           </h1>
 
           <p className="relative z-10 mt-3 text-sm leading-6 text-slate-300 sm:text-base">
-            Securely login with
-            email verification.
+            Securely login with email verification.
           </p>
         </div>
 
         {/* BODY */}
         <form
-          onSubmit={
-            handleSubmit
-          }
+          onSubmit={ handleSubmit }
           className="space-y-6 p-5 sm:p-8"
         >
 
@@ -129,11 +112,7 @@ export default function ParentLoginForm({
                 type="email"
                 placeholder="Enter your email"
                 value={email}
-                onChange={(e) =>
-                  setEmailInput(
-                    e.target.value
-                  )
-                }
+                onChange={(e) => setEmailInput( e.target.value ) }
                 className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-12 pr-4 text-slate-900 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-200"
               />
             </div>
@@ -141,12 +120,8 @@ export default function ParentLoginForm({
 
           {/* BUTTON */}
           <motion.button
-            whileTap={{
-              scale: 0.98,
-            }}
-            whileHover={{
-              y: -1,
-            }}
+            whileTap={{ scale: 0.98, }}
+            whileHover={{ y: -1, }}
             disabled={loading}
             className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 font-semibold text-white shadow-lg transition-all duration-300 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70"
           >
@@ -165,9 +140,7 @@ export default function ParentLoginForm({
 
           {/* FOOTER */}
           <p className="text-center text-xs leading-6 text-slate-500 sm:text-sm">
-            We’ll send a secure
-            verification code to
-            your email address.
+            We’ll send a secure verification code to your email address.
           </p>
         </form>
       </div>
