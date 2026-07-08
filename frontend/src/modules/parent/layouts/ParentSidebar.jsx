@@ -105,7 +105,7 @@ export default function ParentSidebar({ closeSidebar,}) {
 
               return (
                 <NavLink
-                  key={ item.name}
+                  key={item.name}
                   to={item.path }
                   onClick={closeSidebar}
                   className={({ isActive,}) =>
