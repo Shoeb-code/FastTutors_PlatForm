@@ -2,10 +2,12 @@ import api from "../../../services/api";
 
 export const getTutorProfileApi =async () => {
     const response =await api.get("/tutor/profile");
+    
     return response.data;
   };
 
   export const updateTutorProfileApi =async (profileData) => {
+     
     const response = await api.patch("/tutor/edit-profile",profileData);
     return response.data;
   };
@@ -21,6 +23,6 @@ export const getTutorProfileApi =async () => {
 
 export const getAppliedTuitions = async () => {
   const response = await api.get("/tutor/applied-tuitions");
-  console.log("My Applied Tuitions-->", response.data)
+  
   return response.data;
 };
