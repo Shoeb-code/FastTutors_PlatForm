@@ -1,6 +1,7 @@
 // src/modules/tutors/components/TutorTeachingProfile.jsx
 
 import {BookOpen,Briefcase,Laptop,GraduationCap,Sparkles,CheckCircle2,} from "lucide-react";
+import { FaMoneyBill } from "react-icons/fa";
   
   export default function TutorTeachingProfile({tutor = {},}) {
     const strengths = [
@@ -9,6 +10,7 @@ import {BookOpen,Briefcase,Laptop,GraduationCap,Sparkles,CheckCircle2,} from "lu
       "Doubt Solving",
       "Concept Clarity",
     ];
+    console.log("Tutor details -->",tutor)
   
     return (
       <div className="overflow-hidden rounded-[36px] border border-slate-200 bg-white shadow-[0_10px_40px_rgba(15,23,42,0.06)]">
@@ -53,9 +55,7 @@ import {BookOpen,Briefcase,Laptop,GraduationCap,Sparkles,CheckCircle2,} from "lu
                   </p>
   
                   <h3 className="font-semibold text-slate-900">
-                    {
-                      tutor.experience
-                    }
+                    { tutor.experience }
                   </h3>
                 </div>
               </div>
@@ -84,7 +84,7 @@ import {BookOpen,Briefcase,Laptop,GraduationCap,Sparkles,CheckCircle2,} from "lu
             </div>
   
             {/* Qualification */}
-            <div className="rounded-[28px] border border-slate-200 bg-slate-50 p-5 transition hover:bg-white hover:shadow-md md:col-span-2">
+            <div className="rounded-[28px] border border-slate-200 bg-slate-50 p-5 transition hover:bg-white hover:shadow-md ">
               <div className="flex items-center gap-3">
                 <div className="rounded-2xl bg-emerald-50 p-3">
                   <GraduationCap
@@ -99,11 +99,34 @@ import {BookOpen,Briefcase,Laptop,GraduationCap,Sparkles,CheckCircle2,} from "lu
                   </p>
   
                   <h3 className="font-semibold text-slate-900">
-                    {tutor.highestQualification}
+                    {tutor.education[0].degree}
                   </h3>
                 </div>
               </div>
             </div>
+ 
+      {/* paymet  */}
+            <div className="rounded-[28px] border border-slate-200 bg-slate-50 p-5 transition hover:bg-white hover:shadow-md ">
+              <div className="flex items-center gap-3">
+                <div className="rounded-2xl bg-emerald-50 p-3">
+                  <FaMoneyBill
+                    size={22}
+                    className="text-emerald-600"
+                  />
+                </div>
+  
+                <div>
+                  <p className="text-sm text-slate-400">
+                    Fee 
+                  </p>
+  
+                  <h3 className="font-semibold text-slate-900">
+                     ₹{tutor?.pricing?.hourlyRate}/hr
+                  </h3>
+                </div>
+              </div>
+            </div>
+
           </div>
   
           {/* Subjects */}
