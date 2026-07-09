@@ -149,11 +149,13 @@ const tutorSchema= new mongoose.Schema({
           type: Number,
           min: 0,
           default: 0,
+          default: 0,
         },
   
         monthlyRate: {
           type: Number,
           min: 0,
+          default: 0,
           default: 0,
         },
   
@@ -179,9 +181,12 @@ const tutorSchema= new mongoose.Schema({
             type: String,
             trim: true,
           },
-  
+          type: {
+             type: String,
+             enum: [ "10th","12th","Diploma","UG","PG","PhD", "Certification",],
+             default: "UG",
+                 },
           startYear: Number,
-  
           endYear: Number,
         },
       ],
@@ -217,9 +222,15 @@ const tutorSchema= new mongoose.Schema({
             ],
           },
   
-          startTime: String,
+          startTime: {
+                type: String,
+                match: /^([01]\d|2[0-3]):([0-5]\d)$/,
+             },
   
-          endTime: String,
+          endTime: {
+                type: String,
+                match: /^([01]\d|2[0-3]):([0-5]\d)$/,
+              },
         },
       ],
 
