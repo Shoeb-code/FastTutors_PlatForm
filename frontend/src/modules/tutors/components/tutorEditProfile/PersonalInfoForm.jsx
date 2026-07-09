@@ -1,34 +1,18 @@
 // src/modules/tutors/components/edit-profile/PersonalInfoForm.jsx
 
 import { useState } from "react";
-import {
-  User2,
-  MapPin,
-  Languages,
-  Plus,
-  X,
-} from "lucide-react";
+import { User2, MapPin, Languages,Plus,X,} from "lucide-react";
 
-export default function PersonalInfoForm({
-  tutor,
-  setTutor,
-}) {
+export default function PersonalInfoForm({ tutor,setTutor,}) {
   const [languageInput, setLanguageInput] = useState("");
 
   const handleChange = (field, value) => {
-    setTutor((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+    setTutor((prev) => ({ ...prev,[field]: value,}));
   };
 
   const handleLocationChange = (field, value) => {
-    setTutor((prev) => ({
-      ...prev,
-      location: {
-        ...prev.location,
-        [field]: value,
-      },
+    setTutor((prev) => ({ ...prev,location: {
+        ...prev.location,[field]: value,},
     }));
   };
 
@@ -48,8 +32,7 @@ export default function PersonalInfoForm({
 
   const removeLanguage = (language) => {
     setTutor((prev) => ({
-      ...prev,
-      languages: (prev.languages || []).filter(
+      ...prev, languages: (prev.languages || []).filter(
         (item) => item !== language
       ),
     }));
@@ -110,9 +93,7 @@ export default function PersonalInfoForm({
                 type="text"
                 placeholder="Expert Mathematics Tutor"
                 value={tutor?.headline || ""}
-                onChange={(e) =>
-                  handleChange("headline", e.target.value)
-                }
+                onChange={(e) => handleChange("headline", e.target.value) }
                 className="w-full rounded-xl lg:rounded-[22px] border border-slate-200 bg-white px-4 lg:px-5 py-3 lg:py-4 outline-none transition focus:border-blue-500"
               />
             </div>
