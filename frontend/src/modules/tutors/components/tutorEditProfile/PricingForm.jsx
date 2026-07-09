@@ -1,25 +1,17 @@
 // src/modules/tutors/components/edit-profile/PricingForm.jsx
 
 import { useState } from "react";
-import {
-  Wallet,
-  IndianRupee,
-  BadgeCheck,
-} from "lucide-react";
+import { Wallet, IndianRupee, BadgeCheck,} from "lucide-react";
 
-export default function PricingForm() {
-  const [pricing, setPricing] = useState({
-    hourlyRate: "",
-    monthlyRate: "",
-    freeDemoClass: false,
-  });
+export default function PricingForm({tutor,setTutor}) {
+ 
 
-  const handleChange = (field, value) => {
-    setPricing((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
-  };
+ 
+
+const handlePricingChange = (field, value) => {
+  setTutor((prev) => ({ ...prev, pricing: {...prev.pricing,[field]: value,},
+  }));
+};
 
   return (
     <div>
@@ -84,13 +76,8 @@ export default function PricingForm() {
               <input
                 type="number"
                 placeholder="500"
-                value={pricing.hourlyRate}
-                onChange={(e) =>
-                  handleChange(
-                    "hourlyRate",
-                    e.target.value
-                  )
-                }
+                value={tutor.pricing?.hourlyRate || ""}
+                onChange={(e) =>  handlePricingChange( "hourlyRate",Number(e.target.value))  }
                 className="w-full rounded-xl lg:rounded-[20px] border border-slate-200 px-3 lg:px-5 py-2.5 lg:py-4 text-base lg:text-lg font-semibold outline-none transition focus:border-blue-500"
               />
 
@@ -117,13 +104,8 @@ export default function PricingForm() {
               <input
                 type="number"
                 placeholder="4000"
-                value={pricing.monthlyRate}
-                onChange={(e) =>
-                  handleChange(
-                    "monthlyRate",
-                    e.target.value
-                  )
-                }
+                value={tutor.pricing?.monthlyRate || ""}
+                onChange={(e)=> handlePricingChange("monthlyRate",Number(e.target.value))}
                 className="w-full rounded-xl lg:rounded-[20px] border border-slate-200 px-3 lg:px-5 py-2.5 lg:py-4 text-base lg:text-lg font-semibold outline-none transition focus:border-blue-500"
               />
 
@@ -167,30 +149,29 @@ export default function PricingForm() {
 
             {/* Toggle */}
             <button
-              onClick={() =>
-                handleChange(
-                  "freeDemoClass",
-                  !pricing.freeDemoClass
-                )
-              }
+             onClick={() =>
+                         handlePricingChange(
+                          "freeDemoClass",
+                         !tutor.pricing?.freeDemoClass
+                        )}
               className={`relative h-8 w-16 rounded-full transition ${
-                pricing.freeDemoClass
-                  ? "bg-emerald-500"
-                  : "bg-slate-300"
-              }`}
+    tutor.pricing?.freeDemoClass
+        ? "bg-emerald-500"
+        : "bg-slate-300"
+}`}
             >
               <span
                 className={`absolute top-1 h-6 w-6 rounded-full bg-white transition ${
-                  pricing.freeDemoClass
-                    ? "left-9"
-                    : "left-1"
-                }`}
+    tutor.pricing?.freeDemoClass
+        ? "left-9"
+        : "left-1"
+}`}
               />
             </button>
 
           </div>
 
-                    {pricing.freeDemoClass && (
+         {tutor.freeDemoClass && (
             <div className="mt-5 rounded-xl lg:rounded-[24px] bg-white p-4 text-sm lg:text-base font-medium text-emerald-700 shadow-sm">
               🎉 Students will see
               <span className="font-semibold">
@@ -218,7 +199,7 @@ export default function PricingForm() {
               </p>
 
               <h4 className="mt-2 text-xl lg:text-3xl font-bold">
-                ₹{pricing.hourlyRate || 0}
+                ₹{tutor.pricing?.hourlyRate || 0}
               </h4>
 
             </div>
@@ -231,7 +212,7 @@ export default function PricingForm() {
               </p>
 
               <h4 className="mt-2 text-xl lg:text-3xl font-bold">
-                ₹{pricing.monthlyRate || 0}
+            ₹{tutor.pricing?.monthlyRate || 0}
               </h4>
 
             </div>
@@ -245,16 +226,16 @@ export default function PricingForm() {
               </span>
 
               <span
-                className={`rounded-full px-3 py-1 text-xs lg:text-sm font-semibold ${
-                  pricing.freeDemoClass
-                    ? "bg-emerald-500/20 text-emerald-300"
-                    : "bg-slate-700 text-slate-300"
-                }`}
-              >
-                {pricing.freeDemoClass
-                  ? "Enabled"
-                  : "Disabled"}
-              </span>
+className={`rounded-full px-3 py-1 text-xs lg:text-sm font-semibold ${
+    tutor.pricing?.freeDemoClass
+        ? "bg-emerald-500/20 text-emerald-300"
+        : "bg-slate-700 text-slate-300"
+}`}
+>
+{tutor.pricing?.freeDemoClass
+    ? "Enabled"
+    : "Disabled"}
+</span>
             </div>
           </div>
 
