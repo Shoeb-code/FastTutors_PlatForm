@@ -67,6 +67,8 @@ export const updateTutorProfileService = async (userId,payload) => {
     if (!tutor) {
       throw new Error( "Tutor profile not found");
     }
+    console.log("tutor->",tutor)
+    console.log("PayLoad-->",payload)
     const updatedTutor = await Tutor.findOneAndUpdate(
         { userId,},
         { $set: payload,},
