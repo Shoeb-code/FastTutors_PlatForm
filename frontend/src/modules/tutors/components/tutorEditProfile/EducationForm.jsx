@@ -1,16 +1,9 @@
 // src/modules/tutors/components/edit-profile/EducationForm.jsx
 
-import {
-  GraduationCap,
-  School,
-  Trash2,
-  Plus,
-} from "lucide-react";
+import { GraduationCap,School,Trash2, Plus,} from "lucide-react";
 
-export default function EducationForm({
-  tutor,
-  setTutor,
-}) {
+export default function EducationForm({ tutor, setTutor,}) {
+
   const handleChange = (index, field, value) => {
     setTutor((prev) => {
       const updated = [...(prev.education || [])];
@@ -21,21 +14,18 @@ export default function EducationForm({
       };
 
       return {
-        ...prev,
-        education: updated,
+        ...prev, education: updated,
       };
     });
   };
 
   const addEducation = () => {
-    setTutor((prev) => ({
-      ...prev,
-      education: [
-        ...(prev.education || []),
+    setTutor((prev) => ({ ...prev, education: [ ...(prev.education || []),
         {
           degree: "",
           institution: "",
           specialization: "",
+          type:"",
           startYear: "",
           endYear: "",
         },
@@ -129,12 +119,7 @@ export default function EducationForm({
                   type="text"
                   placeholder="B.Tech"
                   value={item.degree || ""}
-                  onChange={(e) =>
-                    handleChange(
-                      index,
-                      "degree",
-                      e.target.value
-                    )
+                  onChange={(e) => handleChange( index,"degree",e.target.value)
                   }
                   className="w-full rounded-xl lg:rounded-[22px] border border-slate-200 bg-white px-4 lg:px-5 py-3 lg:py-4 outline-none transition focus:border-blue-500"
                 />
@@ -150,12 +135,7 @@ export default function EducationForm({
                   type="text"
                   placeholder="Jamia Millia Islamia"
                   value={item.institution || ""}
-                  onChange={(e) =>
-                    handleChange(
-                      index,
-                      "institution",
-                      e.target.value
-                    )
+                  onChange={(e) =>handleChange( index,"institution",e.target.value )
                   }
                   className="w-full rounded-xl lg:rounded-[22px] border border-slate-200 bg-white px-4 lg:px-5 py-3 lg:py-4 outline-none transition focus:border-blue-500"
                 />
@@ -171,34 +151,69 @@ export default function EducationForm({
                   type="text"
                   placeholder="Mechanical Engineering"
                   value={item.specialization || ""}
-                  onChange={(e) =>
-                    handleChange(
-                      index,
-                      "specialization",
-                      e.target.value
-                    )
-                  }
+                  onChange={(e) => handleChange(
+                      index, "specialization", e.target.value) }
                   className="w-full rounded-xl lg:rounded-[22px] border border-slate-200 bg-white px-4 lg:px-5 py-3 lg:py-4 outline-none transition focus:border-blue-500"
                 />
               </div>
 
+             
               {/* Type */}
-              <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
-                  Type
-                </label>
+<div>
+  <label className="mb-2 block text-sm font-medium text-slate-700">
+    Education Type
+  </label>
 
-                <div className="flex h-[52px] lg:h-[58px] items-center gap-3 rounded-xl lg:rounded-[22px] border border-slate-200 bg-white px-4 lg:px-5">
-                  <School
-                    size={18}
-                    className="text-slate-400"
-                  />
+  <div className="relative">
 
-                  <span className="text-sm lg:text-base text-slate-700">
-                    Higher Education
-                  </span>
-                </div>
-              </div>
+    <School
+      size={18}
+      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+    />
+
+    <select
+      value={item.type || ""}
+      onChange={(e) =>
+        handleChange(index, "type", e.target.value)
+      }
+      className="h-[52px] lg:h-[58px] w-full appearance-none rounded-xl lg:rounded-[22px] border border-slate-200 bg-white pl-12 pr-10 text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+    >
+      <option value="">
+        Select Education Type
+      </option>
+
+      <option value="10th">
+        10th
+      </option>
+
+      <option value="12th">
+        12th
+      </option>
+
+      <option value="Diploma">
+        Diploma
+      </option>
+
+      <option value="UG">
+        Undergraduate (UG)
+      </option>
+
+      <option value="PG">
+        Postgraduate (PG)
+      </option>
+
+      <option value="PhD">
+        PhD
+      </option>
+
+      <option value="Certification">
+        Certification
+      </option>
+
+    </select>
+
+  </div>
+</div>
 
               {/* Start Year */}
               <div>
@@ -210,13 +225,7 @@ export default function EducationForm({
                   type="number"
                   placeholder="2021"
                   value={item.startYear || ""}
-                  onChange={(e) =>
-                    handleChange(
-                      index,
-                      "startYear",
-                      e.target.value
-                    )
-                  }
+                  onChange={(e) => handleChange(index,"startYear",e.target.value) }
                   className="w-full rounded-xl lg:rounded-[22px] border border-slate-200 bg-white px-4 lg:px-5 py-3 lg:py-4 outline-none transition focus:border-blue-500"
                 />
               </div>
@@ -231,13 +240,7 @@ export default function EducationForm({
                   type="number"
                   placeholder="2025"
                   value={item.endYear || ""}
-                  onChange={(e) =>
-                    handleChange(
-                      index,
-                      "endYear",
-                      e.target.value
-                    )
-                  }
+                  onChange={(e) => handleChange(index, "endYear", e.target.value )}
                   className="w-full rounded-xl lg:rounded-[22px] border border-slate-200 bg-white px-4 lg:px-5 py-3 lg:py-4 outline-none transition focus:border-blue-500"
                 />
               </div>
