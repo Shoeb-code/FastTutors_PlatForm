@@ -26,3 +26,4 @@ export const getAppliedTuitions = async () => {
   
   return response.data;
 };
+
