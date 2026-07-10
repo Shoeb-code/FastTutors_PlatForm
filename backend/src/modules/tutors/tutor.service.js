@@ -67,8 +67,7 @@ export const updateTutorProfileService = async (userId,payload) => {
     if (!tutor) {
       throw new Error( "Tutor profile not found");
     }
-    console.log("tutor->",tutor)
-    console.log("PayLoad-->",payload)
+    
     const updatedTutor = await Tutor.findOneAndUpdate(
         { userId,},
         { $set: payload,},
@@ -157,4 +156,37 @@ export const getAppliedTuitionDetailsService = async (userId,tuitionId) => {
     tuition,
     application: applied,
   };
+};
+
+export const getAllTutorsService = async(query)=>{
+    
+  const page = Number(query.page) || 1;
+  const limit = Number(query.limit) || 12;
+
+  const skip = (page-1)*limit;
+
+  const tutors= await Tutor.find({status:"active",isAvailable: true})
+     .populate( "userId", "name ").sort({ createdAt: -1,})
+    .skip(skip).limit(limit).lean();
+
+    const totalTutors= await Tutor.countDocuments({status:"active",isAvailable: true})
+
+    
+    return {
+      tutors,
+      pagination:{page, limit ,totalPages: Math.ceil(totalTutors / limit ),},
+      hasNextPage: page < Math.ceil(totalTutors / limit),
+      hasPrevPage: page > 1,
+    }
+}
+
+export const getTutorByIdService = async (id) => {
+
+    const tutor = await Tutor.findById(id).populate("userId"," name ");
+
+    if (!tutor) {
+        throw new Error("Tutor not found");
+    }
+
+    return tutor;
 };

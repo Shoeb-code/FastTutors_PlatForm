@@ -1,22 +1,13 @@
 // src/modules/tutors/components/findTutors/TutorCard.jsx
 
 import { motion } from "framer-motion";
-import {
-  MapPin,
-  GraduationCap,
-  Star,
-  Clock3,
-  IndianRupee,
-  Video,
-  Home,
-  BadgeCheck,
-  ArrowUpRight,
-} from "lucide-react";
+import { MapPin, GraduationCap, Star, Clock3, IndianRupee, Video, Home, BadgeCheck, ArrowUpRight, } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function TutorCard({ tutor }) {
   
-  const isOnline = tutor.teachingMode?.includes("Online");
-  const isOffline = tutor.teachingMode?.includes("Offline");
+  const isOnline = tutor.teachingModes?.includes("online");
+  const isOffline = tutor.teachingModes?.includes("offline");
 
   return (
     <motion.div
@@ -31,10 +22,10 @@ export default function TutorCard({ tutor }) {
       <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-slate-100 blur-[80px] transition duration-700 group-hover:scale-125" />
 
       {/* Premium Badge */}
-      {tutor.premium && (
+      {tutor.isVerified && (
         <div className="absolute right-3 top-3 sm:right-5 sm:top-5 z-20 flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] sm:text-xs font-semibold text-amber-700 shadow-sm">
           <BadgeCheck size={14} />
-          Premium
+           Verified Tutor
         </div>
       )}
 
@@ -50,8 +41,8 @@ export default function TutorCard({ tutor }) {
             className="relative shrink-0"
           >
             <img
-              src={tutor.profilePhoto}
-              alt={tutor.name}
+              src={ tutor.profilePhoto ||"https://ui-avatars.com/api/?name=Tutor"}
+              alt={tutor.userId?.name}
               className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 rounded-2xl lg:rounded-[28px] object-cover shadow-md ring-4 ring-slate-100"
             />
 
@@ -63,7 +54,7 @@ export default function TutorCard({ tutor }) {
               />
 
               <span className="text-[11px] sm:text-xs font-bold text-slate-700">
-                {tutor.rating}
+                {Number(tutor.averageRating || 0).toFixed(1)}
               </span>
             </div>
           </motion.div>
@@ -84,7 +75,7 @@ export default function TutorCard({ tutor }) {
                   <MapPin size={14} />
 
                   <span className="truncate">
-                    {tutor.location}
+                    {[ tutor.location?.city, tutor.location?.state,].filter(Boolean).join(", ")}
                   </span>
 
                 </div>
@@ -139,7 +130,7 @@ export default function TutorCard({ tutor }) {
             </div>
 
             <h4 className="mt-2 text-sm sm:text-base font-bold text-slate-900">
-              {tutor.experience}
+              {tutor.experience} Years
             </h4>
 
           </div>
@@ -159,7 +150,7 @@ export default function TutorCard({ tutor }) {
             </div>
 
             <h4 className="mt-2 text-sm sm:text-base font-bold text-slate-900">
-              {tutor.reviews} Reviews
+              {tutor.totalReviews} Reviews
             </h4>
 
           </div>
@@ -210,59 +201,64 @@ export default function TutorCard({ tutor }) {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
 
             {/* Price */}
-
+       
+             {tutor.pricing?.freeDemoClass && (
+            <div className="mt-2 inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+             🎉 Free Demo Available
+               </div>
+                        )}
             <div>
-
               <p className="text-xs sm:text-sm text-slate-500">
                 Starting from
               </p>
 
               <div className="mt-1 flex items-center gap-1">
-
                 <IndianRupee
                   size={20}
                   className="text-slate-900"
                 />
 
                 <span className="text-xl sm:text-2xl font-black text-slate-900">
-                  {tutor.hourlyRate}
+                  {tutor.pricing?.hourlyRate}
                 </span>
 
                 <span className="text-xs sm:text-sm font-medium text-slate-500">
                   /hour
                 </span>
+                 
 
               </div>
 
             </div>
+            
 
             {/* Buttons */}
 
-            <div className="grid grid-cols-2 gap-3 w-full lg:w-auto">
+          <div className="grid w-full grid-cols-2 gap-3 lg:w-auto">
 
-              <motion.a
-                href={`/tutors/${tutor.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                View Profile
-              </motion.a>
+  <motion.div
+    whileHover={{ y: -2 }}
+    whileTap={{ scale: 0.97 }}
+  >
+    <Link
+      to={`/tutors/${tutor._id}`}
+      className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+    >
+      View Profile
+    </Link>
+  </motion.div>
 
-              <motion.button
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-black px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-900"
-              >
-                Contact
+  <motion.button
+    whileHover={{ y: -2 }}
+    whileTap={{ scale: 0.97 }}
+    className="flex items-center justify-center gap-2 rounded-2xl bg-black px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-900"
+  >
+    Contact
 
-                <ArrowUpRight size={16} />
+    <ArrowUpRight size={16} />
+  </motion.button>
 
-              </motion.button>
-
-            </div>
+</div>
 
           </div>
 

@@ -9,3 +9,14 @@ export const getSubjectTuitions = async (subject) => {
       throw (error.response?.data || {message:"Failed to fetch tuitions",});
     }
   };
+
+  // get all tutors 
+ export const getAllTutorsApi = async (page = 1) => {
+    const response = await api.get(`/tutor?page=${page}&limit=12`);
+    return response.data;
+};
+
+export const getTutorByIdApi = async(id)=>{
+    const response = await api.get(`/tutor/${id}`);
+    return response.data;
+}

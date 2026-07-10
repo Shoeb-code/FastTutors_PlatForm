@@ -1,6 +1,4 @@
-import {
-  createBrowserRouter,
-} from "react-router-dom";
+import { createBrowserRouter,} from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
@@ -39,6 +37,7 @@ import SubjectTuitionsPage from "../modules/home/pages/SubjectTuitionsPage";
 import AppliedTuitions from "../modules/tutors/pages/AppliedTuitions";
 import AppliedTuitionDetailsPage from "../modules/tutors/pages/AppliedTuitionDetailsPage";
 import FindTutors from "../modules/parent/pages/FindTutors";
+import TutorProfilePage from "../modules/home/pages/TutorProfilePage";
 
 const router = createBrowserRouter([
     /* ================= HOME ================= */
@@ -140,7 +139,7 @@ const router = createBrowserRouter([
       children: [
         {
           index: true,
-          element: <TutorPublicProfile />,
+          element: < TutorProfilePage />,
         },
       ],
     },

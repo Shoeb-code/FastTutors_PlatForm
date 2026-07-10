@@ -160,10 +160,10 @@ export default function TutorFiltersSidebar({
                   key={mode}
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all duration-300 ${
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all duration-300  ${
                     filters.teachingMode === mode
                       ? "border-black bg-slate-900 text-white shadow-lg"
-                      : "border-slate-200 bg-white hover:bg-slate-50"
+                      : "border-slate-200 bg-white text-black hover:bg-slate-50"
                   }`}
                 >
 

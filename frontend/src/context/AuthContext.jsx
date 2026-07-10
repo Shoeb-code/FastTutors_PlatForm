@@ -2,7 +2,7 @@ import {createContext,useContext,useEffect,useState,} from "react";
 
 import toast from "react-hot-toast";
 
-import {getCurrentUserApi,loginUserApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
+import {getCurrentUserApi,loginUserApi,logoutApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
 
 import {getCurrentParent,} from "../modules/parent/services/parentApi.js";
 
@@ -94,10 +94,18 @@ export const AuthProvider =({children,}) => {
     };
 
   /* LOGOUT */
-  const logoutUser = () => {
-      setUser(null);
-      setIsAuthenticated(false );
-    };
+  const logoutUser = async () => {
+
+    try {
+        await logoutApi();
+    } catch (error) {
+        console.log(error);
+    } finally {
+        setUser(null);
+        setIsAuthenticated(false);
+    }
+
+};
 
   /* RESTORE SESSION */
   useEffect(() => {

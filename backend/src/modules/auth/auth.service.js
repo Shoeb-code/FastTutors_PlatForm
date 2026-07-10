@@ -179,7 +179,6 @@ export const refreshTokenService = async (refreshToken) => {
 
  try {
   decoded = jwt.verify(refreshToken, env.JWT_REFRESH_SECRET);
- 
 } catch (err) {
  
   throw err;
@@ -192,23 +191,18 @@ export const refreshTokenService = async (refreshToken) => {
   if (!storedToken) {
     throw new Error("Invalid refresh token");
   }
-
   if (storedToken !== refreshToken) {
     throw new Error("Refresh token mismatch");
   }
-
   let account;
-
   if (decoded.role === "parent") {
     account = await Parent.findById(decoded.id);
   } else {
     account = await User.findById(decoded.id);
   }
-
   if (!account) {
     throw new Error("User not found");
   }
-
   return {
     accessToken: generateAccessToken({
       id: account._id,

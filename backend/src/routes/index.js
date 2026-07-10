@@ -15,6 +15,7 @@ router.get('/health',(req,res)=>{
 
 router.use("/auth", authRoutes);
 router.use('/tutor',tutorProfile)
+
 router.use("/parents",parentRoutes);
 router.use("/tuition",tuitionRoutes);
 

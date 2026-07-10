@@ -4,38 +4,17 @@ import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 
-import {
-  Star,
-  MapPin,
-  GraduationCap,
-  Clock3,
-  IndianRupee,
-  ShieldCheck,
-  Lock,
-  Video,
-  Home,
-  Languages,
-  BadgeCheck,
-} from "lucide-react";
+import { Star, MapPin, GraduationCap, Clock3, IndianRupee,
+  ShieldCheck, Lock, Video, Home, Languages, BadgeCheck,} from "lucide-react";
 
 import { dummyTutors } from "../../home/data/dummyTutors.js";
 
 export default function TutorPublicProfile() {
 
-  const { id } =
-    useParams();
+  const { id } = useParams();
 
-  const tutor =
-    useMemo(
-      () =>
-        dummyTutors.find(
-          (
-            item
-          ) =>
-            item.id ===
-            Number(id)
-        ),
-      [id]
+  const tutor = useMemo(() =>
+        dummyTutors.find( (item) => item.id === Number(id)),[id]
     );
 
   if (!tutor) {
@@ -48,15 +27,8 @@ export default function TutorPublicProfile() {
     );
   }
 
-  const isOnline =
-    tutor.teachingMode?.includes(
-      "Online"
-    );
-
-  const isOffline =
-    tutor.teachingMode?.includes(
-      "Offline"
-    );
+  const isOnline = tutor.teachingMode?.includes("Online");
+  const isOffline = tutor.teachingMode?.includes("Offline");
 
   return (
     <div className="min-h-screen bg-[#f8fafc] py-10">
@@ -70,14 +42,8 @@ export default function TutorPublicProfile() {
 
             {/* HERO */}
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 20, }}
+              animate={{ opacity: 1, y: 0, }}
               className="overflow-hidden rounded-[40px] border border-slate-200 bg-white shadow-sm"
             >
 
@@ -87,15 +53,9 @@ export default function TutorPublicProfile() {
 
                   {/* IMAGE */}
                   <motion.img
-                    whileHover={{
-                      scale: 1.03,
-                    }}
-                    src={
-                      tutor.profilePhoto
-                    }
-                    alt={
-                      tutor.name
-                    }
+                    whileHover={{ scale: 1.03,}}
+                    src={ tutor.profilePhoto }
+                    alt={ tutor.name }
                     className="h-44 w-44 rounded-[40px] object-cover ring-4 ring-slate-100"
                   />
 
@@ -105,9 +65,7 @@ export default function TutorPublicProfile() {
                     <div className="flex flex-wrap items-center gap-3">
 
                       <h1 className="text-4xl font-black text-slate-900">
-                        {
-                          tutor.name
-                        }
+                        { tutor.name }
                       </h1>
 
                       {tutor.premium && (
@@ -124,9 +82,7 @@ export default function TutorPublicProfile() {
 
                       <div className="flex items-center gap-2">
                         <MapPin size={16} />
-                        {
-                          tutor.location
-                        }
+                        { tutor.location }
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -134,40 +90,25 @@ export default function TutorPublicProfile() {
                           size={16}
                           className="fill-yellow-400 text-yellow-400"
                         />
-                        {
-                          tutor.rating
-                        }{" "}
-                        (
-                        {
-                          tutor.reviews
-                        }{" "}
-                        Reviews)
+                        { tutor.rating }{" "} (
+                        { tutor.reviews }{" "}  Reviews)
                       </div>
 
                       <div className="flex items-center gap-2">
                         <Clock3 size={16} />
-                        {
-                          tutor.experience
-                        }
+                        { tutor.experience }
                       </div>
                     </div>
 
                     {/* SUBJECTS */}
                     <div className="mt-6 flex flex-wrap gap-3">
 
-                      {tutor.subjects?.map(
-                        (
-                          subject
-                        ) => (
+                      {tutor.subjects?.map((subject) => (
                           <span
-                            key={
-                              subject
-                            }
+                            key={ subject }
                             className="rounded-full bg-slate-100 px-4 py-2 font-medium text-slate-700"
                           >
-                            {
-                              subject
-                            }
+                            { subject }
                           </span>
                         )
                       )}
@@ -175,9 +116,7 @@ export default function TutorPublicProfile() {
 
                     {/* BIO */}
                     <p className="mt-8 max-w-4xl text-lg leading-8 text-slate-600">
-                      {
-                        tutor.bio
-                      }
+                      { tutor.bio }
                     </p>
 
                     {/* MODE */}
@@ -189,7 +128,6 @@ export default function TutorPublicProfile() {
                           <Video
                             size={18}
                           />
-
                           Online Classes
                         </div>
                       )}
@@ -212,17 +150,9 @@ export default function TutorPublicProfile() {
 
             {/* ABOUT */}
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                delay: 0.1,
-              }}
+              initial={{ opacity: 0, y: 20, }}
+              animate={{ opacity: 1, y: 0, }}
+              transition={{ delay: 0.1, }}
               className="rounded-[36px] border border-slate-200 bg-white p-8 shadow-sm"
             >
 
@@ -231,16 +161,11 @@ export default function TutorPublicProfile() {
               </h2>
 
               <p className="mt-5 text-slate-600 leading-8">
-                {
-                  tutor.bio
-                }{" "}
+                { tutor.bio }{" "}
                 Passionate educator
-                focused on helping
-                students achieve
-                academic excellence
-                through practical
-                learning and
-                personalized guidance.
+                focused on helping students achieve
+                academic excellence through practical
+                learning and personalized guidance.
               </p>
             </motion.div>
 
@@ -255,14 +180,9 @@ export default function TutorPublicProfile() {
 
               <div className="mt-6 space-y-5">
 
-                {[1, 2, 3].map(
-                  (
-                    item
-                  ) => (
+                {[1, 2, 3].map((item) => (
                     <div
-                      key={
-                        item
-                      }
+                      key={ item }
                       className="rounded-[28px] bg-slate-50 p-5"
                     >
 
@@ -275,10 +195,7 @@ export default function TutorPublicProfile() {
 
                         <div>
                           <h4 className="font-bold text-slate-900">
-                            Parent{" "}
-                            {
-                              item
-                            }
+                            Parent{" "} { item }
                           </h4>
 
                           <div className="flex text-yellow-400">
@@ -288,11 +205,8 @@ export default function TutorPublicProfile() {
                       </div>
 
                       <p className="mt-4 leading-7 text-slate-600">
-                        Great tutor with
-                        excellent teaching
-                        skills. My child
-                        improved
-                        significantly.
+                        Great tutor with  excellent teaching
+                        skills. My child improved significantly.
                       </p>
                     </div>
                   )
@@ -303,14 +217,8 @@ export default function TutorPublicProfile() {
 
           {/* RIGHT SIDEBAR */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: 20,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
+            initial={{opacity: 0,x: 20,}}
+            animate={{opacity: 1,x: 0,}}
             className="lg:sticky lg:top-8 lg:h-fit"
           >
 
@@ -318,14 +226,8 @@ export default function TutorPublicProfile() {
 
               <div className="flex items-center gap-2 text-4xl font-black text-slate-900">
 
-                <IndianRupee
-                  size={32}
-                />
-
-                {
-                  tutor.hourlyRate
-                }
-
+                <IndianRupee size={32} />
+                { tutor.hourlyRate }
                 <span className="text-base font-medium text-slate-500">
                   /hour
                 </span>
@@ -337,9 +239,7 @@ export default function TutorPublicProfile() {
                 <div className="flex items-center gap-3">
 
                   <div className="rounded-2xl bg-slate-900 p-3 text-white">
-                    <Lock
-                      size={20}
-                    />
+                    <Lock size={20} />
                   </div>
 
                   <div>
@@ -348,8 +248,7 @@ export default function TutorPublicProfile() {
                     </h3>
 
                     <p className="text-sm text-slate-500">
-                      Login to view
-                      contact details
+                      Login to view contact details
                     </p>
                   </div>
                 </div>
@@ -367,23 +266,17 @@ export default function TutorPublicProfile() {
               <div className="mt-8 space-y-5 border-t border-slate-100 pt-7">
 
                 <div className="flex items-center gap-3 text-slate-600">
-                  <Languages
-                    size={18}
-                  />
+                  <Languages size={18} />
                   English, Hindi
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-600">
-                  <ShieldCheck
-                    size={18}
-                  />
+                  <ShieldCheck size={18} />
                   Verified Tutor
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-600">
-                  <GraduationCap
-                    size={18}
-                  />
+                  <GraduationCap size={18} />
                   Demo Class Available
                 </div>
               </div>

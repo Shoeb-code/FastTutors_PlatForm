@@ -2,7 +2,7 @@ import express from "express";
 
 import authenticateUser from "../../app/middlewares/authenticateUser.js";
 
-import { buyFastCoins, getAppliedTuitionDetails, getAppliedTuitions, getPurchaseHistory, getTutorProfile, updateTutorProfile, uploadTutorMedia,} from "./tutor.controller.js";
+import { buyFastCoins, getAllTutors, getAppliedTuitionDetails, getAppliedTuitions, getPurchaseHistory, getTutorById, getTutorProfile, updateTutorProfile, uploadTutorMedia,} from "./tutor.controller.js";
 import upload from "../../app/middlewares/upload.middleware.js";
 
 const router = express.Router();
@@ -16,4 +16,12 @@ router.get("/applied-tuitions/:id",authenticateUser,getAppliedTuitionDetails);
 /* FAST COINS */
 router.get("/coins/history",authenticateUser,getPurchaseHistory);
 router.post("/coins/buy",authenticateUser,buyFastCoins);
+
+
+
+// public can see 
+router.get('/',getAllTutors);
+router.get("/:id",getTutorById);
+
+
 export default router;

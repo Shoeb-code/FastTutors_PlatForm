@@ -99,7 +99,7 @@ import { FaMoneyBill } from "react-icons/fa";
                   </p>
   
                   <h3 className="font-semibold text-slate-900">
-                    {tutor.education[0].degree}
+                    {tutor.education[0]?.degree || " "}
                   </h3>
                 </div>
               </div>
