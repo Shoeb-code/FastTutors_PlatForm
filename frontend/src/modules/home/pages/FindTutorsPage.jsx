@@ -1,127 +1,100 @@
 // src/modules/tutors/pages/FindTutorsPage.jsx
 
-import { useMemo, useState } from "react";
+import { useMemo, useState,useEffect } from "react";
 
 import FindTutorsHero from "../components/findTutors/FindTutorsHero";
 import TutorSearchBar from "../components/findTutors/TutorSearchBar";
 import TutorFiltersSidebar from "../components/findTutors/TutorFiltersSidebar";
 import TutorGrid from "../components/findTutors/TutorGrid";
 
-import { dummyTutors } from "../data/dummyTutors";
+// import { dummyTutors } from "../data/dummyTutors";
+import { getAllTutorsApi } from "../service/tuitionApi";
+import Pagination from "../components/findTutors/Pagination";
 
 export default function FindTutorsPage() {
+  
+const [tutors,setTutors]=useState([]);
+const [loading,setLoading]=useState(true);
+const [pagination, setPagination] = useState({ page: 1,totalPages: 1,});
 
-  /* ---------------- SEARCH ---------------- */
+ const [searchTerm,setSearchTerm,] = useState("");
+  const [selectedCity,setSelectedCity,] = useState("");
 
-  const [
-    searchTerm,
-    setSearchTerm,
-  ] = useState("");
-
-  const [
-    selectedCity,
-    setSelectedCity,
-  ] = useState("");
-
-  /* ---------------- FILTERS ---------------- */
-
-  const [
-    filters,
-    setFilters,
-  ] = useState({
+  const [filters,setFilters,] = useState({
     subject: "",
-    teachingMode:
-      "",
+    teachingMode:"",
     rating: "",
-    premium:
-      false,
-    maxPrice:
-      2000,
+    premium:false,
+    maxPrice:2000,
   });
 
+  const fetchTutors = async(page=1)=>{
+    try{
+
+        setLoading(true);
+        const response = await getAllTutorsApi(page);
+        setTutors(response.tutors);
+        setPagination(response.pagination);
+
+    } catch (error) {
+      console.log(error);
+    } finally{
+       setLoading(false);
+    }
+}
+useEffect(() => {
+  fetchTutors();
+}, []);
+
   /* ---------------- FILTER LOGIC ---------------- */
+  const filteredTutors = useMemo(() => {
 
-  const filteredTutors =
-    useMemo(() => {
-
-      return dummyTutors.filter(
-        (
-          tutor
-        ) => {
-
-          /* Search */
-          const matchesSearch =
-            !searchTerm ||
-            tutor.name
-              .toLowerCase()
-              .includes(
-                searchTerm.toLowerCase()
-              ) ||
-            tutor.subjects.some(
-              (
-                subject
-              ) =>
-                subject
-                  .toLowerCase()
-                  .includes(
-                    searchTerm.toLowerCase()
-                  )
-            );
-
-          /* City */
-          const matchesCity =
-            !selectedCity ||
-            tutor.location ===
-              selectedCity;
-
-          /* Subject */
-          const matchesSubject =
-            !filters.subject ||
-            tutor.subjects.includes(
-              filters.subject
-            );
-
-          /* Teaching Mode */
-          const matchesTeachingMode =
-            !filters.teachingMode ||
-            tutor.teachingMode ===
-              filters.teachingMode;
-
-          /* Rating */
-          const matchesRating =
-            !filters.rating ||
-            tutor.rating >=
-              Number(
-                filters.rating
-              );
-
-          /* Premium */
-          const matchesPremium =
-            !filters.premium ||
-            tutor.premium;
-
-          /* Price */
-          const matchesPrice =
-            tutor.hourlyRate <=
-            filters.maxPrice;
-
-          return (
-            matchesSearch &&
-            matchesCity &&
-            matchesSubject &&
-            matchesTeachingMode &&
-            matchesRating &&
-            matchesPremium &&
-            matchesPrice
-          );
-        }
+  return tutors.filter((tutor) => {
+      const matchesSearch = !searchTerm ||
+             tutor.userId?.name?.toLowerCase()
+             .includes(searchTerm.toLowerCase()) ||
+               tutor.subjects?.some((subject) => subject.toLowerCase()
+                .includes(searchTerm.toLowerCase())
       );
-    }, [
-      searchTerm,
-      selectedCity,
-      filters,
-    ]);
 
+    const matchesCity = !selectedCity ||
+      tutor.location?.city === selectedCity;
+
+    const matchesSubject = !filters.subject ||
+      tutor.subjects?.includes(filters.subject);
+
+    const matchesTeachingMode = !filters.teachingMode ||
+      tutor.teachingModes?.includes(filters.teachingMode );
+
+    const matchesRating = !filters.rating ||
+               tutor.averageRating >= Number(filters.rating);
+
+    const matchesPremium = !filters.premium || tutor.isVerified;
+    const matchesPrice = tutor.pricing?.hourlyRate <= filters.maxPrice;
+
+    return (
+      matchesSearch &&
+      matchesCity &&
+      matchesSubject &&
+      matchesTeachingMode &&
+      matchesRating &&
+      matchesPremium &&
+      matchesPrice
+    );
+  });
+}, [
+  tutors,
+  searchTerm,
+  selectedCity,
+  filters,
+]);
+   if (loading) {
+      return (
+        <div className="flex min-h-screen items-center justify-center">
+           Loading tutors...
+          </div>
+  );
+}
   return (
     <div className="min-h-screen bg-[#f8fafc]">
 
@@ -131,19 +104,11 @@ export default function FindTutorsPage() {
         <FindTutorsHero />
 
         {/* SEARCH */}
-        <TutorSearchBar
-          searchTerm={
-            searchTerm
-          }
-          setSearchTerm={
-            setSearchTerm
-          }
-          selectedCity={
-            selectedCity
-          }
-          setSelectedCity={
-            setSelectedCity
-          }
+        <TutorSearchBar 
+          searchTerm={ searchTerm  }
+          setSearchTerm={ setSearchTerm}
+          selectedCity={ selectedCity }
+          setSelectedCity={setSelectedCity}
         />
 
         {/* MAIN CONTENT */}
@@ -152,13 +117,9 @@ export default function FindTutorsPage() {
           {/* SIDEBAR */}
           <aside className="xl:sticky xl:top-6 xl:h-fit">
 
-            <TutorFiltersSidebar
-              filters={
-                filters
-              }
-              setFilters={
-                setFilters
-              }
+            <TutorFiltersSidebar 
+              filters={ filters }
+              setFilters={ setFilters }
             />
           </aside>
 
@@ -176,9 +137,7 @@ export default function FindTutorsPage() {
                 <p className="mt-1 text-slate-500">
                   Showing{" "}
                   <span className="font-semibold text-black">
-                    {
-                      filteredTutors.length
-                    }
+                    { filteredTutors.length }
                   </span>{" "}
                   tutors based on
                   your filters.
@@ -190,25 +149,19 @@ export default function FindTutorsPage() {
 
                 {filters.subject && (
                   <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700">
-                    {
-                      filters.subject
-                    }
+                    { filters.subject }
                   </span>
                 )}
 
                 {selectedCity && (
                   <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700">
-                    {
-                      selectedCity
-                    }
+                    { selectedCity }
                   </span>
                 )}
 
                 {filters.teachingMode && (
                   <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700">
-                    {
-                      filters.teachingMode
-                    }
+                    {filters.teachingMode }
                   </span>
                 )}
               </div>
@@ -216,10 +169,13 @@ export default function FindTutorsPage() {
 
             {/* GRID */}
             <TutorGrid
-              tutors={
-                filteredTutors
-              }
+              tutors={filteredTutors}
             />
+
+            <Pagination
+            pagination={pagination}
+            onPageChange={fetchTutors}
+              />
           </main>
         </div>
       </div>
