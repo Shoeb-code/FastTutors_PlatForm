@@ -1,8 +1,6 @@
 
-
-
 import uploadToCloudinary from "../../app/utils/uploadToCloudinary.js";
-import { buyFastCoinsService, getAppliedTuitionDetailsService, getAppliedTuitionsService, getPurchaseHistoryService, getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
+import { buyFastCoinsService, getAllTutorsService, getAppliedTuitionDetailsService, getAppliedTuitionsService, getPurchaseHistoryService, getTutorByIdService, getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
 
 export const getTutorProfile =async (req, res, next) => {
     try {
@@ -95,6 +93,33 @@ export const getAppliedTuitionDetails = async (req,res,next) => {
     return res.status(200).json({
       success: true,
       data,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+// public 
+export const getAllTutors= async(req,res,next)=>{
+  try {
+        const result = await getAllTutorsService(req.query);
+        return res.status(200).json({success: true,...result,});
+  } catch (error) {
+    next(error);
+  }
+}
+
+// tutor by Id 
+export const getTutorById = async (req, res, next) => {
+  try {
+
+    const tutor = await getTutorByIdService(req.params.id);
+
+    return res.status(200).json({
+      success: true,
+      tutor,
     });
 
   } catch (error) {
