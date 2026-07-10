@@ -71,20 +71,32 @@ export const verifyOtp = async (req, res, next) => {
   };
 
 
-  export const logoutUser = async (req,res,next) => {
-    try {
-      const result =await logoutUserService(req.user.id);
-      res.status(200).json({
-        success: true,
-        message:"Logout successful",
-        data: result,
-      });
-    } catch (error) {
-      console.log("logout error",error);
-      next(error);
-    }
-  };
+export const logoutUser = async (req, res, next) => {
+  try {
 
+    await logoutUserService(req.user.id);
+
+    res.clearCookie("accessToken", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: env.NODE_ENV === "production",
+    });
+
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: env.NODE_ENV === "production",
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Logout successful",
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
 
   export const refreshAccessToken =async (req,res) => {
 
