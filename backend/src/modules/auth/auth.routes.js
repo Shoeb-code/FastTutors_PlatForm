@@ -10,7 +10,7 @@ router.post("/forgot-password",forgotPassword);
 router.post("/verify-forgot-otp",verifyForgotOtp);
 router.post("/reset-password",resetPassword);
 
-router.post("/verify-otp", verifyOtp);
+router.post("/verify-otp",verifyOtp);
 router.post("/login", loginUser);
 router.post("/logout",authenticateUser,logoutUser);
 router.get("/me",authenticateUser,getCurrentUser);
