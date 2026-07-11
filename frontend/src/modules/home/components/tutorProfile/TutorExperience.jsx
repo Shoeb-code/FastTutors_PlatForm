@@ -1,10 +1,6 @@
 import { motion } from "framer-motion";
 
-import {
-  BriefcaseBusiness,
-  Calendar,
-  Building2,
-} from "lucide-react";
+import { BriefcaseBusiness,Calendar,Building2,} from "lucide-react";
 
 export default function TutorWorkExperience({ tutor }) {
   return (
@@ -29,7 +25,6 @@ export default function TutorWorkExperience({ tutor }) {
         </div>
 
         <div>
-
           <h2 className="text-2xl font-black text-slate-900">
             Work Experience
           </h2>
