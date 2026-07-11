@@ -1,10 +1,5 @@
 import { motion } from "framer-motion";
-import {
-  GraduationCap,
-  School,
-  CalendarDays,
-  BookOpen,
-} from "lucide-react";
+import { GraduationCap,School,CalendarDays,BookOpen,} from "lucide-react";
 
 export default function TutorEducation({ tutor }) {
   return (
