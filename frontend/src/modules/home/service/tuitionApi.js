@@ -12,7 +12,7 @@ export const getSubjectTuitions = async (subject) => {
 
   // get all tutors 
  export const getAllTutorsApi = async (page = 1) => {
-    const response = await api.get(`/tutor?page=${page}&limit=12`);
+    const response =   await api.get(`/tutor?page=${page}&limit=12`);
     return response.data;
 };
 
