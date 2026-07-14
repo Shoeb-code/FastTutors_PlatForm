@@ -10,7 +10,7 @@ import {
 const tabs = [
   {
     id: "about",
-    label: "About",
+    label:"About",
     icon: User,
   },
   {
