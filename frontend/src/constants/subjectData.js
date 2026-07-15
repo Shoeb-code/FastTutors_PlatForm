@@ -20,10 +20,8 @@ export const subjectConfig = {
 
   English: {
     image: englishBanner,
-    title:
-      "English Tutors Near You",
-    subtitle:
-      "Improve grammar, communication and confidence.",
+    title: "English Tuitions  Near You",
+    subtitle: "Teach grammar, communication and confidence.",
     stats: [
       "🗣 Spoken English",
       "📖 Grammar & Writing",
@@ -34,10 +32,8 @@ export const subjectConfig = {
 
   Maths: {
     image: mathsBanner,
-    title:
-      "Maths Tutors Near You",
-    subtitle:
-      "Master algebra, geometry and problem solving.",
+    title: "Maths Tuitions Near You",
+    subtitle: "Teach algebra, geometry and problem solving.",
     stats: [
       "📘 Algebra & Geometry",
       "🧠 Problem Solving",
@@ -48,10 +44,8 @@ export const subjectConfig = {
 
   Physics: {
     image: physicsBanner,
-    title:
-      "Physics Tutors Near You",
-    subtitle:
-      "Learn numericals, concepts and practical applications.",
+    title: "Physics Tuitions Near You",
+    subtitle: "Teach numericals, concepts and practical applications.",
     stats: [
       "⚡ Numericals",
       "🧪 Practical Concepts",
@@ -62,10 +56,8 @@ export const subjectConfig = {
 
   Biology: {
     image: biologyBanner,
-    title:
-      "Biology Tutors Near You",
-    subtitle:
-      "Understand biology with visual learning and concepts.",
+    title: "Biology Tuitions Near You",
+    subtitle: "Teach biology with visual learning and concepts.",
     stats: [
       "🧬 Human Biology",
       "🌱 Plant Science",
@@ -76,10 +68,8 @@ export const subjectConfig = {
 
   Coding: {
     image: codingBanner,
-    title:
-      "Coding Tutors Near You",
-    subtitle:
-      "Learn programming, web development and real-world projects.",
+    title: "Coding Tuitions Near You",
+    subtitle: "Teach programming, web development and real-world projects.",
     stats: [
       "💻 MERN, Java, Python",
       "🚀 Real Projects",
@@ -90,10 +80,8 @@ export const subjectConfig = {
 
   Chemistry: {
     image: chemistryBanner,
-    title:
-      "Chemistry Tutors Near You",
-    subtitle:
-      "Learn reactions, formulas and practical chemistry.",
+    title: "Chemistry Tuitions Near You",
+    subtitle: "Teach reactions, formulas and practical chemistry.",
     stats: [
       "⚗️ Organic Chemistry",
       "🧪 Lab Concepts",
@@ -104,10 +92,8 @@ export const subjectConfig = {
 
   Guitar: {
     image: guitarBanner,
-    title:
-      "Guitar Classes Near You",
-    subtitle:
-      "Learn chords, songs and advanced techniques.",
+    title: "Guitar Tuitions Near You",
+    subtitle: "Teach chords, songs and advanced techniques.",
     stats: [
       "🎸 Beginner Friendly",
       "🎵 Practice Sessions",
@@ -118,10 +104,8 @@ export const subjectConfig = {
 
   Singing: {
     image: singingBanner,
-    title:
-      "Singing Classes Near You",
-    subtitle:
-      "Improve vocals, pitch and stage confidence.",
+    title: "Singing Tuitions Near You",
+    subtitle: "Improve vocals, pitch and stage confidence.",
     stats: [
       "🎤 Vocal Training",
       "🎶 Music Practice",
@@ -132,10 +116,8 @@ export const subjectConfig = {
 
   Yoga: {
     image: yogaBanner,
-    title:
-      "Yoga Classes Near You",
-    subtitle:
-      "Improve flexibility, focus and healthy lifestyle.",
+    title: "Yoga Tuitions Near You",
+    subtitle:"Improve flexibility, focus and healthy lifestyle.",
     stats: [
       "🧘 Meditation",
       "💪 Body Flexibility",
@@ -146,10 +128,8 @@ export const subjectConfig = {
 
   Fitness: {
     image: fitnessBanner,
-    title:
-      "Fitness Trainers Near You",
-    subtitle:
-      "Get personal coaching for fitness and transformation.",
+    title: "Fitness Tuitions Near You",
+    subtitle: "Teach personal coaching for fitness and transformation.",
     stats: [
       "🏋️ Strength Training",
       "🔥 Fat Loss",
@@ -159,10 +139,8 @@ export const subjectConfig = {
   },
   Photography: {
     image: photographyBanner,
-    title:
-      "Photography Classes Near You",
-    subtitle:
-      "Master camera techniques and editing skills.",
+    title: "Photography Tuitions Near You",
+    subtitle: "Teach camera techniques and editing skills.",
     stats: [
       "📷 Camera Basics",
       "✨ Photo Editing",
@@ -173,10 +151,8 @@ export const subjectConfig = {
 
   Computer: {
     image: computerBanner,
-    title:
-      "Computer Tutors Near You",
-    subtitle:
-      "Learn computer basics, software and digital skills.",
+    title: "Computer Tuitions Near You",
+    subtitle: "Teach computer basics, software and digital skills.",
     stats: [
       "💻 Basic to Advanced",
       "🖥 Practical Skills",
@@ -187,10 +163,8 @@ export const subjectConfig = {
 
   Geography: {
     image: geographyBanner,
-    title:
-      "Geography Tutors Near You",
-    subtitle:
-      "Learn maps, earth science and global concepts.",
+    title: "Geography Tuitions Near You",
+    subtitle: "Teach maps, earth science and global concepts.",
     stats: [
       "🌍 Maps & Locations",
       "🌎 Earth Science",
@@ -201,10 +175,8 @@ export const subjectConfig = {
 
   Music: {
     image: musicBanner,
-    title:
-      "Music Classes Near You",
-    subtitle:
-      "Learn instruments, rhythm and music theory.",
+    title: "Music Tuitions Near You",
+    subtitle: "Teach instruments, rhythm and music theory.",
     stats: [
       "🎼 Music Theory",
       "🎵 Practical Sessions",
@@ -215,10 +187,8 @@ export const subjectConfig = {
 
   Science: {
     image: scienceBanner,
-    title:
-      "Science Tutors Near You",
-    subtitle:
-      "Learn physics, chemistry and biology concepts.",
+    title: "Science Tuitions Near You",
+    subtitle: "Teach physics, chemistry and biology concepts.",
     stats: [
       "🔬 Practical Learning",
       "🧠 Strong Concepts",
@@ -229,10 +199,8 @@ export const subjectConfig = {
 
   History: {
     image: historyBanner,
-    title:
-      "History Tutors Near You",
-    subtitle:
-      "Understand historical events and civilizations.",
+    title: "History Tuitions Near You",
+    subtitle: "Understand historical events and civilizations.",
     stats: [
       "🏛 Ancient History",
       "📚 Modern History",
