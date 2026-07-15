@@ -94,8 +94,14 @@ const router = createBrowserRouter([
 
     {
       path: "/subject/:subject",
-      element:
-        <SubjectTuitionsPage />,
+      element:<MainLayout />, 
+      children:[
+        {
+          index:true,
+          element:<SubjectTuitionsPage />,
+        }
+      ]
+      
     },
 
     /* ================= AUTH ================= */
