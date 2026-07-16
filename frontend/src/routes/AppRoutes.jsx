@@ -38,6 +38,7 @@ import AppliedTuitions from "../modules/tutors/pages/AppliedTuitions";
 import AppliedTuitionDetailsPage from "../modules/tutors/pages/AppliedTuitionDetailsPage";
 import FindTutors from "../modules/parent/pages/FindTutors";
 import TutorProfilePage from "../modules/home/pages/TutorProfilePage";
+import TuitionDetailsPage from "../modules/home/pages/TuitionDetailsPage";
 
 const router = createBrowserRouter([
     /* ================= HOME ================= */
@@ -99,6 +100,18 @@ const router = createBrowserRouter([
         {
           index:true,
           element:<SubjectTuitionsPage />,
+        }
+      ]
+      
+    },
+
+        {
+      path: "/tuition/:id",
+      element:<MainLayout />, 
+      children:[
+        {
+          index:true,
+          element: <TuitionDetailsPage /> ,
         }
       ]
       
