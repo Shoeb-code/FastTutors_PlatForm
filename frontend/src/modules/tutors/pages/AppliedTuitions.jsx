@@ -19,7 +19,7 @@ export default function AppliedTuitions() {
   const fetchAppliedTuitions = async () => {
     try {
       const response = await getAppliedTuitions();
-      console.log("response.data->",response.data)
+      
       setTuitions(response.data || []);
     } catch (error) {
       toast.error("Failed to load applied tuitions");
