@@ -1,4 +1,4 @@
-import {  applyTuitionService, getRecentTuitionsService, getTuitionsBySubjectService,} from "./tuition.service.js";
+import {  applyTuitionService, getRecentTuitionsService, getSingleTuitionService, getTuitionsBySubjectService, unlockContactService,} from "./tuition.service.js";
   
   export const getRecentTuitions = async (req,res,next) => {
     try {
@@ -46,3 +46,56 @@ import {  applyTuitionService, getRecentTuitionsService, getTuitionsBySubjectSer
       next(error);
     }
   };
+
+  
+
+export const getSingleTuition = async (req, res) => {
+
+    try {
+
+        const result =
+            await getSingleTuitionService(
+                req.params.id,
+                req.user?.id
+            );
+
+        res.status(200).json({
+            success: true,
+            data: result,
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+
+    }
+
+};
+
+
+export const unlockContactController = async (req, res) => {
+  try {
+    const result = await unlockContactService(
+      req.params.id,
+      req.user.id
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: result.alreadyUnlocked
+        ? "Contact already unlocked."
+        : "Contact unlocked successfully.",
+      data: result,
+    });
+
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
