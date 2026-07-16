@@ -1,24 +1,6 @@
-import {
-    ChevronRight,
-    Sigma,
-    Dumbbell,
-    Atom,
-    Guitar,
-    Mic2,
-    Languages,
-    Flower2,
-    Dna,
-    BookOpen,
-    Code2,
-    Calculator,
-    Globe,
-    Music2,
-    Camera,
-    PenTool,
-    Laptop2,
-    BrainCircuit,
-    Search,
-  } from "lucide-react";
+import {ChevronRight,Sigma,Dumbbell,Atom, Guitar, Mic2,Languages,Flower2,
+    Dna, BookOpen,Code2,Calculator,Globe,Music2,Camera,
+    PenTool,Laptop2, BrainCircuit,Search, } from "lucide-react";
 
   import { useRef } from "react";
   import { useNavigate } from "react-router-dom";
@@ -95,8 +77,8 @@ import {
   ];
   
   export default function HeroSection() {
-    const navigate = useNavigate();
 
+    const navigate = useNavigate();
     const sliderRef = useRef(null);
 
 const scrollRight = () => {
@@ -120,7 +102,7 @@ const scrollRight = () => {
             <h1 className="text-5xl font-black leading-none tracking-tight text-black md:text-7xl md:leading-[0.95]">
               Find your
               <br />
-              perfect teacher
+              perfect Tuition 
             </h1>
   
             <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-slate-600 md:text-lg">
@@ -144,13 +126,13 @@ const scrollRight = () => {
   
                 <input
                   type="text"
-                  placeholder='Try "Philosophy"'
+                  placeholder= "Maths"
                   className="w-full bg-transparent text-lg font-semibold text-slate-900 outline-none placeholder:text-slate-400"
                 />
               </div>
   
               {/* Search Button */}
-              <button className="h-16 rounded-2xl bg-[#ff6464] px-10 text-lg font-bold text-white shadow-lg shadow-red-200 transition-all duration-300 hover:scale-[1.02] hover:bg-[#ff5757]">
+              <button className="h-16 rounded-2xl bg-[#0a296b] px-10 text-lg font-bold text-white shadow-lg shadow-red-200 transition-all duration-300 hover:scale-[1.02] hover:bg-[#1e427b]">
                 Search
               </button>
             </div>
@@ -172,11 +154,7 @@ const scrollRight = () => {
         return (
           <button
           key={item.name}
-          onClick={() =>
-            navigate(
-              `/subject/${item.name}`
-            )
-          }
+          onClick={() => navigate(`/subject/${item.name}`) }
           className="group flex min-w-[120px] flex-shrink-0 flex-col items-center gap-3 rounded-3xl p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white/80 hover:shadow-xl"
         >
             {/* Icon */}
