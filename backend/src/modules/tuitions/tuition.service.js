@@ -1,3 +1,4 @@
+import Parent from "../students/parent.model.js";
 import Tutor from "../tutors/tutor.model.js";
 import Tuition from "./tuition.model.js";
 
@@ -77,3 +78,93 @@ export const applyTuitionService = async (userId,tuitionId) => {
     fastCoins:tutor.fastCoins,
   };
 };
+
+export const getSingleTuitionService = async (tuitionId,userId) => {
+
+    const tuition = await Tuition.findById(tuitionId).lean();
+
+    if (!tuition) {
+        throw new Error("Tuition not found");
+    }
+
+    let contactUnlocked = false;
+    let parent = null;
+
+    if (userId) {
+        const tutor = await Tutor.findOne({ userId });
+        if (tutor) {
+            const unlocked =tutor.appliedTuitions.some(
+                    item =>item.tuitionId.toString() === tuitionId);
+            if (unlocked) {
+                contactUnlocked = true;
+                parent = await Parent.findById(tuition.parentId).select("name phone email");
+            }
+        }
+    }
+
+    return {
+        tuition,
+        contactUnlocked,
+        parent,
+    };
+};
+
+export const unlockContactService = async (tuitionId, userId) => {
+  const tutor = await Tutor.findOne({ userId });
+
+  if (!tutor) {
+    throw new Error("Tutor profile not found.");
+  }
+
+  const tuition = await Tuition.findById(tuitionId);
+
+  if (!tuition) {
+    throw new Error("Tuition not found.");
+  }
+
+  // Already unlocked?
+  const alreadyUnlocked = tutor.appliedTuitions.some(
+    (item) => item.tuitionId.toString() === tuitionId
+  );
+
+  if (alreadyUnlocked) {
+    const parent = await Parent.findById(tuition.parentId).select(
+      "name phone email"
+    );
+
+    return {
+      alreadyUnlocked: true,
+      parent,
+      remainingCoins: tutor.fastCoins,
+    };
+  }
+
+  // FastCoins check
+  if (tutor.fastCoins < tuition.fastCoins) {
+    throw new Error(
+      `You need ${tuition.fastCoins} FastCoins to unlock this contact.`
+    );
+  }
+
+  // Deduct coins
+  tutor.fastCoins -= tuition.fastCoins;
+
+  // Save unlocked tuition
+  tutor.appliedTuitions.push({
+    tuitionId: tuition._id,
+    coinsUsed: tuition.fastCoins,
+  });
+
+  await tutor.save();
+
+  const parent = await Parent.findById(tuition.parentId).select(
+    "name phone email"
+  );
+
+  return {
+    alreadyUnlocked: false,
+    parent,
+    remainingCoins: tutor.fastCoins,
+  };
+};
+
