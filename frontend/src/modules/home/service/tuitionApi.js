@@ -20,3 +20,14 @@ export const getTutorByIdApi = async(id)=>{
     const response = await api.get(`/tutor/${id}`);
     return response.data;
 }
+
+export const getTuitionById= async(id)=>{
+  const res = await api.get(`/tuition/${id}`);
+  return res.data;
+}
+
+export const unlockContact = async (id) => {
+  const response = await api.post(`/tuition/unlock-contact/${id}`);
+  return response.data;
+}; 
+
