@@ -359,13 +359,13 @@ export default function RecentTuitionsPage() {
   </div>
 
   {/* PRICE */}
-  <div className="rounded-[20px] bg-slate-900 px-4 py-3 text-center text-white shadow-lg">
+  <div className="rounded-[20px] bg-green-800  flex items-center p-2  text-center text-white shadow-lg">
 
-    <p className="text-[10px] uppercase tracking-wider text-slate-300">
+    {/* <p className="text-[10px] uppercase tracking-wider text-slate-200">
       Budget
-    </p>
+    </p> */}
 
-    <h2 className="mt-1 text-lg font-black">
+    <h2 className="mt-1 text-sm font-black">
       ₹{tuition.fee}
     </h2>
   </div>
@@ -426,13 +426,16 @@ export default function RecentTuitionsPage() {
       </h4>
     </div>
   </div>
+        
+        
 
-             <button
-                onClick={() => handleApply(tuition._id)}
-                 className="flex h-12 w-full items-center justify-center gap-2 rounded-[20px] bg-gradient-to-r from-slate-900 to-slate-800 text-sm font-semibold text-white shadow-lg transition duration-300 hover:scale-[1.02]" >
-
-                <Coins size={16} />
-                Apply {tuition.fastCoins} FastCoins </button >  </div>
+                   <button
+                 onClick={() => navigate(`/tuition/${tuition._id}`)}
+                 className="flex-1  rounded-xl border border-slate-300 p-3 font-semibold text-slate-100 bg-blue-600 transition hover:bg-blue-500"
+                  >
+                     View Details
+                     </button> 
+                     </div>
                 </motion.div>))}
                 </div>
               </div>
