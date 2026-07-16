@@ -49,7 +49,7 @@ export const loginUserApi = async (data) => {
 };
 
 // refreshtoken
-  export const refreshTokenApi = async (refreshToken) => {
+  export const refreshTokenApi =  async (refreshToken) => {
     const response = await api.post("/auth/refresh-token", {refreshToken,}
       );
     return response.data;

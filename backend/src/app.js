@@ -19,7 +19,7 @@ app.use(cookieParser());
 
 // routes
 app.get('/',(req,res)=>{
-    res.send("hello backend")
+    res.send("hello  backend")
 })
 
  app.use("/api",router);

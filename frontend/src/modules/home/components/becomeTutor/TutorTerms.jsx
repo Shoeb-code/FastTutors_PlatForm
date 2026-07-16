@@ -380,14 +380,8 @@ export default function TutorTerms() {
             </div>
 
             <motion.div
-              animate={{
-                y: [0, -5, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat:
-                  Infinity,
-              }}
+              animate={{y: [0, -5, 0],}}
+              transition={{duration: 3,repeat:Infinity,}}
               className="rounded-[30px] bg-slate-900 px-8 py-6 text-white shadow-xl"
             >
 
