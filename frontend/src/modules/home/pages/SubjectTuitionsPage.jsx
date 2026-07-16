@@ -186,7 +186,7 @@ export default function SubjectTuitionsPage() {
           setModeFilter("");
           setClassFilter("");
         }}
-        className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100"
+        className="rounded-xl border border-slate-300 bg-gray-900 px-4 py-2 text-sm font-semibold hover:bg-slate-700"
       >
         Reset
       </button>
