@@ -1,21 +1,26 @@
 import React, { useEffect, useState } from "react";
-import {useNavigate,useParams,useLocation,} from "react-router-dom";
-
-import {ArrowLeft,CalendarDays,Clock3,Coins,GraduationCap,IndianRupee,
-  MapPin,Phone,UserRound,} from "lucide-react";
-
+import { useNavigate, useParams, useLocation } from "react-router-dom";
+import {
+  ArrowLeft,
+  CalendarDays,
+  Clock3,
+  Coins,
+  GraduationCap,
+  IndianRupee,
+  MapPin,
+  Phone,
+  UserRound,
+  ShieldCheck,
+  Lock,
+} from "lucide-react";
 import { toast } from "react-hot-toast";
-
-import { getTuitionById, unlockContact} from "../service/tuitionApi.js";
+import { getTuitionById, unlockContact } from "../service/tuitionApi.js";
 import { useAuth } from "../../../context/AuthContext";
-
 
 const TuitionDetailsPage = () => {
   const { id } = useParams();
-
   const navigate = useNavigate();
   const location = useLocation();
-
   const { user, isAuthenticated } = useAuth();
 
   const [tuition, setTuition] = useState(null);
@@ -23,64 +28,53 @@ const TuitionDetailsPage = () => {
   const [unlocking, setUnlocking] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
 
-
-const fetchTuition = async () => {
-
+  const fetchTuition = async () => {
     try {
-        const res = await getTuitionById(id);
-        setTuition({...res.data.tuition,
-            parent: res.data.parent,
-        });
-        setContactUnlocked(res.data.contactUnlocked);
+      const res = await getTuitionById(id);
+      setTuition({ ...res.data.tuition, parent: res.data.parent });
+      setContactUnlocked(res.data.contactUnlocked);
     } catch (error) {
-        toast.error("Unable to load tuition.");
+      toast.error("Unable to load tuition details.");
     } finally {
-        setLoading(false);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTuition();
+  }, [id]);
+
+  const handleApply = async () => {
+    if (!isAuthenticated) {
+      toast.error("Please login first.");
+      navigate("/login", { state: { redirectTo: location.pathname } });
+      return;
     }
 
-};
- useEffect(() => {
-  fetchTuition();
-}, [id]);
+    if (user?.role !== "tutor") {
+      toast.error("Only tutors can unlock student contact details.");
+      return;
+    }
 
-
-
- const handleApply = async () => {
-  if (!isAuthenticated) {
-    toast.error("Please login first.");
-
-    navigate("/login", {
-      state: { redirectTo: location.pathname, },
-    });
-
-    return;
-  }
-
-  if (user?.role !== "tutor") {
-    toast.error("Only tutors can unlock contact details.");
-    return;
-  }
-
-  try {
-   const res = await unlockContact(id);
-   toast.success(res.message);
-    setContactUnlocked(true);
-     setTuition((prev) => ({ ...prev, parent: res.data.parent,}));
-  } catch (error) {
-    toast.error(
-      error.response?.data?.message || "Unable to unlock contact.");
-  } finally {
-    setUnlocking(false);
-  }
-};
+    setUnlocking(true);
+    try {
+      const res = await unlockContact(id);
+      toast.success(res.message || "Contact unlocked successfully!");
+      setContactUnlocked(true);
+      setTuition((prev) => ({ ...prev, parent: res.data.parent }));
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Unable to unlock contact details.");
+    } finally {
+      setUnlocking(false);
+    }
+  };
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <div className="rounded-3xl bg-white px-8 py-6 shadow">
-          <p className="text-lg font-semibold text-gray-700">
-            Loading Tuition...
-          </p>
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div className="space-y-3 text-center">
+          <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
+          <p className="text-sm font-medium text-slate-500">Loading tuition details...</p>
         </div>
       </div>
     );
@@ -88,15 +82,13 @@ const fetchTuition = async () => {
 
   if (!tuition) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <div className="rounded-3xl bg-white p-8 shadow">
-          <h2 className="text-2xl font-bold text-gray-900">
-            Tuition Not Found
-          </h2>
-
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+        <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-sm border border-slate-100">
+          <h2 className="text-xl font-bold text-slate-900">Tuition Requirement Not Found</h2>
+          <p className="mt-1.5 text-sm text-slate-500">This listing might have been removed or filled.</p>
           <button
             onClick={() => navigate(-1)}
-            className="mt-6 rounded-xl bg-black px-6 py-3 text-white"
+            className="mt-5 w-full rounded-xl bg-slate-900 py-2.5 text-sm font-bold text-white transition active:scale-95"
           >
             Go Back
           </button>
@@ -106,431 +98,199 @@ const fetchTuition = async () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
-
-      {/* Top Navbar */}
-
-      <div className="sticky top-0 z-30 border-b border-gray-200 bg-white/90 backdrop-blur">
-
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-
+    <div className="min-h-screen bg-slate-50 pb-24 lg:pb-12">
+      {/* Top Navigation Row */}
+      <nav className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-black transition hover:bg-gray-100"
+            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition active:scale-95"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={14} />
             Back
           </button>
-
-          <h1 className="hidden text-lg font-semibold text-black md:block">
-            Tuition Details
-          </h1>
-
+          <span className="text-sm font-black text-slate-900 lg:text-base">Tuition Requirement Details</span>
+          <div className="w-[74px] lg:hidden" /> {/* Structural balance offset spacer */}
         </div>
+      </nav>
 
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 py-6">
-                {/* Hero Section */}
-
-        <div className="overflow-hidden rounded-[32px] bg-white shadow-sm">
-
-          <div className="p-3  lg:p-6">
-
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-
-              {/* Left */}
-
-              <div className="flex-1">
-
-                <div className="mb-3 flex flex-wrap gap-2">
-
-                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs sm:text-sm text-gray-700">
-                    Class {tuition.studentClass}
-                  </span>
-
-                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs sm:text-sm text-gray-700">
-                    {tuition?.preferredTutorGender?.toUpperCase()} Tutor
-                  </span>
-
-                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs sm:text-sm text-gray-700">
-                    {tuition.classesPerWeek} Classes / Week
-                  </span>
-
-                </div>
-
-                <h1 className="text-2xl font-bold text-gray-700 lg:text-5xl">
-                  {tuition.subject}
-                </h1>
-
-                <div className="mt-4 flex flex-col gap-2 text-gray-600 sm:flex-row sm:flex-wrap sm:gap-8">
-
-                  <div className="flex items-center gap-2">
-                    <MapPin size={25} className="text-blue-700"/>
-                    <span>
-                      {tuition?.address?.city},{" "}
-                      {tuition?.address?.state}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <CalendarDays size={25}  className="text-violet-500"/>
-                    <span>
-                      Posted{" "}
-                      {new Date(
-                        tuition.createdAt
-                      ).toLocaleDateString()}
-                    </span>
-                  </div>
-
-                </div>
-
-                {/* Contact */}
-
-                <div className="mt-5 rounded-2xl border border-gray-200 bg-gray-50 p-3 lg:p-5">
-
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-
-                      <Phone
-                        size={35}
-                        className="text-green-700"
-                      />
-
-                      <div>
-
-                        <p className="text-sm text-gray-500">
-                          Parent Contact
-                        </p>
-
-                        {contactUnlocked ? (
-                          <p className="font-semibold text-black">
-                            {tuition?.parent?.phone}
-                          </p>
-                        ) : (
-                          <p className="font-semibold text-gray-800">
-                            7890XXXXXX
-                          </p>
-                        )}
-
-                      </div>
-
-                    </div>
-
-                    {!contactUnlocked && (
-                      <span className="rounded-full bg-gray-400 px-3 py-1 text-xs font-semibold">
-                        Locked
-                      </span>
-                    )}
-
-                  </div>
-
-                </div>
-
-              </div>
-
-              {/* Budget Card */}
-
-              <div className="w-full rounded-2xl border border-gray-200 bg-gray-50 p-4 lg:p-6 lg:max-w-sm">
-
-            <div className="flex justify-between  items-center ">
-              <p className="text-xl font-bold uppercase tracking-wides text-gray-900">
-                       Parents Budget :
-                </p>
-
-                <p className="text-2xl font-bold bg-amber-300 p-2 rounded-2xl uppercase tracking-wides text-gray-900">
-                  ₹ {tuition.fee}
-                </p>
-            </div>
-                
-
-                <div className="mt-5 flex items-center gap-3">
-
-                  <Coins
-                    size={38}
-                    className="text-yellow-600"
-                  />
-
-                  <div>
-
-                    <h2 className="text-3xl font-bold text-black">
-                      {tuition.fastCoins}
-                    </h2>
-
-                    <p className="text-sm text-gray-500">
-                      FastCoins Required
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <button
-                  disabled={unlocking || contactUnlocked}
-                  onClick={handleApply}
-                  className={`mt-8 w-full rounded-2xl py-4 text-lg font-semibold transition ${
-                    contactUnlocked
-                      ? "cursor-not-allowed bg-gray-300 text-gray-600"
-                      : "bg-black text-white hover:bg-gray-800"
-                  }`}
-                >
-                  {unlocking
-                    ? "Unlocking..."
-                    : contactUnlocked
-                    ? "Contact Unlocked"
-                    : "Unlock Contact"}
-                </button>
-
-                <button
-                  onClick={() => navigate(-1)}
-                  className="mt-4 w-full rounded-2xl border border-gray-300 py-4 font-semibold text-black hover:bg-gray-100"
-                >
-                  Back
-                </button>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Main Content */}
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_380px]">
-
-          {/* Left Side */}
-
-          <div className="space-y-8"> 
-
-      {/* Tuition Information */}
-
-            <div className="rounded-[30px] bg-white p-3 shadow-sm">
-
-              <div className="mb-6   flex items-center justify-between">
-
-                <h2 className="text-xl   font-bold text-blue-700">
-                  Tuition Information
-                </h2>
-
-                <span className="rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-gray-200">
-                  Details
+      <main className="mx-auto max-w-7xl px-4 py-6">
+        {/* Main Split Interface Structural Grid */}
+        <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+          
+          {/* LEFT COLUMN: PRIMARY DATA CORE */}
+          <div className="space-y-6">
+            
+            {/* Hero Profile Overview Shell */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">
+                  Class {tuition.studentClass}
                 </span>
-
+                <span className="rounded-lg bg-purple-50 px-2.5 py-1 text-[11px] font-bold text-purple-700 capitalize">
+                  {tuition.preferredTutorGender} Tutor Preferred
+                </span>
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">
+                  {tuition.classesPerWeek} Classes/Wk
+                </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 md:grid-cols-3">
+              <h1 className="mt-4 text-2xl font-black text-slate-900 sm:text-3xl lg:text-4xl tracking-tight leading-tight">
+                {tuition.subject}
+              </h1>
 
-                {/* Subject */}
-
-                <div className="rounded-2xl border border-gray-200 p-3 transition hover:shadow-sm">
-
-                  <GraduationCap size={18} className="mb-3 text-blue-600" />
-
-                  <p className="text-xs uppercase tracking-wide text-gray-500">
-                    Subject
-                  </p>
-
-                  <h3 className="mt-2 font-semibold text-gray-900">
-                    {tuition.subject}
-                  </h3>
-
+              <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 text-xs font-semibold text-slate-500 sm:flex-row sm:items-center sm:gap-6">
+                <div className="flex items-center gap-2">
+                  <MapPin size={14} className="text-blue-600 flex-shrink-0" />
+                  <span>{tuition?.address?.city}, {tuition?.address?.state}</span>
                 </div>
-
-                {/* Class */}
-
-                <div className="rounded-2xl border border-gray-200 p-4 transition hover:shadow-sm">
-
-                  <GraduationCap size={18} className="mb-3 text-yellow-400" />
-
-                  <p className="text-xs uppercase tracking-wide text-gray-500">
-                    Class
-                  </p>
-
-                  <h3 className="mt-2 font-semibold text-gray-900">
-                    {tuition.studentClass}
-                  </h3>
-
+                <div className="flex items-center gap-2">
+                  <CalendarDays size={14} className="text-indigo-500 flex-shrink-0" />
+                  <span>Posted {new Date(tuition.createdAt).toLocaleDateString("en-IN", { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                 </div>
-
-                {/* Preferred Tutor */}
-
-                <div className="rounded-2xl border border-gray-200 p-4 transition hover:shadow-sm">
-
-                  <UserRound size={18} className="mb-3 text-green-600" />
-
-                  <p className="text-xs uppercase tracking-wide text-gray-500">
-                    Tutor
-                  </p>
-
-                  <h3 className="mt-2 font-semibold text-gray-900">
-                    {tuition?.preferredTutorGender?.toUpperCase()}
-                  </h3>
-
-                </div>
-
-                {/* Classes */}
-
-                <div className="rounded-2xl border border-gray-200 p-4 transition hover:shadow-sm">
-
-                  <Clock3 size={18} className="mb-3 text-amber-900" />
-
-                  <p className="text-xs uppercase tracking-wide text-gray-500">
-                    Classes
-                  </p>
-
-                  <h3 className="mt-2 font-semibold text-gray-900">
-                    {tuition.classesPerWeek} / Week
-                  </h3>
-
-                </div>
-
-                {/* Budget */}
-
-                <div className="rounded-2xl border border-gray-200 p-4 transition hover:shadow-sm">
-
-                  <IndianRupee size={18} className="mb-3 text-indigo-600" />
-
-                  <p className="text-xs uppercase tracking-wide text-gray-500">
-                    Budget
-                  </p>
-
-                  <h3 className="mt-2 font-semibold text-gray-900">
-                    ₹ {tuition.fee}
-                  </h3>
-
-                </div>
-
-                {/* Pincode */}
-
-                <div className="rounded-2xl border border-gray-200 p-4 transition hover:shadow-sm">
-
-                  <MapPin size={18} className="mb-3 text-blue-600" />
-
-                  <p className="text-xs uppercase tracking-wide text-gray-500">
-                    Pincode
-                  </p>
-
-                  <h3 className="mt-2 font-semibold text-gray-900">
-                    {tuition?.address?.pincode}
-                  </h3>
-
-                </div>
-
               </div>
 
+              {/* Secure Verified Contact Information Card Component */}
+              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border ${contactUnlocked ? 'border-emerald-200 bg-emerald-50 text-emerald-600' : 'border-slate-200 bg-white text-slate-400'}`}>
+                      {contactUnlocked ? <Phone size={18} /> : <Lock size={16} />}
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Parent Guardian Contact</p>
+                      <h3 className="text-sm font-black text-slate-900 mt-0.5">
+                        {contactUnlocked ? tuition?.parent?.phone : "•••••••991"}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className={`rounded-lg px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase border ${contactUnlocked ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-200 text-slate-600 border-slate-300'}`}>
+                    {contactUnlocked ? "Unlocked" : "Locked"}
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Description */}
+            {/* Strategic Structural Grid Framework */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
+              <h2 className="text-sm font-black uppercase tracking-wider text-slate-400 mb-4">Tuition Specifications</h2>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <PillMetric icon={GraduationCap} label="Subject Matters" value={tuition.subject} color="text-blue-600" />
+                <PillMetric icon={ShieldCheck} label="Target Standard" value={`Class ${tuition.studentClass}`} color="text-amber-600" />
+                <PillMetric icon={UserRound} label="Tutor Gender" value={tuition.preferredTutorGender} color="text-emerald-600" />
+                <PillMetric icon={Clock3} label="Weekly Load" value={`${tuition.classesPerWeek} Sessions`} color="text-orange-600" />
+                <PillMetric icon={IndianRupee} label="Offered Budget" value={`₹ ${tuition.fee}/mo`} color="text-indigo-600" />
+                <PillMetric icon={MapPin} label="Postal Code" value={tuition?.address?.pincode} color="text-rose-600" />
+              </div>
+            </div>
 
-            <div className="rounded-[30px] bg-white p-6 shadow-sm">
-
-              <h2 className="text-1xl  font-bold text-gray-200">
-                <span className="bg-gray-900 p-2  rounded-2xl">Description</span> 
-              </h2>
-
-              <div className="mt-5 h-px bg-gray-200"></div>
-
-              <p className="mt-6 leading-8 text-gray-600 whitespace-pre-line">
-                {tuition.description}
+            {/* Comprehensive Detail Field Context Container */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
+              <h2 className="text-sm font-black uppercase tracking-wider text-slate-400 pb-3 border-b border-slate-100">Specific Requirements Description</h2>
+              <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600 whitespace-pre-line font-medium">
+                {tuition.description || "No additional parameters provided by the parent."}
               </p>
-
             </div>
 
-            {/* Address */}
-
-            <div className="rounded-[30px] bg-white p-6 shadow-sm">
-
-              <h2 className="text-1xl font-bold text-gray-100">
-                 <span className="bg-gray-900 p-2 rounded-2xl">Address</span>
-              </h2>
-
-              <div className="mt-3 h-px bg-gray-200"></div>
-
-              <div className="mt-4 grid grid-cols-2 gap-4">
-
-  <div className="rounded-xl border border-gray-200 p-4">
-    <p className="text-xs uppercase tracking-wide text-gray-500">
-      City
-    </p>
-    <h3 className="mt-1 font-semibold text-gray-900">
-      {tuition?.address?.city}
-    </h3>
-  </div>
-
-  <div className="rounded-xl border border-gray-200 p-4">
-    <p className="text-xs uppercase tracking-wide text-gray-500">
-      State
-    </p>
-    <h3 className="mt-1 font-semibold text-gray-900">
-      {tuition?.address?.state}
-    </h3>
-  </div>
-
-  <div className="rounded-xl border border-gray-200 p-4">
-    <p className="text-xs uppercase tracking-wide text-gray-500">
-      Country
-    </p>
-    <h3 className="mt-1 font-semibold text-gray-900">
-      {tuition?.address?.country}
-    </h3>
-  </div>
-
-  <div className="rounded-xl border border-gray-200 p-4">
-    <p className="text-xs uppercase tracking-wide text-gray-500">
-      Pincode
-    </p>
-    <h3 className="mt-1 font-semibold text-gray-900">
-      {tuition?.address?.pincode}
-    </h3>
-  </div>
-
-</div>
-
+            {/* Geographic Verification Component Block */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
+              <h2 className="text-sm font-black uppercase tracking-wider text-slate-400 pb-3 border-b border-slate-100">Deployment Location</h2>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <LocationCard label="City/District" value={tuition?.address?.city} />
+                <LocationCard label="State Region" value={tuition?.address?.state} />
+                <LocationCard label="Country" value={tuition?.address?.country || "India"} />
+                <LocationCard label="Pincode Map Code" value={tuition?.address?.pincode} />
+              </div>
             </div>
 
           </div>
-                
+
+          {/* RIGHT COLUMN: DESKTOP CONVERSION SYSTEM PANELS */}
+          <div className="hidden space-y-4 lg:block">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Parents Budget</span>
+                <span className="rounded-lg bg-amber-100 border border-amber-200 px-3 py-1 text-base font-black text-amber-900">
+                  ₹{tuition.fee}
+                </span>
+              </div>
+
+              <div className="mt-5 flex items-center gap-3.5 rounded-xl bg-slate-50 border border-slate-100 p-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-yellow-50 text-yellow-600 border border-yellow-200">
+                  <Coins size={20} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-black text-slate-900 leading-none">{tuition.fastCoins}</h3>
+                  <p className="mt-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">FastCoins Cost to Unlock</p>
+                </div>
+              </div>
+
+              <button
+                disabled={unlocking || contactUnlocked}
+                onClick={handleApply}
+                className={`mt-6 w-full rounded-xl py-3 text-sm font-bold shadow-sm transition active:scale-[0.98] ${
+                  contactUnlocked
+                    ? "cursor-not-allowed bg-slate-100 text-slate-400 border border-slate-200"
+                    : "bg-blue-600 text-white hover:bg-blue-700 shadow-blue-200"
+                }`}
+              >
+                {unlocking ? "Processing Transaction..." : contactUnlocked ? "Contact Details Unlocked" : "Unlock Contact Details"}
+              </button>
+            </div>
+          </div>
+
         </div>
+      </main>
 
-      </div>
-
-      {/* Mobile Bottom Bar */}
-
-      <div className="fixed bottom-0 left-0 right-0 border-t border-gray-200 bg-white p-4 shadow-2xl lg:hidden">
-
-        <div className="flex items-center gap-3">
+      {/* PERSISTENT MOBILE APPLICATION DOCK OVERLAY SHEET */}
+      <div className="fixed bottom-0 left-0 right-0 border-t border-slate-200 bg-white/95 backdrop-blur-md px-4 py-3 shadow-2xl z-40 lg:hidden">
+        <div className="mx-auto flex max-w-md items-center justify-between gap-3">
+          <div className="flex flex-col justify-center">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Total Cost</span>
+            <div className="flex items-center gap-1 mt-0.5">
+              <Coins size={12} className="text-amber-500" />
+              <span className="text-sm font-black text-slate-900">{tuition.fastCoins} <span className="text-[10px] font-bold text-slate-400 uppercase">Coins</span></span>
+            </div>
+          </div>
 
           <button
             onClick={handleApply}
             disabled={unlocking || contactUnlocked}
-            className={`flex-1 rounded-xl py-3 font-semibold transition ${
+            className={`flex-1 rounded-xl py-3 text-center text-xs font-black transition active:scale-95 ${
               contactUnlocked
-                ? "cursor-not-allowed bg-gray-300 text-gray-600"
-                : "bg-black text-white hover:bg-gray-800"
+                ? "bg-slate-100 text-slate-400 border border-slate-200"
+                : "bg-blue-600 text-white shadow-md shadow-blue-100"
             }`}
           >
-            {unlocking
-              ? "Unlocking..."
-              : contactUnlocked
-              ? "Unlocked"
-              : `Unlock (${tuition.fastCoins} Coins)`}
+            {unlocking ? "Unlocking..." : contactUnlocked ? "Unlocked" : `Unlock Parent Contact`}
           </button>
-
-          <button
-            onClick={() => navigate(-1)}
-            className="rounded-xl border border-gray-300 px-6 py-3 font-semibold text-black hover:bg-gray-100"
-          >
-            Back
-          </button>
-
         </div>
-
       </div>
-
     </div>
   );
 };
+
+/* Micro Functional Structural UI Visual Components Pack */
+function PillMetric({ icon: Icon, label, value, color }) {
+  if (!value) return null;
+  return (
+    <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3 transition duration-200 hover:bg-white hover:shadow-sm">
+      <Icon size={16} className={`${color} flex-shrink-0`} />
+      <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</p>
+      <h4 className="mt-0.5 text-xs font-bold text-slate-900 truncate capitalize">{value}</h4>
+    </div>
+  );
+}
+
+function LocationCard({ label, value }) {
+  return (
+    <div className="rounded-xl border border-slate-150 bg-slate-50/60 p-3">
+      <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{label}</p>
+      <h4 className="mt-0.5 text-xs font-bold text-slate-800 truncate">{value || "N/A"}</h4>
+    </div>
+  );
+}
+
 
 export default TuitionDetailsPage;
