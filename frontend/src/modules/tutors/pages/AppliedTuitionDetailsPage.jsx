@@ -2,500 +2,191 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import {ArrowLeft,Phone,Mail,MapPin,CalendarDays,GraduationCap,IndianRupee,Clock3,UserRound,Coins,BookOpen,Home,CheckCircle2, BadgeCheck,User,MessageCircle} from "lucide-react";
-
+import { 
+  ArrowLeft, Phone, Mail, MapPin, CalendarDays, GraduationCap, 
+  IndianRupee, Clock3, UserRound, Coins, BookOpen, BadgeCheck, User, MessageCircle 
+} from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../../../services/api";
 
 export default function AppliedTuitionDetailsPage() {
-
   const { id } = useParams();
   const navigate = useNavigate();
-
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
 
-  useEffect(() => { 
-    fetchDetails();
-   }, [id]);
+  useEffect(() => { fetchDetails(); }, [id]);
 
   const fetchDetails = async () => {
     try {
       const response = await api.get(`/tutor/applied-tuitions/${id}`);
       setData(response.data.data);
     } catch (error) {
-      toast.error(error.response?.data?.message ||"Failed to load tuition details");
+      toast.error(error.response?.data?.message || "Failed to load tuition details");
     } finally {
       setLoading(false);
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+  if (loading) return <LoadingState />;
+  if (!data) return <div className="p-10 text-center text-slate-500">Tuition not found</div>;
 
-        <div className="space-y-3 text-center">
-
-          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-slate-300 border-t-slate-900" />
-
-          <p className="text-slate-500">
-            Loading Tuition...
-          </p>
-
-        </div>
-
-      </div>
-    );
-  }
-
-  if (!data) {
-
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-
-        <h2 className="text-xl font-bold">
-          Tuition Not Found
-        </h2>
-
-      </div>
-    );
-  }
-
-  const tuition = data.tuition;
-  const application = data.application;
-  const parent = tuition.parentId;
+  const { tuition, application, parent } = data;
 
   return (
-
-    <div className="min-h-screen bg-slate-50">
-
-      <div className="mx-auto max-w-7xl p-6">
-
-        {/* Back */}
-
+    <div className="min-h-screen bg-slate-50/50 p-4 lg:p-8">
+      <div className="mx-auto max-w-7xl">
+        {/* Back Button */}
         <button
           onClick={() => navigate(-1)}
-          className="mb-6 flex items-center gap-2 rounded-xl border border-slate-700 bg-gray-300 px-4 py-2 text-sm font-semibold shadow-sm text-black hover:bg-slate-50"
+          className="mb-6 flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors"
         >
-          <ArrowLeft size={18} />
-          Back
+          <ArrowLeft size={18} /> Back to Applications
         </button>
 
-        {/* Hero */}
-
-      <motion.div
-          initial={{ opacity: 0, y: 25 }}
+        {/* Hero Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-         className="relative overflow-hidden rounded-3xl border border-slate-700 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-5 sm:p-6 lg:p-8 shadow-2xl"
-         >
-  {/* Glow */}
-  <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-blue-500/15 blur-3xl" />
-  <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" />
+          className="relative overflow-hidden rounded-2xl bg-slate-900 p-6 lg:p-10 text-white shadow-xl mb-6"
+        >
+          <div className="relative z-10 grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <span className="inline-block bg-white/10 px-3 py-1 rounded text-[11px] font-bold uppercase tracking-widest mb-4">
+                {tuition.subject}
+              </span>
+              <h1 className="text-3xl lg:text-5xl font-black leading-tight">{tuition.studentClass} • {tuition.board}</h1>
+              <p className="mt-4 text-slate-300 text-sm lg:text-base leading-relaxed max-w-xl">{tuition.description}</p>
+            </div>
+            
+            <div className="flex flex-wrap gap-4 lg:justify-end">
+              <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
+                <p className="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Monthly Fee</p>
+                <p className="text-3xl lg:text-4xl font-black text-emerald-400 mt-1">₹{tuition.fee}</p>
+              </div>
+              <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
+                <p className="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Coins Used</p>
+                <p className="text-3xl lg:text-4xl font-black text-yellow-400 mt-1">{application.coinsUsed}</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
-  <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-
-    {/* Left */}
-    <div className="flex-1">
-
-      <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
-        📚 {tuition.subject}
-      </span>
-
-      <h1 className="mt-3 text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
-        {tuition.studentClass}
-        <span className="mx-2 text-blue-400">•</span>
-        {tuition.board}
-      </h1>
-
-      <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
-        {tuition.description}
-      </p>
-
-    </div>
-
-    {/* Right */}
-    <motion.div
-      whileHover={{ y: -3 }}
-      className="w-full rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl lg:max-w-xs"
-    >
-      <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
-        Monthly Budget
-      </p>
-
-      <h2 className="mt-2 text-3xl font-extrabold text-emerald-400 sm:text-4xl">
-        ₹{tuition.fee}
-      </h2>
-
-      <div className="mt-5 flex items-center gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/10 p-3">
-        <div className="rounded-lg bg-yellow-500/20 p-2">
-          <Coins size={18} className="text-yellow-400" />
-        </div>
-
-        <div>
-          <p className="text-xs text-slate-400">
-            Coins Used
-          </p>
-          <p className="font-semibold text-white">
-            {application.coinsUsed}
-          </p>
-        </div>
-      </div>
-    </motion.div>
-
-  </div>
-</motion.div>
-
-        {/* Cards */}
-
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
-
-          {/* Left */}
-
-          <div className="space-y-6 lg:col-span-2">
-
-            {/* Tuition Overview */}
-
+        {/* Content Grid */}
+        <div className="grid lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 space-y-6">
             <Card title="Tuition Overview">
-
-              <GridItem
-                icon={GraduationCap}
-                label="Subject"
-                value={tuition.subject}
-              />
-
-              <GridItem
-                icon={BookOpen}
-                label="Class"
-                value={tuition.studentClass}
-              />
-
-              <GridItem
-                icon={IndianRupee}
-                label="Fee"
-                value={`₹${tuition.fee}`}
-              />
-
-              <GridItem
-                icon={Clock3}
-                label="Teaching Mode"
-                value={tuition.teachingMode}
-              />
-
-              <GridItem
-                icon={UserRound}
-                label="Preferred Tutor"
-                value={tuition.preferredTutorGender}
-              />
-
-              <GridItem
-                icon={CalendarDays}
-                label="Start Date"
-                value={ tuition.startDate? new Date(tuition.startDate).toLocaleDateString()
-                    : "Flexible"
-                }
-              />
-
+              <GridItem icon={GraduationCap} label="Subject" value={tuition.subject} />
+              <GridItem icon={BookOpen} label="Class" value={tuition.studentClass} />
+              <GridItem icon={Clock3} label="Mode" value={tuition.teachingMode} />
+              <GridItem icon={UserRound} label="Preferred" value={tuition.preferredTutorGender} />
+              <GridItem icon={CalendarDays} label="Start Date" value={tuition.startDate ? new Date(tuition.startDate).toLocaleDateString() : "Flexible"} />
             </Card>
-
-            {/* Student Details */}
 
             <Card title="Student Details">
-
-              <GridItem
-                icon={BookOpen}
-                label="Board"
-                value={tuition.board}
-              />
-
-              <GridItem
-                icon={GraduationCap}
-                label="Students"
-                value={tuition.numberOfStudents}
-              />
-
-              <GridItem
-                icon={Clock3}
-                label="Classes / Week"
-                value={tuition.classesPerWeek}
-              />
-
-              <GridItem
-                icon={BadgeCheck}
-                label="Experience"
-                value={tuition.experienceRequired}
-              />
-
+              <GridItem icon={BookOpen} label="Board" value={tuition.board} />
+              <GridItem icon={GraduationCap} label="Students" value={tuition.numberOfStudents} />
+              <GridItem icon={Clock3} label="Frequency" value={`${tuition.classesPerWeek} classes/week`} />
+              <GridItem icon={BadgeCheck} label="Experience" value={tuition.experienceRequired} />
             </Card>
+          </div>
 
-                        {/* Address */}
+          <div className="space-y-6">
 
-                        <Card title="Location">
-
-                     <GridItem
-                          icon={MapPin}
-                          label="City"
-                          value={tuition.address?.city}
-                        />
-
- <GridItem
-  icon={MapPin}
-  label="Area"
-  value={tuition.address?.area}
-/>
-
-<GridItem
-  icon={Home}
-  label="Address"
-  value={tuition.address?.fullAddress}
-/>
-
-<GridItem
-  icon={MapPin}
-  label="Pincode"
-  value={tuition.address?.pincode}
-/>
-
-</Card>
-
-</div>
-
-{/* RIGHT SIDE */}
-
-<div className="space-y-6">
-
-{/* Parent */}
-
-<Card title="Parent Details">
-  <div className="space-y-5">
-
-    {/* Parent Name */}
-    <div className="flex items-center gap-3">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100">
-        <User className="h-5 w-5 text-blue-600" />
-      </div>
-
-      <div>
-        <p className="text-xs uppercase tracking-wider text-slate-400">
-          Parent Name
-        </p>
-        <h3 className="font-semibold text-slate-900">
-          {parent?.name}
-        </h3>
-      </div>
+           {/* Parent Contact Card */}
+<Card title="Parent Contact" fullWidth={true}>
+  <div className="grid md:grid-cols-2 gap-6 items-center">
+    <div className="space-y-4">
+      <ContactRow icon={User} label="Name" value={parent?.name} />
+      <ContactRow icon={Phone} label="Phone" value={parent?.phone} />
+      <ContactRow icon={Mail} label="Email" value={parent?.email} />
     </div>
-
-    {/* Phone */}
-    <div className="flex items-center gap-3">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-100">
-        <Phone className="h-5 w-5 text-green-600" />
-      </div>
-
-      <div>
-        <p className="text-xs uppercase tracking-wider text-slate-400">
-          Phone
-        </p>
-        <h3 className="font-medium text-slate-800">
-          {parent?.phone}
-        </h3>
-      </div>
+    <div className="flex gap-3 justify-start md:justify-end">
+      <ContactBtn href={`tel:${parent?.phone}`} icon={Phone} color="bg-emerald-600" />
+      <ContactBtn href={`mailto:${parent?.email}`} icon={Mail} color="bg-slate-800" />
+      <ContactBtn href={`https://wa.me/91${parent?.phone}`} icon={MessageCircle} color="bg-[#25D366]" />
     </div>
-
-    {/* Email */}
-    <div className="flex items-center gap-3">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-100">
-        <Mail className="h-5 w-5 text-purple-600" />
-      </div>
-
-      <div >
-        <p className="text-xs uppercase tracking-wider text-slate-400">
-          Email
-        </p>
-
-        <h3 className="font-medium text-slate-800">
-          {parent?.email}
-        </h3>
-      </div>
-    </div>
-
-
   </div>
-
-  {/* Divider */}
-  <div className="my-6 h-px bg-slate-200" />
-
-  {/* Buttons */}
-  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-  <a
-    href={`tel:${parent?.phone}`}
-    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 font-medium text-white transition hover:bg-green-700"
-  >
-    <Phone size={18} />
-    <span>Call</span>
-  </a>
-
-  <a
-    href={`mailto:${parent?.email}`}
-    className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-800 transition hover:bg-slate-50"
-  >
-    <Mail size={18} />
-    <span>Email</span>
-  </a>
-
-  <a
-    href={`https://wa.me/91${parent?.phone}`}
-    target="_blank"
-    rel="noreferrer"
-    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-medium text-white transition hover:brightness-110"
-  >
-    <MessageCircle size={18} />
-    <span>WhatsApp</span>
-  </a>
-</div>
 </Card>
 
-{/* Application */}
-
-<Card title="Application Status">
-
-<div className="space-y-5">
-
-  <StatusItem
-    label="Applied On"
-    value={new Date(application.appliedAt).toLocaleDateString("en-IN")}
-  />
-
-  <StatusItem
-    label="Coins Used"
-    value={`${application.coinsUsed} Coins`}
-  />
-
-  <div>
-
-    <p className="text-xs uppercase tracking-wide text-slate-400">
-      Current Status
-    </p>
-
-    <span className="mt-2 inline-flex rounded-full bg-yellow-100 px-4 py-2 text-sm font-semibold capitalize text-yellow-700">
-
-      {application.status}
-
-    </span>
-
-  </div>
-
-</div>
-
-</Card>
-
-</div>
-</div>
-</div>
-</div>
-
-             );
-
-              }
+            <Card title="Status">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-bold text-slate-500 uppercase">Application Status</span>
+                <span className="px-4 py-1.5 rounded-full bg-yellow-50 text-yellow-700 text-xs font-bold uppercase tracking-wider">{application.status}</span>
+              </div>
+              <div className="p-4 bg-slate-50 rounded-xl">
+                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Applied On</p>
+                 <p className="text-sm font-semibold text-slate-900 mt-1">{new Date(application.appliedAt).toLocaleDateString()}</p>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /* ---------------- COMPONENTS ---------------- */
 
-function Card({title,children,}) {
-
-return (
-<motion.div
-initial={{opacity: 0,y: 15,}}
-animate={{opacity: 1,y: 0,}}
-
-className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm"
-
->
-
-<h2 className="mb-6 text-xl font-bold text-slate-900">
-
-{title}
-
-</h2>
-
-<div className="grid gap-4 md:grid-cols-2">
-
-{children}
-
-</div>
-
-</motion.div>
-
-);
-
+function Card({ title, children, fullWidth = false }) {
+  return (
+    <div className={`rounded-2xl border border-slate-100 bg-white p-5 lg:p-6 shadow-sm ${fullWidth ? "col-span-1 md:col-span-2" : ""}`}>
+      <h2 className="text-xs font-black text-slate-900 mb-6 uppercase tracking-widest">{title}</h2>
+      {/* If fullWidth, use flex/block, otherwise use grid */}
+      <div className={fullWidth ? "flex flex-col gap-6" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
+        {children}
+      </div>
+    </div>
+  );
 }
 
-function GridItem({
-
-icon: Icon,
-
-label,
-
-value,
-
-}) {
-
-return (
-
-<div className="rounded-2xl bg-slate-50 p-4">
-
-<div className="flex items-center gap-2">
-
-<Icon
-size={16}
-className="text-slate-500"
-/>
-
-<span className="text-xs uppercase tracking-wide text-slate-400">
-
-{label}
-
-</span>
-
-</div>
-
-<h4 className="mt-2 font-semibold capitalize text-slate-900">
-
-{value || "N/A"}
-
-</h4>
-
-</div>
-
-);
-
+function GridItem({ icon: Icon, label, value }) {
+  return (
+    <div className="rounded-xl bg-slate-50 p-4 flex gap-4 items-center">
+      <div className="p-2.5 bg-white rounded-lg border border-slate-100 text-slate-400">
+        <Icon size={20} />
+      </div>
+      <div className="overflow-hidden">
+        <p className="text-[11px] font-bold uppercase text-slate-400 tracking-wider truncate">{label}</p>
+        <p className="text-sm font-bold text-slate-900 mt-0.5 truncate">{value || "N/A"}</p>
+      </div>
+    </div>
+  );
 }
 
-function StatusItem({
+function ContactRow({ icon: Icon, label, value }) {
+  return (
+    <div className="flex items-center gap-4 py-1">
+      <div className="text-slate-400 bg-slate-100 p-2.5 rounded-lg shrink-0">
+        <Icon size={20} />
+      </div>
+      <div className="overflow-hidden">
+        <p className="text-[10px] font-bold uppercase text-slate-400 tracking-wider truncate">{label}</p>
+        <p className="text-sm font-bold text-slate-900 mt-0.5 truncate">{value || "N/A"}</p>
+      </div>
+    </div>
+  );
+}
 
-label,
+function ContactBtn({ href, icon: Icon, color }) {
+  return (
+    <a 
+      href={href} 
+      target="_blank" 
+      rel="noreferrer" 
+      // Fixed height/width to prevent stretching
+      className={`${color} text-white h-12 w-12 rounded-xl flex justify-center items-center hover:opacity-90 transition shrink-0`}
+    >
+      <Icon size={20} />
+    </a>
+  );
+}
 
-value,
-
-}) {
-
-return (
-
-<div>
-
-<p className="text-xs uppercase tracking-wide text-slate-400">
-
-{label}
-
-</p>
-
-<h4 className="mt-1 font-semibold text-slate-900">
-
-{value}
-
-</h4>
-
-</div>
-
-);
-
+function LoadingState() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
+    </div>
+  );
 }
