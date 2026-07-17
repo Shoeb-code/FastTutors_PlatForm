@@ -1,398 +1,175 @@
-// src/modules/home/components/becomeTutor/HowItWorks.jsx
-
 import { motion } from "framer-motion";
-
-import {
-  UserPlus,
-  BadgeCheck,
-  BookOpen,
-  IndianRupee,
-  ArrowRight,
-  Sparkles,
-} from "lucide-react";
+import { UserPlus, BadgeCheck, BookOpen, IndianRupee, Sparkles } from "lucide-react";
 
 export default function HowItWorks() {
-
   const steps = [
     {
       step: "01",
-      title:
-        "Create Your Tutor Profile",
-
-      description:
-        "Sign up and build your tutor profile with subjects, experience, qualifications, and teaching preferences.",
-
-      icon:
-        UserPlus,
+      title: "Create Profile",
+      description: "Sign up and build your tutor showcase with subjects, credentials, and custom scheduling options.",
+      icon: UserPlus,
+      color: "text-blue-600",
+      bgColor: "bg-blue-50",
     },
-
     {
       step: "02",
-      title:
-        "Get Verified",
-
-      description:
-        "Complete your tutor verification process to build trust with parents and students.",
-
-      icon:
-        BadgeCheck,
+      title: "Get Verified",
+      description: "Complete our standard credential check to build immediate trust parameters with parents.",
+      icon: BadgeCheck,
+      color: "text-emerald-600",
+      bgColor: "bg-emerald-50",
     },
-
     {
       step: "03",
-      title:
-        "Receive Student Leads",
-
-      description:
-        "Get genuine student inquiries based on your expertise, availability, and location.",
-
-      icon:
-        BookOpen,
+      title: "Receive Leads",
+      description: "Get targeted match notifications matching your immediate proximity, pricing, and subjects.",
+      icon: BookOpen,
+      color: "text-purple-600",
+      bgColor: "bg-purple-50",
     },
-
     {
       step: "04",
-      title:
-        "Teach & Earn",
-
-      description:
-        "Teach online or offline, improve ratings, and grow monthly earnings.",
-
-      icon:
-        IndianRupee,
+      title: "Teach & Earn",
+      description: "Instruct clients online or locally, stack high reviews, and claim direct platform payouts.",
+      icon: IndianRupee,
+      color: "text-indigo-600",
+      bgColor: "bg-indigo-50",
     },
   ];
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white py-16 md:py-24">
-
-      {/* Glow */}
+      
+      {/* Dynamic Background Glow Layer */}
       <motion.div
         animate={{
-          scale: [1, 1.08, 1],
+          scale: [1, 1.05, 1],
           opacity: [0.08, 0.15, 0.08],
         }}
         transition={{
-          duration: 8,
+          duration: 10,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute left-0 top-0 h-[400px] w-[400px] rounded-full bg-slate-200 blur-[100px]"
+        className="absolute left-0 top-12 h-[350px] w-[350px] rounded-full bg-slate-200/50 blur-[100px] will-change-transform"
       />
 
-      <div className="relative mx-auto max-w-[1500px] px-5 md:px-8">
-
-        {/* HEADER */}
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        
+        {/* HEADER BLOCK */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.6,
-          }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
           className="mx-auto max-w-3xl text-center"
         >
-
+          {/* Section Indicator Badge */}
           <motion.div
-            whileHover={{
-              scale: 1.04,
-            }}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm"
+            whileHover={{ scale: 1.02 }}
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-sm"
           >
-
-            <Sparkles
-              size={16}
-              className="text-slate-700"
-            />
-
-            <span className="text-sm font-semibold text-slate-700">
-              Simple Process
+            <Sparkles size={14} className="text-blue-600" />
+            <span className="text-xs font-bold text-slate-700 tracking-wide">
+              Simple Pipeline
             </span>
           </motion.div>
 
+          {/* Headline Typography */}
           <h2 className="mt-6 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             Start teaching in{" "}
-
-            <span className="bg-gradient-to-r from-slate-900 to-slate-500 bg-clip-text text-transparent">
-              just 4 simple steps
+            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              4 frictionless steps
             </span>
           </h2>
 
-          <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
-            FastTutors makes it easy
-            to start teaching,
-            connect with students,
-            and grow your tutoring
-            career.
+          <p className="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
+            FastTutors provides an immediate launch track. Set your preferences, claim matching client inquiries, 
+            and elevate your educational career.
           </p>
         </motion.div>
 
-        {/* DESKTOP */}
-        <div className="relative mt-20 hidden lg:block">
+        {/* UNIFIED FULLY RESPONSIVE FLOW GRID */}
+        <div className="mt-16 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((item, index) => {
+            const Icon = item.icon;
 
-          {/* Timeline */}
-          <div className="absolute left-0 top-28 h-[2px] w-full bg-gradient-to-r from-slate-200 via-slate-300 to-slate-200" />
+            return (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
+                whileHover={{ y: -8 }}
+                className="group relative rounded-[28px] border border-slate-200/70 bg-white p-6 shadow-sm hover:shadow-xl hover:shadow-slate-100/80 transition-all duration-300"
+              >
+                {/* Flow Step Telemetry Overlay Badge */}
+                <div className="absolute right-6 top-6 text-3xl font-black tracking-tight text-slate-50 select-none group-hover:text-slate-100/70 transition-colors duration-300">
+                  {item.step}
+                </div>
 
-          <div className="grid grid-cols-4 gap-6">
+                {/* Micro Icon Framing Panel */}
+                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${item.bgColor} ${item.color} transition-transform duration-300 group-hover:scale-105`}>
+                  <Icon size={22} />
+                </div>
 
-            {steps.map(
-              (
-                item,
-                index
-              ) => {
+                {/* Sub-Badging Status Details */}
+                <div className="mt-6">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+                    Phase {item.step}
+                  </span>
+                </div>
 
-                const Icon =
-                  item.icon;
-
-                return (
-                  <motion.div
-                    key={
-                      item.step
-                    }
-                    initial={{
-                      opacity: 0,
-                      y: 40,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    viewport={{
-                      once: true,
-                    }}
-                    transition={{
-                      delay:
-                        index * 0.12,
-                    }}
-                    className="relative"
-                  >
-
-                    {/* Icon Circle */}
-                    <motion.div
-                      whileHover={{
-                        y: -8,
-                        scale: 1.06,
-                      }}
-                      className="relative z-10 mx-auto flex h-24 w-24 items-center justify-center rounded-[30px] border border-slate-200 bg-white shadow-lg"
-                    >
-
-                      <Icon
-                        size={34}
-                        className="text-slate-900"
-                      />
-                    </motion.div>
-
-                    {/* Card */}
-                    <motion.div
-                      whileHover={{
-                        y: -10,
-                      }}
-                      className="group mt-8 rounded-[34px] border border-slate-200 bg-white p-7 shadow-[0_15px_40px_rgba(15,23,42,0.04)] transition duration-500 hover:shadow-[0_25px_60px_rgba(15,23,42,0.08)]"
-                    >
-
-                      {/* Step */}
-                      <span className="inline-flex rounded-full bg-slate-100 px-4 py-2 text-xs font-bold tracking-wider text-slate-700">
-                        STEP{" "}
-                        {
-                          item.step
-                        }
-                      </span>
-
-                      {/* Title */}
-                      <h3 className="mt-5 text-xl font-black text-slate-900">
-                        {
-                          item.title
-                        }
-                      </h3>
-
-                      {/* Description */}
-                      <p className="mt-4 leading-7 text-slate-600">
-                        {
-                          item.description
-                        }
-                      </p>
-
-                      {/* Arrow */}
-                      {index !==
-                        steps.length -
-                          1 && (
-                        <motion.div
-                          animate={{
-                            x: [
-                              0,
-                              6,
-                              0,
-                            ],
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat:
-                              Infinity,
-                          }}
-                          className="absolute -right-10 top-1/2 text-slate-300"
-                        >
-                          <ArrowRight
-                            size={22}
-                          />
-                        </motion.div>
-                      )}
-                    </motion.div>
-                  </motion.div>
-                );
-              }
-            )}
-          </div>
+                {/* Step Metadata Card Body */}
+                <h3 className="mt-4 text-lg font-bold tracking-tight text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                  {item.description}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* MOBILE */}
-        <div className="mt-14 space-y-5 lg:hidden">
-
-          {steps.map(
-            (
-              item,
-              index
-            ) => {
-
-              const Icon =
-                item.icon;
-
-              return (
-                <motion.div
-                  key={
-                    item.step
-                  }
-                  initial={{
-                    opacity: 0,
-                    y: 20,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    delay:
-                      index * 0.08,
-                  }}
-                  whileHover={{
-                    y: -5,
-                  }}
-                  className="rounded-[30px] border border-slate-200 bg-white p-6 shadow-sm"
-                >
-
-                  <div className="flex items-start gap-5">
-
-                    {/* Icon */}
-                    <motion.div
-                      whileHover={{
-                        scale:
-                          1.08,
-                      }}
-                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[24px] bg-slate-100"
-                    >
-
-                      <Icon
-                        size={28}
-                        className="text-slate-900"
-                      />
-                    </motion.div>
-
-                    {/* Content */}
-                    <div>
-
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold tracking-wider text-slate-700">
-                        STEP{" "}
-                        {
-                          item.step
-                        }
-                      </span>
-
-                      <h3 className="mt-3 text-lg font-black text-slate-900">
-                        {
-                          item.title
-                        }
-                      </h3>
-
-                      <p className="mt-2 leading-7 text-slate-600">
-                        {
-                          item.description
-                        }
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            }
-          )}
-        </div>
-
-        {/* CTA CARD */}
+        {/* BOTTOM METRIC SIGNUP INCENTIVE BOX */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          whileHover={{
-            y: -6,
-          }}
-          transition={{
-            duration: 0.5,
-          }}
-          className="mt-16 overflow-hidden rounded-[40px] border border-slate-200 bg-white shadow-[0_15px_50px_rgba(15,23,42,0.05)]"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-16 overflow-hidden rounded-[32px] border border-slate-200/70 bg-white p-6 shadow-lg shadow-slate-100/50 sm:p-8 lg:p-10"
         >
-
-          <div className="flex flex-col gap-8 p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
-
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-
-              <h3 className="text-2xl font-black text-slate-900 sm:text-3xl">
-                Ready to start teaching?
+              <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                Ready to spin up your student portal?
               </h3>
-
-              <p className="mt-3 leading-7 text-slate-600">
-                Create your tutor
-                profile today and
-                start connecting with
-                students actively
-                searching for trusted
-                educators.
+              <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                Complete your baseline onboarding application sequence today and activate direct access matching metrics 
+                targeting active local pools instantly.
               </p>
             </div>
 
+            {/* Simulated Speed Verification Metric */}
             <motion.div
-              whileHover={{
-                scale: 1.04,
-              }}
-              className="rounded-[30px] bg-slate-900 px-8 py-6 text-white shadow-xl"
+              whileHover={{ scale: 1.02 }}
+              className="w-full rounded-2xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-900/10 sm:w-auto sm:min-w-[240px]"
             >
-
-              <p className="text-sm text-slate-400">
-                Fast onboarding
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Setup Execution Window
               </p>
-
-              <h3 className="mt-2 text-3xl font-black sm:text-4xl">
-                Under 10 mins
-              </h3>
+              <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+                &lt; 10 Mins
+              </h2>
+              <p className="mt-1 text-[10px] text-slate-500">
+                Optimized mobile setup wizard
+              </p>
             </motion.div>
           </div>
         </motion.div>
+
       </div>
     </section>
   );
