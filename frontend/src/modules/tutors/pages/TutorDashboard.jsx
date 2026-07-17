@@ -9,12 +9,11 @@ import TutorHeroCard from "../components/tutorDashboard/TutorHeroCard.jsx";
 import TutorPersonalInfo from "../components/tutorDashboard/TutorPersonalInfo.jsx";
 import TutorEducation from "../components/tutorDashboard/TutorEducation.jsx";
 import TutorTeachingProfile from "../components/tutorDashboard/TutorTeachingProfile.jsx";
-
-import { getTutorProfileApi } from "../services/tutorApi";
 import TutorWorkExperience from "../components/tutorDashboard/TutorWorkExperience.jsx";
 
+import { getTutorProfileApi } from "../services/tutorApi";
+
 export default function TutorDashboard() {
-  
   const [tutor, setTutor] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -22,101 +21,71 @@ export default function TutorDashboard() {
     fetchTutorProfile();
   }, []);
 
-  const fetchTutorProfile =async () => {
-      try {
-        const response = await getTutorProfileApi();
-        setTutor(response.data);
-  
-      } catch (error) {
-        toast.error(error.response?.data?.message ||"Failed to load profile");
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchTutorProfile = async () => {
+    try {
+      const response = await getTutorProfileApi();
+      setTutor(response.data);
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to load profile");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  /* Loading UI */
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f6f8fc]">
-        <div className="text-center">
-          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
-
-          <p className="mt-4 text-slate-500">
-            Loading dashboard...
-          </p>
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div className="flex flex-col items-center">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-black" />
+          <p className="mt-4 text-sm font-medium text-slate-500">Loading your profile...</p>
         </div>
       </div>
     );
   }
 
-  /* No tutor found */
   if (!tutor) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <p className="text-slate-500">
-          Tutor profile not found
-        </p>
+        <p className="text-slate-500 font-medium">Profile not found.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f8fc]">
-      <div className="mx-auto max-w-[1500px] p-4 md:p-6 lg:p-8">
+    <div className="min-h-screen bg-slate-50/50 pb-20">
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        
+        {/* HERO SECTION */}
+        <TutorHeroCard tutor={tutor} />
 
-        {/* HERO */}
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-             <TutorHeroCard tutor={tutor} />
-                  </div>
-
-        {/* MAIN GRID */}
-        <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
-
-          {/* LEFT SIDEBAR */}
-          <aside className="xl:col-span-3">
-            <div className="sticky top-6  lg:col-span-4 ">
-              <TutorProfileSidebar tutor={tutor}
-              />
+        {/* MAIN LAYOUT GRID */}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          {/* LEFT SIDEBAR (Sticky on desktop) */}
+          <aside className="lg:col-span-4 xl:col-span-3">
+            <div className="sticky top-8 space-y-6">
+              <TutorProfileSidebar tutor={tutor} />
             </div>
           </aside>
 
-          {/* RIGHT CONTENT */}
-          <main className="space-y-8 xl:col-span-9">
+          {/* MAIN CONTENT AREA */}
+          <main className="lg:col-span-8 xl:col-span-9 space-y-8">
+            
+            {/* KPI STATS */}
+            <TutorStats tutor={tutor} />
 
-            {/* STATS */}
-            <TutorStats
-              tutor={tutor}
-            />
-
-            {/* PROFILE INFO */}
-            <section className="grid grid-cols-1 gap-8 2xl:grid-cols-12">
-
-              {/* PERSONAL INFO */}
-              <div className="2xl:col-span-7">
-                <TutorPersonalInfo
-                  tutor={tutor}
-                />
-              </div>
-
-              {/* TEACHING PROFILE */}
-              <div className="2xl:col-span-5">
-                <TutorTeachingProfile
-                  tutor={tutor}
-                />
-              </div>
+            {/* SPLIT LAYOUT: INFO & TEACHING */}
+            <section className="grid grid-cols-1 2xl:grid-cols-2 gap-8">
+              <TutorPersonalInfo tutor={tutor} />
+              <TutorTeachingProfile tutor={tutor} />
             </section>
 
-            {/* EDUCATION */}
-            <section className="grid grid-cols-1 gap-8 xl:grid-cols-2">
-
-           <TutorEducation
-              tutor={tutor}
-            />
-
-           <TutorWorkExperience
-            tutor={tutor}
-            />
+            {/* SPLIT LAYOUT: EXPERIENCE & EDUCATION */}
+            <section className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+              <TutorWorkExperience tutor={tutor} />
+              <TutorEducation tutor={tutor} />
             </section>
+            
           </main>
         </div>
       </div>
