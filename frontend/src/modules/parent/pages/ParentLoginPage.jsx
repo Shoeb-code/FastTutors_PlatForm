@@ -1,33 +1,33 @@
+// src/modules/parent/pages/ParentLoginPage.jsx
+
 import { useState } from "react";
-
-import LoginLayout from "../../auth/layouts/LoginLayout";
-
+import ParentLoginLayout from "../layouts/ParentLoginLayout";
 import ParentLoginForm from "../components/login/ParentLoginForm";
 import ParentVerifyOtpForm from "../components/login/ParentVerifyOtpForm";
-import ParentLoginLayout from "../layouts/ParentLoginLayout";
 
 export default function ParentLoginPage() {
-
   const [step, setStep] = useState("login");
   const [email, setEmail] = useState("");
 
   return (
-    <ParentLoginLayout >
-      {/* STEP 1 */}
+    <ParentLoginLayout>
+      
+      {/* STEP 1: INITIAL PARENT IDENTIFICATION CONSOLE */}
       {step === "login" && (
-        <ParentLoginForm
-          setStep={setStep }
-          setEmail={ setEmail}
+        <ParentLoginForm 
+          setStep={setStep} 
+          setEmail={setEmail} 
         />
       )}
 
-      {/* STEP 2 */}
+      {/* STEP 2: MULTI-FACTOR ONE-TIME PASSWORD VERIFICATION */}
       {step === "verify-otp" && (
-        <ParentVerifyOtpForm
-          email={email}
-          setStep={ setStep }
+        <ParentVerifyOtpForm 
+          email={email} 
+          setStep={setStep} 
         />
       )}
+      
     </ParentLoginLayout>
   );
 }
