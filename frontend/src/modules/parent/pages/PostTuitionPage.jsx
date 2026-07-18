@@ -140,7 +140,7 @@ export default function PostTuitionPage() {
                   <CurrentIcon size={18} className="sm:size-[22px]" />
                 </div>
                 <div>
-                  <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  <p className="text-[12px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">
                     Step {currentStep} of {totalSteps}
                   </p>
                   <h2 className="text-base sm:text-xl font-black text-slate-900 tracking-tight">
@@ -183,8 +183,8 @@ export default function PostTuitionPage() {
           >
             <div className="overflow-hidden rounded-2xl sm:rounded-[24px] border border-slate-200 bg-white shadow-sm">
               <div className="bg-slate-900 p-4 sm:p-5 text-white">
-                <h3 className="text-sm sm:text-base font-black tracking-tight">Tuition Summary</h3>
-                <p className="text-[10px] sm:text-xs text-slate-400 mt-0.5">Live confirmation parameter preview</p>
+                <h3 className="text-[17px] sm:text-[21px] sm:text-base font-black tracking-tight">Tuition Summary</h3>
+                <p className="text-[15px] sm:text-[17px] text-slate-400 mt-0.5">Live confirmation parameter preview</p>
               </div>
 
               <div className="divide-y divide-slate-100 px-4 sm:px-5">
@@ -212,8 +212,8 @@ export default function PostTuitionPage() {
 function SummaryItem({ label, value }) {
   return (
     <div className="flex items-center justify-between py-3 text-[11px] sm:text-xs">
-      <span className="font-medium text-slate-400">{label}</span>
-      <span className="max-w-[180px] text-right font-bold text-slate-800 truncate capitalize">
+      <span className="font-medium text-[14px] sm:text-[15px] text-slate-500">{label}</span>
+      <span className="max-w-[180px] text-[14px] sm:text-[15px] text-right font-bold text-slate-800 truncate capitalize">
         {value || "Not selected"}
       </span>
     </div>
