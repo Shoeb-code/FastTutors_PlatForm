@@ -53,7 +53,7 @@ export default function TutorDashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50/50 pb-20">
-      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-8xl px-4 pt-8 sm:px-6 lg:px-8">
         
         {/* HERO SECTION */}
         <TutorHeroCard tutor={tutor} />
