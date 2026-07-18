@@ -1,246 +1,94 @@
-// src/modules/tutors/components/edit-profile/PricingForm.jsx
+import { Wallet, IndianRupee, BadgeCheck, CheckCircle2 } from "lucide-react";
 
-import { useState } from "react";
-import { Wallet, IndianRupee, BadgeCheck,} from "lucide-react";
+// Standardized UI Classes
+const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm lg:text-base text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
+const labelClass = "mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-500";
 
-export default function PricingForm({tutor,setTutor}) {
- 
-
- 
-
-const handlePricingChange = (field, value) => {
-  setTutor((prev) => ({ ...prev, pricing: {...prev.pricing,[field]: value,},
-  }));
-};
+export default function PricingForm({ tutor, setTutor }) {
+  const handlePricingChange = (field, value) => {
+    setTutor((prev) => ({
+      ...prev,
+      pricing: { ...prev.pricing, [field]: value },
+    }));
+  };
 
   return (
-    <div>
+    <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header */}
-      <div className="mb-6 lg:mb-8">
-        <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-blue-600">
-          Pricing Settings
-        </p>
-
-        <h2 className="mt-2 text-2xl lg:text-3xl font-bold text-slate-900">
-          Tuition Pricing
-        </h2>
-
-        <p className="mt-2 text-sm lg:text-base text-slate-500">
-          Set your tuition fees to attract students and grow faster.
-        </p>
+      <div>
+        <h2 className="text-2xl font-black text-slate-900">Tuition Pricing</h2>
+        <p className="text-sm text-slate-500 mt-1">Set your fees to attract students and grow your practice.</p>
       </div>
 
-      <div className="space-y-5 lg:space-y-8">
+      {/* Pricing Inputs */}
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-100 shadow-sm">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><Wallet size={20} /></div>
+          <div>
+            <h3 className="font-bold text-slate-900 text-sm">Pricing Details</h3>
+            <p className="text-xs text-slate-500">Set your hourly & monthly rates</p>
+          </div>
+        </div>
 
-        {/* Pricing Card */}
-        <div className="rounded-2xl lg:rounded-[36px] border border-slate-200 bg-slate-50 p-4 sm:p-5 lg:p-6">
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className={labelClass}>Hourly Rate (₹)</label>
+            <input type="number" placeholder="500" value={tutor.pricing?.hourlyRate || ""} onChange={(e) => handlePricingChange("hourlyRate", Number(e.target.value))} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>Monthly Rate (₹)</label>
+            <input type="number" placeholder="4000" value={tutor.pricing?.monthlyRate || ""} onChange={(e) => handlePricingChange("monthlyRate", Number(e.target.value))} className={inputClass} />
+          </div>
+        </div>
+      </div>
 
-          <div className="mb-5 lg:mb-6 flex items-center gap-3">
-
-            <div className="rounded-xl lg:rounded-2xl bg-emerald-100 p-2.5 lg:p-3">
-              <Wallet
-                className="text-emerald-600"
-                size={20}
-              />
-            </div>
-
+      {/* Free Demo Toggle */}
+      <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-4 sm:p-6 border border-emerald-100 shadow-sm">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-white text-emerald-600 rounded-xl shadow-sm"><BadgeCheck size={20} /></div>
             <div>
-              <h3 className="text-base lg:text-lg font-bold text-slate-900">
-                Pricing Details
-              </h3>
-
-              <p className="text-xs lg:text-sm text-slate-500">
-                Set your tuition charges
-              </p>
+              <h3 className="font-bold text-slate-900 text-sm">Free Demo Class</h3>
+              <p className="text-xs text-slate-600">Gain student trust with a free session.</p>
             </div>
-
           </div>
 
-          {/* Hourly + Monthly in Same Row */}
-          <div className="grid grid-cols-2 gap-3 lg:gap-5">
-
-            {/* Hourly */}
-            <div className="rounded-xl lg:rounded-[28px] border border-slate-200 bg-white p-3 lg:p-5">
-
-              <div className="mb-3 lg:mb-4 flex items-center gap-2">
-                <IndianRupee
-                  className="text-blue-600"
-                  size={18}
-                />
-
-                <span className="text-sm lg:text-base font-semibold text-slate-800">
-                  Hourly
-                </span>
-              </div>
-
-              <input
-                type="number"
-                placeholder="500"
-                value={tutor.pricing?.hourlyRate || ""}
-                onChange={(e) =>  handlePricingChange( "hourlyRate",Number(e.target.value))  }
-                className="w-full rounded-xl lg:rounded-[20px] border border-slate-200 px-3 lg:px-5 py-2.5 lg:py-4 text-base lg:text-lg font-semibold outline-none transition focus:border-blue-500"
-              />
-
-              <p className="mt-2 text-xs lg:text-sm text-slate-500">
-                Per hour
-              </p>
-
-            </div>
-
-            {/* Monthly */}
-            <div className="rounded-xl lg:rounded-[28px] border border-slate-200 bg-white p-3 lg:p-5">
-
-              <div className="mb-3 lg:mb-4 flex items-center gap-2">
-                <IndianRupee
-                  className="text-emerald-600"
-                  size={18}
-                />
-
-                <span className="text-sm lg:text-base font-semibold text-slate-800">
-                  Monthly
-                </span>
-              </div>
-
-              <input
-                type="number"
-                placeholder="4000"
-                value={tutor.pricing?.monthlyRate || ""}
-                onChange={(e)=> handlePricingChange("monthlyRate",Number(e.target.value))}
-                className="w-full rounded-xl lg:rounded-[20px] border border-slate-200 px-3 lg:px-5 py-2.5 lg:py-4 text-base lg:text-lg font-semibold outline-none transition focus:border-blue-500"
-              />
-
-              <p className="mt-2 text-xs lg:text-sm text-slate-500">
-                Per month
-              </p>
-
-            </div>
-
-          </div>
-
+          <button
+            onClick={() => handlePricingChange("freeDemoClass", !tutor.pricing?.freeDemoClass)}
+            className={`relative h-6 w-12 rounded-full transition-colors ${tutor.pricing?.freeDemoClass ? "bg-emerald-500" : "bg-slate-300"}`}
+          >
+            <span className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-all ${tutor.pricing?.freeDemoClass ? "left-7" : "left-1"}`} />
+          </button>
         </div>
 
-        {/* Free Demo */}
-        <div className="rounded-2xl lg:rounded-[36px] border border-slate-200 bg-gradient-to-br from-emerald-50 to-green-50 p-4 sm:p-5 lg:p-6">
-
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
-
-            <div className="flex gap-4">
-
-              <div className="rounded-xl lg:rounded-2xl bg-white p-2.5 lg:p-3 shadow-sm">
-                <BadgeCheck
-                  className="text-emerald-600"
-                  size={20}
-                />
-              </div>
-
-              <div>
-
-                <h3 className="text-base lg:text-lg font-bold text-slate-900">
-                  Free Demo Class
-                </h3>
-
-                <p className="mt-1 text-sm lg:text-base text-slate-600">
-                  Offer a free demo session to gain more student trust and improve conversions.
-                </p>
-
-              </div>
-
-            </div>
-
-            {/* Toggle */}
-            <button
-             onClick={() =>
-                         handlePricingChange(
-                          "freeDemoClass",
-                         !tutor.pricing?.freeDemoClass
-                        )}
-              className={`relative h-8 w-16 rounded-full transition ${
-    tutor.pricing?.freeDemoClass
-        ? "bg-emerald-500"
-        : "bg-slate-300"
-}`}
-            >
-              <span
-                className={`absolute top-1 h-6 w-6 rounded-full bg-white transition ${
-    tutor.pricing?.freeDemoClass
-        ? "left-9"
-        : "left-1"
-}`}
-              />
-            </button>
-
+        {tutor.pricing?.freeDemoClass && (
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-100/50 p-3 text-xs font-semibold text-emerald-800">
+            <CheckCircle2 size={16} />
+            Students will see "Free Demo Available" on your profile.
           </div>
+        )}
+      </div>
 
-         {tutor.freeDemoClass && (
-            <div className="mt-5 rounded-xl lg:rounded-[24px] bg-white p-4 text-sm lg:text-base font-medium text-emerald-700 shadow-sm">
-              🎉 Students will see
-              <span className="font-semibold">
-                {" "}Free Demo Available{" "}
-              </span>
-              on your profile.
-            </div>
-          )}
+      {/* Dark Mode Preview */}
+      <div className="bg-slate-900 rounded-2xl p-6 text-white">
+        <h3 className="font-bold text-lg mb-4">Pricing Preview</h3>
+        <div className="grid grid-cols-2 gap-3 mb-4">
+          <div className="bg-white/5 rounded-xl p-4">
+            <p className="text-[10px] uppercase font-bold text-slate-400 mb-1">Hourly Fee</p>
+            <p className="text-xl font-black">₹{tutor.pricing?.hourlyRate || 0}</p>
+          </div>
+          <div className="bg-white/5 rounded-xl p-4">
+            <p className="text-[10px] uppercase font-bold text-slate-400 mb-1">Monthly Fee</p>
+            <p className="text-xl font-black">₹{tutor.pricing?.monthlyRate || 0}</p>
+          </div>
         </div>
-
-        {/* Preview */}
-        <div className="rounded-2xl lg:rounded-[36px] bg-slate-900 p-4 sm:p-5 lg:p-6 text-white">
-
-          <h3 className="text-base lg:text-lg font-bold">
-            Pricing Preview
-          </h3>
-
-          <div className="mt-5 grid grid-cols-2 gap-3 lg:gap-4">
-
-            {/* Hourly Preview */}
-            <div className="rounded-xl lg:rounded-[24px] bg-white/10 p-3 lg:p-5">
-
-              <p className="text-xs lg:text-sm text-slate-300">
-                Hourly Fee
-              </p>
-
-              <h4 className="mt-2 text-xl lg:text-3xl font-bold">
-                ₹{tutor.pricing?.hourlyRate || 0}
-              </h4>
-
-            </div>
-
-            {/* Monthly Preview */}
-            <div className="rounded-xl lg:rounded-[24px] bg-white/10 p-3 lg:p-5">
-
-              <p className="text-xs lg:text-sm text-slate-300">
-                Monthly Fee
-              </p>
-
-              <h4 className="mt-2 text-xl lg:text-3xl font-bold">
-            ₹{tutor.pricing?.monthlyRate || 0}
-              </h4>
-
-            </div>
-
-          </div>
-
-          <div className="mt-5 rounded-xl lg:rounded-[24px] border border-white/10 bg-white/5 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-sm lg:text-base text-slate-300">
-                Free Demo
-              </span>
-
-              <span
-className={`rounded-full px-3 py-1 text-xs lg:text-sm font-semibold ${
-    tutor.pricing?.freeDemoClass
-        ? "bg-emerald-500/20 text-emerald-300"
-        : "bg-slate-700 text-slate-300"
-}`}
->
-{tutor.pricing?.freeDemoClass
-    ? "Enabled"
-    : "Disabled"}
-</span>
-            </div>
-          </div>
-
+        
+        <div className="flex items-center justify-between bg-white/5 rounded-xl p-4">
+          <span className="text-sm font-medium">Free Demo</span>
+          <span className={`text-xs font-bold px-2 py-1 rounded-lg ${tutor.pricing?.freeDemoClass ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-700 text-slate-400"}`}>
+            {tutor.pricing?.freeDemoClass ? "ENABLED" : "DISABLED"}
+          </span>
         </div>
-
       </div>
     </div>
   );
