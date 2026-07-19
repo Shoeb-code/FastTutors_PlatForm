@@ -47,7 +47,7 @@ export default function TeachingInfoForm({ tutor, setTutor }) {
     <div className="space-y-4 lg:space-y-8 animate-in fade-in duration-500">
       {/* Header */}
       <div className="mb-2">
-        <h2 className="text-2xl font-black text-slate-900">Teaching Information</h2>
+        <h2 className="text-[23px] sm:text-[30px] font-black text-pink-800">Teaching Information</h2>
         <p className="text-sm text-slate-500">Define your expertise and teaching style.</p>
       </div>
 
