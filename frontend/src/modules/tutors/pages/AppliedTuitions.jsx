@@ -42,9 +42,9 @@ export default function AppliedTuitions() {
     <div className="min-h-screen bg-slate-50/50 p-4 lg:p-10">
       <div className="mx-auto max-w-7xl">
         {/* Page Header */}
-        <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
-            <h1 className="text-3xl font-extrabold text-slate-950 tracking-tight">Applied Tuitions</h1>
+            <h1 className="text-3xl font-extrabold text-amber-900 tracking-tight">Applied Tuitions</h1>
             <p className="mt-1 text-slate-500">Manage your active tuition applications and view details.</p>
           </div>
           <button 
@@ -91,7 +91,7 @@ function TuitionCard({ item, index, onClick }) {
       {/* Header Info */}
       <div className="flex justify-between items-start mb-6">
         <div>
-          <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700 uppercase tracking-widest">
+          <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-[12px] sm:text-[15px] font-bold text-indigo-700 uppercase tracking-widest">
             {t.subject}
           </span>
           <h2 className="mt-3 text-lg font-bold text-slate-950 leading-snug">{t.studentClass} • {t.board}</h2>
@@ -100,26 +100,31 @@ function TuitionCard({ item, index, onClick }) {
       </div>
 
       {/* Body Stats */}
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <InfoItem icon={MapPin} label="Location" value={t.address?.area || "N/A"} />
+      <div className="grid grid-cols-2 gap-12 mb-8">
+        <InfoItem icon={MapPin} label="Location" value={t.address?.city || "N/A"} />
         <InfoItem icon={Clock3} label="Mode" value={t.teachingMode} />
+
       </div>
+      <div className="mb-4">
+            <InfoItem icon={Clock3} label="Address" value={t.teachingMode} />
+      </div>
+        
 
       {/* Footer Info */}
       <div className="flex items-center justify-between border-t border-slate-100 pt-5">
-        <div className="flex gap-4">
+        <div className="flex gap-6">
           <div className="flex items-center gap-1.5">
-            <Coins size={14} className="text-amber-500" />
-            <span className="text-xs font-bold text-slate-900">{item.coinsUsed}</span>
+            <Coins size={18} className="text-amber-600" />
+            <span className="text-[16px] sm:text-[18px] font-bold text-slate-900">{item.coinsUsed}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <CalendarDays size={14} className="text-slate-400" />
-            <span className="text-xs font-semibold text-slate-600">{new Date(item.appliedAt).toLocaleDateString()}</span>
+            <CalendarDays size={18} className="text-blue-600" />
+            <span className="text-[14px] sm:text-[16px] font-semibold text-slate-600">{new Date(item.appliedAt).toLocaleDateString()}</span>
           </div>
         </div>
         
-        <div className="text-sm font-black text-indigo-600">
-          ₹{t.fee}/hr
+        <div className="text-[15px] sm:text-[22px] font-black text-red-600">
+          ₹{t.fee} 
         </div>
       </div>
     </motion.div>
@@ -130,11 +135,11 @@ function InfoItem({ icon: Icon, label, value }) {
   return (
     <div className="flex items-center gap-2.5 rounded-lg bg-slate-50 p-2.5">
       <div className="p-1 rounded-md bg-white border border-slate-100 text-slate-400">
-        <Icon size={14} />
+        <Icon size={18} className ="text-pink-700" />
       </div>
       <div className="truncate">
-        <p className="text-[9px] font-bold uppercase text-slate-400 tracking-wider">{label}</p>
-        <p className="text-xs font-semibold text-slate-800 truncate">{value}</p>
+        <p className="text-[13px] sm:text-[16px]  text-slate-700 tracking-wider">{label}</p>
+        <p className="text-[13px] sm:text-[16px]  font-semibold text-slate-900 truncate">{value}</p>
       </div>
     </div>
   );
