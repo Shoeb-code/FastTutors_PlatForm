@@ -100,7 +100,7 @@ export default function Navbar() {
                 key={link.name}
                 to={link.path}
                 className={({ isActive }) =>
-                  `rounded-lg px-4 py-1.5 text-xs font-bold transition-all ${
+                  `rounded-lg px-5 py-2.5 text-[14px] font-bold transition-all ${
                     isActive
                       ? "bg-slate-900 text-white shadow-sm"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
@@ -118,13 +118,13 @@ export default function Navbar() {
               <>
                 <button
                   onClick={() => setLoginDrawerOpen(true)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 transition-all hover:bg-slate-50 hover:border-slate-300"
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-[16px] font-bold text-blue-700 transition-all hover:bg-slate-50 hover:border-blue-300"
                 >
                   Login
                 </button>
                 <Link
                   to="/tutor-register"
-                  className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-slate-800 transition-all"
+                  className="rounded-xl bg-slate-900 px-4 py-2 text-[16px] font-bold text-white shadow-sm hover:bg-slate-800 transition-all"
                 >
                   Get Started
                 </Link>
@@ -154,13 +154,13 @@ export default function Navbar() {
                     <img
                       src={user?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || "User")}&background=E2E8F0&color=0F172A`}
                       alt="profile avatar"
-                      className="h-8 w-8 rounded-lg object-cover bg-slate-100"
+                      className="h-10 w-10 rounded-lg object-cover bg-slate-100"
                     />
                     <div className="hidden lg:block pr-1">
-                      <h4 className="text-xs font-bold text-slate-900 max-w-[100px] truncate leading-tight">{user?.name}</h4>
-                      <p className="text-[10px] text-slate-400 font-medium capitalize mt-0.5">{user?.role}</p>
+                      <h4 className="text-[16px] font-bold text-red-700 max-w-[100px] truncate leading-tight">{user?.name}</h4>
+                      <p className="text-[14px] text-slate-700 font-medium capitalize mt-0.5">{user?.role}</p>
                     </div>
-                    <ChevronDown size={14} className={`text-slate-400 transition-transform duration-200 ${profileOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown size={18} className={`text-slate-600 transition-transform duration-200 ${profileOpen ? "rotate-180" : ""}`} />
                   </button>
 
                   <AnimatePresence>
@@ -173,16 +173,16 @@ export default function Navbar() {
                       >
                         <Link
                           to={user?.role === "parent" ? "/parent/profile" : "/tutor/edit-profile"}
-                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all"
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 sm:text-[16px] font-bold text-blue-700 hover:text-slate-900 hover:bg-blue-100 transition-all"
                         >
-                          <Settings size={14} />
+                          <Settings size={18} className="text-blue-600" />
                           My Profile
                         </Link>
                         <button
                           onClick={handleLogout}
-                          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 transition-all border-t border-slate-100 mt-1 pt-2"
+                          className="flex w-full items-center gap-2 rounded-lg px-3 py-2  sm:text-[16px] font-bold text-rose-600 hover:bg-rose-50 transition-all border-t border-slate-100 mt-1 pt-2"
                         >
-                          <LogOut size={14} />
+                          <LogOut size={18} />
                           Logout
                         </button>
                       </motion.div>
@@ -203,9 +203,9 @@ export default function Navbar() {
             )}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 p-1.5  hover:bg-slate-50"
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <X size={20} className="text-red-600 font-bold" /> : <Menu size={20} className="text-blue-500 font-bold" />}
             </button>
           </div>
         </div>
@@ -263,11 +263,11 @@ export default function Navbar() {
                         <img
                           src={user?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || "User")}`}
                           alt="avatar"
-                          className="h-8 w-8 rounded-lg object-cover"
+                          className="h-10 w-10 rounded-lg object-cover"
                         />
                         <div>
-                          <h4 className="text-xs font-bold text-slate-900 max-w-[120px] truncate leading-tight">{user?.name}</h4>
-                          <p className="text-[10px] text-slate-400 capitalize mt-0.5">{user?.role}</p>
+                          <h4 className="sm:text-[16px] font-bold text-red-700 max-w-[120px] truncate leading-tight">{user?.name}</h4>
+                          <p className="text-[14px] text-slate-600 capitalize mt-0.5">{user?.role}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -275,13 +275,13 @@ export default function Navbar() {
                           to={user?.role === "parent" ? "/parent/profile" : "/tutor/edit-profile"}
                           className="rounded-lg p-1.5 text-slate-500 bg-white border border-slate-200 hover:text-slate-900"
                         >
-                          <Settings size={14} />
+                          <Settings size={20} />
                         </Link>
                         <button
                           onClick={handleLogout}
                           className="rounded-lg p-1.5 text-rose-600 bg-white border border-slate-200 hover:bg-rose-50"
                         >
-                          <LogOut size={14} />
+                          <LogOut size={20} />
                         </button>
                       </div>
                     </div>
