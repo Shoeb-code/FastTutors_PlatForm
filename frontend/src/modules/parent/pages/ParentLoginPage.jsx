@@ -11,23 +11,20 @@ export default function ParentLoginPage() {
 
   return (
     <ParentLoginLayout>
-      
-      {/* STEP 1: INITIAL PARENT IDENTIFICATION CONSOLE */}
-      {step === "login" && (
-        <ParentLoginForm 
-          setStep={setStep} 
-          setEmail={setEmail} 
-        />
-      )}
-
-      {/* STEP 2: MULTI-FACTOR ONE-TIME PASSWORD VERIFICATION */}
-      {step === "verify-otp" && (
-        <ParentVerifyOtpForm 
-          email={email} 
-          setStep={setStep} 
-        />
-      )}
-      
+      <div className="w-full max-w-lg mx-auto">
+        {step === "login" && (
+          <ParentLoginForm 
+            setStep={setStep} 
+            setEmail={setEmail} 
+          />
+        )}
+        {step === "verify-otp" && (
+          <ParentVerifyOtpForm 
+            email={email} 
+            setStep={setStep} 
+          />
+        )}
+      </div>
     </ParentLoginLayout>
   );
 }
