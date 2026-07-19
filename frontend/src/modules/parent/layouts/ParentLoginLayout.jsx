@@ -1,130 +1,43 @@
-import { motion } from "framer-motion";
-import { ShieldCheck,Star,GraduationCap,} from "lucide-react";
-
-export default function ParentLoginLayout({children,}) {
+// src/modules/parent/layouts/ParentLoginLayout.jsx
+export default function ParentLoginLayout({ children }) {
   return (
-    <section className="min-h-screen bg-[#f8fafc]">
+    <section className="min-h-screen bg-[#fcfcfc] flex items-center justify-center p-4 md:p-8">
+      {/* The Main "Canvas" Card */}
+      <div className="w-full max-w-[1050px] bg-white rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 grid lg:grid-cols-2">
+        
+        {/* LEFT PANEL: Branding & Visual Hook */}
+        <div className="hidden lg:flex flex-col p-12 bg-slate-950 border-r border-slate-100 justify-between">
+          <div>
+            <div className="flex items-center gap-2 text-slate-900 mb-8">
+               <div className="h-8 w-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">F</div>
+               <span className="font-bold text-2xl text-amber-600 tracking-tight">FastTutors</span>
+            </div>
+            <h2 className="text-4xl font-black text-gray-700 leading-tight">
+              Empower your child's <br/><span className="text-indigo-600">education.</span>
+            </h2>
+          </div>
 
-      <div className="mx-auto flex min-h-screen max-w-[1250px] items-center justify-center px-4 py-6 md:px-8">
+          <div className="rounded-[24px] overflow-hidden shadow-2xl my-8">
+             <img 
+               src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop" 
+               alt="Education" 
+               className="h-[280px] w-full object-cover"
+             />
+          </div>
 
-        <div className="grid w-full overflow-hidden rounded-[40px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(15,23,42,0.08)] lg:grid-cols-[0.95fr_0.75fr]">
+          <div className="flex gap-4">
+             <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm text-sm font-medium text-slate-600">✅ Verified</div>
+             <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm text-sm font-medium text-slate-600">⭐ Trusted</div>
+          </div>
+        </div>
 
-
-        {/* LEFT PANEL */}
-<div className="relative hidden overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-8 lg:flex lg:flex-col lg:justify-between">
-
-{/* GLOW */}
-<div className="absolute left-[-60px] top-[-60px] h-[180px] w-[180px] rounded-full bg-blue-500/20 blur-[90px]" />
-
-<div className="absolute bottom-[-60px] right-[-60px] h-[180px] w-[180px] rounded-full bg-indigo-500/20 blur-[90px]" />
-
-{/* TOP */}
-<div className="relative z-10">
-
-  {/* LOGO */}
-  <div className="flex items-center gap-4">
-
-    <div className="flex h-14 w-14 items-center justify-center rounded-[20px] bg-white/10 backdrop-blur-xl">
-
-      <GraduationCap
-        size={28}
-        className="text-white"
-      />
-    </div>
-
-    <div>
-
-      <h1 className="text-2xl font-black text-white">
-        FastTutors
-      </h1>
-
-      <p className="text-sm text-slate-400">
-        Find trusted tutors
-      </p>
-    </div>
-  </div>
-
-  {/* IMAGE */}
-  <motion.div initial={{opacity: 0,y: 20,}}
-    animate={{ opacity: 1, y: 0, }}
-    className="mt-8 overflow-hidden rounded-[30px] border border-white/10 bg-white/5 shadow-2xl backdrop-blur-xl"
-  >
-
-    <img
-      src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop"
-      alt="Teacher helping student"
-      className="h-[280px] w-full object-cover"
-    />
-  </motion.div>
-
-  {/* TEXT */}
-  <motion.div
-    initial={{ opacity: 0, y: 20,}}
-    animate={{ opacity: 1, y: 0, }}
-    className="mt-8 max-w-md"
-  >
-
-    <span className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-medium text-slate-200 backdrop-blur-xl">
-      Trusted by parents
-    </span>
-
-    <h2 className="mt-5 text-4xl font-black leading-tight text-white">
-      Help your child learn with the right tutor.
-    </h2>
-
-    <p className="mt-4 text-sm leading-7 text-slate-300">
-      Find verified tutors near you and receive responses quickly.
-    </p>
-  </motion.div>
-</div>
-
-{/* FEATURES */}
-<div className="relative z-10 mt-8 space-y-3">
-
-  <Feature
-    icon={ShieldCheck}
-    text="Verified Tutors"
-  />
-
-  <Feature
-    icon={Star}
-    text="Trusted by Families"
-  />
-</div>
-</div>
-
-          {/* RIGHT PANEL */}
-          <div className="flex items-center justify-center bg-white p-5 md:p-8 lg:p-10">
-
-            <motion.div
-              initial={{ opacity: 0,  y: 20, }}
-              animate={{ opacity: 1, y: 0, }}
-              className="w-full max-w-[480px]"
-            >
-              {children}
-            </motion.div>
+        {/* RIGHT PANEL: Form Zone */}
+        <div className="flex items-center justify-center p-4 lg:p-16 bg-white">
+          <div className="w-full max-w-[400px]">
+            {children}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function Feature({ icon: Icon, text, }) {
-  return (
-    <div className="flex items-center gap-3 rounded-[20px] border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-
-      <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-white/10">
-
-        <Icon
-          size={18}
-          className="text-white"
-        />
-      </div>
-
-      <span className="text-sm font-medium text-slate-200">
-        {text}
-      </span>
-    </div>
   );
 }
