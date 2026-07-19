@@ -83,7 +83,7 @@ export default function EditTutorProfile() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="bg-slate-900 text-white px-4 py-2 rounded-lg font-bold text-sm shadow-sm hover:bg-slate-800 disabled:opacity-50"
+          className="bg-pink-700 text-white px-4 py-2 rounded-lg font-bold text-sm shadow-sm hover:bg-pink-800 disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save"}
         </button>
@@ -101,7 +101,7 @@ export default function EditTutorProfile() {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 font-bold text-white transition hover:bg-slate-800 disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-xl bg-pink-600 px-6 py-3 font-bold text-white transition hover:bg-pink-700 disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save Changes"}
           </button>
