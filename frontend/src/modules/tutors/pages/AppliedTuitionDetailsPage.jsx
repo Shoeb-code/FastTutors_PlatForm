@@ -74,7 +74,7 @@ export default function AppliedTuitionDetailsPage() {
         </motion.div>
 
         {/* Content Grid */}
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid  lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <Card title="Tuition Overview">
               <GridItem icon={GraduationCap} label="Subject" value={tuition.subject} />
@@ -131,8 +131,10 @@ export default function AppliedTuitionDetailsPage() {
 
 function Card({ title, children, fullWidth = false }) {
   return (
-    <div className={`rounded-2xl border border-slate-100 bg-white p-5 lg:p-6 shadow-sm ${fullWidth ? "col-span-1 md:col-span-2" : ""}`}>
-      <h2 className="text-xs font-black text-slate-900 mb-6 uppercase tracking-widest">{title}</h2>
+    <div className={`rounded-2xl   border border-slate-100 bg-white p-5 lg:p-6 shadow-sm ${fullWidth ? "col-span-1 md:col-span-2" : ""}`}>
+
+      <h2 className="text-[13px] sm:text-[17px] font-black text-blue-900 mb-6 uppercase tracking-widest">{title}</h2>
+
       {/* If fullWidth, use flex/block, otherwise use grid */}
       <div className={fullWidth ? "flex flex-col gap-6" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
         {children}
@@ -143,13 +145,13 @@ function Card({ title, children, fullWidth = false }) {
 
 function GridItem({ icon: Icon, label, value }) {
   return (
-    <div className="rounded-xl bg-slate-50 p-4 flex gap-4 items-center">
+    <div className="rounded-xl bg-slate-50 p-2  flex gap-4 items-center">
       <div className="p-2.5 bg-white rounded-lg border border-slate-100 text-slate-400">
         <Icon size={20} />
       </div>
       <div className="overflow-hidden">
-        <p className="text-[11px] font-bold uppercase text-slate-400 tracking-wider truncate">{label}</p>
-        <p className="text-sm font-bold text-slate-900 mt-0.5 truncate">{value || "N/A"}</p>
+        <p className="text-[14px] sm:text-[16px] font-bold uppercase text-slate-600 tracking-wider truncate">{label}</p>
+        <p className="text-[14px] sm:text-[16px]  text-slate-900 mt-0.5 truncate">{value || "N/A"}</p>
       </div>
     </div>
   );
