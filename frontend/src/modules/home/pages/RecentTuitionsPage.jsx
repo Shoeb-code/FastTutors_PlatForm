@@ -2,14 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Search,
-  MapPin,
-  Clock3,
-  GraduationCap,
-  Filter,
-  X,
-  SlidersHorizontal,
+import {Search,MapPin,Clock3,GraduationCap,Filter,X, SlidersHorizontal,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -113,7 +106,7 @@ export default function RecentTuitionsPage() {
               <h1 className="text-xl font-black text-slate-900 sm:text-2xl md:text-4xl">
                 Recent Tuitions
               </h1>
-              <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+              <p className="mt-0.5  text-slate-600 sm:text-xl">
                 Find tuition opportunities near you
               </p>
             </div>
@@ -122,7 +115,7 @@ export default function RecentTuitionsPage() {
               onClick={() => setShowFilters(true)}
               className="flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 shadow-sm transition active:scale-95 md:hidden"
             >
-              <Filter size={14} />
+              <Filter size={20} className="text-blue-700" />
               Filters
               {activeFiltersCount > 0 && (
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white">
@@ -224,33 +217,34 @@ export default function RecentTuitionsPage() {
                       {/* Top Header Card Info Section */}
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">
+                          <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[15px] font-bold text-blue-700">
                             {tuition.subject}
                           </span>
-                          <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                          <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[12px] font-bold text-emerald-700">
                             New
                           </span>
                         </div>
 
                         {/* Price Tag Element */}
-                        <div className="rounded-lg bg-slate-50 border border-slate-100 px-2.5 py-1 text-right">
-                          <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Monthly Budget</p>
-                          <h4 className="text-sm font-black text-slate-900">₹{tuition.fee}</h4>
+                        <div className="rounded-lg bg-gray-900 border border-slate-100 px-2.5 py-1 text-right">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Monthly Budget</p>
+                          <h4 className="text-[20px] font-black text-slate-100">₹{tuition.fee}</h4>
                         </div>
                       </div>
 
                       <h3 className="mt-3 text-base font-bold text-slate-900 sm:text-lg">
-                        {tuition.studentClass} <span className="text-slate-300 font-normal">•</span> {tuition.board}
+                        {tuition.studentClass} class <span className="text-slate-300 font-normal">•</span> {tuition.board}
                       </h3>
 
                       <p className="mt-0.5 text-xs text-slate-500 flex items-center gap-1">
-                        <MapPin size={12} className="text-slate-400" />
-                        {tuition?.address?.area}, {tuition?.address?.city}
+                        <MapPin size={18} className="text-blue-600" />
+                        {tuition?.address?.state}, {tuition?.address?.city}
                       </p>
-
+                    
                       {/* Description Context Block */}
                       {tuition.description && (
-                        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                         
+                        <p className="mt-3 border border-gray-200 rounded-2xl p-2 line-clamp-2 text-[16px] leading-relaxed text-slate-600">
                           {tuition.description}
                         </p>
                       )}
@@ -266,13 +260,13 @@ export default function RecentTuitionsPage() {
                     <div className="mt-5 border-t border-slate-100 pt-3">
                       <div className="mb-3.5 flex items-center justify-between text-xs">
                         <div>
-                          <p className="text-[10px] uppercase tracking-wide text-slate-400 font-medium">Preferred Tutor</p>
-                          <h4 className="font-semibold capitalize text-slate-700">{tuition.preferredTutorGender}</h4>
+                          <p className="text-[13px] uppercase tracking-wide text-slate-600 font-medium">Preferred Tutor</p>
+                          <h4 className="font-semibold text-[14px] capitalize text-slate-700">{tuition.preferredTutorGender}</h4>
                         </div>
                         <div className="text-right">
-                          <p className="text-[10px] uppercase tracking-wide text-slate-400 font-medium">Posted</p>
+                          <p className="text-[13px] uppercase tracking-wide text-slate-600 font-medium">Posted</p>
                           <h4 className="font-semibold text-slate-700">
-                            {new Date(tuition.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                            {new Date(tuition.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "long",year:"numeric" })}
                           </h4>
                         </div>
                       </div>
@@ -322,14 +316,14 @@ export default function RecentTuitionsPage() {
                   onClick={() => setShowFilters(false)}
                   className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition active:scale-90"
                 >
-                  <X size={16} />
+                  <X size={20} className="text-red-600 " />
                 </button>
               </div>
 
               {/* Form Input Stack Arrays */}
               <div className="mt-5 space-y-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Target Class</label>
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Target Class</label>
                   <select
                     value={selectedClass}
                     onChange={(e) => setSelectedClass(e.target.value)}
@@ -343,7 +337,7 @@ export default function RecentTuitionsPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">City Location</label>
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">City Location</label>
                   <select
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
@@ -357,7 +351,7 @@ export default function RecentTuitionsPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Sub-Area Neighborhood</label>
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Sub-Area Neighborhood</label>
                   <select
                     value={selectedArea}
                     onChange={(e) => setSelectedArea(e.target.value)}
@@ -401,7 +395,7 @@ function Pill({ icon: Icon, text }) {
   if (!text) return null;
   return (
     <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-600">
-      <Icon size={12} className="text-slate-400 flex-shrink-0" />
+      <Icon size={15} className="text-slate-500 flex-shrink-0" />
       <span className="truncate max-w-[120px]">{text}</span>
     </div>
   );
