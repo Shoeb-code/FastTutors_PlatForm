@@ -1,131 +1,109 @@
 // src/modules/auth/components/login/LoginBanner.jsx
 
-import { GraduationCap, Star, Users, BookOpen } from "lucide-react";
+import { GraduationCap, Sparkles, TrendingUp, Users } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function LoginBanner() {
   return (
-    <div className="hidden lg:flex relative overflow-hidden bg-black p-14 flex-col justify-between border-r border-white/10">
+    <div className="hidden lg:flex relative overflow-hidden bg-[#0c0a21] p-10 flex-col justify-between border-r border-violet-950">
 
-      {/* Premium Background Glow */}
-      <div className="absolute top-0 left-0 h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[120px]" />
+      {/* Premium Deep Aurora Glows */}
+      <div className="absolute top-0 left-0 h-[350px] w-[350px] rounded-full bg-indigo-600/15 blur-[100px]" />
+      <div className="absolute bottom-0 right-0 h-[350px] w-[350px] rounded-full bg-fuchsia-600/15 blur-[100px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.02),transparent_40%)]" />
 
-      <div className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[120px]" />
-
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.05),transparent_30%)]" />
-
-      {/* Top Section */}
+      {/* Top Content Stack */}
       <div className="relative z-10">
-        {/* Logo */}
+        
+        {/* Core Branding Alignment */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4 mb-12"
+          transition={{ duration: 0.4 }}
+          className="flex items-center gap-3 mb-10"
         >
-          <div className="flex items-center justify-center h-16 w-16 rounded-[24px] bg-gradient-to-br from-blue-600 to-cyan-500 shadow-[0_0_40px_rgba(59,130,246,0.4)]">
-            <GraduationCap
-              className="text-white"
-              size={30}
-            />
+          <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 shadow-md">
+            <GraduationCap className="text-white" size={22} />
           </div>
-
           <div>
-            <h1 className="text-3xl font-bold text-white tracking-tight">
+            <h1 className="text-xl font-black text-white tracking-tight">
               FastTutors
             </h1>
-
-            <p className="text-sm text-slate-400">
-              Learn Faster. Grow Smarter.
+            <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+              Educator Console
             </p>
           </div>
         </motion.div>
 
-        {/* Badge */}
+        {/* Focus Chip */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="mb-5"
+        >
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-[10px] font-bold text-indigo-300 uppercase tracking-wider">
+            <Sparkles size={11} className="text-fuchsia-400" />
+            Tutor Login Portal
+          </span>
+        </motion.div>
+
+        {/* Value Messaging Context */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
+          className="max-w-md"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 backdrop-blur-xl px-5 py-2 text-sm font-medium text-blue-300 mb-8">
-            <Star size={15} />
-            Trusted by 10,000+ students
-          </span>
-        </motion.div>
-
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="max-w-xl"
-        >
-          <h2 className="text-6xl font-bold text-white leading-[1.05] tracking-tight mb-6">
-            Unlock Your
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent block">
-              Full Potential
+          <h2 className="text-3xl sm:text-4xl font-black text-white leading-tight tracking-tight mb-4">
+            Elevate Your{" "}
+            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+              Teaching Career
             </span>
           </h2>
 
-          <p className="text-lg text-slate-400 leading-relaxed max-w-lg">
-            Join thousands of learners connecting
-            with verified tutors for personalized
-            education, real-time guidance, and
-            measurable progress.
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-medium space-y-2">
+            Welcome back to your dashboard. Sign in to seamlessly organize upcoming local batches, customize your hourly dynamic pricing rates, interface securely with parents, and track your ongoing milestone earnings on the go.
           </p>
         </motion.div>
       </div>
 
-      {/* Bottom Cards */}
+      {/* Bottom Structural Grid Data */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35 }}
-        className="relative z-10 grid grid-cols-2 gap-5 mt-16"
+        transition={{ delay: 0.25 }}
+        className="relative z-10 grid grid-cols-2 gap-4 mt-12"
       >
         <motion.div
-          whileHover={{ y: -6 }}
-          transition={{ type: "spring", stiffness: 200 }}
-          className="group rounded-[30px] border border-white/10 bg-white/[0.04] backdrop-blur-2xl p-7 hover:bg-white/[0.07] transition-all duration-300"
+          whileHover={{ y: -3 }}
+          className="group relative overflow-hidden rounded-xl border border-white/5 bg-white/[0.02] p-4 backdrop-blur-md transition-all duration-200 hover:bg-white/[0.04]"
         >
-          <div className="flex items-center justify-between mb-5">
-            <Users className="text-blue-400" size={28} />
-
-            <div className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
+          <div className="flex items-center justify-between mb-3">
+            <Users className="text-indigo-400" size={20} />
+            <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
           </div>
-
-          <h3 className="text-4xl font-bold text-white">
-            10K+
-          </h3>
-
-          <p className="mt-2 text-slate-400">
-            Active Students
+          <h3 className="text-xl font-black text-white tracking-tight">50K+</h3>
+          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+            Classes Scheduled
           </p>
         </motion.div>
 
         <motion.div
-          whileHover={{ y: -6 }}
-          transition={{ type: "spring", stiffness: 200 }}
-          className="group rounded-[30px] border border-white/10 bg-white/[0.04] backdrop-blur-2xl p-7 hover:bg-white/[0.07] transition-all duration-300"
+          whileHover={{ y: -3 }}
+          className="group relative overflow-hidden rounded-xl border border-white/5 bg-white/[0.02] p-4 backdrop-blur-md transition-all duration-200 hover:bg-white/[0.04]"
         >
-          <div className="flex items-center justify-between mb-5">
-            <BookOpen
-              className="text-cyan-400"
-              size={28}
-            />
-
-            <div className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
+          <div className="flex items-center justify-between mb-3">
+            <TrendingUp className="text-fuchsia-400" size={20} />
+            <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
           </div>
-
-          <h3 className="text-4xl font-bold text-white">
-            5K+
-          </h3>
-
-          <p className="mt-2 text-slate-400">
-            Expert Tutors
+          <h3 className="text-xl font-black text-white tracking-tight">100%</h3>
+          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+            Payout Guarantee
           </p>
         </motion.div>
       </motion.div>
+      
     </div>
   );
 }
