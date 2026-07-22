@@ -1,169 +1,105 @@
-// src/modules/fastCoins/components/PricingSection.jsx
-
-import { Coins, Check,} from "lucide-react";
+import { Coins, Check } from "lucide-react";
 import { buyFastCoins } from "../services/fastCoinApi";
 import toast from "react-hot-toast";
-  
-export default function PricingSection() {
-    const packages = [
-      {
-        id: 1,
-        coins: 100,
-        price: 99,
-        popular: false,
-      },
-  
-      {
-        id: 2,
-        coins: 500,
-        price: 399,
-        popular: false,
-      },
-  
-      {
-        id: 3,
-        coins: 1000,
-        price: 699,
-        popular: true,
-      },
-  
-      {
-        id: 4,
-        coins: 2500,
-        price: 1499,
-        popular: false,
-      },
-    ];
 
-    const handleBuy = async (item) => {
+export default function PricingSection() {
+  const packages = [
+    { id: 1, coins: 100, price: 99, popular: false },
+    { id: 2, coins: 500, price: 399, popular: false },
+    { id: 3, coins: 1000, price: 699, popular: true },
+    { id: 4, coins: 2500, price: 1499, popular: false },
+  ];
+
+  const handleBuy = async (item) => {
     try {
       const payload = {
-          coins:item.coins,
-          amount:item.price,
-          packageName: `${item.coins} Coins Pack`,
-        };
-
-      const response = await buyFastCoins(payload);
+        coins: item.coins,
+        amount: item.price,
+        packageName: `${item.coins} Coins Pack`,
+      };
+      await buyFastCoins(payload);
       toast.success(`${item.coins} FastCoins added`);
       window.location.reload();
-
     } catch (error) {
-
-      toast.error(error.response?.data?.message ||"Failed to buy coins"
-      );
+      toast.error(error.response?.data?.message || "Failed to buy coins");
     }
   };
-  
-    return (
-      <div>
-  
-        {/* Header */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-slate-900">
-            Buy FastCoins
-          </h2>
-  
-          <p className="mt-2 text-slate-500">
-            Choose a plan to boost visibility
-            and unlock premium tutor growth.
-          </p>
-        </div>
-  
-        {/* Cards */}
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-  
-          {packages.map(
-            (item) => (
-              <div
-                key={item.id}
-                className={`relative overflow-hidden rounded-[36px] border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
-                  item.popular
-                    ? "border-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.12)]"
-                    : "border-slate-200 shadow-[0_10px_30px_rgba(15,23,42,0.05)]"
-                }`}
-              >
-  
-                {/* Popular Badge */}
-                {item.popular && (
-                  <div className="absolute right-5 top-5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white">
-                    Most Popular
-                  </div>
-                )}
-  
-                {/* Icon */}
-                <div className="flex h-16 w-16 items-center justify-center rounded-[24px] bg-slate-100">
-                  <Coins
-                    size={30}
-                    className="text-slate-800"
-                  />
-                </div>
-  
-                {/* Coins */}
-                <h3 className="mt-6 text-4xl font-bold tracking-tight text-slate-900">
-                  {item.coins}
-                </h3>
-  
-                <p className="mt-1 text-sm text-slate-500">
-                  FastCoins
-                </p>
-  
-                {/* Price */}
-                <div className="mt-6">
-                  <span className="text-4xl font-bold text-slate-900">
-                    ₹ {item.price}
-                  </span>
-  
-                  <span className="ml-1 text-slate-500">
-                    one time
-                  </span>
-                </div>
-  
-                {/* Divider */}
-                <div className="my-6 border-t border-slate-100" />
-  
-                {/* Features */}
-                <div className="space-y-4">
-  
-                  {[
-                    "Boost tutor profile",
-                    "Better visibility",
-                    "Priority parent leads",
-                    "Featured search rank",
-                  ].map(
-                    (feature) => (
-                      <div
-                        key={feature}
-                        className="flex items-center gap-3"
-                      >
-                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-white">
-                          <Check
-                            size={14}
-                          />
-                        </div>
-  
-                        <span className="text-sm text-slate-600">
-                          {feature}
-                        </span>
-                      </div>
-                    )
-                  )}
-                </div>
-  
-                {/* CTA */}
-                <button
-                onClick={() => handleBuy(item) }
-                  className={`mt-8 w-full rounded-[22px] px-5 py-4 font-semibold transition ${
-                    item.popular
-                      ? "bg-slate-900 text-white hover:bg-slate-800"
-                      : "border border-slate-200 bg-white text-slate-900 hover:bg-slate-50"
-                  }`}
-                >
-                  Buy Now
-                </button>
-              </div>
-            )
-          )}
-        </div>
+
+  return (
+    <section>
+      {/* Header */}
+      <div className="mb-10">
+        <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
+          Purchase FastCoins
+        </h2>
+        <p className="mt-2 text-slate-500">
+          Choose the perfect plan to grow your tutor profile.
+        </p>
       </div>
-    );
-  }
+
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {packages.map((item) => (
+          <div
+            key={item.id}
+            className={`relative flex flex-col rounded-2xl border p-6 transition-all duration-300 ${
+              item.popular
+                ? "border-indigo-600 bg-white shadow-lg ring-2 ring-indigo-600"
+                : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-md"
+            }`}
+          >
+            {item.popular && (
+              <span className="absolute -top-3 left-6 rounded-full bg-indigo-600 px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">
+                Most Popular
+              </span>
+            )}
+
+            {/* Header Area */}
+            <div className="mb-6">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                <Coins size={24} />
+              </div>
+              <h3 className="mt-4 text-3xl font-extrabold text-slate-900">
+                {item.coins}
+              </h3>
+              <p className="text-sm font-medium text-slate-500">FastCoins</p>
+            </div>
+
+            {/* Price */}
+            <div className="mb-6">
+              <span className="text-4xl font-bold text-slate-900">
+                ₹{item.price}
+              </span>
+            </div>
+
+            {/* Features List */}
+            <ul className="mb-8 flex-1 space-y-3">
+              {[
+                "Boost tutor visibility",
+                "Featured search ranking",
+                "Priority parent leads",
+              ].map((feature) => (
+                <li key={feature} className="flex items-center gap-3 text-sm text-slate-600">
+                  <Check size={16} className="text-emerald-500 flex-shrink-0" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            {/* CTA */}
+            <button
+              onClick={() => handleBuy(item)}
+              className={`w-full rounded-lg py-3 font-semibold transition ${
+                item.popular
+                  ? "bg-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-200 shadow-lg"
+                  : "bg-slate-900 text-white hover:bg-slate-800"
+              }`}
+            >
+              Buy Now
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
