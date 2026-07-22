@@ -1,158 +1,77 @@
 // src/modules/tutors/components/TutorEducation.jsx
 
-import {
-    GraduationCap,
-    Award,
-    CalendarDays,
-    School,
-    BadgeCheck,
-  } from "lucide-react";
-  
-  export default function TutorEducation({
-    tutor = {},
-  }) {
-    return (
-      <div className="overflow-hidden rounded-[36px] border border-slate-200 bg-white shadow-[0_10px_40px_rgba(15,23,42,0.06)]">
-  
-        {/* Header */}
-        <div className="border-b border-slate-100 px-6 py-5 md:px-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium uppercase tracking-wider text-blue-600">
-                Education
-              </p>
-  
-              <h2 className="mt-1 text-2xl font-bold text-slate-900">
-                Academic Background
-              </h2>
-            </div>
-  
-            <div className="hidden rounded-2xl bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 md:block">
-              Verified Education
-            </div>
-          </div>
-        </div>
-  
-        <div className="p-6 md:p-8">
-  
-          {/* Highest Qualification */}
-          <div className="relative overflow-hidden rounded-[34px] bg-black p-6 text-white">
-  
-            {/* Glow */}
-            <div className="absolute -top-10 right-0 h-44 w-44 rounded-full bg-white/10 blur-[90px]" />
-  
-            <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-  
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm backdrop-blur-md">
-                  <Award
-                    size={16}
-                  />
-                  Highest Qualification
-                </div>
-  
-                <h3 className="mt-5 text-3xl font-bold">
-                  {tutor.highestQualification}
-                </h3>
-  
-                <p className="mt-2 text-blue-100">
-                  Academic expertise &
-                  teaching foundation
-                </p>
-              </div>
-  
-              <div className="flex h-20 w-20 items-center justify-center rounded-[28px] bg-white/10 backdrop-blur-xl">
-                <GraduationCap
-                  size={40}
-                  className="text-cyan-200"
-                />
-              </div>
-            </div>
-          </div>
-  
-          {/* Timeline */}
-          <div className="mt-8">
-            <div className="mb-6 flex items-center gap-3">
-              <School
-                size={22}
-                className="text-blue-600"
-              />
-  
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Education Timeline
-                </h3>
-  
-                <p className="text-sm text-slate-500">
-                  Academic journey
-                </p>
-              </div>
-            </div>
-  
-            <div className="relative">
-  
-              {/* Timeline line */}
-              <div className="absolute left-[17px] top-0 h-full w-[2px] bg-slate-200" />
-  
-              <div className="space-y-6">
-              {tutor?.education?.map(
-  ( item,  index) => (
-    <div
-      key={ item._id || index }
-      className="relative flex gap-5"
-    >
-      {/* Dot */}
-      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 shadow-lg shadow-blue-200">
-        <BadgeCheck
-          size={18}
-          className="text-white"
-        />
+import { GraduationCap, CalendarDays, School, BadgeCheck } from "lucide-react";
+
+export default function TutorEducation({ tutor = {} }) {
+  const educations = tutor?.education || [];
+
+  return (
+    <div className="rounded-2xl border border-slate-100 bg-white shadow-xs overflow-hidden">
+      {/* HEADER */}
+      <div className="border-b border-slate-100 px-6 py-5">
+        <h2 className="text-lg font-black text-slate-900 tracking-tight">Academic Background</h2>
+        <p className="text-xs font-medium text-slate-400 mt-0.5">Education & qualifications</p>
       </div>
 
-      {/* Card */}
-      <div className="flex-1 rounded-[30px] border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:border-slate-300 hover:bg-white hover:shadow-lg">
-
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-
-          <div>
-            <h4 className="text-lg font-bold text-slate-900">
-              {item.degree || "N/A"}
-            </h4>
-
-            <p className="mt-1 text-slate-600">
-              {  item.institution  }
-            </p>
-
-            {item.specialization && (
-              <p className="mt-1 text-sm text-blue-600 font-medium">
-                { item.specialization } </p> )}
+      <div className="p-4 lg:p-6 space-y-8">
+        {/* COMPACT QUALIFICATION CARD */}
+        <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-900 text-white">
+          <div className="p-3 bg-white/10 rounded-lg">
+            <GraduationCap size={20} className="text-cyan-300" />
           </div>
-
-          <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">
-            <CalendarDays size={16} />
-            {item.startYear}{" "} -{" "}{item.endYear || "Present"}
+          <div>
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Highest Qualification</p>
+            <p className="text-sm lg:text-base font-black">{tutor.highestQualification || "Not specified"}</p>
           </div>
         </div>
 
-        {/* Description */}
-        <p className="mt-4 text-sm leading-7 text-slate-500">
-          Successfully completed{" "}
-          <span className="font-medium text-slate-700">
-            { item.degree  }
-          </span>{" "} from {" "}
-          <span className="font-medium text-slate-700">
-            { item.institution}
-          </span>
-          {item.specialization &&` with specialization in ${item.specialization}`}.
-        </p>
+        {/* TIMELINE */}
+        <div>
+          <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-6">Education Timeline</h3>
+          
+          {educations.length === 0 ? (
+            <div className="text-center py-10 border-2 border-dashed border-slate-100 rounded-xl text-slate-400 text-sm">
+              No academic history added
+            </div>
+          ) : (
+            <div className="relative space-y-8 pl-4">
+              {/* Vertical Connector Line */}
+              <div className="absolute left-[19px] top-2 bottom-0 w-0.5 bg-slate-100" />
+
+              {educations.map((item, index) => (
+                <div key={item._id || index} className="relative flex gap-4">
+                  {/* Timeline Dot */}
+                  <div className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white">
+                    <BadgeCheck size={12} />
+                  </div>
+
+                  {/* Content Card */}
+                  <div className="flex-1 pb-2">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                      <h4 className="text-sm lg:text-base font-bold text-slate-900">{item.degree || "N/A"}</h4>
+                      <span className="flex items-center gap-1.5 text-[10px] lg:text-xs font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded-md w-fit">
+                        <CalendarDays size={10} />
+                        {item.startYear} - {item.endYear || "Present"}
+                      </span>
+                    </div>
+                    
+                    <p className="text-xs lg:text-sm font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
+                      <School size={12} className="text-slate-400" />
+                      {item.institution}
+                    </p>
+                    
+                    {item.specialization && (
+                      <p className="text-[11px] lg:text-xs font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded w-fit">
+                        {item.specialization}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
-  )
-)}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  );
+}
