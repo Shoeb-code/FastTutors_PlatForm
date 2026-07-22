@@ -6,12 +6,14 @@ import { ArrowLeft, ArrowRight, Mail, ShieldCheck } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { forgotPasswordApi } from "../../api/authApi";
+import AuthAlert from "../tutor-register/AuthAlert";
 
 export default function ForgotPasswordForm({ setStep, setEmail }) {
   const [loading, setLoading] = useState(false);
   const [email, setEmailValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  /* ---------------- ASYNC PASSWORD RECOVERY RUNNER ---------------- */
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -24,15 +26,10 @@ export default function ForgotPasswordForm({ setStep, setEmail }) {
       const response = await forgotPasswordApi({ email });
       toast.success(response.message || "OTP sent successfully");
       
-      // save email globally
       setEmail(email);
-      // move to otp screen
       setStep("verify-otp");
     } catch (error) {
-      const message =
-        error.response?.data?.message ||
-        error.message ||
-        "Something went wrong";
+      const message = error.response?.data?.message || error.message || "Something went wrong";
       setErrorMessage(message);
       toast.error(message);
     } finally {
@@ -45,96 +42,85 @@ export default function ForgotPasswordForm({ setStep, setEmail }) {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="w-full max-w-md  sm:px-0 mx-auto"
+      className="w-full max-w-md mx-auto px-1"
     >
-      {/* Header */}
-      <div className="mb-6 text-center sm:text-left">
+      {/* BRAND & NAVIGATION HEADER */}
+      <div className="mb-6 sm:mb-8 text-center sm:text-left">
         <motion.button
-          whileHover={{ x: -4 }}
+          whileHover={{ x: -3 }}
           type="button"
           onClick={() => setStep("login")}
-          className="mb-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-500 transition hover:text-slate-800"
+          className="mb-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 transition hover:text-black"
         >
-          <ArrowLeft size={16} />
-          Back to Login
-        </motion.button>
-
-        <div></div> {/* Visual Spacer */}
+          <ArrowLeft size={18} className="text-amber-800" />
+              Back to Login
+         </motion.button>
         
-        <div className="mb-3.5 inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50/80 px-3 py-1 text-xs font-semibold text-blue-700">
-          <ShieldCheck size={14} />
-          Secure Recovery
+        <div className="mb-3 block">
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-600 tracking-wide uppercase">
+            <ShieldCheck size={18} className="text-emerald-500" />
+            Secure Recovery
+          </div>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl md:text-[38px] font-extrabold leading-tight tracking-tight text-slate-900">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-pink-600">
           Forgot Password?
         </h2>
 
-        <p className="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-slate-500 max-w-sm mx-auto sm:mx-0">
+        <p className="mt-1.5 text-[14px] text-slate-600 leading-relaxed max-w-xs mx-auto sm:mx-0">
           Enter your registered email and we’ll send you a verification OTP to reset your password.
         </p>
       </div>
 
-      {/* Card Wrapper */}
-      <div className="rounded-2xl  sm:rounded-[32px] border border-slate-100 sm:border-slate-200 bg-white px-2  py-5 sm:p-8 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+      {/* RECOVERY INTERACTION FORM */}
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        
+        {/* COMPONENT ALIGNED ERROR SYSTEM */}
+        {errorMessage && (
+          <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }}>
+            <AuthAlert type="error" message={errorMessage} />
+          </motion.div>
+        )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-          
-          {/* Error Message */}
-          {errorMessage && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs sm:text-sm font-semibold text-red-600"
-            >
-              {errorMessage}
-            </motion.div>
-          )}
+        {/* EMAIL ADDRESS CONTROLLER */}
+        <div className="space-y-1">
+          <label className="block text-[13px] font-bold text-slate-700 tracking-wide uppercase">
+            Email Address
+          </label>
 
-          {/* Email Input */}
-          <div>
-            <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-slate-700">
-              Email Address
-            </label>
-
-            <div className="group relative">
-              <Mail
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition group-focus-within:text-blue-600"
-              />
-
-              <input
-                type="email"
-                placeholder="john@example.com"
-                value={email}
-                onChange={(e) => setEmailValue(e.target.value)}
-                className="h-12 sm:h-14 w-full rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/50 pl-11 pr-4 text-sm sm:text-base text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-50"
-              />
-            </div>
+          <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-2 h-11 sm:h-13 transition-all focus-within:border-black focus-within:shadow-xs">
+            <Mail size={18} className="text-blue-600 shrink-0 mr-2.5" />
+            <input
+              type="email"
+              placeholder="name@example.com"
+              value={email}
+              onChange={(e) => setEmailValue(e.target.value)}
+              className="w-full bg-transparent text-[15px] sm:text-[18px] outline-none text-black placeholder:text-slate-400"
+            />
           </div>
+        </div>
 
-          {/* Submit Button */}
-          <motion.button
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
-            disabled={loading}
-            type="submit"
-            className="group flex h-12 sm:h-14 w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-blue-600 text-sm sm:text-base font-semibold text-white transition-all hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-200 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {loading ? (
-              "Sending OTP..."
-            ) : (
-              <>
-                Send OTP
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </>
-            )}
-          </motion.button>
-        </form>
-      </div>
+        {/* SUBMIT TRANSACTION ACTION ENGINE */}
+        <motion.button
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.99 }}
+          disabled={loading}
+          type="submit"
+          className="group flex h-11 sm:h-13 w-full items-center justify-center gap-2 rounded-xl bg-black text-sm sm:text-base font-semibold text-white transition-all hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-70 shadow-xs"
+        >
+          {loading ? (
+            "Sending OTP..."
+          ) : (
+            <>
+              Send OTP
+              <ArrowRight
+                size={16}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </>
+          )}
+        </motion.button>
+      </form>
     </motion.div>
   );
 }
