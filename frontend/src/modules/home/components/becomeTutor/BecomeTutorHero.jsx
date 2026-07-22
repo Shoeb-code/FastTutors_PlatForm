@@ -103,7 +103,7 @@ export default function BecomeTutorHero() {
             </div>
 
             {/* Core Values Footer Note */}
-            <p className="mt-5 text-xs font-medium text-slate-400">
+            <p className="mt-5 text-[12px] sm:text-[15px] font-medium text-slate-500">
               No joining fees • Flexible teaching parameters • Onboarding verified in 24h
             </p>
           </motion.div>
@@ -145,7 +145,7 @@ export default function BecomeTutorHero() {
 
                 {/* Simulated Earnings Box */}
                 <div className="mt-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-teal-500/5 p-4 border border-emerald-500/10">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                     Monthly Platform Earnings
                   </p>
                   <h2 className="mt-0.5 text-2xl font-black text-emerald-800 sm:text-3xl">
