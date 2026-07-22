@@ -105,7 +105,7 @@ export default function HowItWorks() {
                 className="group relative rounded-[28px] border border-slate-200/70 bg-white p-6 shadow-sm hover:shadow-xl hover:shadow-slate-100/80 transition-all duration-300"
               >
                 {/* Flow Step Telemetry Overlay Badge */}
-                <div className="absolute right-6 top-6 text-3xl font-black tracking-tight text-slate-50 select-none group-hover:text-slate-100/70 transition-colors duration-300">
+                <div className="absolute right-6 top-6 text-3xl font-black tracking-tight text-slate-900 select-none group-hover:text-slate-700/70 transition-colors duration-300">
                   {item.step}
                 </div>
 
@@ -116,16 +116,16 @@ export default function HowItWorks() {
 
                 {/* Sub-Badging Status Details */}
                 <div className="mt-6">
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[12px] sm:text-[14px]  font-bold tracking-wider text-slate-600 uppercase">
                     Phase {item.step}
                   </span>
                 </div>
 
                 {/* Step Metadata Card Body */}
-                <h3 className="mt-4 text-lg font-bold tracking-tight text-slate-900">
+                <h3 className="mt-4 text-[15px] sm:text-[19px] font-bold tracking-tight text-slate-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                <p className="mt-2 text-[14px] sm:text-[16px] leading-relaxed text-slate-500 sm:text-sm">
                   {item.description}
                 </p>
               </motion.div>
@@ -143,10 +143,10 @@ export default function HowItWorks() {
         >
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+              <h3 className="text-[16px] sm:text-[21px] font-bold tracking-tight text-slate-900 sm:text-2xl">
                 Ready to spin up your student portal?
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+              <p className="mt-2 text-[14px] sm:text-[16px] leading-relaxed text-slate-500 sm:text-sm">
                 Complete your baseline onboarding application sequence today and activate direct access matching metrics 
                 targeting active local pools instantly.
               </p>
@@ -157,13 +157,13 @@ export default function HowItWorks() {
               whileHover={{ scale: 1.02 }}
               className="w-full rounded-2xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-900/10 sm:w-auto sm:min-w-[240px]"
             >
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[13px] font-bold uppercase tracking-wider text-slate-400">
                 Setup Execution Window
               </p>
-              <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+              <h2 className="mt-1 text-[20px] sm:text-[23px] font-black tracking-tight sm:text-3xl">
                 &lt; 10 Mins
               </h2>
-              <p className="mt-1 text-[10px] text-slate-500">
+              <p className="mt-1 text-[14px] text-slate-300">
                 Optimized mobile setup wizard
               </p>
             </motion.div>
