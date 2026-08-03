@@ -76,7 +76,7 @@ export default function BecomeTutorCTA() {
               </h2>
 
               {/* Description */}
-              <p className="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
+              <p className="mt-4 text-[14px] sm:text-[17px] leading-relaxed text-slate-600 sm:text-base">
                 Join FastTutors and hook straight into parent pools looking for subject matter experts. Set your own hours, dictate your rates, and leverage built-in verification options to stand out.
               </p>
 
@@ -96,8 +96,8 @@ export default function BecomeTutorCTA() {
                     transition={{ delay: index * 0.05 }}
                     className="flex items-center gap-3"
                   >
-                    <CheckCircle2 size={16} className="shrink-0 text-emerald-600" />
-                    <span className="text-xs font-semibold text-slate-700 sm:text-sm">
+                    <CheckCircle2 size={20} className="shrink-0 text-emerald-600" />
+                    <span className="text-[15px] sm:text-[17px] font-semibold text-slate-700 sm:text-sm">
                       {item}
                     </span>
                   </motion.div>
@@ -216,7 +216,7 @@ export default function BecomeTutorCTA() {
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -bottom-5 right-4 hidden rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl shadow-slate-100/50 lg:block will-change-transform"
               >
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                   Platform Status
                 </p>
                 <h3 className="text-xl font-black text-slate-900 mt-0.5">
