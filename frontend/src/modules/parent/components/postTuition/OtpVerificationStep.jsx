@@ -1,176 +1,137 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { ShieldCheck, Smartphone, RefreshCw, CheckCircle2 } from "lucide-react";
 
-import { ShieldCheck,Smartphone,RefreshCw,CheckCircle2,} from "lucide-react";
-
-export default function OtpVerificationStep({ formData,updateFormData,}) {
+export default function OtpVerificationStep({ formData, updateFormData }) {
   const [timer, setTimer] = useState(30);
-  const [canResend, setCanResend] =useState(false);
+  const [canResend, setCanResend] = useState(false);
 
   useEffect(() => {
     if (timer > 0) {
-      const interval =setInterval(() => { setTimer( (prev) =>prev - 1 ); },1000 );
-      return () => clearInterval( interval );
+      const interval = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+      return () => clearInterval(interval);
     }
-    setCanResend(true );
-   }, [timer]);
+    setCanResend(true);
+  }, [timer]);
 
-  const handleOtpChange = (index,value) => {
+  const handleOtpChange = (index, value) => {
+    const otpArray = (formData.otp || "").split("");
+    otpArray[index] = value;
+    const newOtp = otpArray.join("");
 
-      const otpArray =formData.otp.split("");
-      otpArray[ index] = value;
-      const newOtp = otpArray.join("");
-
-      updateFormData("otp",newOtp);
-      // Auto focus next
-      if ( value && index < 5) {
-        const nextInput = document.getElementById( `otp-${index + 1}` );
-        nextInput?.focus();
-      }
-    };
+    updateFormData("otp", newOtp);
+    
+    // Auto focus next input block
+    if (value && index < 5) {
+      const nextInput = document.getElementById(`otp-${index + 1}`);
+      nextInput?.focus();
+    }
+  };
 
   const resendOtp = () => {
-      setTimer(30);
-      setCanResend( false);
-      // API CALL
-      console.log("Resend OTP");
-    };
+    setTimer(30);
+    setCanResend(false);
+    console.log("Resend OTP Request Fired");
+  };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15,}}
-      animate={{opacity: 1,y: 0,}}
-      transition={{ duration: 0.3, }}
-      className="space-y-10"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="space-y-4 sm:space-y-6 will-change-transform"
     >
-      {/* HEADER */}
+      {/* HEADER SECTION */}
       <div>
-
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2">
-
-          <ShieldCheck
-            size={16}
-            className="text-emerald-600"
-          />
-
-          <span className="text-sm font-semibold text-emerald-700">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 sm:px-3 sm:py-1">
+          <ShieldCheck size={12} className="text-emerald-600 sm:size-[14px]" />
+          <span className="text-[12px] sm:text-[14px] font-bold text-emerald-700 uppercase tracking-wide">
             Phone Verification
           </span>
         </div>
 
-        <h2 className="mt-5 text-3xl font-black text-slate-900">
+        <h2 className="mt-2 text-lg font-black text-slate-900 sm:mt-4 sm:text-3xl">
           Verify your phone number
         </h2>
 
-        <p className="mt-3 max-w-2xl leading-7 text-slate-500">
-          We've sent a verification code to
-          your registered phone number.
+        <p className="mt-1 max-w-xl text-[11px] leading-normal text-slate-500 sm:mt-1.5 sm:text-sm sm:leading-relaxed">
+          We've sent a 6-digit verification security token code to your registered phone number.
         </p>
       </div>
 
-      {/* PHONE CARD */}
+      {/* PHONE CARD INFOBAR - HIGH DENSITY */}
       <motion.div
-        whileHover={{y: -3,}}
-        className="rounded-[30px] border border-slate-200 bg-slate-50 p-6"
+        whileHover={{ y: -1 }}
+        className="rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4 will-change-transform"
       >
-
-        <div className="flex items-center gap-4">
-
-          <div className="flex h-14 w-14 items-center justify-center rounded-[20px] bg-slate-900 text-white">
-
-            <Smartphone
-              size={24}
-            />
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-slate-900 text-white shrink-0">
+            <Smartphone size={16} className="sm:size-[20px]" />
           </div>
-
           <div>
-
-            <p className="text-sm text-slate-500">
-              OTP sent to
-            </p>
-
-            <h3 className="text-lg font-bold text-slate-900">
-              +91{" "} {formData.phone}
+            <p className="text-[10px] sm:text-xs text-slate-500">OTP sent to verified device</p>
+            <h3 className="text-xs sm:text-base font-bold text-slate-900 tracking-tight">
+              +91 {formData.phone || "XXXXXX"}
             </h3>
           </div>
         </div>
       </motion.div>
 
-      {/* OTP BOXES */}
+      {/* COMPRESSED 6-DIGIT OTP BOX GRID */}
       <div>
-
-        <label className="mb-4 block text-center text-sm font-semibold text-slate-700">
+        <label className="mb-2 block text-center text-xs font-bold text-slate-700 sm:text-sm">
           Enter 6-digit OTP
         </label>
-
-        <div className="flex justify-center gap-2 md:gap-4">
-
-          {[ 0, 1, 2, 3, 4, 5,].map( (index) => (
-              <motion.input key={ index }
-                id={`otp-${index}`}
-                whileFocus={{ scale: 1.05, }}
-
-                type="text"
-                maxLength={1}
-                value={formData.otp[ index ] || "" }
-                onChange={( e ) =>  handleOtpChange( index, e.target.value )
-                }
-                className="h-16 w-14 rounded-[20px] border border-slate-200 bg-slate-50 text-center text-xl font-bold text-slate-900 outline-none transition duration-300 focus:border-slate-900 focus:bg-white md:h-20 md:w-16"
-              />
-            )
-          )}
+        <div className="flex justify-center gap-1.5 sm:gap-3">
+          {[0, 1, 2, 3, 4, 5].map((index) => (
+            <input
+              key={index}
+              id={`otp-${index}`}
+              type="text"
+              pattern="[0-9]*"
+              inputMode="numeric"
+              maxLength={1}
+              value={(formData.otp || "")[index] || ""}
+              onChange={(e) => handleOtpChange(index, e.target.value)}
+              className="h-11 w-9 sm:h-14 sm:w-12 rounded-lg sm:rounded-xl border border-slate-200 bg-slate-50 text-center text-sm sm:text-lg font-bold text-slate-900 outline-none transition-all focus:border-slate-900 focus:bg-white focus:ring-1 focus:ring-slate-900 shadow-sm"
+            />
+          ))}
         </div>
       </div>
 
-      {/* RESEND */}
+      {/* RESEND TICKER CONTROL */}
       <div className="text-center">
-
         {canResend ? (
           <motion.button
-            whileHover={{ y: -2, }}
-            whileTap={{ scale: 0.98, }}
-            onClick={ resendOtp }
-
-            className="inline-flex items-center gap-2 rounded-[20px] border border-slate-200 bg-white px-5 py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
+            whileTap={{ scale: 0.98 }}
+            onClick={resendOtp}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 transition-all hover:bg-slate-50 hover:border-slate-300 shadow-sm"
           >
-
-            <RefreshCw size={16} />
+            <RefreshCw size={12} />
             Resend OTP
           </motion.button>
         ) : (
-          <p className="font-medium text-slate-500">
-            Resend OTP in{" "}
-            <span className="font-bold text-slate-900">
-              {timer}s
-            </span>
+          <p className="text-xs font-bold text-slate-400">
+            Resend OTP in <span className="text-slate-900">{timer}s</span>
           </p>
         )}
       </div>
 
-      {/* SUCCESS CARD */}
-      <motion.div whileHover={{y: -3,}}
-        className="rounded-[30px] border border-emerald-100 bg-emerald-50 p-5"
+      {/* FINAL STEP TRUST FOOTER CARD */}
+      <motion.div
+        whileHover={{ y: -1 }}
+        className="rounded-xl sm:rounded-2xl border border-emerald-100 bg-emerald-50/60 p-3 sm:p-4 will-change-transform"
       >
-
-        <div className="flex items-start gap-4">
-
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[18px] bg-white">
-
-            <CheckCircle2
-              size={22}
-              className="text-emerald-600"
-            />
+        <div className="flex items-start gap-3">
+          <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-md sm:rounded-lg bg-white border border-emerald-100 text-emerald-600">
+            <CheckCircle2 size={14} className="sm:size-[18px]" />
           </div>
-
           <div>
-
-            <h3 className="font-bold text-slate-900">
-              Final step
-            </h3>
-
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              After verification, your tuition request will go live and
-              matched tutors will  start responding.
+            <h3 className="text-[11px] font-bold text-slate-900 sm:text-xs">Final structural step</h3>
+            <p className="mt-0.5 text-[10px] leading-relaxed text-slate-600 sm:text-xs">
+              After verification matches lock, your requirement maps onto our matching matrix pipelines instantly to dispatch highly vetted educators.
             </p>
           </div>
         </div>
