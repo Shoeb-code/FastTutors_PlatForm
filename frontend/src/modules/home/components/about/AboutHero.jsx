@@ -3,344 +3,149 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import aboutHero from "../../../../assets/about/about-hero.png";
-import {ArrowRight,GraduationCap, Users,
-  ShieldCheck,Sparkles,Star,} from "lucide-react";
+import { ArrowRight, GraduationCap, Users, ShieldCheck, Sparkles, Star } from "lucide-react";
 
 export default function AboutHero() {
   const stats = [
-    {
-      value: "10K+",
-      label: "Students",
-      icon: Users,
-    },
-    {
-      value: "2K+",
-      label: "Verified Tutors",
-      icon: ShieldCheck,
-    },
-    {
-      value: "4.9★",
-      label: "Tutor Rating",
-      icon: Star,
-    },
+    { value: "10K+", label: "Students Mapped", icon: Users },
+    { value: "2K+", label: "Verified Tutors", icon: ShieldCheck },
+    { value: "4.9★", label: "Average Rating", icon: Star },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#f8fafc]">
+    <section className="relative overflow-hidden bg-slate-50 border-b border-slate-200/50">
+      
+      {/* BRAND GRADIENT MASK BACKGROUND */}
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/40 via-white to-sky-50/40" />
+      
+      {/* VISUAL LIGHT GLOW ANCHORS */}
+      <div className="absolute left-[-10%] top-10 h-[300px] w-[300px] rounded-full bg-indigo-400/10 blur-[80px]" />
+      <div className="absolute right-[-5%] top-0 h-[350px] w-[350px] rounded-full bg-sky-400/10 blur-[100px]" />
 
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-sky-50" />
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 py-12 sm:py-20 lg:py-24 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
 
-      {/* Glow Effects */}
-      <div className="absolute left-[-120px] top-10 h-[320px] w-[320px] rounded-full bg-indigo-300/20 blur-[100px]" />
-
-      <div className="absolute right-[-100px] top-0 h-[380px] w-[380px] rounded-full bg-sky-300/20 blur-[110px]" />
-
-      <div className="absolute bottom-[-100px] left-1/2 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-violet-300/10 blur-[100px]" />
-
-      <div className="relative mx-auto max-w-[1500px] px-5 py-16 md:px-8 lg:py-24">
-
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-
-          {/* LEFT CONTENT */}
+          {/* LEFT COLUMN: HERO INFORMATION FRAME */}
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 40,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.8,
-              ease: "easeOut",
-            }}
-            className="max-w-3xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center lg:text-left max-w-2xl mx-auto lg:mx-0"
           >
-
-            {/* Badge */}
-            <motion.div
-              initial={{
-                opacity: 0,
-                scale: 0.9,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                delay: 0.2,
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/80 px-5 py-2 shadow-lg backdrop-blur-xl"
-            >
-              <Sparkles
-                size={16}
-                className="text-indigo-600"
-              />
-
-              <span className="text-sm font-semibold text-slate-700">
+            {/* SPARK FEATURE BADGE */}
+            <div className="inline-flex items-center gap-2 rounded-lg border border-indigo-100 bg-white px-3 py-1.5 shadow-sm">
+              <Sparkles size={14} className="text-indigo-600 animate-pulse" />
+              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                 About FastTutors
               </span>
-            </motion.div>
+            </div>
 
-            {/* Heading */}
-            <motion.h1
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                delay: 0.3,
-                duration: 0.7,
-              }}
-              className="mt-7 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl lg:text-7xl lg:leading-[1]"
-            >
+            {/* SEED CONTAINER HEADLINE */}
+            <h1 className="mt-6 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.1]">
               Building the future of{" "}
-
-              <span className="bg-gradient-to-r from-indigo-700 via-violet-800 to-sky-700 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-indigo-600 via-violet-700 to-sky-600 bg-clip-text text-transparent">
                 smarter learning
               </span>
-            </motion.h1>
+            </h1>
 
-            {/* Description */}
-            <motion.p
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                delay: 0.45,
-              }}
-              className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg"
-            >
-              FastTutors helps parents discover
-              trusted tutors while empowering
-              educators to build meaningful
-              teaching careers. We believe
-              learning should be accessible,
-              personalized, and inspiring for
-              every student.
-            </motion.p>
+            {/* DESCRIPTION META COPY */}
+            <p className="mt-5 text-sm sm:text-base leading-relaxed text-slate-500 font-medium">
+              FastTutors helps parents discover trusted educators while empowering professional tutors to build meaningful teaching careers. We believe learning should be structured, accessible, and inspiring for every student.
+            </p>
 
-            {/* CTA */}
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                delay: 0.6,
-              }}
-              className="mt-10 flex flex-col gap-4 sm:flex-row"
-            >
-
+            {/* CALL TO ACTION BUTTON BAR */}
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
               <Link
-                to="/tutors"
-                className="group inline-flex items-center justify-center gap-2 rounded-[24px] bg-gradient-to-r from-indigo-700 via-black to-sky-700 px-7 py-4 font-semibold text-white shadow-[0_15px_40px_rgba(99,102,241,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_50px_rgba(99,102,241,0.45)]"
+                to="/find-tutors"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold text-white shadow-md hover:bg-slate-800 transition-all"
               >
                 Find a Tutor
-
-                <ArrowRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
+                <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
 
               <Link
                 to="/become-tutor"
-                className="rounded-[24px] border border-slate-200 bg-white/70 px-7 py-4 font-semibold text-slate-800 shadow-md backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white"
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 transition-all"
               >
                 Become a Tutor
               </Link>
-            </motion.div>
+            </div>
 
-            {/* Bottom Trust */}
-            <motion.div
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              transition={{
-                delay: 0.8,
-              }}
-              className="mt-8 flex flex-wrap gap-3"
-            >
-              {[
-                "Verified Tutors",
-                "Safe Learning",
-                "Flexible Education",
-              ].map((item) => (
-                <div
+            {/* CORE VALUE PILLS MATRIX */}
+            <div className="mt-8 pt-8 border-t border-slate-200/60 flex flex-wrap justify-center lg:justify-start gap-2">
+              {["Verified Profiles", "1-on-1 Frameworks", "Flexible Class Tuning"].map((item) => (
+                <span
                   key={item}
-                  className="rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur-xl"
+                  className="rounded-md bg-white border border-slate-200/60 px-2.5 py-1 text-[14px] font-bold text-slate-600 shadow-xs"
                 >
                   {item}
-                </div>
+                </span>
               ))}
-            </motion.div>
+            </div>
           </motion.div>
 
-         
-          {/* RIGHT VISUAL */}
-<motion.div
-  initial={{ opacity: 0, x: 60 }}
-  animate={{ opacity: 1, x: 0 }}
-  transition={{ duration: 0.9 }}
-  className="relative flex justify-center mt-12 lg:mt-0"
->
+          {/* RIGHT COLUMN: HERO VISUAL SHOWCASE COMPONENT (SCALED DOWN) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="relative flex justify-center w-full mx-auto"
+          >
+            {/* 
+              SCALING CORRECTIONS APPLIED BELOW:
+              - Mobile/Tablet: Changed from full max-w-lg to a highly compact max-w-[280px] (~25% scaling reduction feel)
+              - Desktop (lg): Constrained from full width down to a clean max-w-[340px] (~50% layout footprint reduction)
+            */}
+            <div className="relative w-full max-w-[280px] lg:max-w-[340px] aspect-[4/5] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xl group">
+              
+              <img
+                src={aboutHero}
+                alt="FastTutors Learning Experience Platform"
+                className="w-full h-full object-cover transition duration-500 group-hover:scale-102"
+              />
+              
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
 
-  {/* Glow */}
-  <div className="absolute -top-20 -left-12 h-30 w-60 rounded-full bg-indigo-400/20 blur-[100px]" />
-  <div className="absolute -bottom-20 right-0 h-32 w-72 rounded-full bg-sky-400/20 blur-[120px]" />
+              {/* OVERLAY GLASS DATA CARD: LEFT ANCHOR */}
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                className="absolute left-3 top-3 rounded-xl border border-white/40 bg-white/90 p-2 shadow-lg backdrop-blur-md max-w-[110px]"
+              >
+                <p className="text-[11px] uppercase tracking-wider text-slate-600 font-bold">Verified Network</p>
+                <h3 className="text-xs font-black text-slate-900 mt-0.5">2,000+ Tutors</h3>
+              </motion.div>
 
-  {/* Image */}
-  <div
-  className="
-    relative
-    w-full
-    max-w-[520px]
-    overflow-hidden
-    rounded-[28px]
-    md:rounded-[36px]
-    border
-    border-white/50
-    bg-white/30
-    shadow-[0_30px_80px_rgba(99,102,241,0.20)]
-    backdrop-blur-xl
-  "
->
+              {/* OVERLAY GLASS DATA CARD: RIGHT ANCHOR */}
+              <motion.div
+                animate={{ y: [0, 4, 0] }}
+                transition={{ repeat: Infinity, duration: 4, delay: 0.5, ease: "easeInOut" }}
+                className="absolute right-3 top-3 rounded-xl border border-white/40 bg-white/90 px-2 py-1.5 shadow-lg backdrop-blur-md flex items-center gap-1"
+              >
+                <Star size={20} className="text-amber-500 fill-amber-500" />
+                <h4 className="text-[15px] font-black text-slate-900">4.9</h4>
+              </motion.div>
 
-    <img
-      src={aboutHero}
-      alt="FastTutors Student"
-      className="h-80 w-130 sm:h-80
-    md:h-130 lg:h-[560px] lg:w-[470px] xl:h-[620px]
-    xl:w-130 object-cover transition duration-700 hover:scale-105"
-    />
+              {/* SYSTEM CAPABILITY BANNER AT ANCHOR BASE */}
+              <div className="absolute bottom-3 inset-x-3 rounded-xl border border-white/20 bg-white/95 p-2.5 shadow-xl backdrop-blur-md">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-sm">
+                    <GraduationCap size={14} />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-[14px] font-black text-slate-900 tracking-tight truncate">
+                      India's Premium Tutors
+                    </h4>
+                    <p className="text-[13px] text-slate-500 font-medium truncate">
+                      Personalized 1-on-1 matches
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-    {/* Gradient Overlay */}
-    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+            </div>
+          </motion.div>
 
-    {/* Badge */}
-    <motion.div
-      animate={{ y: [0, -8, 0] }}
-      transition={{ repeat: Infinity, duration: 4 }}
-      className="absolute
-left-3
-top-3
-sm:left-5
-sm:top-5
-rounded-2xl
-border
-border-white/20
-bg-white/90
-px-3
-py-2
-sm:px-5
-sm:py-4
-shadow-xl
-backdrop-blur-xl"
-    >
-      <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-        Trusted
-      </p>
-
-      <h3 className="mt-1 text-base sm:text-lg font-bold text-slate-900">
-        2,000+ Tutors
-      </h3>
-    </motion.div>
-
-    {/* Rating Card */}
-    <motion.div
-      animate={{ y: [0, 8, 0] }}
-      transition={{ repeat: Infinity, duration: 5 }}
-      className="
-absolute
-right-3
-top-3
-sm:right-5
-sm:top-5
-rounded-2xl
-bg-white/90
-px-3
-py-2
-sm:px-5
-sm:py-4
-shadow-xl
-backdrop-blur-xl
-"
-    >
-      <p className="text-sm text-slate-500">
-        Student Rating
-      </p>
-
-      <h3 className="mt-1 text-xl sm:text-3xl font-black text-yellow-500">
-        ⭐ 4.9
-      </h3>
-    </motion.div>
-
-    {/* Bottom Card */}
-    <motion.div
-      animate={{ y: [0, -6, 0] }}
-      transition={{ repeat: Infinity, duration: 6 }}
-      className="
-absolute
-bottom-4
-left-1/2
-w-[92%]
-sm:w-[88%]
-lg:w-[82%]
--translate-x-1/2
-rounded-2xl
-sm:rounded-3xl
-border
-border-white/20
-bg-white/90
-p-4
-sm:p-6
-shadow-2xl
-backdrop-blur-xl
-"
-    >
-      <div className="flex items-center gap-4">
-
-        <div className="flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-600 text-white">
-          <GraduationCap size={28} className="hidden sm:block" />
-        </div>
-
-        <div>
-
-          <h4 className="text-sm sm:text-lg font-bold text-slate-900">
-            Learn from India's Best Tutors
-          </h4>
-
-          <p className="mt-1 text-xs sm:text-sm text-slate-500">
-            Personalized learning • Verified experts • Online & Offline
-          </p>
-
-        </div>
-
-      </div>
-    </motion.div>
-
-  </div>
-
-</motion.div>
         </div>
       </div>
     </section>
