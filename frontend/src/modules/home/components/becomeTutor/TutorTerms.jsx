@@ -92,18 +92,18 @@ export default function TutorTerms() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-transform duration-300 group-hover:scale-105">
                 <BadgeCheck size={22} />
               </div>
-              <h3 className="mt-5 text-xl font-black tracking-tight text-slate-900">
+              <h3 className="mt-5 text-[15px] sm:text-[19px] font-black tracking-tight text-slate-900">
                 Onboarding Requirements
               </h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-500">
                 Prerequisites before launching your tutor portal.
               </p>
             </div>
             <div className="space-y-4 p-6 flex-1">
               {requirements.map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" />
-                  <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">{item}</p>
+                  <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-600" />
+                  <p className="text-[14px] sm:text-[16px] leading-relaxed text-slate-600 sm:text-sm">{item}</p>
                 </div>
               ))}
             </div>
@@ -122,18 +122,18 @@ export default function TutorTerms() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-indigo-400 transition-transform duration-300 group-hover:scale-105">
                 <FileText size={22} />
               </div>
-              <h3 className="mt-5 text-xl font-black tracking-tight">
+              <h3 className="mt-5 text-[15px] sm:text-[19px] font-black tracking-tight">
                 Tutor Responsibilities
               </h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-400">
                 Core behavioral guidelines during active classes.
               </p>
             </div>
             <div className="space-y-4 p-6 flex-1">
               {responsibilities.map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-400" />
-                  <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">{item}</p>
+                  <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-400" />
+                  <p className="text-[14px] sm:text-[16px] leading-relaxed text-slate-300 sm:text-sm">{item}</p>
                 </div>
               ))}
             </div>
@@ -152,18 +152,18 @@ export default function TutorTerms() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600 transition-transform duration-300 group-hover:scale-105">
                 <Ban size={22} />
               </div>
-              <h3 className="mt-5 text-xl font-black tracking-tight text-slate-900">
+              <h3 className="mt-5 text-[15px] sm:text-[19px] font-black tracking-tight text-slate-900">
                 Prohibited Conduct
               </h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-400">
                 Parameters that trigger account suspension cascades.
               </p>
             </div>
             <div className="space-y-4 p-6 flex-1">
               {prohibited.map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <CircleX size={16} className="mt-0.5 shrink-0 text-red-500" />
-                  <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">{item}</p>
+                  <CircleX size={20} className="mt-0.5 shrink-0 text-red-500" />
+                  <p className="text-[14px] sm:text-[16px] leading-relaxed text-slate-600 sm:text-sm">{item}</p>
                 </div>
               ))}
             </div>
@@ -184,7 +184,7 @@ export default function TutorTerms() {
               <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                 Why these metrics matter
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+              <p className="mt-2 text-[14px] sm:text-[17px] leading-relaxed text-slate-600 sm:text-sm">
                 Enforcing explicit platform rules protects professional tutors from unfair bidding pools, 
                 retains higher-ticket clientele, and secures matching longevity.
               </p>
