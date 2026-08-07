@@ -1,96 +1,61 @@
-// src/modules/fastCoins/components/WalletBalanceCard.jsx
+import { Coins, ArrowUpRight, TrendingUp, CheckCircle2 } from "lucide-react";
 
-import { Coins, ArrowUpRight, TrendingUp,} from "lucide-react";
-export default function WalletBalanceCard({ balance = 0, }) {
-    return (
-      <div className="overflow-hidden rounded-[36px] border border-slate-200 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
-  
-        <div className="grid gap-8 p-6 lg:grid-cols-2 lg:p-8">
-  
-          {/* Left */}
-          <div className="flex flex-col justify-between">
-  
-            <div>
-  
-              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2">
-                <Coins
-                  size={16}
-                  className="text-slate-700"
-                />
-  
-                <span className="text-sm font-medium text-slate-700">
-                  FastCoins Wallet
-                </span>
-              </div>
-  
-              <h2 className="mt-6 text-5xl font-bold tracking-tight text-slate-900">
+export default function WalletBalanceCard({ balance = 0 }) {
+  return (
+    <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div className="grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+        
+        {/* Left Column: Balance & Actions */}
+        <div className="p-6 lg:p-8 flex flex-col justify-between">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+              <Coins size={14} />
+              FastCoins Balance
+            </div>
+            
+            <div className="mt-4">
+              <h2 className="text-5xl font-extrabold tracking-tight text-slate-900">
                 {balance}
               </h2>
-  
-              <p className="mt-2 text-slate-500">
-                Available coin balance
-              </p>
-            </div>
-  
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-  
-              <button className="group inline-flex items-center gap-2 rounded-[22px] bg-slate-900 px-6 py-4 font-semibold text-white transition hover:bg-slate-800">
-                Buy Coins
-  
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </button>
-  
-              <div className="inline-flex items-center gap-2 rounded-[20px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
-                <TrendingUp
-                  size={16}
-                />
-  
-                Earn more with
-                referrals
-              </div>
+              <p className="text-sm text-slate-500 font-medium mt-1">Available coins</p>
             </div>
           </div>
-  
-          {/* Right */}
-          <div className="rounded-[32px] border border-slate-200 bg-slate-50 p-6">
-  
-            <h3 className="text-lg font-semibold text-slate-900">
-              What can you do with FastCoins?
-            </h3>
-  
-            <div className="mt-6 space-y-4">
-  
-              {[
-                "Boost tutor profile visibility",
-                "Get featured in search results",
-                "Unlock premium tutor badge",
-                "Receive priority parent leads",
-              ].map(
-                (
-                  item
-                ) => (
-                  <div
-                    key={
-                      item
-                    }
-                    className="flex items-start gap-3 rounded-[22px] bg-white p-4 shadow-sm"
-                  >
-                    <div className="mt-1 h-2.5 w-2.5 rounded-full bg-slate-900" />
-  
-                    <p className="text-sm leading-6 text-slate-600">
-                      {
-                        item
-                      }
-                    </p>
-                  </div>
-                )
-              )}
-            </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <button className="flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 font-semibold text-white transition hover:bg-slate-800 shadow-sm active:scale-95">
+              Buy Coins
+              <ArrowUpRight size={16} />
+            </button>
+            
+            <button className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 font-semibold text-slate-700 hover:bg-slate-50 transition active:scale-95">
+              <TrendingUp size={16} />
+              Referrals
+            </button>
           </div>
         </div>
+
+        {/* Right Column: Benefits (Cleaned up for better readability) */}
+        <div className="p-6 lg:p-8 bg-slate-50/50">
+          <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-6">
+            Unlock These Features
+          </h3>
+
+          <div className="space-y-4">
+            {[
+              "Boost tutor profile visibility",
+              "Get featured in search results",
+              "Unlock premium tutor badge",
+              "Receive priority parent leads",
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <CheckCircle2 size={18} className="text-emerald-500 flex-shrink-0" />
+                <p className="text-sm text-slate-600 font-medium">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
-    );
-  }
+    </div>
+  );
+}

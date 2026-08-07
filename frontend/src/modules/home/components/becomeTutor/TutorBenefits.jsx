@@ -125,18 +125,18 @@ export default function TutorBenefits() {
                 </div>
 
                 {/* Content */}
-                <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-900">
+                <h3 className="mt-5 text-[15px] sm:text-[19px] font-bold tracking-tight text-slate-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                <p className="mt-2 text-[13px] sm:text-[15px]  leading-relaxed text-slate-500 sm:text-sm">
                   {item.description}
                 </p>
 
                 {/* Inline CTA Anchor */}
-                <div className="mt-6 flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                <div className="mt-6 flex items-center gap-1.5 text-[13px] sm:text-[16px]  font-bold text-slate-800">
                   <span>Learn More</span>
                   <ArrowUpRight
-                    size={14}
+                    size={16}
                     className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </div>
@@ -158,7 +158,8 @@ export default function TutorBenefits() {
               <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl lg:text-3xl">
                 Join thousands of educators growing with FastTutors
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+              <p className="mt-2 text-[15px] sm:text-[17px]  leading-relaxed text-slate-500 sm:text-sm">
+
                 Get discovered instantly by student networks, build trust reviews, and 
                 securely claim tutoring packages tailored perfectly to your schedule.
               </p>
@@ -170,13 +171,13 @@ export default function TutorBenefits() {
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="w-full rounded-2xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-900/10 sm:w-auto sm:min-w-[240px]"
             >
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <p className=" text-[14px] sm:text-[17px] font-bold uppercase tracking-wider text-slate-300">
                 Average Active Earnings
               </p>
-              <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
-                ₹25K+ <span className="text-sm font-medium text-slate-400">/ mo</span>
+              <h2 className="mt-1 text-2xl font-black text-blue-500 tracking-tight sm:text-3xl">
+                ₹25K + <span className="text-sm font-medium text-slate-300">/ month</span>
               </h2>
-              <p className="mt-1 text-[10px] text-slate-500">
+              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-300">
                 Based on current active tutor metrics
               </p>
             </motion.div>
