@@ -125,25 +125,25 @@ export default function EarningPlan() {
                   </div>
 
                   {/* Title & Students Subhead */}
-                  <h3 className="mt-6 text-xl font-black tracking-tight">
+                  <h3 className="mt-6 text-[15px] sm:text-[19px] font-black tracking-tight">
                     {item.title}
                   </h3>
-                  <p className={`mt-1 text-xs font-semibold ${item.highlighted ? "text-slate-400" : "text-blue-600"}`}>
+                  <p className={`mt-1 text-[14px] sm:text-[17px] font-semibold ${item.highlighted ? "text-slate-400" : "text-blue-600"}`}>
                     {item.students}
                   </p>
 
                   {/* Earnings Breakdown */}
                   <div className="mt-6 rounded-2xl bg-slate-50/50 p-4 border border-slate-100/60 dark:bg-white/[0.03] dark:border-white/[0.05]">
-                    <p className={`text-[10px] font-bold uppercase tracking-wider ${item.highlighted ? "text-slate-400" : "text-slate-400"}`}>
+                    <p className={`text-[12px] sm:text-[17px] font-bold uppercase tracking-wider ${item.highlighted ? "text-slate-300" : "text-slate-700"}`}>
                       Est. Monthly Income
                     </p>
-                    <h2 className="mt-0.5 text-2xl font-black tracking-tight sm:text-3xl">
+                    <h2 className="mt-0.5 text-[26px] sm:text-[35px] font-black text-pink-800 tracking-tight sm:text-3xl">
                       {item.earning}
                     </h2>
                   </div>
 
                   {/* Description */}
-                  <p className={`mt-5 text-xs leading-relaxed sm:text-sm ${item.highlighted ? "text-slate-300" : "text-slate-500"}`}>
+                  <p className={`mt-5 text-[15px] sm:text-[18px] leading-relaxed sm:text-sm ${item.highlighted ? "text-indigo-300" : "text-green-700"}`}>
                     {item.description}
                   </p>
                 </div>
@@ -162,9 +162,9 @@ export default function EarningPlan() {
                     ].map((feature) => (
                       <div key={feature} className="flex items-center gap-3">
                         <div className={`flex h-4 w-4 items-center justify-center rounded-full ${item.highlighted ? "bg-indigo-500/20 text-indigo-400" : "bg-blue-50 text-blue-600"}`}>
-                          <Check size={10} strokeWidth={3} />
+                          <Check size={20} strokeWidth={3} />
                         </div>
-                        <span className={`text-xs font-medium ${item.highlighted ? "text-slate-300" : "text-slate-600"}`}>
+                        <span className={`text-[14px] sm:text-[17px] font-medium ${item.highlighted ? "text-slate-300" : "text-slate-600"}`}>
                           {feature}
                         </span>
                       </div>
@@ -190,8 +190,8 @@ export default function EarningPlan() {
               <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                 Want to accelerate your growth?
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
-                Tutors using <span className="font-bold text-slate-900">FastCoins</span> can 
+              <p className="mt-2 text-[14px] sm:text-[17px] leading-relaxed text-slate-600 sm:text-sm">
+                Tutors using <span className="font-bold text-pink-700">FastCoins</span> can 
                 boost profile parameters, rise high in student search indices, and double 
                 the inflow of verified parent leads.
               </p>
