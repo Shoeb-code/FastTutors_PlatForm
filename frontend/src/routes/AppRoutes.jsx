@@ -16,7 +16,7 @@ import LoginPage from "../modules/auth/pages/LoginPage";
 /* TUTORS */
 import TutorDashboard from "../modules/tutors/pages/TutorDashboard";
 import EditTutorProfile from "../modules/tutors/pages/EditTutorProfile";
-import TutorPublicProfile from "../modules/tutors/pages/TutorPublicProfile";
+
 
 /* FAST COINS */
 import FastCoinsPage from "../modules/fastCoins/pages/FastCoinsPage";
@@ -39,6 +39,8 @@ import AppliedTuitionDetailsPage from "../modules/tutors/pages/AppliedTuitionDet
 import FindTutors from "../modules/parent/pages/FindTutors";
 import TutorProfilePage from "../modules/home/pages/TutorProfilePage";
 import TuitionDetailsPage from "../modules/home/pages/TuitionDetailsPage";
+import ViewPost from "../modules/parent/components/posts/ViewPost";
+import EditPost from "../modules/parent/components/posts/EditPost";
 
 const router = createBrowserRouter([
     /* ================= HOME ================= */
@@ -184,6 +186,27 @@ const router = createBrowserRouter([
         },
       ],
     },
+      {
+      path: "/parent/dashboard/posts/:postId",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <ViewPost />,
+        },
+      ],
+    },
+    {
+      path:"/parent/dashboard/posts/:postId/edit",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <EditPost />,
+        },
+      ],
+    },
+
 
     /* ================= PARENT PROTECTED ================= */
     {
@@ -233,11 +256,6 @@ const router = createBrowserRouter([
           element:<ParentQuickTuitionPage />,
         },
     
-        /* EDIT TUITION */
-        {
-          path:"/parent/post-tuition/:id",
-          element: <ParentQuickTuitionPage />,
-        },
       ],
     },
 
