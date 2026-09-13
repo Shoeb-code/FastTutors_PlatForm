@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { 
   User2, GraduationCap, Briefcase, Clock3, Wallet, Globe, 
-  Camera, Save, ChevronRight, Sparkles 
+  Camera, Save, ChevronRight, Sparkles, BookOpen 
 } from "lucide-react";
 
 import PersonalInfoForm from "../components/tutorEditProfile/PersonalInfoForm";
@@ -16,15 +16,72 @@ import ProfileMediaForm from "../components/tutorEditProfile/ProfileMediaForm";
 
 import { getTutorProfileApi, updateTutorProfileApi } from "../services/tutorApi.js";
 
+// Section definitions with colorful icon badge styling
 const SECTIONS = [
-  { id: "personal", label: "Personal Info", icon: User2 },
-  { id: "teaching", label: "Teaching Info", icon: Briefcase },
-  { id: "education", label: "Education", icon: GraduationCap },
-  { id: "experience", label: "Experience", icon: Briefcase },
-  { id: "availability", label: "Availability", icon: Clock3 },
-  { id: "pricing", label: "Pricing", icon: Wallet },
-  { id: "social", label: "Social Links", icon: Globe },
-  { id: "media", label: "Media", icon: Camera },
+  { 
+    id: "personal", 
+    label: "Personal Info", 
+    icon: User2,
+    bgColor: "bg-blue-50",
+    iconColor: "text-blue-600",
+    borderColor: "border-blue-100"
+  },
+  { 
+    id: "teaching", 
+    label: "Teaching Info", 
+    icon: BookOpen,
+    bgColor: "bg-purple-50",
+    iconColor: "text-purple-600",
+    borderColor: "border-purple-100"
+  },
+  { 
+    id: "education", 
+    label: "Education", 
+    icon: GraduationCap,
+    bgColor: "bg-emerald-50",
+    iconColor: "text-emerald-600",
+    borderColor: "border-emerald-100"
+  },
+  { 
+    id: "experience", 
+    label: "Experience", 
+    icon: Briefcase,
+    bgColor: "bg-amber-50",
+    iconColor: "text-amber-600",
+    borderColor: "border-amber-100"
+  },
+  { 
+    id: "availability", 
+    label: "Availability", 
+    icon: Clock3,
+    bgColor: "bg-teal-50",
+    iconColor: "text-teal-600",
+    borderColor: "border-teal-100"
+  },
+  { 
+    id: "pricing", 
+    label: "Pricing", 
+    icon: Wallet,
+    bgColor: "bg-indigo-50",
+    iconColor: "text-indigo-600",
+    borderColor: "border-indigo-100"
+  },
+  { 
+    id: "social", 
+    label: "Social Links", 
+    icon: Globe,
+    bgColor: "bg-cyan-50",
+    iconColor: "text-cyan-600",
+    borderColor: "border-cyan-100"
+  },
+  { 
+    id: "media", 
+    label: "Media", 
+    icon: Camera,
+    bgColor: "bg-rose-50",
+    iconColor: "text-rose-600",
+    borderColor: "border-rose-100"
+  },
 ];
 
 export default function EditTutorProfile() {
@@ -42,6 +99,7 @@ export default function EditTutorProfile() {
       const res = await getTutorProfileApi();
       setTutor(res.data);
     } catch (error) {
+      console.log(error);
       toast.error("Failed to load profile");
     } finally {
       setLoading(false);
@@ -76,50 +134,67 @@ export default function EditTutorProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20 lg:pb-10">
-      {/* Sticky Mobile Header */}
-      <div className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between lg:hidden shadow-sm">
-        <span className="font-bold text-slate-900">Edit Profile</span>
+    <div className="min-h-screen bg-slate-50/50 pb-20 lg:pb-12">
+      {/* STICKY MOBILE HEADER */}
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3.5 backdrop-blur-md shadow-xs lg:hidden">
+        <span className="text-base font-semibold text-slate-900">
+          Edit Profile
+        </span>
         <button
           onClick={handleSave}
           disabled={saving}
-          className="bg-pink-700 text-white px-4 py-2 rounded-lg font-bold text-sm shadow-sm hover:bg-pink-800 disabled:opacity-50"
+          className="flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-base font-medium text-white shadow-xs hover:bg-slate-800 disabled:opacity-50 transition-all"
         >
+          <Save size={18} />
           {saving ? "Saving..." : "Save"}
         </button>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pt-6 lg:pt-10">
-        {/* Desktop Header */}
-        <div className="hidden lg:flex mb-8 items-center justify-between rounded-2xl bg-white p-6 shadow-sm border border-slate-200">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
+        
+        {/* DESKTOP HERO HEADER */}
+        <div className="hidden lg:flex mb-8 items-center justify-between rounded-2xl border border-slate-100 bg-white p-6 shadow-xs">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">
-              <Sparkles size={14} /> Premium Tutor Profile
+            <div className="inline-flex items-center gap-2 rounded-lg bg-indigo-50 border border-indigo-100 px-3 py-1 text-base font-medium text-indigo-900 mb-2">
+              <Sparkles size={18} className="text-indigo-600" /> Premium Tutor Profile
             </div>
-            <h1 className="text-3xl font-black text-slate-900">Edit Your Profile</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+              Edit Your Profile
+            </h1>
+            <p className="text-base font-normal text-slate-500 mt-0.5">
+              Keep your professional details up-to-date to attract more students
+            </p>
           </div>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center justify-center gap-2 rounded-xl bg-pink-600 px-6 py-3 font-bold text-white transition hover:bg-pink-700 disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-base font-medium text-white transition-all hover:bg-slate-800 shadow-xs disabled:opacity-50"
           >
+            <Save size={18} />
             {saving ? "Saving..." : "Save Changes"}
           </button>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Sidebar / Navigation */}
-          <aside className="lg:col-span-3 w-full">
-            <nav className="sticky top-20 w-full">
-              {/* Desktop: Premium SaaS Vertical Nav */}
-              <div className="hidden lg:flex flex-col gap-1.5 bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+        <div className="grid gap-8 lg:grid-cols-12">
+          
+          {/* SIDEBAR NAVIGATION */}
+          <aside className="w-full lg:col-span-4 xl:col-span-3">
+            <nav className="sticky top-8 w-full">
+              
+              {/* DESKTOP VERTICAL NAV WITH VIBRANT ICONS */}
+              <div className="hidden lg:flex flex-col gap-2.5 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-xs">
                 {SECTIONS.map((section) => (
-                  <NavButton key={section.id} section={section} active={activeSection === section.id} onClick={() => setActiveSection(section.id)} />
+                  <NavButton 
+                    key={section.id} 
+                    section={section} 
+                    active={activeSection === section.id} 
+                    onClick={() => setActiveSection(section.id)} 
+                  />
                 ))}
               </div>
               
-              {/* Mobile: Horizontal Pill Scroller */}
-              <div className="flex lg:hidden overflow-x-auto w-screen -mx-4 px-4 pb-2 gap-2 hide-scroll snap-x scroll-px-4 flex-nowrap">
+              {/* MOBILE HORIZONTAL SCROLLER */}
+              <div className="no-scrollbar flex w-screen -mx-4 gap-2 overflow-x-auto px-4 pb-2 snap-x scroll-px-4 lg:hidden">
                 {SECTIONS.map((section) => {
                   const Icon = section.icon;
                   const isActive = activeSection === section.id;
@@ -127,13 +202,18 @@ export default function EditTutorProfile() {
                     <button 
                       key={section.id}
                       onClick={() => setActiveSection(section.id)}
-                      className={`flex-shrink-0 p-3 rounded-xl transition-all flex items-center justify-center snap-start ${
+                      className={`flex shrink-0 snap-start items-center gap-2 rounded-xl border px-4 py-2.5 transition-all ${
                         isActive 
-                          ? 'bg-slate-900 text-white shadow-md' 
-                          : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                          ? "border-slate-900 bg-slate-900 text-white shadow-xs" 
+                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                       }`}
                     >
-                      <Icon size={20} />
+                      <div className={`p-1.5 rounded-md ${isActive ? "bg-white/20 text-white" : `${section.bgColor} ${section.iconColor}`}`}>
+                        <Icon size={18} />
+                      </div>
+                      <span className="text-base font-medium whitespace-nowrap">
+                        {section.label}
+                      </span>
                     </button>
                   );
                 })}
@@ -141,45 +221,59 @@ export default function EditTutorProfile() {
             </nav>
           </aside>
 
-          {/* Main Form Area */}
-          <main className="lg:col-span-9 pb-10">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 lg:p-10 shadow-sm min-h-[500px]">
+          {/* MAIN FORM CONTENT AREA */}
+          <main className="lg:col-span-8 xl:col-span-9 pb-10">
+            <div className="min-h-[550px] rounded-2xl border border-slate-100 bg-white p-6 sm:p-8 shadow-xs">
               {loading ? (
-                <div className="flex items-center justify-center h-full">
-                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900" />
+                <div className="flex items-center justify-center py-20">
+                  <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900" />
                 </div>
               ) : (
                 renderSection()
               )}
             </div>
           </main>
+
         </div>
       </div>
     </div>
   );
 }
 
+// Nav Button Component with generous gaps and vibrant icon badges
 function NavButton({ section, active, onClick }) {
   const Icon = section.icon;
   return (
     <button
       onClick={onClick}
-      className={`group relative flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
+      className={`group relative flex items-center gap-3.5 rounded-xl px-4 py-3 transition-all duration-200 ${
         active 
-          ? "bg-blue-50 text-blue-700 font-semibold" 
-          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+          ? "bg-slate-900 text-white shadow-xs" 
+          : "text-slate-700 hover:bg-slate-50/80"
       }`}
     >
-      {/* Active Indicator Bar */}
+      {/* Active Left Indicator Bar */}
       {active && (
-        <div className="absolute left-0 top-2 bottom-2 w-1 bg-blue-600 rounded-full" />
+        <div className="absolute left-0 top-3 bottom-3 w-1 bg-indigo-400 rounded-r-full" />
       )}
       
-      <Icon size={18} className={active ? "text-blue-600" : "text-slate-400 group-hover:text-slate-600"} />
-      <span className="text-sm">{section.label}</span>
+      {/* Colorful Icon Badge Container */}
+      <div className={`flex items-center justify-center p-2 rounded-lg transition-colors border ${
+        active 
+          ? "bg-white/10 border-white/20 text-white" 
+          : `${section.bgColor} ${section.iconColor} ${section.borderColor}`
+      }`}>
+        <Icon size={18} />
+      </div>
+
+      <span className="text-base font-medium tracking-tight">
+        {section.label}
+      </span>
       
-      {active && (
-        <ChevronRight size={16} className="ml-auto opacity-50" />
+      {active ? (
+        <ChevronRight size={18} className="ml-auto text-slate-300" />
+      ) : (
+        <ChevronRight size={18} className="ml-auto opacity-0 transition-opacity group-hover:opacity-40 text-slate-400" />
       )}
     </button>
   );

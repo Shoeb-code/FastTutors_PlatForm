@@ -1,9 +1,11 @@
 import { Briefcase, Plus, Trash2 } from "lucide-react";
 
-// Standardized UI Classes
-const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm lg:text-base text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
+// Standard input & label classes (16px text size, balanced borders)
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-base font-normal text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:bg-white focus:border-slate-400 focus:ring-4 focus:ring-slate-900/5 disabled:bg-slate-100/70 disabled:text-slate-400 disabled:cursor-not-allowed";
 
-const labelClass = "mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500";
+const labelClass =
+  "mb-2 block text-base font-medium text-slate-700 tracking-tight";
 
 export default function WorkExperienceForm({ tutor, setTutor }) {
   const handleChange = (index, field, value) => {
@@ -20,7 +22,13 @@ export default function WorkExperienceForm({ tutor, setTutor }) {
       ...prev,
       workExperience: [
         ...(prev.workExperience || []),
-        { organization: "", role: "", startDate: "", endDate: "", currentlyWorking: false },
+        {
+          organization: "",
+          role: "",
+          startDate: "",
+          endDate: "",
+          currentlyWorking: false,
+        },
       ],
     }));
   };
@@ -33,79 +41,133 @@ export default function WorkExperienceForm({ tutor, setTutor }) {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
-      {/* Header */}
+    <div className="space-y-8 animate-in fade-in duration-300">
+      {/* SECTION HEADER */}
       <div>
-        <h2 className="text-2xl font-black text-slate-900">Work Experience</h2>
-        <p className="text-sm text-slate-500 mt-1">Build trust by showcasing your professional background.</p>
+        <h2 className="text-xl font-semibold text-slate-900 tracking-tight">
+          Work Experience
+        </h2>
+        <p className="text-base font-normal text-slate-500 mt-0.5">
+          Build trust with students by showcasing your professional history
+        </p>
       </div>
 
-      {/* Experience List */}
-      <div className="space-y-4">
-        {tutor?.workExperience?.length === 0 && (
-          <div className="rounded-2xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-400">
+      {/* EXPERIENCE LIST */}
+      <div className="space-y-6">
+        {(!tutor?.workExperience || tutor.workExperience.length === 0) && (
+          <div className="rounded-2xl border-2 border-dashed border-slate-200 p-10 text-center text-slate-400 text-base font-normal">
             No work experience added yet.
           </div>
         )}
 
         {tutor?.workExperience?.map((item, index) => (
-          <div key={index} className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-100 shadow-sm relative transition-all hover:shadow-md">
-            
-            {/* Header / Remove */}
+          <div
+            key={index}
+            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs relative"
+          >
+            {/* ITEM HEADER */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-xl"><Briefcase size={20} /></div>
-                <h3 className="font-bold text-slate-900 text-sm">Experience {index + 1}</h3>
+                <div className="p-2.5 rounded-xl bg-amber-50 text-amber-600 border border-amber-100">
+                  <Briefcase size={20} />
+                </div>
+                <h3 className="text-base font-semibold text-slate-900">
+                  Experience {index + 1}
+                </h3>
               </div>
-              {tutor.workExperience.length > 0 && (
-                <button type="button" onClick={() => removeExperience(index)} className="p-2 text-red-500 hover:bg-red-50 rounded-xl transition-colors">
-                  <Trash2 size={18} />
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => removeExperience(index)}
+                className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                title="Remove Experience"
+              >
+                <Trash2 size={18} />
+              </button>
             </div>
 
-            {/* Form Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* FORM GRID */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className={labelClass}>Organization</label>
-                <input type="text" placeholder="e.g. FastTutors" value={item.organization || ""} onChange={(e) => handleChange(index, "organization", e.target.value)} className={inputClass} />
+                <label className={labelClass}>Organization / Institution</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Oxford Learning Academy"
+                  value={item.organization || ""}
+                  onChange={(e) =>
+                    handleChange(index, "organization", e.target.value)
+                  }
+                  className={inputClass}
+                />
               </div>
 
               <div>
-                <label className={labelClass}>Role</label>
-                <input type="text" placeholder="e.g. Mathematics Tutor" value={item.role || ""} onChange={(e) => handleChange(index, "role", e.target.value)} className={inputClass} />
+                <label className={labelClass}>Role / Title</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Senior Mathematics Tutor"
+                  value={item.role || ""}
+                  onChange={(e) => handleChange(index, "role", e.target.value)}
+                  className={inputClass}
+                />
               </div>
 
               <div>
                 <label className={labelClass}>Start Date</label>
-                <input type="date" value={item.startDate ? new Date(item.startDate).toISOString().split("T")[0] : ""} onChange={(e) => handleChange(index, "startDate", e.target.value)} className={inputClass} />
+                <input
+                  type="date"
+                  value={
+                    item.startDate
+                      ? new Date(item.startDate).toISOString().split("T")[0]
+                      : ""
+                  }
+                  onChange={(e) =>
+                    handleChange(index, "startDate", e.target.value)
+                  }
+                  className={inputClass}
+                />
               </div>
 
               <div>
                 <label className={labelClass}>End Date</label>
-                <input type="date" disabled={item.currentlyWorking} value={item.endDate ? new Date(item.endDate).toISOString().split("T")[0] : ""} onChange={(e) => handleChange(index, "endDate", e.target.value)} className={inputClass} />
+                <input
+                  type="date"
+                  disabled={item.currentlyWorking}
+                  value={
+                    item.endDate
+                      ? new Date(item.endDate).toISOString().split("T")[0]
+                      : ""
+                  }
+                  onChange={(e) =>
+                    handleChange(index, "endDate", e.target.value)
+                  }
+                  className={inputClass}
+                />
               </div>
             </div>
 
-            {/* Currently Working Toggle */}
-            <label className="mt-4 flex items-center gap-3 p-3 bg-slate-50 rounded-xl cursor-pointer">
+            {/* CURRENTLY WORKING TOGGLE */}
+            <label className="mt-5 flex items-center gap-3 p-3.5 bg-slate-50/80 border border-slate-100 rounded-xl cursor-pointer hover:bg-slate-100/60 transition-colors">
               <input
                 type="checkbox"
                 checked={item.currentlyWorking || false}
-                onChange={(e) => handleChange(index, "currentlyWorking", e.target.checked)}
-                className="w-5 h-5 accent-blue-600 rounded border-slate-300"
+                onChange={(e) =>
+                  handleChange(index, "currentlyWorking", e.target.checked)
+                }
+                className="w-5 h-5 accent-slate-900 rounded border-slate-300 cursor-pointer"
               />
-              <span className="text-sm font-medium text-slate-700">Currently working here</span>
+              <span className="text-base font-normal text-slate-700">
+                I am currently working in this role
+              </span>
             </label>
           </div>
         ))}
       </div>
 
-      {/* Add Button */}
+      {/* ADD BUTTON */}
       <button
         type="button"
         onClick={addExperience}
-        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-slate-800 transition-all shadow-sm"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-base font-medium text-white shadow-xs hover:bg-slate-800 transition-colors"
       >
         <Plus size={20} />
         Add Experience

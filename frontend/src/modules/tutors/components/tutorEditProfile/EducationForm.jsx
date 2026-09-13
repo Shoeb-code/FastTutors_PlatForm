@@ -1,8 +1,11 @@
 import { GraduationCap, School, Trash2, Plus } from "lucide-react";
 
-// Consistent SaaS-level design tokens
-const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
-const labelClass = "mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500";
+// Standard input & label styling (16px text size, balanced borders)
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-base font-normal text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:bg-white focus:border-slate-400 focus:ring-4 focus:ring-slate-900/5";
+
+const labelClass =
+  "mb-2 block text-base font-medium text-slate-700 tracking-tight";
 
 export default function EducationForm({ tutor, setTutor }) {
   const handleChange = (index, field, value) => {
@@ -31,88 +34,143 @@ export default function EducationForm({ tutor, setTutor }) {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
-      {/* Header */}
+    <div className="space-y-8 animate-in fade-in duration-300">
+      {/* SECTION HEADER */}
       <div>
-        <h2 className="text-2xl font-black text-slate-900">Education</h2>
-        <p className="text-sm text-slate-500">Add your qualifications to build credibility.</p>
+        <h2 className="text-xl font-semibold text-slate-900 tracking-tight">
+          Education
+        </h2>
+        <p className="text-base font-normal text-slate-500 mt-0.5">
+          Add your academic qualifications and certifications to build credibility
+        </p>
       </div>
 
-      {/* Education List */}
-      <div className="space-y-4">
-        {tutor?.education?.map((item, index) => (
-          <div key={index} className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-100 shadow-sm relative transition-all hover:shadow-md">
-            
-            {/* Header / Remove Action */}
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-xl"><GraduationCap size={20} /></div>
-                <h3 className="font-bold text-slate-900 text-sm">Entry {index + 1}</h3>
-              </div>
-              {tutor?.education?.length > 1 && (
-                <button type="button" onClick={() => removeEducation(index)} className="p-2 text-red-500 hover:bg-red-50 rounded-xl transition-colors">
-                  <Trash2 size={18} />
-                </button>
-              )}
-            </div>
+      {/* EDUCATION LIST */}
+      <div className="space-y-6">
+        {tutor?.education?.length === 0 ? (
+          <div className="text-center py-10 border-2 border-dashed border-slate-100 rounded-2xl text-slate-400 text-base font-normal">
+            No education entries added yet. Click below to add one.
+          </div>
+        ) : (
+          tutor?.education?.map((item, index) => (
+            <div
+              key={index}
+              className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs relative transition-all"
+            >
+              {/* Card Header & Delete Button */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+                    <GraduationCap size={20} />
+                  </div>
+                  <h3 className="text-base font-semibold text-slate-900">
+                    Qualification {index + 1}
+                  </h3>
+                </div>
 
-            {/* Form Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className={labelClass}>Degree</label>
-                <input type="text" placeholder="B.Tech" value={item.degree || ""} onChange={(e) => handleChange(index, "degree", e.target.value)} className={inputClass} />
+                {tutor?.education?.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeEducation(index)}
+                    className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                  >
+                    <Trash2 size={18} />
+                  </button>
+                )}
               </div>
 
-              <div>
-                <label className={labelClass}>Institution</label>
-                <input type="text" placeholder="University Name" value={item.institution || ""} onChange={(e) => handleChange(index, "institution", e.target.value)} className={inputClass} />
-              </div>
+              {/* Form Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelClass}>Degree / Qualification</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. B.Tech / M.Sc / Bachelor of Arts"
+                    value={item.degree || ""}
+                    onChange={(e) => handleChange(index, "degree", e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
 
-              <div>
-                <label className={labelClass}>Specialization</label>
-                <input type="text" placeholder="Mechanical Engineering" value={item.specialization || ""} onChange={(e) => handleChange(index, "specialization", e.target.value)} className={inputClass} />
-              </div>
+                <div>
+                  <label className={labelClass}>Institution / University</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Stanford University"
+                    value={item.institution || ""}
+                    onChange={(e) => handleChange(index, "institution", e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
 
-              {/* Education Type Select */}
-              <div>
-                <label className={labelClass}>Education Type</label>
-                <div className="relative">
-                  <School size={16} className="absolute left-3 top-3 text-slate-400" />
-                  <select value={item.type || ""} onChange={(e) => handleChange(index, "type", e.target.value)} className={`${inputClass} pl-9`}>
-                    <option value="">Select Type</option>
-                    <option value="10th">10th</option>
-                    <option value="12th">12th</option>
-                    <option value="Diploma">Diploma</option>
-                    <option value="UG">Undergraduate (UG)</option>
-                    <option value="PG">Postgraduate (PG)</option>
-                    <option value="PhD">PhD</option>
-                    <option value="Certification">Certification</option>
-                  </select>
+                <div>
+                  <label className={labelClass}>Field of Study / Specialization</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Computer Science & Engineering"
+                    value={item.specialization || ""}
+                    onChange={(e) => handleChange(index, "specialization", e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
+
+                {/* Education Type Select */}
+                <div>
+                  <label className={labelClass}>Education Level</label>
+                  <div className="relative">
+                    <School size={18} className="absolute left-3.5 top-3.5 text-slate-400" />
+                    <select
+                      value={item.type || ""}
+                      onChange={(e) => handleChange(index, "type", e.target.value)}
+                      className={`${inputClass} pl-10`}
+                    >
+                      <option value="">Select Level</option>
+                      <option value="10th">10th Standard</option>
+                      <option value="12th">12th Standard</option>
+                      <option value="Diploma">Diploma</option>
+                      <option value="UG">Undergraduate (UG)</option>
+                      <option value="PG">Postgraduate (PG)</option>
+                      <option value="PhD">Doctorate (PhD)</option>
+                      <option value="Certification">Certification</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className={labelClass}>Start Year</label>
+                  <input
+                    type="number"
+                    placeholder="e.g. 2018"
+                    value={item.startYear || ""}
+                    onChange={(e) => handleChange(index, "startYear", e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>End Year (or Expected)</label>
+                  <input
+                    type="number"
+                    placeholder="e.g. 2022"
+                    value={item.endYear || ""}
+                    onChange={(e) => handleChange(index, "endYear", e.target.value)}
+                    className={inputClass}
+                  />
                 </div>
               </div>
-
-              <div>
-                <label className={labelClass}>Start Year</label>
-                <input type="number" placeholder="2021" value={item.startYear || ""} onChange={(e) => handleChange(index, "startYear", e.target.value)} className={inputClass} />
-              </div>
-
-              <div>
-                <label className={labelClass}>End Year</label>
-                <input type="number" placeholder="2025" value={item.endYear || ""} onChange={(e) => handleChange(index, "endYear", e.target.value)} className={inputClass} />
-              </div>
             </div>
-          </div>
-        ))}
+          ))
+        )}
       </div>
 
-      {/* Add Button */}
+      {/* ADD BUTTON */}
       <button
         type="button"
         onClick={addEducation}
-        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-slate-800 transition-all shadow-sm"
+        className="flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-base font-medium text-white transition-all hover:bg-slate-800 shadow-xs"
       >
         <Plus size={20} />
-        Add Education
+        Add Education Entry
       </button>
     </div>
   );

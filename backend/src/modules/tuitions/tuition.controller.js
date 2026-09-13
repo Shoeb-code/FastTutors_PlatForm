@@ -18,11 +18,14 @@ import {  applyTuitionService, getRecentTuitionsService, getSingleTuitionService
   export const getTuitionsBySubject = async (req,res,next) => {
     try {
       const {subject,} =req.params;
-      const response = await getTuitionsBySubjectService(subject);
+      const {page=1,limit =10,}=req.query
+
+      
+      const result  = await getTuitionsBySubjectService(subject,page,limit);
 
       return res.status(200).json({success:true,
       message:"Tuitions fetched successfully",
-      data:response,
+      data:result,
         });
   
     } catch (error) {

@@ -13,14 +13,39 @@ export const getRecentTuitionsService = async () => {
   return tuitions;
 };
 
-export const getTuitionsBySubjectService = async (subject) => {
-  
-  const tuitions = await Tuition.find({
-      subject: {$regex:new RegExp(subject,"i"),},
-      status:"active",}).sort({createdAt:-1,}).lean();
+export const getTuitionsBySubjectService = async (subject,page=1,limit=10) => {
 
-      
-  return tuitions;
+  const currentPage= Math.max(Number(page) || 1, 1);
+  const pageSize= Math.min(Math.max(Number(limit) ||10 ,1),50);
+
+  const skip=(currentPage-1)*pageSize;
+
+  const filter ={
+    subject:{$regex: new RegExp(subject,"i")},
+    status:"active"
+  }
+
+  const [tuitions,totalItems]= await Promise.all([Tuition.find(filter)
+    .sort({createdAt:-1,_id:-1})
+    .skip(skip)
+    .limit(pageSize)
+    .lean(),
+
+    Tuition.countDocuments(filter),
+  ])
+  const totalPages= Math.ceil(totalItems/pageSize);
+
+  return {
+    tuitions,
+    paginations:{
+      currentPage,
+      pageSize,
+      totalItems,
+      totalPages,
+      hasNextPage:currentPage<totalPages,
+      hasPreviousPage:currentPage>1
+    }
+  }
 };
 
 
