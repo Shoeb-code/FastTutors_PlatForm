@@ -63,25 +63,49 @@ import jwt from "jsonwebtoken";
      if(!email || !otp){
       throw new Error (" Email and OTP are required ")
      }
+     const normalizedEmail = email.toLowerCase().trim();
      // Redis Key 
-     const redisKey =`otp:${email}`;
+     const redisKey =`otp:${normalizedEmail}`;
+     const attemptKey = `otp:attempts:${normalizedEmail}`;
 
      // get Otp session from Redis 
      const otpSession = await redisClient.get(redisKey);
 
      if(!otpSession){
-       throw new Error("Otp Expired or not found ")
+       throw new Error("Otp Expired or not found")
      }
+
+     const attempts = await redisClient.incr(attemptKey);
+
+     if(attempts===1){
+      await redisClient.expire(attemptKey,300); 
+    }
+
+      if(attempts>5){
+        await redisClient.del(redisKey);
+        await redisClient.del(attemptKey);
+
+        throw new Error("Too many invalid attempts. Please request a new OTP.");
+
+      }
+
+     
      // parse stored data 
      const parsedData= JSON.parse(otpSession);
      // verify otp 
     if(String(parsedData.otp)!==String(otp)) throw new Error("Invalid OTP");
+
     const {userData} =parsedData;
 
     const existingUser= await User.findOne({
-      $or:[{email: userData.email},{ phone: userData.phone }]
+      $or: [
+        {email: userData.email},
+        {phone: userData.phone }
+      ]
     })
     if (existingUser) {
+        await redisClient.del(redisKey);
+        await redisClient.del(attemptKey);
       throw new Error("User already exists");
     }
     // create a new user 
@@ -92,6 +116,8 @@ import jwt from "jsonwebtoken";
   } 
     // Delete OTP from Redis after successful verification
      await redisClient.del(redisKey);
+  await redisClient.del(attemptKey);
+    
      return {
       user: {
         id: newUser._id,
