@@ -2,6 +2,12 @@
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { 
+  User, 
+  BookOpen, 
+  Briefcase, 
+  GraduationCap 
+} from "lucide-react";
 
 import TutorStats from "../components/tutorDashboard/TutorStats.jsx";
 import TutorProfileSidebar from "../components/tutorDashboard/TutorProfileSidebar.jsx";
@@ -16,6 +22,7 @@ import { getTutorProfileApi } from "../services/tutorApi";
 export default function TutorDashboard() {
   const [tutor, setTutor] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState("personal");
 
   useEffect(() => {
     fetchTutorProfile();
@@ -46,10 +53,18 @@ export default function TutorDashboard() {
   if (!tutor) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <p className="text-slate-500 font-medium">Profile not found.</p>
+        <p className="font-medium text-slate-500">Profile not found.</p>
       </div>
     );
   }
+
+  // Navigation tabs (Overview removed)
+  const navTabs = [
+    { id: "personal", label: "Personal Info", icon: User },
+    { id: "teaching", label: "Teaching Profile", icon: BookOpen },
+    { id: "experience", label: "Work Experience", icon: Briefcase },
+    { id: "education", label: "Education", icon: GraduationCap },
+  ];
 
   return (
     <div className="min-h-screen bg-slate-50/50 pb-20">
@@ -59,7 +74,7 @@ export default function TutorDashboard() {
         <TutorHeroCard tutor={tutor} />
 
         {/* MAIN LAYOUT GRID */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           
           {/* LEFT SIDEBAR (Sticky on desktop) */}
           <aside className="lg:col-span-4 xl:col-span-3">
@@ -69,23 +84,66 @@ export default function TutorDashboard() {
           </aside>
 
           {/* MAIN CONTENT AREA */}
-          <main className="lg:col-span-8 xl:col-span-9 space-y-8">
+          <main className="space-y-6 lg:col-span-8 xl:col-span-9">
             
-            {/* KPI STATS */}
+            {/* KPI STATS BAR (Always visible at the top) */}
             <TutorStats tutor={tutor} />
 
-            {/* SPLIT LAYOUT: INFO & TEACHING */}
-            <section className="grid grid-cols-1 2xl:grid-cols-2 gap-8">
-              <TutorPersonalInfo tutor={tutor} />
-              <TutorTeachingProfile tutor={tutor} />
-            </section>
+            {/* NAVIGATION HEADER BAR */}
+            <div className="no-scrollbar overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-2 shadow-xs">
+              <nav className="flex min-w-max gap-2">
+                {navTabs.map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center gap-2 rounded-xl px-5 py-3 text-[16px] font-bold transition-all ${
+                        isActive
+                          ? "bg-slate-900 text-white shadow-sm"
+                          : "text-slate-500 hover:bg-slate-100/80 hover:text-slate-900"
+                      }`}
+                    >
+                      <Icon size={18} />
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
 
-            {/* SPLIT LAYOUT: EXPERIENCE & EDUCATION */}
-            <section className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-              <TutorWorkExperience tutor={tutor} />
-              <TutorEducation tutor={tutor} />
-            </section>
-            
+            {/* DYNAMIC TAB CONTENT */}
+            <div>
+              {/* PERSONAL INFO TAB */}
+              {activeTab === "personal" && (
+                <div className="max-w-4xl">
+                  <TutorPersonalInfo tutor={tutor} />
+                </div>
+              )}
+
+              {/* TEACHING PROFILE TAB */}
+              {activeTab === "teaching" && (
+                <div className="max-w-4xl">
+                  <TutorTeachingProfile tutor={tutor} />
+                </div>
+              )}
+
+              {/* WORK EXPERIENCE TAB */}
+              {activeTab === "experience" && (
+                <div className="max-w-4xl">
+                  <TutorWorkExperience tutor={tutor} />
+                </div>
+              )}
+
+              {/* EDUCATION TAB */}
+              {activeTab === "education" && (
+                <div className="max-w-4xl">
+                  <TutorEducation tutor={tutor} />
+                </div>
+              )}
+            </div>
+
           </main>
         </div>
       </div>

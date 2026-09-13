@@ -2,17 +2,24 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {Search,MapPin,Clock3,GraduationCap,Filter,X, SlidersHorizontal,
+import {
+  Search,
+  MapPin,
+  Clock3,
+  GraduationCap,
+  Filter,
+  X,
+  SlidersHorizontal,
+  BookOpen,
+  CalendarDays,
+  Building2
 } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../../../services/api";
-import { useAuth } from "../../../context/AuthContext";
 
 export default function RecentTuitionsPage() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { user, isAuthenticated } = useAuth();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -28,7 +35,8 @@ export default function RecentTuitionsPage() {
         const response = await api.get("/tuition/recent");
         setTuitions(response.data.data || []);
       } catch (error) {
-        toast.error("Failed to load tuitions");
+        console.log(error)
+        toast.error("Failed to load tuition opportunities");
       } finally {
         setLoading(false);
       }
@@ -36,9 +44,18 @@ export default function RecentTuitionsPage() {
     fetchTuitions();
   }, []);
 
-  const classes = useMemo(() => [...new Set(tuitions.map((item) => item.studentClass).filter(Boolean))], [tuitions]);
-  const cities = useMemo(() => [...new Set(tuitions.map((item) => item?.address?.city).filter(Boolean))], [tuitions]);
-  const areas = useMemo(() => [...new Set(tuitions.map((item) => item?.address?.area).filter(Boolean))], [tuitions]);
+  const classes = useMemo(
+    () => [...new Set(tuitions.map((item) => item.studentClass).filter(Boolean))],
+    [tuitions]
+  );
+  const cities = useMemo(
+    () => [...new Set(tuitions.map((item) => item?.address?.city).filter(Boolean))],
+    [tuitions]
+  );
+  const areas = useMemo(
+    () => [...new Set(tuitions.map((item) => item?.address?.area).filter(Boolean))],
+    [tuitions]
+  );
 
   const filteredTuitions = useMemo(() => {
     return tuitions.filter((tuition) => {
@@ -59,13 +76,13 @@ export default function RecentTuitionsPage() {
       let key = "";
 
       if (date.toDateString() === today.toDateString()) {
-        key = "Today's Tuitions";
+        key = "Today's Opportunities";
       } else if (date.toDateString() === yesterday.toDateString()) {
         key = "Yesterday";
       } else {
-        key = date.toLocaleDateString("en-IN", {
-          day: "numeric",
+        key = date.toLocaleDateString("en-US", {
           month: "long",
+          day: "numeric",
           year: "numeric",
         });
       }
@@ -86,100 +103,101 @@ export default function RecentTuitionsPage() {
   };
 
   if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="space-y-3 text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
-          <p className="text-sm font-medium text-slate-500">Loading tuition opportunities...</p>
-        </div>
-      </div>
-    );
+    return <LoadingState />;
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12">
-      {/* Sticky Header Stage Wrapper */}
-      <section className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:py-5">
+    <div className="min-h-screen bg-slate-50/60 pb-16">
+      {/* STICKY CONTROL & SEARCH HEADER */}
+      <section className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-xl font-black text-slate-900 sm:text-2xl md:text-4xl">
+              <h1 className="text-2xl font-semibold text-slate-900 tracking-tight sm:text-3xl">
                 Recent Tuitions
               </h1>
-              <p className="mt-0.5  text-slate-600 sm:text-xl">
-                Find tuition opportunities near you
+              <p className="mt-1 text-base font-normal text-slate-500">
+                Explore home and online tutoring opportunities posted near you
               </p>
             </div>
 
             <button
+              type="button"
               onClick={() => setShowFilters(true)}
-              className="flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 shadow-sm transition active:scale-95 md:hidden"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-2xs transition hover:bg-slate-50 active:scale-98 md:hidden"
             >
-              <Filter size={20} className="text-blue-700" />
-              Filters
+              <Filter size={18} className="text-indigo-600" />
+              <span>Filters</span>
               {activeFiltersCount > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
                   {activeFiltersCount}
                 </span>
               )}
             </button>
           </div>
 
-          {/* Desktop Search and Filter Array Control Panel */}
-          <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center">
+          {/* DESKTOP SEARCH AND FILTER BAR */}
+          <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center">
             <div className="relative flex-1">
-              <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search subject (e.g., Mathematics)..."
+                placeholder="Search by subject (e.g., Mathematics, Physics)..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:bg-white"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-11 pr-4 text-base font-normal text-slate-900 outline-none transition focus:border-indigo-600 focus:bg-white"
               />
             </div>
 
-            {/* Desktop-Only Filters Row */}
-            <div className="hidden items-center gap-2 md:flex">
+            {/* DESKTOP FILTERS */}
+            <div className="hidden items-center gap-2.5 md:flex">
               <select
                 value={selectedClass}
                 onChange={(e) => setSelectedClass(e.target.value)}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none focus:border-blue-600"
+                className="h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-600"
               >
                 <option value="">All Classes</option>
                 {classes.map((item) => (
-                  <option key={item} value={item}>{item}</option>
+                  <option key={item} value={item}>
+                    Class {item}
+                  </option>
                 ))}
               </select>
 
               <select
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none focus:border-blue-600"
+                className="h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-600"
               >
-                <option value="">City</option>
+                <option value="">All Cities</option>
                 {cities.map((city) => (
-                  <option key={city} value={city}>{city}</option>
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
                 ))}
               </select>
 
               <select
                 value={selectedArea}
                 onChange={(e) => setSelectedArea(e.target.value)}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none focus:border-blue-600"
+                className="h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-600"
               >
-                <option value="">Area</option>
+                <option value="">All Areas</option>
                 {areas.map((area) => (
-                  <option key={area} value={area}>{area}</option>
+                  <option key={area} value={area}>
+                    {area}
+                  </option>
                 ))}
               </select>
 
               {(activeFiltersCount > 0 || search) && (
                 <button
+                  type="button"
                   onClick={clearFilters}
-                  className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-bold text-slate-600 transition hover:bg-slate-100"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-200"
                 >
-                  <X size={14} />
-                  Clear
+                  <X size={16} />
+                  <span>Reset</span>
                 </button>
               )}
             </div>
@@ -187,198 +205,151 @@ export default function RecentTuitionsPage() {
         </div>
       </section>
 
-      {/* Main Grid Content Block */}
-      <div className="mx-auto max-w-7xl px-4 py-6">
-        {!filteredTuitions.length ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-12">
-            <h3 className="text-lg font-bold text-slate-900 sm:text-xl">No tuitions found</h3>
-            <p className="mt-1 text-xs text-slate-500 sm:text-sm">Try changing filters or your search query</p>
+      {/* MAIN TUITION GRID CONTENT */}
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {filteredTuitions.length === 0 ? (
+          <div className="flex min-h-[40vh] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white p-8 text-center shadow-xs sm:p-12">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+              <BookOpen size={24} />
+            </div>
+            <h3 className="mt-4 text-lg font-semibold text-slate-900">No Tuitions Match Your Criteria</h3>
+            <p className="mt-1 text-base font-normal text-slate-500 max-w-md">
+              We couldn't find any tuition postings matching your current search filters. Try adjusting your filters or search terms.
+            </p>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+            >
+              <X size={16} />
+              <span>Clear All Filters</span>
+            </button>
           </div>
         ) : (
           Object.entries(groupedTuitions).map(([section, items]) => (
-            <div key={section} className="mb-8 sm:mb-10">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-base font-black text-slate-900 sm:text-xl">{section}</h2>
-                <span className="rounded-full bg-slate-200/60 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">
-                  {items.length} {items.length === 1 ? "post" : "posts"}
+            <section key={section} className="mb-10 space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                <h2 className="text-lg font-semibold text-slate-900 tracking-tight sm:text-xl">
+                  {section}
+                </h2>
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                  {items.length} {items.length === 1 ? "posting" : "postings"}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {items.map((tuition, index) => (
-                  <motion.div
+                  <TuitionCard
                     key={tuition._id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: Math.min(index * 0.02, 0.2) }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 md:hover:border-slate-300 md:hover:shadow-md"
-                  >
-                    <div>
-                      {/* Top Header Card Info Section */}
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[15px] font-bold text-blue-700">
-                            {tuition.subject}
-                          </span>
-                          <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[12px] font-bold text-emerald-700">
-                            New
-                          </span>
-                        </div>
-
-                        {/* Price Tag Element */}
-                        <div className="rounded-lg bg-gray-900 border border-slate-100 px-2.5 py-1 text-right">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Monthly Budget</p>
-                          <h4 className="text-[20px] font-black text-slate-100">₹{tuition.fee}</h4>
-                        </div>
-                      </div>
-
-                      <h3 className="mt-3 text-base font-bold text-slate-900 sm:text-lg">
-                        {tuition.studentClass} class <span className="text-slate-300 font-normal">•</span> {tuition.board}
-                      </h3>
-
-                      <p className="mt-0.5 text-xs text-slate-500 flex items-center gap-1">
-                        <MapPin size={18} className="text-blue-600" />
-                        {tuition?.address?.state}, {tuition?.address?.city}
-                      </p>
-                    
-                      {/* Description Context Block */}
-                      {tuition.description && (
-                         
-                        <p className="mt-3 border border-gray-200 rounded-2xl p-2 line-clamp-2 text-[16px] leading-relaxed text-slate-600">
-                          {tuition.description}
-                        </p>
-                      )}
-
-                      {/* Dynamic Info Pill Badges Matrix Layout */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        <Pill icon={GraduationCap} text={tuition.teachingMode} />
-                        <Pill icon={Clock3} text={`${tuition.classesPerWeek || "N/A"}/wk`} />
-                      </div>
-                    </div>
-
-                    {/* Footer Container Segment */}
-                    <div className="mt-5 border-t border-slate-100 pt-3">
-                      <div className="mb-3.5 flex items-center justify-between text-xs">
-                        <div>
-                          <p className="text-[13px] uppercase tracking-wide text-slate-600 font-medium">Preferred Tutor</p>
-                          <h4 className="font-semibold text-[14px] capitalize text-slate-700">{tuition.preferredTutorGender}</h4>
-                        </div>
-                        <div className="text-right">
-                          <p className="text-[13px] uppercase tracking-wide text-slate-600 font-medium">Posted</p>
-                          <h4 className="font-semibold text-slate-700">
-                            {new Date(tuition.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "long",year:"numeric" })}
-                          </h4>
-                        </div>
-                      </div>
-
-                      <button
-                        onClick={() => navigate(`/tuition/${tuition._id}`)}
-                        className="w-full rounded-xl bg-blue-600 py-2.5 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.98]"
-                      >
-                        View Details
-                      </button>
-                    </div>
-                  </motion.div>
+                    tuition={tuition}
+                    index={index}
+                    onViewDetails={() => navigate(`/tuition/${tuition._id}`)}
+                  />
                 ))}
               </div>
-            </div>
+            </section>
           ))
         )}
-      </div>
+      </main>
 
-      {/* Modern Bottom Sheet Mobile Drawer System for Responsive Filters Control */}
+      {/* MOBILE FILTERS BOTTOM SHEET */}
       <AnimatePresence>
         {showFilters && (
           <>
-            {/* Backdrop Dark Mask Screen Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowFilters(false)}
-              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs md:hidden"
             />
 
-            {/* Floating Layout Sheet Card Panel */}
             <motion.div
               initial={{ opacity: 0, y: "100%" }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 220 }}
-              className="fixed bottom-0 left-0 right-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-[2rem] bg-white p-6 shadow-2xl md:hidden"
+              transition={{ type: "spring", damping: 26, stiffness: 240 }}
+              className="fixed bottom-0 left-0 right-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl md:hidden space-y-6"
             >
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal size={16} className="text-slate-900" />
-                  <h3 className="text-base font-black text-slate-900">Filter Opportunities</h3>
+                  <SlidersHorizontal size={18} className="text-indigo-600" />
+                  <h3 className="text-base font-semibold text-slate-900">Filter Tuitions</h3>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setShowFilters(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition active:scale-90"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200"
                 >
-                  <X size={20} className="text-red-600 " />
+                  <X size={18} />
                 </button>
               </div>
 
-              {/* Form Input Stack Arrays */}
-              <div className="mt-5 space-y-4">
-                <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Target Class</label>
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-600 uppercase tracking-wider">Target Class</label>
                   <select
                     value={selectedClass}
                     onChange={(e) => setSelectedClass(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-base font-normal text-slate-900 outline-none focus:border-indigo-600"
                   >
                     <option value="">All Classes</option>
                     {classes.map((item) => (
-                      <option key={item} value={item}>{item}</option>
+                      <option key={item} value={item}>
+                        Class {item}
+                      </option>
                     ))}
                   </select>
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">City Location</label>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-600 uppercase tracking-wider">City</label>
                   <select
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-base font-normal text-slate-900 outline-none focus:border-indigo-600"
                   >
-                    <option value="">Select City</option>
+                    <option value="">All Cities</option>
                     {cities.map((city) => (
-                      <option key={city} value={city}>{city}</option>
+                      <option key={city} value={city}>
+                        {city}
+                      </option>
                     ))}
                   </select>
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Sub-Area Neighborhood</label>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-600 uppercase tracking-wider">Sub-Area</label>
                   <select
                     value={selectedArea}
                     onChange={(e) => setSelectedArea(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-base font-normal text-slate-900 outline-none focus:border-indigo-600"
                   >
-                    <option value="">Select Area</option>
+                    <option value="">All Areas</option>
                     {areas.map((area) => (
-                      <option key={area} value={area}>{area}</option>
+                      <option key={area} value={area}>
+                        {area}
+                      </option>
                     ))}
                   </select>
                 </div>
               </div>
 
-              {/* Action Operations Control Buttons Deck footer panel */}
-              <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
+              <div className="flex items-center gap-3 border-t border-slate-100 pt-4">
                 <button
+                  type="button"
                   onClick={() => {
                     clearFilters();
                     setShowFilters(false);
                   }}
-                  className="flex-1 rounded-xl border border-slate-200 py-3 text-center text-sm font-bold text-slate-600 transition active:bg-slate-50"
+                  className="flex-1 rounded-xl border border-slate-200 py-3 text-center text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                 >
-                  Reset All
+                  Reset
                 </button>
                 <button
+                  type="button"
                   onClick={() => setShowFilters(false)}
-                  className="flex-1 rounded-xl bg-blue-600 py-3 text-center text-sm font-bold text-white shadow-md transition active:bg-blue-700"
+                  className="flex-1 rounded-xl bg-slate-900 py-3 text-center text-sm font-medium text-white shadow-xs transition hover:bg-slate-800"
                 >
                   Apply Filters
                 </button>
@@ -391,12 +362,116 @@ export default function RecentTuitionsPage() {
   );
 }
 
-function Pill({ icon: Icon, text }) {
+/* ---------------- TUITION CARD COMPONENT ---------------- */
+
+function TuitionCard({ tuition, index, onViewDetails }) {
+  const isNew = useMemo(() => {
+    if (!tuition.createdAt) return false;
+    const diffHours = (new Date() - new Date(tuition.createdAt)) / (1000 * 60 * 60);
+    return diffHours <= 48;
+  }, [tuition.createdAt]);
+
+  const locationText = useMemo(() => {
+    const parts = [tuition?.address?.area, tuition?.address?.city].filter(Boolean);
+    return parts.length > 0 ? parts.join(", ") : "Location Not Specified";
+  }, [tuition.address]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: Math.min(index * 0.03, 0.2) }}
+      className="group relative flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 shadow-xs transition-all duration-200 hover:border-slate-200 hover:shadow-md"
+    >
+      <div className="space-y-4">
+        {/* CARD TOP HEADER: BADGES & BUDGET */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="rounded-lg bg-indigo-50 border border-indigo-100/60 px-3 py-1 text-xs font-semibold text-indigo-700">
+              {tuition.subject}
+            </span>
+            {isNew && (
+              <span className="rounded-lg bg-emerald-50 border border-emerald-100/60 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                New
+              </span>
+            )}
+          </div>
+
+          <div className="rounded-xl bg-slate-900 px-3.5 py-1.5 text-right shrink-0">
+            <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Monthly Budget</p>
+            <p className="text-lg font-bold text-white">₹{tuition.fee?.toLocaleString() || 0}</p>
+          </div>
+        </div>
+
+        {/* CLASS & LOCATION */}
+        <div>
+          <h3 className="text-lg font-semibold text-slate-900 tracking-tight">
+            Class {tuition.studentClass} <span className="text-slate-300 font-normal">•</span> {tuition.board} Board
+          </h3>
+          <p className="mt-1 flex items-center gap-1.5 text-sm font-normal text-slate-500">
+            <MapPin size={15} className="text-indigo-600 shrink-0" />
+            <span className="truncate">{locationText}</span>
+          </p>
+        </div>
+
+        {/* DESCRIPTION BRIEF */}
+        {tuition.description && (
+          <p className="text-base font-normal text-slate-500 line-clamp-2 leading-relaxed bg-slate-50/60 p-3 rounded-xl border border-slate-100">
+            {tuition.description}
+          </p>
+        )}
+
+        {/* METRIC BADGES */}
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Pill icon={Building2} text={tuition.teachingMode} />
+          <Pill icon={Clock3} text={`${tuition.classesPerWeek || "N/A"} classes/wk`} />
+          <Pill icon={GraduationCap} text={tuition.preferredTutorGender ? `${tuition.preferredTutorGender} Tutor` : "Any Tutor"} capitalize />
+        </div>
+      </div>
+
+      {/* CARD FOOTER ACTIONS */}
+      <div className="mt-6 border-t border-slate-100 pt-4 space-y-4">
+        <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center gap-1">
+            <CalendarDays size={14} className="text-slate-400" />
+            <span>Posted {new Date(tuition.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={onViewDetails}
+          className="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-slate-800 active:scale-98"
+        >
+          View Details
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+
+function Pill({ icon: Icon, text, capitalize = false }) {
   if (!text) return null;
   return (
-    <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-600">
-      <Icon size={15} className="text-slate-500 flex-shrink-0" />
-      <span className="truncate max-w-[120px]">{text}</span>
+    <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
+      <Icon size={14} className="text-indigo-600 shrink-0" />
+      <span className={`truncate ${capitalize ? "capitalize" : ""}`}>{text}</span>
+    </div>
+  );
+}
+
+function LoadingState() {
+  return (
+    <div className="flex min-h-[70vh] flex-col items-center justify-center bg-slate-50/50">
+      <div className="flex flex-col items-center gap-3">
+        <div className="relative flex h-12 w-12 items-center justify-center">
+          <div className="absolute inset-0 animate-ping rounded-full bg-indigo-400/20" />
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
+        </div>
+        <p className="text-base font-medium text-slate-500">
+          Loading tuition opportunities...
+        </p>
+      </div>
     </div>
   );
 }
