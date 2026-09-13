@@ -295,88 +295,99 @@ export default function Navbar() {
 
       {/* ACCESS DRAWER CONTAINER COMPONENT */}
       <AnimatePresence>
-        {loginDrawerOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setLoginDrawerOpen(false)}
-              className="fixed inset-0 z-[9998] bg-black/40 backdrop-blur-xs"
-            />
+  {loginDrawerOpen && (
+    <>
+      {/* BACKDROP WITH BLUR & SMOOTH FADE */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25, ease: "easeInOut" }}
+        onClick={() => setLoginDrawerOpen(false)}
+        className="fixed inset-0 z-[9998] bg-slate-950/60 backdrop-blur-md"
+      />
 
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 240 }}
-              className="fixed bottom-0 left-0 right-0 z-[9999] rounded-t-2xl sm:rounded-t-3xl bg-white shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+      {/* DRAWER CONTAINER */}
+      <motion.div
+        initial={{ y: "100%", opacity: 0.8 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: "100%", opacity: 0 }}
+        transition={{ type: "spring", damping: 32, stiffness: 300, mass: 0.8 }}
+        className="fixed bottom-0 left-0 right-0 z-[9999] max-h-[90vh] overflow-y-auto rounded-t-[28px] border-t border-white/20 bg-white/95 p-6 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.3)] backdrop-blur-2xl sm:p-8 md:p-10"
+      >
+        <div className="mx-auto max-w-lg">
+          
+          {/* DRAG / GESTURE INDICATOR */}
+          <div className="mx-auto mb-6 h-1.5 w-12 rounded-full bg-slate-200/80 transition-colors hover:bg-slate-300" />
+
+          {/* HEADER SECTION */}
+          <div className="space-y-1.5 text-center">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Welcome Back
+            </h2>
+            <p className="text-sm font-medium text-slate-500 sm:text-base">
+              Choose your account type to log into FastTutors
+            </p>
+          </div>
+
+          {/* ACTION CARDS GRID */}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            
+            {/* TUTOR ACTION TRIGGER */}
+            <button
+              onClick={() => {
+                setLoginDrawerOpen(false);
+                navigate("/login");
+              }}
+              className="group relative flex flex-row items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-900 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 sm:flex-col sm:items-start sm:p-5"
             >
-              <div className="mx-auto max-w-xl px-4 py-5 sm:p-6 md:p-8">
-                
-                {/* DRAWER TOGGLE GESTURE ANCHOR */}
-                <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-slate-200" />
-
-                <div className="text-center">
-                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    Welcome Back
-                  </h2>
-                  <p className="text-xs text-slate-400 mt-0.5 font-medium">
-                    Choose how you want to log into FastTutors
-                  </p>
-                </div>
-
-                <div className="mt-5 sm:mt-6 grid gap-3 sm:grid-cols-2">
-                  {/* TUTOR ACTION TRIGGER */}
-                  <button
-                    onClick={() => {
-                      setLoginDrawerOpen(false);
-                      navigate("/login");
-                    }}
-                    className="flex flex-row sm:flex-col items-center sm:items-start text-left gap-3.5 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 sm:p-4 hover:bg-slate-50 hover:border-slate-300 transition-all"
-                  >
-                    <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white shadow-sm">
-                      <GraduationCap size={18} />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-slate-900">Login as Tutor</h3>
-                      <p className="text-[11px] text-slate-400 font-medium mt-0.5 leading-snug hidden sm:block">
-                        Access student pipelines, active matching systems, and edit your profile.
-                      </p>
-                    </div>
-                  </button>
-
-                  {/* PARENT ACTION TRIGGER */}
-                  <button
-                    onClick={() => {
-                      setLoginDrawerOpen(false);
-                      navigate("/parent-login");
-                    }}
-                    className="flex flex-row sm:flex-col items-center sm:items-start text-left gap-3.5 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 sm:p-4 hover:bg-slate-50 hover:border-slate-300 transition-all"
-                  >
-                    <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-sm">
-                      <UserCheck size={18} />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-slate-900">Login as Parent</h3>
-                      <p className="text-[11px] text-slate-400 font-medium mt-0.5 leading-snug hidden sm:block">
-                        Manage your tuition postings, view matched tutors, and authorize verify steps.
-                      </p>
-                    </div>
-                  </button>
-                </div>
-
-                <button
-                  onClick={() => setLoginDrawerOpen(false)}
-                  className="mt-4 w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-500 hover:bg-slate-50 transition-all shadow-xs"
-                >
-                  Cancel
-                </button>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md shadow-slate-900/20 transition-transform duration-200 group-hover:scale-105">
+                <GraduationCap size={22} />
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+              <div className="space-y-1">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-slate-900">
+                  Login as Tutor
+                </h3>
+                <p className="text-xs font-normal leading-relaxed text-slate-500 sm:text-sm">
+                  Access student pipelines, active matching systems, and edit your profile.
+                </p>
+              </div>
+            </button>
+
+            {/* PARENT ACTION TRIGGER */}
+            <button
+              onClick={() => {
+                setLoginDrawerOpen(false);
+                navigate("/parent-login");
+              }}
+              className="group relative flex flex-row items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600 hover:bg-white hover:shadow-xl hover:shadow-emerald-900/5 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 sm:flex-col sm:items-start sm:p-5"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20 transition-transform duration-200 group-hover:scale-105">
+                <UserCheck size={22} />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-bold text-slate-900">
+                  Login as Parent
+                </h3>
+                <p className="text-xs font-normal leading-relaxed text-slate-500 sm:text-sm">
+                  Manage tuition postings, view matched tutors, and authorize requests.
+                </p>
+              </div>
+            </button>
+          </div>
+
+          {/* CANCEL BUTTON */}
+          <button
+            onClick={() => setLoginDrawerOpen(false)}
+            className="mt-6 w-full rounded-xl border border-slate-200 bg-white py-3 text-sm font-semibold text-slate-600 transition-all duration-150 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.99]"
+          >
+            Cancel
+          </button>
+        </div>
+      </motion.div>
+    </>
+  )}
+</AnimatePresence>
     </>
   );
 }
