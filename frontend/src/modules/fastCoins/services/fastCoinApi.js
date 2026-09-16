@@ -20,3 +20,12 @@ export const buyFastCoins = async(payload)=>{
    console.log("response-->",response);
    return response.data;
 }
+
+export const createFastCoinOrder =async(packageId)=>{
+  try {
+       const response = await  api.post("/payments/fastcoins/order",{packageId});
+       return response.data;
+  } catch (error) {
+     console.log(error)
+  }
+}
