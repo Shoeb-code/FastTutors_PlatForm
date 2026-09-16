@@ -1,29 +1,27 @@
 import { Coins, Check } from "lucide-react";
-import { buyFastCoins } from "../services/fastCoinApi";
 import toast from "react-hot-toast";
+import { createFastCoinOrder } from "../services/fastCoinApi";
 
 export default function PricingSection() {
   const packages = [
-    { id: 1, coins: 100, price: 99, popular: false },
-    { id: 2, coins: 500, price: 399, popular: false },
-    { id: 3, coins: 1000, price: 699, popular: true },
-    { id: 4, coins: 2500, price: 1499, popular: false },
+    { id: "starter", coins: 100, price: 99, popular: false },
+    { id: "growth", coins: 500, price: 399, popular: false },
+    { id: "popular", coins: 1000, price: 699, popular: true },
+    { id: "pro", coins: 2500, price: 1499, popular: false },
   ];
 
   const handleBuy = async (item) => {
-    try {
-      const payload = {
-        coins: item.coins,
-        amount: item.price,
-        packageName: `${item.coins} Coins Pack`,
-      };
-      await buyFastCoins(payload);
-      toast.success(`${item.coins} FastCoins added`);
-      window.location.reload();
-    } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to buy coins");
-    }
-  };
+  try {
+    const response = await createFastCoinOrder(item.id);
+
+    console.log("Razorpay order:", response);
+
+  } catch (error) {
+    toast.error(
+      error.message || "Failed to create payment order"
+    );
+  }
+};
 
   return (
     <section>

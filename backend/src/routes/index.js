@@ -4,6 +4,7 @@ import authRoutes from "../modules/auth/auth.routes.js";
 import tutorProfile from '../modules/tutors/tutor.routes.js';
  import parentRoutes from '../modules/students/parent.routes.js'
  import tuitionRoutes from '../modules/tuitions/tuition.routes.js'
+//  import paymentRoutes from '../modules/payments/payment.routes.js'
  
 const router =express.Router()
 router.get('/health',(req,res)=>{
@@ -18,6 +19,10 @@ router.use('/tutor',tutorProfile)
 
 router.use("/parents",parentRoutes);
 router.use("/tuition",tuitionRoutes);
+
+
+
+// router.use('/payments',paymentRoutes);
 
 export default router;
 
