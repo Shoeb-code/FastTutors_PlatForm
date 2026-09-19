@@ -18,9 +18,4 @@ export const env={
     CLOUDINARY_API_SECRET:process.env.CLOUDINARY_API_SECRET,
 
     NODE_ENV:process.env.NODE_ENV,
-
-    
-    RAZORPAY_KEY_ID:process.env.your_razorpay_key_id,
-    RAZORPAY_KEY_SECRET:process.env.your_razorpay_key_secret,
-    RAZORPAY_WEBHOOK_SECRET:process.env.your_webhook_secret
 }
