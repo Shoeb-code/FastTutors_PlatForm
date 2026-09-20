@@ -4,13 +4,14 @@ import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import router from './routes/index.js'
+import { env } from './app/config/env.js'
 
 const app =express();
 
 // cors 
 const allowedOrigins= [
     "http://localhost:5173",
-    "https://fast-tutors-plat-form-kws8cbbzv-shoeb-3.vercel.app",
+     env.FRONTEND_URL,
 ]
 
 // middleware 
