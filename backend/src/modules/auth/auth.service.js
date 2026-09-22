@@ -164,8 +164,6 @@ export const loginUserService = async (payload) => {
 
      const tokens = generateTokens(tokenPayload);
      
-
-
      await redisClient.setEx(`refresh:${user._id}`,7*24*60*60,tokens.refreshToken)
 
 

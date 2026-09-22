@@ -2,7 +2,7 @@ import { env } from "../../app/config/env.js";
 import User from "./auth.model.js";
 import { forgotPasswordService, loginUserService, logoutUserService, refreshTokenService, registerUserService, resetPasswordService, verifyForgotOtpService, verifyOtpService } from "./auth.service.js";
 
-export const registerUser = async(req,res)=>{
+export const registerUser = async(req,res,next)=>{
   
     try {
            const data=req.body;
@@ -81,16 +81,18 @@ export const logoutUser = async (req, res, next) => {
 
     await logoutUserService(req.user.id);
 
+    const isProduction = env.NODE_ENV === "production";
+
     res.clearCookie("accessToken", {
       httpOnly: true,
-      sameSite: "lax",
-      secure: env.NODE_ENV === "production",
+      sameSite:isProduction ? "none": "lax",
+      secure: isProduction,
     });
 
     res.clearCookie("refreshToken", {
       httpOnly: true,
-      sameSite: "lax",
-      secure: env.NODE_ENV === "production",
+      sameSite:isProduction ? "none": "lax",
+      secure: isProduction,
     });
 
     return res.status(200).json({
@@ -119,11 +121,13 @@ export const logoutUser = async (req, res, next) => {
 
     const result = await refreshTokenService(refreshToken);
 
+    const isProduction = env.NODE_ENV === "production";
+
     /* NEW ACCESS TOKEN */
     res.cookie("accessToken",result.accessToken,{
         httpOnly:true,
-        secure:process.env.NODE_ENV ==="production",
-        sameSite:"lax",
+        secure:isProduction,
+        sameSite:isProduction ? "none" : "lax",
         maxAge:15 * 60 *1000,
       }
     );
