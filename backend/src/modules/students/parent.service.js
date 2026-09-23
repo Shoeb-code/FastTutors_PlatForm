@@ -160,8 +160,8 @@ if(existingTuition){
     
     const { accessToken, refreshToken,} = generateTokens(
           {  id:parent._id,
-            email:parent.email,
-            role:"parent",
+             email:parent.email,
+             role:"parent",
           }
       );
   
@@ -219,7 +219,10 @@ export const getParentDashboardService = async (parentId) => {
 
   return {
     stats:{
-       activePosts, tutorResponses, pendingPosts, matchedTutors,},
+       activePosts, 
+       tutorResponses, 
+       pendingPosts, matchedTutors,
+      },
        recentPosts:posts.slice( 0,5),
   };
 };
