@@ -1,4 +1,12 @@
-import {createQuickTuitionService, deleteTuitionService, getCurrentParentService, getParentDashboardService, getParentEnquiriesService, getTuitionByIdService, sendParentLoginOtpService, sendParentOtpService,updateParentProfileService,updateTuitionService,verifyParentLoginOtpService,verifyParentOtpService,} from "./parent.service.js";
+import {createQuickTuitionService,
+   deleteTuitionService, getCurrentParentService, 
+   getParentDashboardService, getParentEnquiriesService, 
+   getTuitionByIdService, sendParentLoginOtpService, 
+   sendParentOtpService,updateParentProfileService,updateTuitionService,
+   verifyParentLoginOtpService,verifyParentOtpService,} from "./parent.service.js";
+
+
+import {env} from "../../app/config/env.js"   
   
   export const sendParentOtp = async (req,res) => {
       try {
@@ -41,15 +49,15 @@ import {createQuickTuitionService, deleteTuitionService, getCurrentParentService
     try {
       const response =await verifyParentLoginOtpService(req.body);
   
-
-      if (!response?.accessToken) {
+      if (!response?.accessToken || !response?.refreshToken) {
         throw new Error("Token generation failed");
       }
-
+     const isProduction = env.NODE_ENV === "production" 
       res.cookie("accessToken",response.accessToken,
         {
           httpOnly:true,
-          sameSite:"lax",
+          secure:isProduction,
+          sameSite: isProduction? "none": "lax",
           maxAge:15 * 60 * 1000,
         }
       );
@@ -57,7 +65,8 @@ import {createQuickTuitionService, deleteTuitionService, getCurrentParentService
       res.cookie("refreshToken",response.refreshToken,
         {
           httpOnly:true,
-          sameSite:"lax",
+          secure:isProduction,
+          sameSite: isProduction? "none": "lax",
           maxAge: 30 * 24 * 60 * 60 * 1000,
         }
       );
@@ -147,7 +156,11 @@ export const createQuickTuition = async (req,res,next) => {
   try {
     const response = await createQuickTuitionService(req.user.id,req.body);
 
-    return res.status(201) .json({ success:true, message:"Tuition posted successfully",data:response, });
+    return res.status(201) .
+    json(
+      {  success:true,
+         message:"Tuition posted successfully",data:response,
+         });
 
   } catch (
     error
@@ -165,7 +178,11 @@ export const updateParentProfile = async(req,res)=>{
              
             const updatedParent=  await updateParentProfileService(parentId,req.body);
 
-            return res.status(200).json({success:true,message:"Profile Updated Successfully ",parent:updatedParent});
+            return res.status(200).
+            json({
+              success:true,
+              message:"Profile Updated Successfully ",
+              parent:updatedParent});
 
 
   } catch (error) {
