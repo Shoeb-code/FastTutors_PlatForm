@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  GraduationCap, ChevronDown, LayoutDashboard, BookOpen, 
+ ChevronDown, LayoutDashboard, BookOpen, 
   Coins, Settings, LogOut, Bell, UserCheck, Menu, X 
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext.jsx";
+import logo from "../../../src/assets/logo.svg"
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -77,19 +78,12 @@ export default function Navbar() {
         <div className="mx-auto flex h-16 sm:h-20 max-w-[1440px] items-center justify-between px-4 sm:px-6">
           
           {/* BRAND LOGO MARK */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 group">
-            <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-md group-hover:scale-105 transition-transform duration-200">
-              <GraduationCap size={18} className="text-white sm:size-[22px]" />
-            </div>
-            <div>
-              <h1 className="text-sm sm:text-lg font-black text-slate-900 tracking-tight leading-none">
-                FastTutors
-              </h1>
-              <p className="text-[10px] sm:text-xs text-slate-400 mt-0.5 font-medium">
-                Premium Learning
-              </p>
-            </div>
-          </Link>
+          <a href="/" className="flex items-center">
+          <img
+                 src={logo}
+                 alt="FastTutors"
+                 className="h-16 w-auto object-contain" />
+          </a>
 
           {/* DESKTOP CENTRAL ACTION ROUTING NAVIGATION BAR */}
           <nav className={`hidden md:flex items-center gap-1 rounded-xl p-1 border border-slate-200/60 shadow-inner ${
@@ -342,7 +336,7 @@ export default function Navbar() {
               className="group relative flex flex-row items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-900 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 sm:flex-col sm:items-start sm:p-5"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md shadow-slate-900/20 transition-transform duration-200 group-hover:scale-105">
-                <GraduationCap size={22} />
+               
               </div>
               <div className="space-y-1">
                 <h3 className="text-base font-bold text-slate-900 group-hover:text-slate-900">
