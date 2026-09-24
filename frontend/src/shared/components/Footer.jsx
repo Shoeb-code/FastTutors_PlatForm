@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { FaInstagram, FaTwitter, FaLinkedinIn } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import logo from "../../../src/assets/logo.svg"
 
 const footerLinks = {
   menu: [
@@ -55,19 +56,12 @@ export default function Footer() {
             
             {/* BRAND DETAILS */}
             <div>
-              <Link to="/" className="flex items-center gap-3.5 group">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-lg shadow-blue-600/20 transition-transform duration-300 group-hover:scale-105">
-                  <span className="text-xl font-black text-white">F</span>
-                </div>
-                <div>
-                  <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-                    FastTutors
-                  </h2>
-                  <p className="text-xs text-slate-400 font-medium">
-                    Education with innovation
-                  </p>
-                </div>
-              </Link>
+               <a href="/" className="flex items-center">
+                         <img
+                                src={logo}
+                                alt="FastTutors"
+                                className="h-16 w-auto object-contain" />
+                         </a>
 
               <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
                 Connect seamlessly with trusted subject educators for academic excellence, coding, languages, and professional training parameters.

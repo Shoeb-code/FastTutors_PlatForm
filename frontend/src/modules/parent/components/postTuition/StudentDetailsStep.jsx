@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { GraduationCap, BookOpen, School, Users } from "lucide-react";
 
 export default function StudentDetailsStep({ formData, updateFormData }) {
+
   const classes = [
     "Nursery", "LKG", "UKG", "1st", "2nd", "3rd", "4th", "5th", 
     "6th", "7th", "8th", "9th", "10th", "11th", "12th", "JEE", "NEET"
@@ -11,7 +12,8 @@ export default function StudentDetailsStep({ formData, updateFormData }) {
 
   const subjects = [
     "Mathematics", "Science", "Physics", "Chemistry", "Biology", 
-    "English", "Hindi", "Social Science", "Computer Science", "Accounts", "Economics" ,"All Subjects"
+    "English", "Hindi", "Social Science", "Computer Science", "Accounts",
+    "Economics" ,"All Subjects"
   ];
 
   return (
