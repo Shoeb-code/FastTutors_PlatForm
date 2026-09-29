@@ -11,9 +11,9 @@ export const sendParentOtp = async (payload) => {
   };
 
 /* VERIFY OTP + CREATE PARENT + TUITION */
-export const verifyParentOtp = async (email,otp) => {
+export const verifyParentOtp = async (data) => {
     try {
-      const response =await api.post("/parents/verify-otp",{email, otp,});
+      const response =await api.post("/parents/verify-otp",data);
       return response.data;
     } catch (error) {
       throw (error.response?.data ||{message:"OTP verification failed", } );
