@@ -10,36 +10,130 @@ import StepNavigation from "../components/postTuition/StepNavigation";
 import ParentDetailsStep from "../components/postTuition/ParentDetailsStep";
 import StudentDetailsStep from "../components/postTuition/StudentDetailsStep";
 import TutorPreferenceStep from "../components/postTuition/TutorPreferenceStep";
-import ScheduleStep from "../components/postTuition/ScheduleStep";
+// import ScheduleStep from "../components/postTuition/ScheduleStep";
 import AddressStep from "../components/postTuition/AddressStep";
 import BudgetStep from "../components/postTuition/BudgetStep";
 import OtpVerificationStep from "../components/postTuition/OtpVerificationStep";
 
-import { GraduationCap, BookOpen, UserCheck, CalendarDays, MapPin, Wallet, ShieldCheck } from "lucide-react";
+import { GraduationCap, BookOpen, UserCheck,  MapPin, Wallet, ShieldCheck } from "lucide-react";
 import { sendParentOtp, verifyParentOtp } from "../services/parentApi";
 
 export default function PostTuitionPage() {
+
+ const validateCurrentStep = () => {
+  const newErrors = {};
+
+  const requiredFields = {
+    1: ["parentName", "phone", "email"],
+    2: ["classLevel", "board", "subject", "numberOfStudents"],
+    3: ["preferredTutorGender", "teachingMode", "experienceRequired"],
+    //4: ["classesPerWeek", "preferredTime", "startDate"],
+    4: ["country", "state", "city", "area", "address", "pincode"],
+    5: ["fee", "description"],
+    6: ["otp"],
+  };
+
+  const fields = requiredFields[currentStep] || [];
+
+  fields.forEach((field) => {
+    const value = formData[field];
+
+    if (
+      value === undefined ||
+      value === null ||
+      String(value).trim() === ""
+    ) {
+      newErrors[field] = "This field is required";
+    }
+  });
+
+  // Email validation
+  if (
+    formData.email &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
+  ) {
+    newErrors.email = "Enter a valid email address";
+  }
+
+  // Phone validation
+  if (
+    formData.phone &&
+    !/^[6-9]\d{9}$/.test(formData.phone)
+  ) {
+    newErrors.phone = "Enter a valid 10-digit phone number";
+  }
+
+  // Pincode validation
+  if (
+    formData.pincode &&
+    !/^\d{6}$/.test(formData.pincode)
+  ) {
+    newErrors.pincode = "Enter a valid 6-digit pincode";
+  }
+
+  // OTP validation
+  if (
+    currentStep === 6 &&
+    formData.otp &&
+    !/^\d{6}$/.test(formData.otp)
+  ) {
+    newErrors.otp = "OTP must be 6 digits";
+  }
+
+  setErrors(newErrors);
+
+  return Object.keys(newErrors).length === 0;
+};
+
+
+
   const navigate = useNavigate();
   const formTopRef = useRef(null);
   
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState({});
 
-  const totalSteps = 7;
-  const [formData, setFormData] = useState({
-    parentName: "", phone: "", email: "",
-    classLevel: "", board: "", subject: "", numberOfStudents: 1,
-    preferredTutorGender: "any", teachingMode: "offline", experienceRequired: "",
-    classesPerWeek: "", preferredTime: "", startDate: "", country: "India",
-    state: "", city: "", area: "", address: "", pincode: "",
-    fee: "", isNegotiable: true, description: "", otp: "",
-  });
+  const totalSteps = 6;
+
+ const [formData, setFormData] = useState({
+  parentName: "", phone: "", email: "",
+
+  classLevel: "",
+  board: "",
+  subject: "",
+  numberOfStudents: 1,
+
+  preferredTutorGender: "any",
+  teachingMode: "offline",
+  experienceRequired: "",
+
+  classesPerWeek: "",
+  preferredTime: "",
+  startDate: "",
+
+  country: "India",
+  state: "",
+  city: "",
+  area: "",
+  address: "",
+  pincode: "",
+
+  latitude: null,
+  longitude: null,
+
+  fee: "",
+  isNegotiable: true,
+  description: "",
+
+  otp: "",
+});
 
   const stepTitles = [
     { title: "Parent Details", icon: UserCheck },
     { title: "Student Details", icon: GraduationCap },
     { title: "Tutor Preference", icon: BookOpen },
-    { title: "Schedule", icon: CalendarDays },
+    //{ title: "Schedule", icon: CalendarDays },
     { title: "Address", icon: MapPin },
     { title: "Budget", icon: Wallet },
     { title: "Verify OTP", icon: ShieldCheck },
@@ -50,32 +144,36 @@ export default function PostTuitionPage() {
   };
 
   const nextStep = async () => {
-    // STEP 6: SEND OTP BEFORE MOVING TO VERIFICATION FIELD
-    if (currentStep === 6) {
-      try {
-        setIsLoading(true);
-        await sendParentOtp(formData);
-        toast.success("OTP sent successfully");
-        setCurrentStep(7);
-      } catch (error) {
-        toast.error(error.message || "Failed to send OTP verification");
-      } finally {
-        setIsLoading(false);
-      }
-      return;
+  if (!validateCurrentStep()) {
+    return;
+  }
+
+  if (currentStep === 5) {
+    try {
+      setIsLoading(true);
+      await sendParentOtp(formData);
+
+      toast.success("OTP sent successfully");
+
+      setCurrentStep(6);
+    } catch (error) {
+      toast.error( error?.response?.data?.message ||  error?.message || "Failed to send OTP");
+    } finally {
+      setIsLoading(false);
     }
 
-    // STEP 7: VERIFY AND SUBMIT
-    if (currentStep === 7) {
-      await handleVerifyOtp();
-      return;
-    }
+    return;
+  }
 
-    // STANDARD STEPS
-    if (currentStep < totalSteps) {
-      setCurrentStep((prev) => prev + 1);
-    }
-  };
+  if (currentStep === 6) {
+    await handleVerifyOtp();
+    return;
+  }
+
+  if (currentStep < totalSteps) {
+    setCurrentStep((prev) => prev + 1);
+  }
+};
 
   const prevStep = () => {
     if (currentStep > 1) {
@@ -86,11 +184,12 @@ export default function PostTuitionPage() {
   const handleVerifyOtp = async () => {
     try {
       setIsLoading(true);
-      const response = await verifyParentOtp(formData.email, formData.otp);
+      const response = await verifyParentOtp({email:formData.email,otp:formData.otp});
       toast.success(response.message || "Tuition requirements posted successfully");
       navigate("/parent/mytuition");
     } catch (error) {
-      toast.error(error.message || "Invalid validation token provided");
+      toast.error( error?.response?.data?.message || error?.message 
+        || "Invalid validation token provided");
     } finally {
       setIsLoading(false);
     }
@@ -98,13 +197,13 @@ export default function PostTuitionPage() {
 
   const renderStep = () => {
     switch (currentStep) {
-      case 1: return <ParentDetailsStep formData={formData} updateFormData={updateFormData} />;
-      case 2: return <StudentDetailsStep formData={formData} updateFormData={updateFormData} />;
-      case 3: return <TutorPreferenceStep formData={formData} updateFormData={updateFormData} />;
-      case 4: return <ScheduleStep formData={formData} updateFormData={updateFormData} />;
-      case 5: return <AddressStep formData={formData} updateFormData={updateFormData} />;
-      case 6: return <BudgetStep formData={formData} updateFormData={updateFormData} />;
-      case 7: return <OtpVerificationStep formData={formData} updateFormData={updateFormData} />;
+      case 1: return <ParentDetailsStep formData={formData} updateFormData={updateFormData}  errors={errors}/>;
+      case 2: return <StudentDetailsStep formData={formData} updateFormData={updateFormData}  errors={errors}/>;
+      case 3: return <TutorPreferenceStep formData={formData} updateFormData={updateFormData} errors={errors} />;
+      // case 4: return <ScheduleStep formData={formData} updateFormData={updateFormData}  errors={errors}/>;
+      case 4: return <AddressStep formData={formData} updateFormData={updateFormData}  errors={errors}/>;
+      case 5: return <BudgetStep formData={formData} updateFormData={updateFormData}  errors={errors} />;
+      case 6: return <OtpVerificationStep formData={formData} updateFormData={updateFormData} errors={errors} />;
       default: return null;
     }
   };
@@ -193,7 +292,7 @@ export default function PostTuitionPage() {
                 <SummaryItem label="Subject" value={formData.subject} />
                 <SummaryItem label="Preferred Gender" value={formData.preferredTutorGender} />
                 <SummaryItem label="Teaching Mode" value={formData.teachingMode} />
-                <SummaryItem label="Classes / Week" value={formData.classesPerWeek} />
+                {/* <SummaryItem label="Classes / Week" value={formData.classesPerWeek} /> */}
                 <SummaryItem label="Proposed Budget" value={formData.fee ? `₹${formData.fee}` : ""} />
                 <SummaryItem 
                   label="Target Area" 

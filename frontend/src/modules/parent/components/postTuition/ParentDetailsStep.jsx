@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { User, Mail, Phone, ShieldCheck } from "lucide-react";
 
-export default function ParentDetailsStep({ formData, updateFormData }) {
+export default function ParentDetailsStep({ formData, updateFormData,errors }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -32,66 +32,114 @@ export default function ParentDetailsStep({ formData, updateFormData }) {
         
         {/* Parent Name */}
         <div>
-          <label className="mb-1.5 block text-[16px] sm:text-[18px] font-bold text-slate-700 sm:text-sm">
-            Parent Name
-          </label>
-          <div className="group relative">
-            <User
-              size={20}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-600 transition-colors "
-            />
-            <input
-              type="text"
-              placeholder="Enter parent full name"
-              value={formData.parentName || ""}
-              onChange={(e) => updateFormData("parentName", e.target.value)}
-              className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-[14px] sm:text-[15px] text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-blue-600 focus:bg-white"
-            />
-          </div>
-        </div>
+  <label className="mb-1.5 block text-sm font-bold text-slate-700">
+    Parent Name
+  </label>
+
+  <div className="relative">
+    <User
+      size={20}
+      className={`absolute left-4 top-1/2 -translate-y-1/2 ${
+        errors?.parentName ? "text-red-500" : "text-blue-600"
+      }`}
+    />
+
+    <input
+      type="text"
+      placeholder="Enter parent full name"
+      value={formData.parentName || ""}
+      onChange={(e) =>
+        updateFormData("parentName", e.target.value)
+      }
+      className={`h-12 w-full rounded-xl border bg-slate-50 pl-11 pr-4 text-[14px] text-slate-900 outline-none transition-all
+        ${
+          errors?.parentName
+            ? "border-red-500 bg-red-50/30 focus:border-red-500"
+            : "border-slate-200 focus:border-blue-600 focus:bg-white"
+        }`}
+    />
+  </div>
+
+  {errors?.parentName && (
+    <p className="mt-1.5 text-sm font-medium text-red-500">
+      {errors.parentName}
+    </p>
+  )}
+</div>
 
         {/* Phone Number */}
-        <div>
-          <label className="mb-1.5 block text-[16px] sm:text-[18px] font-bold text-slate-700 sm:text-sm">
-            Phone Number
-          </label>
-          <div className="group relative">
-            <Phone
-              size={20}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-green-600 transition-colors "
-            />
-            <input
-              type="tel"
-              placeholder="784589XXXX"
-              value={formData.phone || ""}
-              onChange={(e) => updateFormData("phone", e.target.value)}
-              className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-[14px] sm:text-[15px] text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-600 focus:bg-white"
-            />
-          </div>
-          <p className="mt-1.5 text-[13px] text-slate-500 font-medium">
-            OTP verification will be issued to this number.
-          </p>
-        </div>
+       <div>
+  <label className="mb-1.5 block text-sm font-bold text-slate-700">
+    Phone Number
+  </label>
+
+  <div className="relative">
+    <Phone
+      size={20}
+      className={`absolute left-4 top-1/2 -translate-y-1/2 ${
+        errors?.phone ? "text-red-500" : "text-green-600"
+      }`}
+    />
+
+    <input
+      type="tel"
+      placeholder="784589XXXX"
+      value={formData.phone || ""}
+      onChange={(e) =>
+        updateFormData("phone", e.target.value)
+      }
+      className={`h-12 w-full rounded-xl border bg-slate-50 pl-11 pr-4 text-[14px] text-slate-900 outline-none transition-all
+        ${
+          errors?.phone
+            ? "border-red-500 bg-red-50/30 focus:border-red-500"
+            : "border-slate-200 focus:border-green-600 focus:bg-white"
+        }`}
+    />
+  </div>
+
+  {errors?.phone && (
+    <p className="mt-1.5 text-sm font-medium text-red-500">
+      {errors.phone}
+    </p>
+  )}
+</div>
 
         {/* Email Address */}
-        <div>
-          <label className="mb-1.5 block text-[16px] sm:text-[18px] font-bold text-slate-700 sm:text-sm">
-            Email Address
-          </label>
-          <div className="group relative">
-            <Mail
-              size={20}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-red-600 transition-colors "
-            />
-            <input
-              type="email"
-              placeholder="Enter email address"
-              value={formData.email || ""}
-              onChange={(e) => updateFormData("email", e.target.value)}
-              className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-[14px] sm:text-[15px] text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-red-700 focus:bg-white"
-            />
-          </div>
-        </div>
+       <div>
+  <label className="mb-1.5 block text-sm font-bold text-slate-700">
+    Email Address
+  </label>
+
+  <div className="relative">
+    <Mail
+      size={20}
+      className={`absolute left-4 top-1/2 -translate-y-1/2 ${
+        errors?.email ? "text-red-500" : "text-red-600"
+      }`}
+    />
+
+    <input
+      type="email"
+      placeholder="Enter email address"
+      value={formData.email || ""}
+      onChange={(e) =>
+        updateFormData("email", e.target.value)
+      }
+      className={`h-12 w-full rounded-xl border bg-slate-50 pl-11 pr-4 text-[14px] text-slate-900 outline-none transition-all
+        ${
+          errors?.email
+            ? "border-red-500 bg-red-50/30 focus:border-red-500"
+            : "border-slate-200 focus:border-red-600 focus:bg-white"
+        }`}
+    />
+  </div>
+
+  {errors?.email && (
+    <p className="mt-1.5 text-sm font-medium text-red-500">
+      {errors.email}
+    </p>
+  )}
+</div>
         
       </div>
 
