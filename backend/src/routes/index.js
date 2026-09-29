@@ -5,6 +5,7 @@ import tutorProfile from '../modules/tutors/tutor.routes.js';
  import parentRoutes from '../modules/students/parent.routes.js'
  import tuitionRoutes from '../modules/tuitions/tuition.routes.js'
 //  import paymentRoutes from '../modules/payments/payment.routes.js'
+import locationRoutes from "../modules/locations/location.routes.js";
  
 const router =express.Router()
 router.get('/health',(req,res)=>{
@@ -19,7 +20,7 @@ router.use('/tutor',tutorProfile)
 
 router.use("/parents",parentRoutes);
 router.use("/tuition",tuitionRoutes);
-
+router.use("/location", locationRoutes);
 
 
 // router.use('/payments',paymentRoutes);
