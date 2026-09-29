@@ -59,7 +59,9 @@ export default function RecentTuitionsPage() {
 
   const filteredTuitions = useMemo(() => {
     return tuitions.filter((tuition) => {
-      const searchMatch = tuition.subject?.toLowerCase().includes(search.toLowerCase());
+      const searchMatch = !search || (Array.isArray(tuition.subject) ? tuition.subject.some((subject) =>
+        String(subject).toLowerCase().includes(search.toLowerCase())): String(tuition.subject || "")
+        .toLowerCase().includes(search.toLowerCase()));
       const classMatch = !selectedClass || tuition.studentClass === selectedClass;
       const cityMatch = !selectedCity || tuition?.address?.city === selectedCity;
       const areaMatch = !selectedArea || tuition?.address?.area === selectedArea;

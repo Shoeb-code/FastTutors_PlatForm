@@ -22,87 +22,181 @@ export const sendParentOtpService = async (payload) => {
     return { message:"OTP sent successfully",};
   };
 
-export const verifyParentOtpService =async (payload) => {
-    const {email,otp,} = payload;
-    if (!email ||!otp) {
-      throw new Error("Email and OTP are required");
-    }
-    const redisKey = `parent-otp:${email}`;
+export const verifyParentOtpService = async (payload) => {
+  const { email, otp } = payload;
 
-    const otpSession =await redisClient.get(redisKey);
-    if (!otpSession) {
-      throw new Error("OTP expired or not found");
-    }
+  if (!email || !otp) {
+    throw new Error("Email and OTP are required");
+  }
 
-    const parsedData =JSON.parse(otpSession);
-    if ( String(parsedData.otp) !== String(otp) ) {
-      throw new Error("Invalid OTP");
-    }
-    const { tuitionData, } = parsedData;
-    let parent = await Parent.findOne({email:tuitionData.email,});
+  const redisKey = `parent-otp:${email}`;
 
-    if (!parent) {
-      parent = await Parent.create(
-          {
-            name:tuitionData.parentName,
-            email:tuitionData.email,
-            phone:tuitionData.phone,
-            city: tuitionData.city,
-            state:tuitionData.state,
-            country:tuitionData.country,
-            pincode:tuitionData.pincode,
-            isEmailVerified:true,
-          }
-        );
-    }
-     
-   const existingTuition = await Tuition.findOne({parentId:parent._id,
-   subject:tuitionData.subject,
-   studentClass:tuitionData.classLevel,
-   createdAt: { $gte: new Date(Date.now() - 5 * 60 * 1000)
-   }
-});
+  const otpSession = await redisClient.get(redisKey);
 
-if(existingTuition){
-    throw new Error("Tuition already posted");
-}
-    const fastCoins= calculateFastCoins(tuitionData.fee);
-    /* CREATE TUITION */
-    const tuition = await Tuition.create(
-        {
-          parentId: parent._id,
-          studentClass:tuitionData.classLevel,
-          board:tuitionData.board,
-          subject: tuitionData.subject,
-          numberOfStudents:tuitionData.numberOfStudents,
-          teachingMode:tuitionData.teachingMode,
-          preferredTutorGender:tuitionData.preferredTutorGender,
-          experienceRequired: tuitionData.experienceRequired,
-          classesPerWeek:tuitionData.classesPerWeek,
-          preferredTime:tuitionData.preferredTime,
-          startDate: tuitionData.startDate,
-          fee:tuitionData.fee,
-          isNegotiable: tuitionData.isNegotiable,
-          description:tuitionData.description,
-          fastCoins:fastCoins,
-          address:
-            {
-              country:tuitionData.country,
-              state:tuitionData.state,
-              city:tuitionData.city,
-              area:tuitionData.area,
-              fullAddress:tuitionData.address,
-              pincode:tuitionData.pincode,
-            },
-        }
-      );
-    // remove otp
-    await redisClient.del( redisKey);
+  if (!otpSession) {
+    throw new Error("OTP expired or not found");
+  }
 
-    return {
-      message:"Tuition posted successfully",parent,tuition,
+  const parsedData = JSON.parse(otpSession);
+
+  if (String(parsedData.otp) !== String(otp)) {
+    throw new Error("Invalid OTP");
+  }
+
+  const { tuitionData } = parsedData;
+
+  // --------------------------------------------------
+  // FIND OR CREATE PARENT
+  // --------------------------------------------------
+
+  let parent = await Parent.findOne({
+    email: tuitionData.email,
+  });
+
+  if (!parent) {
+    const parentData = {
+      name: tuitionData.parentName,
+      email: tuitionData.email,
+      phone: tuitionData.phone,
+
+      country: tuitionData.country || "India",
+      state: tuitionData.state,
+      city: tuitionData.city,
+      area: tuitionData.area,
+      address: tuitionData.address,
+      pincode: tuitionData.pincode,
+
+      formattedAddress: tuitionData.formattedAddress,
+      placeId: tuitionData.placeId,
+
+      isEmailVerified: true,
     };
+
+    // --------------------------------------------------
+    // MAPBOX GEOLOCATION
+    // GeoJSON format = [longitude, latitude]
+    // --------------------------------------------------
+
+    const latitude = Number(tuitionData.latitude);
+    const longitude = Number(tuitionData.longitude);
+
+    if (
+      Number.isFinite(latitude) &&
+      Number.isFinite(longitude)
+    ) {
+      parentData.location = {
+        type: "Point",
+        coordinates: [
+          longitude,
+          latitude,
+        ],
+      };
+    }
+
+    parent = await Parent.create(parentData);
+  }
+
+  // --------------------------------------------------
+  // CHECK DUPLICATE TUITION
+  // --------------------------------------------------
+
+  const existingTuition = await Tuition.findOne({
+    parentId: parent._id,
+    subject: tuitionData.subject,
+    studentClass: tuitionData.classLevel,
+
+    createdAt: {
+      $gte: new Date(Date.now() - 5 * 60 * 1000),
+    },
+  });
+
+  if (existingTuition) {
+    throw new Error("Tuition already posted");
+  }
+
+  // --------------------------------------------------
+  // FAST COINS
+  // --------------------------------------------------
+
+  const fastCoins = calculateFastCoins(tuitionData.fee);
+
+  // --------------------------------------------------
+  // CREATE TUITION
+  // --------------------------------------------------
+
+  const tuition = await Tuition.create({
+    parentId: parent._id,
+
+    studentClass: tuitionData.classLevel,
+    board: tuitionData.board,
+    subject: tuitionData.subject,
+
+    numberOfStudents: tuitionData.numberOfStudents,
+
+    teachingMode: tuitionData.teachingMode,
+
+    preferredTutorGender:
+      tuitionData.preferredTutorGender,
+
+    experienceRequired:
+      tuitionData.experienceRequired,
+
+    classesPerWeek:
+      tuitionData.classesPerWeek,
+
+    preferredTime:
+      tuitionData.preferredTime,
+
+    startDate:
+      tuitionData.startDate,
+
+    fee:
+      tuitionData.fee,
+
+    isNegotiable:
+      tuitionData.isNegotiable,
+
+    description:
+      tuitionData.description,
+
+    fastCoins,
+
+    // --------------------------------------------------
+    // TUITION ADDRESS
+    // --------------------------------------------------
+
+    address: {
+      country: tuitionData.country,
+      state: tuitionData.state,
+      city: tuitionData.city,
+      area: tuitionData.area,
+      fullAddress: tuitionData.address,
+      pincode: tuitionData.pincode,
+
+      latitude: tuitionData.latitude,
+      longitude: tuitionData.longitude,
+
+      placeId: tuitionData.placeId,
+
+      formattedAddress:
+        tuitionData.formattedAddress,
+    },
+  });
+
+  // --------------------------------------------------
+  // REMOVE OTP FROM REDIS
+  // --------------------------------------------------
+
+  await redisClient.del(redisKey);
+
+  return {
+    message: "Tuition posted successfully",
+
+    parent,
+
+    tuition,
   };
+};
 
 
   export const sendParentLoginOtpService = async ( payload ) => {
