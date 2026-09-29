@@ -18,6 +18,8 @@ export const env={
     CLOUDINARY_API_SECRET:process.env.CLOUDINARY_API_SECRET,
 
     FRONTEND_URL:process.env.FRONTEND_URL,
+    LOCATION_PROVIDER:process.env.LOCATION_PROVIDER,
+    MAPBOX_SECRET_TOKEN: process.env.MAPBOX_SECRET_TOKEN,
 
     NODE_ENV:process.env.NODE_ENV,
 }
