@@ -47,10 +47,10 @@ export default function HeroSection() {
       <div className="relative mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black leading-[1.05] md:leading-[0.95] tracking-tight text-slate-950">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl  leading-[1.05] md:leading-[0.95] tracking-tight text-slate-900">
             Find your
             <br />
-            perfect Tuition
+            <span  className="text-amber-600">perfect Tuition</span>
           </h1>
 
           <p className="mx-auto mt-4 sm:mt-6 max-w-xl sm:max-w-2xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-slate-700/95 px-2">
