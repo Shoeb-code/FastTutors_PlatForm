@@ -189,11 +189,19 @@ export const verifyParentOtpService = async (payload) => {
 
   await redisClient.del(redisKey);
 
+  const { accessToken, refreshToken } = generateTokens({
+    id: parent._id,
+    email: parent.email,
+    role: "parent",
+  });
+
+  await redisClient.setEx(`refresh:${parent._id}`, 7 * 24 * 60 * 60, refreshToken);
+
   return {
     message: "Tuition posted successfully",
-
+    accessToken,
+    refreshToken,
     parent,
-
     tuition,
   };
 };
@@ -288,8 +296,11 @@ export const verifyParentOtpService = async (payload) => {
     };
   };
 
-  export const getCurrentParentService = async (parentId) => {
-    const parent =await Parent.findById(parentId).select("-password");
+  export const getCurrentParentService = async (parentId, userEmail) => {
+    let parent = await Parent.findById(parentId).select("-password");
+    if (!parent && userEmail) {
+      parent = await Parent.findOne({ email: userEmail.toLowerCase().trim() }).select("-password");
+    }
     if (!parent) {
       throw new Error("Parent not found");
     }
@@ -299,32 +310,48 @@ export const verifyParentOtpService = async (payload) => {
 
 
 
-export const getParentDashboardService = async (parentId) => {
+export const getParentDashboardService = async (parentId, userEmail) => {
+  let targetParentIds = [parentId];
+  if (userEmail) {
+    const parentByEmail = await Parent.findOne({ email: userEmail.toLowerCase().trim() });
+    if (parentByEmail && !targetParentIds.includes(String(parentByEmail._id))) {
+      targetParentIds.push(parentByEmail._id);
+    }
+  }
 
-  const posts = await Tuition.find({parentId,}).sort({createdAt:-1,});
+  const posts = await Tuition.find({ parentId: { $in: targetParentIds } }).sort({ createdAt: -1 });
 
-  const activePosts = posts.filter((post) =>post.status ==="active").length;
-  const pendingPosts = posts.filter((post) => post.status ==="pending").length;
+  const activePosts = posts.filter((post) => post.status === "active").length;
+  const pendingPosts = posts.filter((post) => post.status === "pending").length;
   
-  const tutorResponses =posts.reduce(
-      (total,post) => total + (post.responses ?.length || 0 ),0);
+  const tutorResponses = posts.reduce(
+      (total, post) => total + (post.responses?.length || 0), 0);
 
-  const matchedTutors = posts.filter((post) =>post.status ==="matched").length;
+  const matchedTutors = posts.filter((post) => post.status === "matched").length;
 
   return {
-    stats:{
+    stats: {
        activePosts, 
        tutorResponses, 
-       pendingPosts, matchedTutors,
-      },
-       recentPosts:posts.slice( 0,5),
+       pendingPosts,
+       matchedTutors,
+    },
+    recentPosts: posts.slice(0, 5),
   };
 };
 
 
 
-export const getParentEnquiriesService = async (parentId) => {
-  const enquiries = await Tuition.find({parentId,}).sort({createdAt:-1,});
+export const getParentEnquiriesService = async (parentId, userEmail) => {
+  let targetParentIds = [parentId];
+  if (userEmail) {
+    const parentByEmail = await Parent.findOne({ email: userEmail.toLowerCase().trim() });
+    if (parentByEmail && !targetParentIds.includes(String(parentByEmail._id))) {
+      targetParentIds.push(parentByEmail._id);
+    }
+  }
+
+  const enquiries = await Tuition.find({ parentId: { $in: targetParentIds } }).sort({ createdAt: -1 });
   return enquiries;
 };
 
