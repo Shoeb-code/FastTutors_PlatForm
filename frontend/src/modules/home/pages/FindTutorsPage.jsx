@@ -10,6 +10,7 @@ import TutorGrid from "../components/findTutors/TutorGrid";
 // import { dummyTutors } from "../data/dummyTutors";
 import { getAllTutorsApi } from "../service/tuitionApi";
 import Pagination from "../components/findTutors/Pagination";
+import { TutorGridSkeleton } from "../../../shared/ui/Skeleton";
 
 export default function FindTutorsPage() {
   
@@ -28,73 +29,83 @@ const [pagination, setPagination] = useState({ page: 1,totalPages: 1,});
     maxPrice:2000,
   });
 
-  const fetchTutors = async(page=1)=>{
-    try{
-
-        setLoading(true);
-        const response = await getAllTutorsApi(page);
+  const fetchTutors = async (page = 1) => {
+    try {
+      setLoading(true);
+      const response = await getAllTutorsApi(page);
+      if (Array.isArray(response?.tutors)) {
         setTutors(response.tutors);
-        setPagination(response.pagination);
+      } else if (Array.isArray(response)) {
+        setTutors(response);
+      } else {
+        setTutors([]);
+      }
 
+      if (response?.pagination) {
+        setPagination(response.pagination);
+      }
     } catch (error) {
-      console.log(error);
-    } finally{
-       setLoading(false);
+      console.error("Failed to fetch tutors:", error);
+      setTutors([]);
+    } finally {
+      setLoading(false);
     }
-}
-useEffect(() => {
-  fetchTutors();
-}, []);
+  };
+
+  useEffect(() => {
+    fetchTutors();
+  }, []);
+
+  const safeTutors = Array.isArray(tutors) ? tutors : [];
 
   /* ---------------- FILTER LOGIC ---------------- */
   const filteredTutors = useMemo(() => {
+    return safeTutors.filter((tutor) => {
+      if (!tutor) return false;
 
-  return tutors.filter((tutor) => {
-      const matchesSearch = !searchTerm ||
-             tutor.userId?.name?.toLowerCase()
-             .includes(searchTerm.toLowerCase()) ||
-               tutor.subjects?.some((subject) => subject.toLowerCase()
-                .includes(searchTerm.toLowerCase())
-      );
+      const tutorName = tutor.userId?.name || tutor.name || "";
+      const matchesSearch =
+        !searchTerm ||
+        tutorName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        tutor.subjects?.some((subject) =>
+          typeof subject === "string" &&
+          subject.toLowerCase().includes(searchTerm.toLowerCase())
+        );
 
-    const matchesCity = !selectedCity ||
-      tutor.location?.city === selectedCity;
+      const matchesCity =
+        !selectedCity ||
+        tutor.location?.city?.toLowerCase() === selectedCity.toLowerCase();
 
-    const matchesSubject = !filters.subject ||
-      tutor.subjects?.includes(filters.subject);
+      const matchesSubject =
+        !filters.subject || tutor.subjects?.includes(filters.subject);
 
-    const matchesTeachingMode = !filters.teachingMode ||
-      tutor.teachingModes?.includes(filters.teachingMode );
+      const matchesTeachingMode =
+        !filters.teachingMode ||
+        tutor.teachingModes?.includes(filters.teachingMode);
 
-    const matchesRating = !filters.rating ||
-               tutor.averageRating >= Number(filters.rating);
+      const matchesRating =
+        !filters.rating ||
+        Number(tutor.averageRating || 0) >= Number(filters.rating);
 
-    const matchesPremium = !filters.premium || tutor.isVerified;
-    const matchesPrice = tutor.pricing?.hourlyRate <= filters.maxPrice;
+      const matchesPremium = !filters.premium || Boolean(tutor.isVerified);
+      const hourlyRate = tutor.pricing?.hourlyRate;
+      const matchesPrice =
+        !filters.maxPrice ||
+        (hourlyRate !== undefined && hourlyRate !== null
+          ? Number(hourlyRate) <= Number(filters.maxPrice)
+          : true);
 
-    return (
-      matchesSearch &&
-      matchesCity &&
-      matchesSubject &&
-      matchesTeachingMode &&
-      matchesRating &&
-      matchesPremium &&
-      matchesPrice
-    );
-  });
-}, [
-  tutors,
-  searchTerm,
-  selectedCity,
-  filters,
-]);
-   if (loading) {
       return (
-        <div className="flex min-h-screen items-center justify-center">
-           Loading tutors...
-          </div>
-  );
-}
+        matchesSearch &&
+        matchesCity &&
+        matchesSubject &&
+        matchesTeachingMode &&
+        matchesRating &&
+        matchesPremium &&
+        matchesPrice
+      );
+    });
+  }, [safeTutors, searchTerm, selectedCity, filters]);
   return (
     <div className="min-h-screen bg-[#f8fafc]">
 
@@ -105,10 +116,10 @@ useEffect(() => {
 
         {/* SEARCH */}
         <TutorSearchBar 
-          searchTerm={ searchTerm  }
-          setSearchTerm={ setSearchTerm}
+          searchTerm={ searchTerm }
+          setSearchTerm={ setSearchTerm }
           selectedCity={ selectedCity }
-          setSelectedCity={setSelectedCity}
+          setSelectedCity={ setSelectedCity }
         />
 
         {/* MAIN CONTENT */}
@@ -135,12 +146,17 @@ useEffect(() => {
                 </h2>
 
                 <p className="mt-1 text-slate-500">
-                  Showing{" "}
-                  <span className="font-semibold text-black">
-                    { filteredTutors.length }
-                  </span>{" "}
-                  tutors based on
-                  your filters.
+                  {loading ? (
+                    <span className="inline-block h-4 w-44 animate-pulse rounded bg-slate-200 align-middle" />
+                  ) : (
+                    <>
+                      Showing{" "}
+                      <span className="font-semibold text-black">
+                        { filteredTutors.length }
+                      </span>{" "}
+                      tutors based on your filters.
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -167,15 +183,18 @@ useEffect(() => {
               </div>
             </div>
 
-            {/* GRID */}
-            <TutorGrid
-              tutors={filteredTutors}
-            />
-
-            <Pagination
-            pagination={pagination}
-            onPageChange={fetchTutors}
-              />
+            {/* GRID / SKELETON */}
+            {loading ? (
+              <TutorGridSkeleton count={6} />
+            ) : (
+              <>
+                <TutorGrid tutors={filteredTutors} />
+                <Pagination
+                  pagination={pagination}
+                  onPageChange={fetchTutors}
+                />
+              </>
+            )}
           </main>
         </div>
       </div>

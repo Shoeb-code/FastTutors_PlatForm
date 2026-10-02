@@ -17,6 +17,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../../../services/api";
+import { Skeleton, TuitionGridSkeleton } from "../../../shared/ui/Skeleton";
 
 export default function RecentTuitionsPage() {
   const navigate = useNavigate();
@@ -464,15 +465,23 @@ function Pill({ icon: Icon, text, capitalize = false }) {
 
 function LoadingState() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center bg-slate-50/50">
-      <div className="flex flex-col items-center gap-3">
-        <div className="relative flex h-12 w-12 items-center justify-center">
-          <div className="absolute inset-0 animate-ping rounded-full bg-indigo-400/20" />
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
+    <div className="min-h-screen bg-slate-50/60 pb-16">
+      <section className="border-b border-slate-200/80 bg-white/95">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="space-y-2">
+              <Skeleton className="h-8 w-56 rounded-xl" />
+              <Skeleton className="h-4 w-96 max-w-full rounded-md" />
+            </div>
+          </div>
+          <div className="pt-2">
+            <Skeleton className="h-12 w-full rounded-2xl" />
+          </div>
         </div>
-        <p className="text-base font-medium text-slate-500">
-          Loading tuition opportunities...
-        </p>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <TuitionGridSkeleton count={6} />
       </div>
     </div>
   );

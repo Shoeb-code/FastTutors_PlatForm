@@ -8,6 +8,7 @@ import RecentPosts from "../components/dashboard/RecentPosts";
 import StatsCards from "../components/dashboard/StatsCards";
 
 import { getParentDashboard, } from "../services/parentApi.js";
+import { DashboardSkeleton } from "../../../shared/ui/Skeleton";
 export default function DashboardHome() {
 
   const navigate = useNavigate();
@@ -60,20 +61,7 @@ export default function DashboardHome() {
 
   /* LOADING */
   if (loading) {
-
-    return (
-      <div className="flex min-h-[300px] items-center justify-center">
-
-        <div className="space-y-3 text-center">
-
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-300 border-t-slate-900" />
-
-          <p className="text-sm text-slate-500">
-            Loading dashboard...
-          </p>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   return (

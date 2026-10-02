@@ -8,6 +8,7 @@ import {
   Eye,
   Trash2,
   Plus,
+  ShieldCheck,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
@@ -16,6 +17,7 @@ import toast from "react-hot-toast";
 import {
   getMyEnquiries,
 } from "../services/parentApi";
+import { Skeleton } from "../../../shared/ui/Skeleton";
 
 export default function MyEnquiry() {
 
@@ -42,6 +44,11 @@ export default function MyEnquiry() {
     setLoading,
   ] = useState(true);
 
+  const [
+    authError,
+    setAuthError,
+  ] = useState(false);
+
   /* FETCH ENQUIRIES */
   useEffect(() => {
 
@@ -49,7 +56,7 @@ export default function MyEnquiry() {
       async () => {
 
         try {
-
+          setAuthError(false);
           const response =
             await getMyEnquiries();
 
@@ -60,12 +67,20 @@ export default function MyEnquiry() {
         } catch (
           error
         ) {
-
-          toast.error(
-            error.message ||
-            "Failed to fetch enquiries"
-          );
-
+          if (
+            error?.status === 401 ||
+            error?.statusCode === 401 ||
+            error?.response?.status === 401 ||
+            error?.message?.toLowerCase().includes("unauthorized") ||
+            error?.message?.toLowerCase().includes("token")
+          ) {
+            setAuthError(true);
+          } else {
+            toast.error(
+              error.message ||
+              "Failed to fetch enquiries"
+            );
+          }
         } finally {
 
           setLoading(
@@ -124,8 +139,28 @@ export default function MyEnquiry() {
   /* LOADING */
   if (loading) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center text-slate-500">
-        Loading enquiries...
+      <div className="min-h-screen bg-slate-50 p-4 md:p-8">
+        <div className="mx-auto max-w-7xl space-y-8">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+            <div className="space-y-2">
+              <Skeleton className="h-9 w-48 rounded-xl" />
+              <Skeleton className="h-4 w-72 rounded-md" />
+            </div>
+            <Skeleton className="h-12 w-40 rounded-2xl" />
+          </div>
+          <div className="space-y-4">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="rounded-3xl border border-slate-200 bg-white p-6 space-y-4">
+                <div className="flex justify-between items-center">
+                  <Skeleton className="h-6 w-32 rounded-lg" />
+                  <Skeleton className="h-6 w-20 rounded-full" />
+                </div>
+                <Skeleton className="h-4 w-1/2 rounded" />
+                <Skeleton className="h-4 w-1/3 rounded" />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
@@ -233,18 +268,39 @@ export default function MyEnquiry() {
         {/* ENQUIRIES */}
         <div className="space-y-5">
 
-          {filteredEnquiries.length ===
-          0 ? (
-
+          {authError ? (
+            <div className="rounded-[32px] border border-slate-200 bg-white py-16 px-6 text-center shadow-sm">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 mb-4">
+                <ShieldCheck size={28} />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">
+                Parent Sign In Required
+              </h3>
+              <p className="mt-2 text-slate-500 max-w-md mx-auto text-sm">
+                Please sign in to view and manage your posted tuition enquiries.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  onClick={() => navigate("/parent-login")}
+                  className="rounded-2xl bg-blue-600 px-6 py-3 font-bold text-white transition hover:bg-blue-700 shadow-sm"
+                >
+                  Sign In as Parent
+                </button>
+                <button
+                  onClick={() => navigate("/post-tuition")}
+                  className="rounded-2xl border border-slate-200 bg-white px-6 py-3 font-bold text-slate-700 transition hover:bg-slate-50"
+                >
+                  Post a Tuition
+                </button>
+              </div>
+            </div>
+          ) : filteredEnquiries.length === 0 ? (
             <div className="rounded-[32px] border border-dashed border-slate-300 bg-white py-20 text-center">
-
               <h3 className="text-xl font-bold text-slate-900">
                 No Enquiries Found
               </h3>
-
               <p className="mt-2 text-slate-500">
-                You haven’t posted
-                any tuition enquiry.
+                You haven’t posted any tuition enquiry.
               </p>
             </div>
 

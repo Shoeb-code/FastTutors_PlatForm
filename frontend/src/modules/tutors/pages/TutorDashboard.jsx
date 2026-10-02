@@ -18,6 +18,7 @@ import TutorTeachingProfile from "../components/tutorDashboard/TutorTeachingProf
 import TutorWorkExperience from "../components/tutorDashboard/TutorWorkExperience.jsx";
 
 import { getTutorProfileApi } from "../services/tutorApi";
+import { Skeleton } from "../../../shared/ui/Skeleton";
 
 export default function TutorDashboard() {
   const [tutor, setTutor] = useState(null);
@@ -41,10 +42,33 @@ export default function TutorDashboard() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="flex flex-col items-center">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-black" />
-          <p className="mt-4 text-sm font-medium text-slate-500">Loading your profile...</p>
+      <div className="min-h-screen bg-slate-50/50 pb-20">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+          {/* Hero Skeleton */}
+          <div className="rounded-[32px] border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <Skeleton className="h-20 w-20 rounded-2xl shrink-0" />
+              <div className="space-y-2 flex-1">
+                <Skeleton className="h-7 w-48 rounded-xl" />
+                <Skeleton className="h-4 w-72 rounded-md" />
+              </div>
+              <Skeleton className="h-11 w-32 rounded-xl" />
+            </div>
+          </div>
+          {/* Stats Skeleton */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+                <Skeleton className="h-4 w-20 rounded" />
+                <Skeleton className="h-7 w-16 rounded-lg" />
+              </div>
+            ))}
+          </div>
+          {/* Main Content Skeleton */}
+          <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
+            <Skeleton className="h-72 rounded-3xl" />
+            <Skeleton className="h-96 rounded-3xl" />
+          </div>
         </div>
       </div>
     );

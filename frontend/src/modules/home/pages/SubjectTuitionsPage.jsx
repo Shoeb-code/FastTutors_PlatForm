@@ -10,6 +10,7 @@ import {
 import { getSubjectTuitions } from "../service/tuitionApi";
 import { subjectConfig } from "../../../constants/subjectData.js";
 import { useAuth } from "../../../context/AuthContext";
+import { Skeleton, TuitionGridSkeleton } from "../../../shared/ui/Skeleton";
 
 export default function SubjectTuitionsPage() {
   const navigate = useNavigate();
@@ -83,9 +84,22 @@ export default function SubjectTuitionsPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900" />
-      </div>
+      <section className="min-h-screen bg-slate-50 pb-20">
+        <div className="border-b border-slate-200 bg-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-8 lg:grid-cols-2 lg:gap-12 lg:py-16">
+            <div className="space-y-4">
+              <Skeleton className="h-6 w-36 rounded-full" />
+              <Skeleton className="h-12 w-3/4 rounded-2xl" />
+              <Skeleton className="h-5 w-full rounded-lg" />
+              <Skeleton className="h-5 w-4/5 rounded-lg" />
+            </div>
+            <Skeleton className="h-40 w-full rounded-2xl lg:h-80 lg:rounded-[2rem]" />
+          </div>
+        </div>
+        <div className="mx-auto max-w-7xl px-5 pt-8">
+          <TuitionGridSkeleton count={6} />
+        </div>
+      </section>
     );
   }
 

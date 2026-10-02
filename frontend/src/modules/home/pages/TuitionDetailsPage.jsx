@@ -32,6 +32,7 @@ import {
 import { toast } from "react-hot-toast";
 import { getTuitionById, unlockContact } from "../service/tuitionApi.js";
 import { useAuth } from "../../../context/AuthContext";
+import { TuitionDetailsSkeleton } from "../../../shared/ui/Skeleton";
 
 const TuitionDetailsPage = () => {
   const { id } = useParams();
@@ -1104,29 +1105,7 @@ function SidebarRow({
 ============================================================= */
 
 function LoadingState() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f7f8fa] px-4">
-
-      <div className="w-full max-w-sm rounded-[28px] border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-200/40">
-
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950 text-white">
-          <BookOpen size={23} />
-        </div>
-
-        <div className="mx-auto mt-5 h-1.5 w-32 overflow-hidden rounded-full bg-slate-100">
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-slate-900" />
-        </div>
-
-        <p className="mt-4 text-sm font-bold text-slate-700">
-          Loading tuition details
-        </p>
-
-        <p className="mt-1 text-xs text-slate-400">
-          Preparing the requirement overview...
-        </p>
-      </div>
-    </div>
-  );
+  return <TuitionDetailsSkeleton />;
 }
 
 /* =============================================================
