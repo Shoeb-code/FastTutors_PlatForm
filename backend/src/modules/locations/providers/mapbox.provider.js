@@ -4,11 +4,7 @@ import { env } from "../../../app/config/env.js";
 const MAPBOX_BASE_URL = "https://api.mapbox.com";
 
 const getApiToken = () => {
-  if (!env.MAPBOX_SECRET_TOKEN) {
-    throw new Error("MAPBOX_SECRET_TOKEN is not configured");
-  }
-
-  return env.MAPBOX_SECRET_TOKEN;
+  return env.MAPBOX_SECRET_TOKEN || "";
 };
 
 /**
@@ -22,6 +18,10 @@ const getApiToken = () => {
  */
 export const autocomplete = async (query) => {
   if (!query || !query.trim()) {
+    return [];
+  }
+
+  if (!env.MAPBOX_SECRET_TOKEN) {
     return [];
   }
 
@@ -64,6 +64,10 @@ export const reverseGeocode = async (latitude, longitude) => {
     longitude === null
   ) {
     throw new Error("Latitude and longitude are required");
+  }
+
+  if (!env.MAPBOX_SECRET_TOKEN) {
+    return null;
   }
 
   const response = await axios.get(

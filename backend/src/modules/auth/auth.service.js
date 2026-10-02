@@ -137,20 +137,25 @@ export const loginUserService = async (payload) => {
 
   const { email, password } = payload;
   if (!email || !password) {
-    throw new Error( "Email and password are required");
+    const err = new Error("Email and password are required");
+    err.status = 400;
+    throw err;
   }
 
   const user = await User.findOne({email}).select("+password");
-  
 
   if (!user) {
-    throw new Error("Invalid email or password");
+    const err = new Error("Invalid email or password");
+    err.status = 401;
+    throw err;
   }
 
   const isPasswordMatch = await bcrypt.compare(password,user.password);
 
   if (!isPasswordMatch) {
-    throw new Error("Invalid email or password" );
+    const err = new Error("Invalid email or password");
+    err.status = 401;
+    throw err;
   }
 
   const tokenPayload = {
@@ -164,7 +169,13 @@ export const loginUserService = async (payload) => {
 
      const tokens = generateTokens(tokenPayload);
      
-     await redisClient.setEx(`refresh:${user._id}`,7*24*60*60,tokens.refreshToken)
+     if (redisClient.isOpen) {
+       try {
+         await redisClient.setEx(`refresh:${user._id}`, 7 * 24 * 60 * 60, tokens.refreshToken);
+       } catch (err) {
+         console.warn("Redis token save skipped:", err.message);
+       }
+     }
 
 
   return {
@@ -208,15 +219,17 @@ export const refreshTokenService = async (refreshToken) => {
   throw err;
 }
 
-   const redisKey = `refresh:${decoded.id}`;
-
-  const storedToken = await redisClient.get(redisKey);
-
-  if (!storedToken) {
-    throw new Error("Invalid refresh token");
-  }
-  if (storedToken !== refreshToken) {
-    throw new Error("Refresh token mismatch");
+  if (redisClient.isOpen) {
+    try {
+      const redisKey = `refresh:${decoded.id}`;
+      const storedToken = await redisClient.get(redisKey);
+      if (storedToken && storedToken !== refreshToken) {
+        throw new Error("Refresh token mismatch");
+      }
+    } catch (err) {
+      if (err.message === "Refresh token mismatch") throw err;
+      console.warn("Redis check bypassed during refresh token:", err.message);
+    }
   }
   let account;
   if (decoded.role === "parent") {
@@ -225,13 +238,16 @@ export const refreshTokenService = async (refreshToken) => {
     account = await User.findById(decoded.id);
   }
   if (!account) {
+    account = (await Parent.findById(decoded.id)) || (await User.findById(decoded.id));
+  }
+  if (!account) {
     throw new Error("User not found");
   }
   return {
     accessToken: generateAccessToken({
       id: account._id,
       email: account.email,
-      role: account.role,      
+      role: account.role || decoded.role || "user",      
     }),
   };
 };

@@ -43,11 +43,32 @@ export const verifyParentOtp = async (req, res) => {
   try {
     const result = await verifyParentOtpService(req.body);
 
+    const isProduction = env.NODE_ENV === "production";
+
+    if (result.accessToken) {
+      res.cookie("accessToken", result.accessToken, {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        maxAge: 15 * 60 * 1000,
+      });
+    }
+
+    if (result.refreshToken) {
+      res.cookie("refreshToken", result.refreshToken, {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+      });
+    }
+
     return res.status(201).json({
       success: true,
       message: result.message,
       parent: result.parent,
       tuition: result.tuition,
+      accessToken: result.accessToken,
     });
   } catch (error) {
     return res.status(400).json({
@@ -121,7 +142,7 @@ export const verifyParentLoginOtp = async (req, res, next) => {
 
 export const getCurrentParent = async (req, res, next) => {
   try {
-    const parent = await getCurrentParentService(req.user.id);
+    const parent = await getCurrentParentService(req.user.id, req.user.email);
 
     return res.status(200).json({
       success: true,
@@ -138,7 +159,7 @@ export const getCurrentParent = async (req, res, next) => {
 
 export const getParentDashboard = async (req, res, next) => {
   try {
-    const response = await getParentDashboardService(req.user.id);
+    const response = await getParentDashboardService(req.user.id, req.user.email);
 
     return res.status(200).json({
       success: true,
@@ -155,7 +176,7 @@ export const getParentDashboard = async (req, res, next) => {
 
 export const getParentEnquiries = async (req, res, next) => {
   try {
-    const response = await getParentEnquiriesService(req.user.id);
+    const response = await getParentEnquiriesService(req.user.id, req.user.email);
 
     return res.status(200).json({
       success: true,

@@ -49,7 +49,7 @@ export const verifyOtp = async (req, res, next) => {
           httpOnly:true,
           secure:isProduction,
           sameSite: isProduction? "none":"lax",
-          maxAge:2 *60 *1000,
+          maxAge:15 * 60 * 1000,
         }
       );
   
@@ -109,7 +109,7 @@ export const logoutUser = async (req, res, next) => {
 
   try {
 
-    const refreshToken = req.cookies?.refreshToken;
+    const refreshToken = req.cookies?.refreshToken || req.body?.refreshToken;
 
     /* NO TOKEN */
     if (!refreshToken) {
@@ -135,6 +135,7 @@ export const logoutUser = async (req, res, next) => {
     return res.status(200).json({
         success:true,
         message:"Token refreshed",
+        accessToken: result.accessToken,
       });
 
   } catch (error) {
