@@ -8,7 +8,7 @@ const createRateLimiter =({keyPrefix, limit, windowSeconds,keyGenerator})=>{
     return async(req,res,next)=>{
         try {
             const identifier = keyGenerator(req);
-            const key =`rate:${keyPrefix}:${identifier}`
+            const key =`rate:${keyPrefix}:${identifier}`;
             const count = await redisClient.incr(key);
 
             if(count===1){
@@ -19,14 +19,12 @@ const createRateLimiter =({keyPrefix, limit, windowSeconds,keyGenerator})=>{
                 return res.status(429).json({
                     success:false,
                     message:"Too many requests. Please try again later.",
-            })
-           
-        }
-         next();
+                });
+            }
+            next();
         } catch (error) {
-               console.error("Rate limiter error:",error);
-                // don't break auhtentication if Redis itself as an issue 
-                next();
+            // Silently fall back and continue so rate limiter failure doesn't block legitimate users
+            next();
         }
     }
 }
