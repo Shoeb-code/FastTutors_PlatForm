@@ -17,6 +17,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { getAppliedTuitions } from "../services/tutorApi";
 import toast from "react-hot-toast";
+import { Skeleton } from "../../../shared/ui/Skeleton";
 
 export default function AppliedTuitions() {
   const navigate = useNavigate();
@@ -45,15 +46,31 @@ export default function AppliedTuitions() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="relative flex h-12 w-12 items-center justify-center">
-            <div className="absolute inset-0 animate-ping rounded-full bg-indigo-400/20" />
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
+      <div className="min-h-screen bg-slate-50/60 px-4 py-8 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl space-y-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-2">
+              <Skeleton className="h-8 w-56 rounded-xl" />
+              <Skeleton className="h-4 w-72 rounded-md" />
+            </div>
+            <Skeleton className="h-10 w-32 rounded-full" />
           </div>
-          <p className="text-base font-medium text-slate-500">
-            Fetching your applications...
-          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="rounded-3xl border border-slate-200 bg-white p-6 space-y-4">
+                <div className="flex justify-between items-start">
+                  <Skeleton className="h-6 w-24 rounded-full" />
+                  <Skeleton className="h-6 w-20 rounded-full" />
+                </div>
+                <Skeleton className="h-6 w-3/4 rounded-lg" />
+                <Skeleton className="h-4 w-full rounded" />
+                <div className="pt-4 border-t border-slate-100 flex justify-between items-center">
+                  <Skeleton className="h-6 w-24 rounded-md" />
+                  <Skeleton className="h-10 w-28 rounded-xl" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );

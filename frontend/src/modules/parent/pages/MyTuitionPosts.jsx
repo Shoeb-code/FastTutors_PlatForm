@@ -17,11 +17,13 @@ import {
  
   AlertTriangle,
   BookOpen,
+  ShieldCheck,
 
 } from "lucide-react";
 
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import { getMyEnquiries, deleteTuition } from "../services/parentApi";
+import { Skeleton } from "../../../shared/ui/Skeleton";
 
 export default function MyTuitionPosts() {
   const navigate = useNavigate();
@@ -30,6 +32,7 @@ export default function MyTuitionPosts() {
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [tuitionPosts, setTuitionPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [authError, setAuthError] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   const [selectedPostId, setSelectedPostId] = useState(null);
@@ -38,10 +41,21 @@ export default function MyTuitionPosts() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
+        setAuthError(false);
         const response = await getMyEnquiries();
         setTuitionPosts(response.data || []);
       } catch (error) {
-        toast.error(error.message || "Failed to load tuition posts");
+        if (
+          error?.status === 401 ||
+          error?.statusCode === 401 ||
+          error?.response?.status === 401 ||
+          error?.message?.toLowerCase().includes("unauthorized") ||
+          error?.message?.toLowerCase().includes("token")
+        ) {
+          setAuthError(true);
+        } else {
+          toast.error(error.message || "Failed to load tuition posts");
+        }
       } finally {
         setLoading(false);
       }
@@ -102,14 +116,31 @@ export default function MyTuitionPosts() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[450px] flex-col items-center justify-center space-y-4">
-        <div className="relative flex h-12 w-12 items-center justify-center">
-          <div className="absolute h-full w-full animate-ping rounded-full bg-indigo-400 opacity-20" />
-          <div className="h-10 w-10 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+      <div className="mx-auto max-w-7xl space-y-8 p-4 sm:p-6 lg:p-8 min-h-screen bg-slate-50/40">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-2">
+            <Skeleton className="h-8 w-56 rounded-xl" />
+            <Skeleton className="h-4 w-80 rounded-md" />
+          </div>
+          <Skeleton className="h-11 w-36 rounded-xl" />
         </div>
-        <p className="text-sm font-semibold text-slate-500">
-          Loading your tuition listings...
-        </p>
+        <Skeleton className="h-14 w-full rounded-3xl" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="rounded-3xl border border-slate-200 bg-white p-6 space-y-4">
+              <div className="flex justify-between items-start">
+                <Skeleton className="h-6 w-28 rounded-full" />
+                <Skeleton className="h-6 w-20 rounded-full" />
+              </div>
+              <Skeleton className="h-6 w-3/4 rounded-lg" />
+              <Skeleton className="h-4 w-full rounded-md" />
+              <div className="pt-4 border-t border-slate-100 flex justify-between">
+                <Skeleton className="h-8 w-24 rounded-lg" />
+                <Skeleton className="h-8 w-20 rounded-lg" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -173,7 +204,40 @@ export default function MyTuitionPosts() {
 
       {/* POSTS GRID */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredPosts.length === 0 ? (
+        {authError ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="col-span-full flex flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white py-16 px-6 text-center shadow-sm"
+          >
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+              <ShieldCheck size={30} />
+            </div>
+
+            <h3 className="mt-4 text-xl font-bold text-slate-900">
+              Parent Sign In Required
+            </h3>
+
+            <p className="mt-1 max-w-sm text-sm text-slate-500">
+              Please sign in to view and manage your posted tuition enquiries.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                onClick={() => navigate("/parent-login")}
+                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-700 active:scale-95"
+              >
+                Sign In as Parent
+              </button>
+              <button
+                onClick={() => navigate("/post-tuition")}
+                className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95"
+              >
+                Post New Tuition
+              </button>
+            </div>
+          </motion.div>
+        ) : filteredPosts.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}

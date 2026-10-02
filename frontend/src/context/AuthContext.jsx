@@ -28,129 +28,130 @@ export const AuthProvider =({children,}) => {
     };
 
   /* VERIFY OTP */
-  const verifyOtp =async ( otpData) => {
-      try {
-        setLoading( true);
-        const response = await verifyUserOtp(otpData);
-        setUser(response.user);
-        setIsAuthenticated(true);
-        return response;
-      } catch (
-        error
-      ) {
-
-        toast.error(error.message ||"OTP verification failed");
-
-      } finally {
-        setLoading(false);
-      }
-    };
+  const verifyOtp = async (otpData) => {
+    try {
+      setLoading(true);
+      const response = await verifyUserOtp(otpData);
+      setUser(response.user);
+      setIsAuthenticated(true);
+      localStorage.setItem("isLoggedIn", "true");
+      return response;
+    } catch (error) {
+      toast.error(error.message || "OTP verification failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   /* LOGIN TUTOR */
-  const loginUser =async (loginData) => {
-      try {
-        setLoading(true);
-        const response = await loginUserApi(loginData );
-        setUser(response.user);
-        setIsAuthenticated(true);
+  const loginUser = async (loginData) => {
+    try {
+      setLoading(true);
+      const response = await loginUserApi(loginData);
+      setUser(response.user);
+      setIsAuthenticated(true);
+      localStorage.setItem("isLoggedIn", "true");
 
-        toast.success(response.message || "Login successful");
+      toast.success(response.message || "Login successful");
 
-        return {
-          success:true,
-          data:response,
-        };
+      return {
+        success: true,
+        data: response,
+      };
+    } catch (error) {
+      const message = error.response?.data?.message || "Login failed";
+      toast.error(message);
 
-      } catch ( error ) {
-        const message = error.response?.data?.message ||"Login failed";
-        toast.error(message);
-
-        return {
-          success:false, message,
-        };
-
-      } finally {
-        setLoading(false);
-      }
-    };
+      return {
+        success: false,
+        message,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
 
   /* LOGIN PARENT */
   const loginParent = (parent) => {
-      setUser(parent);
-      setIsAuthenticated(true);
-    };
+    setUser(parent);
+    setIsAuthenticated(true);
+    localStorage.setItem("isLoggedIn", "true");
+  };
 
   /* RESEND OTP */
   const resendOtp = async (email) => {
-      try {
-        setLoading(true);
-        return await resendOtpApi(email);
+    try {
+      setLoading(true);
+      return await resendOtpApi(email);
+    } catch (error) {
+      toast.error(error.response?.data?.message || "OTP failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  /* LOGOUT */
+  const logoutUser = async () => {
+    try {
+      await logoutApi();
+    } catch (error) {
+      console.log(error);
+    } finally {
+      localStorage.removeItem("isLoggedIn");
+      setUser(null);
+      setIsAuthenticated(false);
+    }
+  };
+
+  /* RESTORE SESSION */
+  useEffect(() => {
+    const restoreUser = async () => {
+      const hasSession = localStorage.getItem("isLoggedIn") === "true";
+      if (!hasSession) {
+        setUser(null);
+        setIsAuthenticated(false);
+        setLoading(false);
+        return;
+      }
+
+      try {
+        /* TRY TUTOR */
+        try {
+          const tutor = await getCurrentUserApi();
+          if (tutor?.user) {
+            setUser(tutor.user);
+            setIsAuthenticated(true);
+            return;
+          }
+        } catch (error) {
+          // Tutor auth failed
+        }
+
+        /* TRY PARENT */
+        try {
+          const parent = await getCurrentParent();
+          if (parent?.parent) {
+            setUser(parent.parent);
+            setIsAuthenticated(true);
+            return;
+          }
+        } catch (error) {
+          // Parent auth failed
+        }
+
+        /* NO VALID USER - SESSION EXPIRED */
+        localStorage.removeItem("isLoggedIn");
+        setUser(null);
+        setIsAuthenticated(false);
       } catch (error) {
-        toast.error(error.response?.data?.message || "OTP failed");
+        localStorage.removeItem("isLoggedIn");
+        setUser(null);
+        setIsAuthenticated(false);
       } finally {
         setLoading(false);
       }
     };
 
-  /* LOGOUT */
-  const logoutUser = async () => {
-
-    try {
-        await logoutApi();
-    } catch (error) {
-        console.log(error);
-    } finally {
-        setUser(null);
-        setIsAuthenticated(false);
-    }
-
-};
-
-  /* RESTORE SESSION */
-  useEffect(() => {
-
-    const restoreUser = async () => {
-  
-        try {
-          /* TRY TUTOR */
-          try {
-            const tutor = await getCurrentUserApi();
-            if (tutor?.user) {
-              setUser(tutor.user);
-              setIsAuthenticated(true);
-              return;
-            }
-  
-          } catch (error) {
-            console.log("Tutor auth failed",error);
-          }
-          /* TRY PARENT */
-          try {
-            const parent = await getCurrentParent();
-            
-            if (parent?.parent) {
-              setUser(parent.parent);
-              setIsAuthenticated(true);
-              return;
-            }
-  
-          } catch (error) {
-            console.log("Parent auth failed",error);
-          }
-          /* NO USER */
-          setUser(null);
-          setIsAuthenticated(false);
-        } catch (error) {
-          console.log(error);
-          setUser(null);
-          setIsAuthenticated(false);
-  
-        } finally {
-          /* ALWAYS RUNS */
-          setLoading(false);
-        }
-      };
     restoreUser();
   }, []);
 

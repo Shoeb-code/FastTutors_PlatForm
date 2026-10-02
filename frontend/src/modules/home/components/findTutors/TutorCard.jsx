@@ -67,7 +67,7 @@ export default function TutorCard({ tutor }) {
               <div className="min-w-0">
 
                 <h3 className="truncate text-lg sm:text-xl font-black text-slate-900 transition group-hover:text-black">
-                  {tutor.name}
+                  {tutor.userId?.name || tutor.name || "Tutor"}
                 </h3>
 
                 <div className="mt-1 flex items-center gap-1 text-xs sm:text-sm text-slate-500">
@@ -241,7 +241,7 @@ export default function TutorCard({ tutor }) {
     whileTap={{ scale: 0.97 }}
   >
     <Link
-      to={`/tutors/${tutor._id}`}
+      to={`/tutors/${tutor._id || tutor.id}`}
       className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
     >
       View Profile

@@ -17,8 +17,10 @@ import OtpVerificationStep from "../components/postTuition/OtpVerificationStep";
 
 import { GraduationCap, BookOpen, UserCheck,  MapPin, Wallet, ShieldCheck } from "lucide-react";
 import { sendParentOtp, verifyParentOtp } from "../services/parentApi";
+import { useAuth } from "../../../context/AuthContext";
 
 export default function PostTuitionPage() {
+ const { loginParent } = useAuth();
 
  const validateCurrentStep = () => {
   const newErrors = {};
@@ -185,6 +187,9 @@ export default function PostTuitionPage() {
     try {
       setIsLoading(true);
       const response = await verifyParentOtp({email:formData.email,otp:formData.otp});
+      if (response?.parent) {
+        loginParent(response.parent);
+      }
       toast.success(response.message || "Tuition requirements posted successfully");
       navigate("/parent/mytuition");
     } catch (error) {
