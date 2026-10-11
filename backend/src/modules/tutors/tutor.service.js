@@ -158,27 +158,82 @@ export const getAppliedTuitionDetailsService = async (userId,tuitionId) => {
   };
 };
 
-export const getAllTutorsService = async(query)=>{
-    
-  const page = Number(query.page) || 1;
-  const limit = Number(query.limit) || 12;
+export const getAllTutorsService = async (query = {}) => {
+  const page = Math.max(1, Number(query.page) || 1);
+  const limit = Math.max(1, Math.min(100, Number(query.limit) || 12));
+  const skip = (page - 1) * limit;
 
-  const skip = (page-1)*limit;
+  const filter = {
+    status: { $ne: "blocked" },
+    isAvailable: { $ne: false },
+  };
 
-  const tutors= await Tutor.find({status:"active",isAvailable: true})
-     .populate( "userId", "name ").sort({ createdAt: -1,})
-    .skip(skip).limit(limit).lean();
+  if (query.city && query.city.trim() && query.city.toLowerCase() !== "all" && query.city.toLowerCase() !== "all cities") {
+    filter["location.city"] = { $regex: new RegExp(`^${query.city.trim()}$`, "i") };
+  }
 
-    const totalTutors= await Tutor.countDocuments({status:"active",isAvailable: true})
+  if (query.subject && query.subject.trim() && query.subject.toLowerCase() !== "all") {
+    filter["subjects"] = { $regex: new RegExp(query.subject.trim(), "i") };
+  }
 
-    
-    return {
-      tutors,
-      pagination:{page, limit ,totalPages: Math.ceil(totalTutors / limit ),},
-      hasNextPage: page < Math.ceil(totalTutors / limit),
-      hasPrevPage: page > 1,
-    }
-}
+  if (query.teachingMode && query.teachingMode.trim() && query.teachingMode.toLowerCase() !== "all") {
+    filter["teachingModes"] = query.teachingMode.trim().toLowerCase();
+  }
+
+  if (query.search && query.search.trim()) {
+    const searchRegex = { $regex: query.search.trim(), $options: "i" };
+    filter.$or = [
+      { headline: searchRegex },
+      { bio: searchRegex },
+      { subjects: searchRegex },
+      { "location.city": searchRegex },
+      { classes: searchRegex },
+    ];
+  }
+
+  if (query.minPrice || query.maxPrice) {
+    filter["pricing.hourlyRate"] = {};
+    if (query.minPrice) filter["pricing.hourlyRate"].$gte = Number(query.minPrice);
+    if (query.maxPrice) filter["pricing.hourlyRate"].$lte = Number(query.maxPrice);
+  }
+
+  let sortObj = { createdAt: -1 };
+  if (query.sortBy === "rating") {
+    sortObj = { averageRating: -1, createdAt: -1 };
+  } else if (query.sortBy === "experience") {
+    sortObj = { experience: -1, createdAt: -1 };
+  } else if (query.sortBy === "price_asc") {
+    sortObj = { "pricing.hourlyRate": 1, createdAt: -1 };
+  } else if (query.sortBy === "price_desc") {
+    sortObj = { "pricing.hourlyRate": -1, createdAt: -1 };
+  }
+
+  const [tutors, totalTutors, distinctCities] = await Promise.all([
+    Tutor.find(filter)
+      .populate("userId", "name email phone profilePhoto")
+      .sort(sortObj)
+      .skip(skip)
+      .limit(limit)
+      .lean(),
+    Tutor.countDocuments(filter),
+    Tutor.distinct("location.city", { "location.city": { $exists: true, $ne: "" } }),
+  ]);
+
+  const totalPages = Math.ceil(totalTutors / limit) || 1;
+
+  return {
+    tutors,
+    distinctCities: distinctCities.filter(Boolean),
+    pagination: {
+      page,
+      limit,
+      totalTutors,
+      totalPages,
+    },
+    hasNextPage: page < totalPages,
+    hasPrevPage: page > 1,
+  };
+};
 
 export const getTutorByIdService = async (id) => {
 

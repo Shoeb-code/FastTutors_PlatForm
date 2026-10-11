@@ -1,5 +1,6 @@
 import Parent from "./parent.model.js";
 import Tuition from "../tuitions/tuition.model.js";
+import Tutor from "../tutors/tutor.model.js";
 import redisClient from "../../app/config/redis.js";
 import generateOtp from "../../app/utils/generateOtp.js";
 import sendOtpMail from "../../app/utils/sendOtpMail.js";
@@ -473,3 +474,76 @@ export const  updateParentProfileService = async(parentId,data)=>{
       await parent.save();
       return parent;
 }
+
+export const addSavedTutorService = async (parentId, tutorId) => {
+  const parent = await Parent.findById(parentId);
+  if (!parent) {
+    const error = new Error("Parent not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const tutor = await Tutor.findById(tutorId);
+  if (!tutor) {
+    const error = new Error("Tutor not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (!parent.savedTutors) {
+    parent.savedTutors = [];
+  }
+
+  const exists = parent.savedTutors.some((id) => id.toString() === tutorId.toString());
+  if (!exists) {
+    parent.savedTutors.push(tutorId);
+    await parent.save();
+  }
+
+  return {
+    savedTutors: parent.savedTutors,
+    message: "Tutor added to your cart / saved list successfully",
+  };
+};
+
+export const getSavedTutorsService = async (parentId) => {
+  const parent = await Parent.findById(parentId).populate({
+    path: "savedTutors",
+    populate: {
+      path: "userId",
+      select: "name email phone profilePhoto",
+    },
+  });
+
+  if (!parent) {
+    const error = new Error("Parent not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return parent.savedTutors || [];
+};
+
+export const removeSavedTutorService = async (parentId, tutorId) => {
+  const parent = await Parent.findById(parentId);
+  if (!parent) {
+    const error = new Error("Parent not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (!parent.savedTutors) {
+    parent.savedTutors = [];
+  }
+
+  parent.savedTutors = parent.savedTutors.filter(
+    (id) => id.toString() !== tutorId.toString()
+  );
+
+  await parent.save();
+
+  return {
+    savedTutors: parent.savedTutors,
+    message: "Tutor removed from saved list",
+  };
+};
