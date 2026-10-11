@@ -42,12 +42,14 @@ export default function Navbar() {
     { name: "Recent Tuitions", path: "/recent-tuitions" },
     { name: "My Tuitions", path: "/parent/posts", icon: BookOpen },
     { name: "Find Tutors", path: "/find-tutors" },
+    { name: "By City", path: "/tutors/city" },
   ];
 
   const publicLinks = [
     { name: "Home", path: "/" },
-    { name: "Recent Tuitions", path: "/recent-tuitions" },
     { name: "Find Tutors", path: "/find-tutors" },
+    { name: "By City", path: "/tutors/city" },
+    { name: "Recent Tuitions", path: "/recent-tuitions" },
     { name: "Become Tutor", path: "/become-tutor" },
     { name: "Post Tuition", path: "/post-tuition" },
     { name: "About", path: "/about" },
@@ -94,9 +96,9 @@ export default function Navbar() {
                 key={link.name}
                 to={link.path}
                 className={({ isActive }) =>
-                  `rounded-lg px-5 py-2.5 text-[14px] font-bold transition-all ${
+                  `rounded-lg px-4 py-2 text-[14px] font-medium transition-all ${
                     isActive
-                      ? "bg-slate-900 text-white shadow-sm"
+                      ? "bg-slate-900 text-white font-semibold shadow-xs"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
                   }`
                 }
@@ -107,18 +109,18 @@ export default function Navbar() {
           </nav>
 
           {/* DESKTOP USER SESSION ACTION TRIGGERS */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2.5">
             {!isAuthenticated ? (
               <>
                 <button
                   onClick={() => setLoginDrawerOpen(true)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-[16px] font-bold text-blue-700 transition-all hover:bg-slate-50 hover:border-blue-300"
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-[15px] font-semibold text-slate-700 transition-all hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300"
                 >
                   Login
                 </button>
                 <Link
                   to="/tutor-register"
-                  className="rounded-xl bg-slate-900 px-4 py-2 text-[16px] font-bold text-white shadow-sm hover:bg-slate-800 transition-all"
+                  className="rounded-xl bg-slate-900 px-4 py-2 text-[15px] font-semibold text-white shadow-xs hover:bg-indigo-600 transition-all"
                 >
                   Get Started
                 </Link>
