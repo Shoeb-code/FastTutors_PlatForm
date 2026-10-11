@@ -1,194 +1,150 @@
 // src/modules/home/components/about/TutorBenefits.jsx
 
 import { motion } from "framer-motion";
-import { Wallet,Coins, TrendingUp,Users, Clock3, GraduationCap, ShieldCheck, Sparkles,ArrowUpRight,Star, } from "lucide-react";
+import { 
+  Wallet, Users, Clock3, TrendingUp, 
+  Coins, ShieldCheck, Sparkles, ArrowUpRight, CheckCircle2 
+} from "lucide-react";
 
 export default function TutorBenefits() {
   const benefits = [
     {
       icon: Wallet,
-      title: "Flexible Earnings",
-      description: "Set your own pricing and earn through online or offline tutoring sessions.",
-      gradient: "from-emerald-600 to-emerald-700",
-      bg: "bg-emerald-50 text-emerald-600",
+      tag: "Earnings",
+      title: "Set Your Own Fees",
+      desc: "Retain complete control over your hourly pricing and tuition fees.",
+      badge: "100% Control",
+      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-200/80",
+      tagStyle: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
+      accentBorder: "hover:border-emerald-300",
+      checkColor: "text-emerald-600",
     },
     {
       icon: Users,
-      title: "Student Leads",
-      description: "Connect with parents actively searching for tutors in your expertise.",
-      gradient: "from-indigo-600 to-indigo-700",
-      bg: "bg-indigo-50 text-indigo-600",
+      tag: "Students",
+      title: "Direct Student Matches",
+      desc: "Receive inquiries from verified parents actively looking for your subjects.",
+      badge: "Verified Leads",
+      iconBg: "bg-blue-50 text-[#0606cc] border-blue-200/80",
+      tagStyle: "bg-blue-50 text-[#0606cc] border-blue-200/60",
+      accentBorder: "hover:border-[#0606cc]/40",
+      checkColor: "text-[#0606cc]",
     },
     {
       icon: Clock3,
-      title: "Flexible Schedule",
-      description: "Teach at your own pace and manage availability according to your routine.",
-      gradient: "from-sky-600 to-sky-700",
-      bg: "bg-sky-50 text-sky-600",
+      tag: "Schedule",
+      title: "Flexible Teaching Hours",
+      desc: "Choose between home or online classes and customize your availability.",
+      badge: "Your Timings",
+      iconBg: "bg-purple-50 text-purple-600 border-purple-200/80",
+      tagStyle: "bg-purple-50 text-purple-700 border-purple-200/60",
+      accentBorder: "hover:border-purple-300",
+      checkColor: "text-purple-600",
     },
     {
       icon: TrendingUp,
-      title: "Career Growth",
-      description: "Build long-term credibility, ratings, and reputation as an educator.",
-      gradient: "from-amber-600 to-amber-700",
-      bg: "bg-amber-50 text-amber-600",
+      tag: "Growth",
+      title: "Career & Reputation",
+      desc: "Build reviews and educator ratings to command higher tuition rates.",
+      badge: "Ratings & Trust",
+      iconBg: "bg-amber-50 text-amber-600 border-amber-200/80",
+      tagStyle: "bg-amber-50 text-amber-700 border-amber-200/60",
+      accentBorder: "hover:border-amber-300",
+      checkColor: "text-amber-600",
     },
     {
       icon: Coins,
-      title: "FastCoins Boost",
-      description: "Increase profile visibility and attract more students with premium reach.",
-      gradient: "from-violet-600 to-violet-700",
-      bg: "bg-violet-50 text-violet-600",
+      tag: "Promotion",
+      title: "FastCoins Profile Boost",
+      desc: "Amplify your listing visibility to appear at the top of local searches.",
+      badge: "Priority Reach",
+      iconBg: "bg-violet-50 text-violet-600 border-violet-200/80",
+      tagStyle: "bg-violet-50 text-violet-700 border-violet-200/60",
+      accentBorder: "hover:border-violet-300",
+      checkColor: "text-violet-600",
     },
     {
       icon: ShieldCheck,
-      title: "Trusted Platform",
-      description: "Build your profile on a platform designed for safety and professional growth.",
-      gradient: "from-rose-600 to-rose-700",
-      bg: "bg-rose-50 text-rose-600",
+      tag: "Safety",
+      title: "Verified Credibility",
+      desc: "Gain the FastTutors verified badge to attract serious, committed parents.",
+      badge: "Verified Badge",
+      iconBg: "bg-rose-50 text-rose-600 border-rose-200/80",
+      tagStyle: "bg-rose-50 text-rose-700 border-rose-200/60",
+      accentBorder: "hover:border-rose-300",
+      checkColor: "text-rose-600",
     },
   ];
 
   return (
     <div className="relative">
       
-      {/* HEADER SECTION CHIP & TITLES */}
+      {/* HEADER SECTION */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mx-auto max-w-3xl text-center"
+        className="mx-auto max-w-2xl text-center"
       >
-        <div className="inline-flex items-center gap-2 rounded-lg border border-violet-100 bg-white px-3 py-1.5 shadow-sm">
-          <Sparkles size={14} className="text-violet-600" />
-          <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-            For Tutors
-          </span>
-        </div>
-
-        <h2 className="mt-6 text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
-          Helping tutors{" "}
-          <span className="bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 bg-clip-text text-transparent">
-            teach, earn & grow
-          </span>
+        <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.2]">
+          Built for <span className="text-[#0606cc]">Educator Growth</span>
         </h2>
 
-        <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-500 max-w-2xl mx-auto font-medium">
-          FastTutors empowers educators with flexible options, localized student match notifications, enhanced profile tools, and long-term professional credibility.
+        <p className="mt-3 text-base sm:text-lg leading-[1.5] text-slate-600 font-normal">
+          Teach on your own terms, scale your student base, and build a lasting career.
         </p>
       </motion.div>
 
-      {/* CORE EXPERIENCE WORKFLOW AND BENTO MATRIX */}
-      <div className="mt-12 sm:mt-16 grid gap-6 xl:grid-cols-12 items-start">
-        
-        {/* LEFT COLUMN: BENEFIT TILES GRID */}
-        <div className="grid gap-4 sm:grid-cols-2 xl:col-span-7 ordered-last xl:order-first">
-          {benefits.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05, duration: 0.4 }}
-                whileHover={{ y: -4 }}
-                className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs transition-all"
-              >
-                <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.gradient}`} />
-
-                <div className="flex items-start justify-between">
-                  <div className={`flex h-11 w-11 items-center justify-center rounded-lg ${item.bg}`}>
-                    <Icon size={23} />
+      {/* 6-CARD ALL-WHITE GRID WITH COLORFUL ICONS */}
+      <div className="mt-10 sm:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {benefits.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05, duration: 0.35 }}
+              whileHover={{ y: -4 }}
+              className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg border border-slate-200/90 ${item.accentBorder} transition-all duration-300 flex flex-col justify-between`}
+            >
+              <div>
+                {/* TOP BAR WITH COLORFUL ICON */}
+                <div className="flex items-center justify-between">
+                  <div className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border ${item.iconBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}>
+                    <Icon size={20} />
                   </div>
 
-                  <ArrowUpRight
-                    size={16}
-                    className="text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 text-slate-400 group-hover:text-slate-700 transition-colors">
+                    <ArrowUpRight size={14} />
+                  </div>
                 </div>
 
-                <h3 className="mt-5 text-[15px] sm:text-[18px] font-black text-slate-900 tracking-tight">
+                {/* TITLE */}
+                <h3 className="mt-4 text-base sm:text-lg font-bold tracking-tight text-slate-900">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-[14px] sm:text-[15px] leading-relaxed text-slate-600 font-medium">
-                  {item.description}
+                {/* DESCRIPTION */}
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 font-normal">
+                  {item.desc}
                 </p>
-              </motion.div>
-            );
-          })}
-        </div>
+              </div>
 
-        {/* RIGHT COLUMN: HERO CONTEXT SPOTLIGHT CARD */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-2xl bg-slate-900 p-5 sm:p-8 text-white shadow-md xl:col-span-5"
-        >
-          <div className="absolute right-0 top-0 h-[200px] w-[200px] rounded-full bg-violet-500/10 blur-[70px]" />
-
-          <div className="relative">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 border border-white/10 backdrop-blur-md">
-              <GraduationCap size={25} className="text-violet-400" />
-            </div>
-
-            <p className="mt-6 text-[15px] font-bold uppercase tracking-wider text-slate-400">
-              Tutor Growth
-            </p>
-
-            <h3 className="mt-2 text-xl sm:text-2xl font-black leading-tight text-white tracking-tight">
-              Build a rewarding teaching career
-            </h3>
-
-            <p className="mt-3 text-[14px] sm:text-[18px] leading-relaxed text-slate-400 font-medium">
-              We help professional educators scale their student reach, grow localized market credibility, manage calendar streams, and secure independent revenues safely.
-            </p>
-
-            {/* CAPACITY PERFORMANCE STAT BADGES */}
-            <div className="mt-8 grid grid-cols-3 gap-3">
-              {[
-                { value: "Targeted", label: "Potential" },
-                { value: "2K+", label: "Educators" },
-                { value: "4.9★", label: "Rating" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl bg-white/5 border border-white/5 p-3 text-center backdrop-blur-md"
-                >
-                  <h4 className="text-[12px] sm:text-[18px] font-black text-white truncate">{item.value}</h4>
-                  <p className="mt-0.5 text-[9px] text-slate-400 font-bold uppercase tracking-wider truncate">{item.label}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* STORIES ENGAGEMENT BUBBLE ACCENT */}
-            <motion.div
-              animate={{ y: [0, -4, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="mt-6 rounded-xl bg-white/5 border border-white/5 p-4 backdrop-blur-md"
-            >
-              <div className="flex items-center gap-2">
-                <div className="flex text-amber-400 gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="text-[14px] sm:text-[18px] font-bold text-white tracking-tight">
-                   Success Stories
+              {/* FOOTER BADGE PILL */}
+              <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                  <CheckCircle2 size={13} className={item.checkColor} />
+                  {item.badge}
                 </span>
               </div>
-              <p className="mt-2 text-[14px] sm:text-[18px] text-slate-300 font-medium italic">
-                "FastTutors dramatically accelerated my community reach and helped build out my long-term digital profile effortlessly."
-              </p>
             </motion.div>
-          </div>
-        </motion.div>
-
+          );
+        })}
       </div>
+
     </div>
   );
 }

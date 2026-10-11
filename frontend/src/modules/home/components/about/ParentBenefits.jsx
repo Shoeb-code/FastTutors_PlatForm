@@ -1,196 +1,150 @@
 // src/modules/home/components/about/ParentBenefits.jsx
 
 import { motion } from "framer-motion";
-import {ShieldCheck,Search,GraduationCap,Clock3,
-MapPin,BadgeCheck,Star,ArrowUpRight,Sparkles,} from "lucide-react";
+import { 
+  ShieldCheck, Search, GraduationCap, Clock3, 
+  MapPin, BadgeCheck, Sparkles, ArrowUpRight, CheckCircle2 
+} from "lucide-react";
 
 export default function ParentBenefits() {
   const benefits = [
     {
       icon: ShieldCheck,
-      title: "Verified Tutors",
-      description: "Choose from trusted tutors with qualifications, experience, and teaching expertise.",
-      gradient: "from-emerald-600 to-emerald-700",
-      bg: "bg-emerald-50 text-emerald-600",
+      tag: "Verification",
+      title: "Verified Educators",
+      desc: "Pre-vetted tutors with verified credentials and identity background checks.",
+      badge: "100% Verified",
+      iconBg: "bg-blue-50 text-[#0606cc] border-blue-200/80",
+      tagStyle: "bg-blue-50 text-[#0606cc] border-blue-200/60",
+      accentBorder: "hover:border-[#0606cc]/40",
+      checkColor: "text-[#0606cc]",
     },
     {
       icon: Search,
-      title: "Smart Discovery",
-      description: "Search tutors by subject, class, city, fees, ratings, and teaching mode.",
-      gradient: "from-indigo-600 to-indigo-700",
-      bg: "bg-indigo-50 text-indigo-600",
+      tag: "Discovery",
+      title: "Smart Filter & Match",
+      desc: "Instantly filter by subject, class grade, city, budget, and learning mode.",
+      badge: "Quick Match",
+      iconBg: "bg-purple-50 text-purple-600 border-purple-200/80",
+      tagStyle: "bg-purple-50 text-purple-700 border-purple-200/60",
+      accentBorder: "hover:border-purple-300",
+      checkColor: "text-purple-600",
     },
     {
       icon: GraduationCap,
-      title: "Personalized Learning",
-      description: "Find tutors tailored to your child’s learning style and academic goals.",
-      gradient: "from-sky-600 to-sky-700",
-      bg: "bg-sky-50 text-sky-600",
+      tag: "Mentorship",
+      title: "1-on-1 Personalized Care",
+      desc: "Customized lesson plans built around your child’s learning pace and targets.",
+      badge: "Custom Pace",
+      iconBg: "bg-amber-50 text-amber-600 border-amber-200/80",
+      tagStyle: "bg-amber-50 text-amber-700 border-amber-200/60",
+      accentBorder: "hover:border-amber-300",
+      checkColor: "text-amber-600",
     },
     {
       icon: Clock3,
-      title: "Flexible Schedule",
-      description: "Choose convenient class timings for better routine and productivity.",
-      gradient: "from-amber-600 to-amber-700",
-      bg: "bg-amber-50 text-amber-600",
+      tag: "Flexibility",
+      title: "Flexible Scheduling",
+      desc: "Book class timings that align smoothly with your daily routine and timetable.",
+      badge: "Anytime",
+      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-200/80",
+      tagStyle: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
+      accentBorder: "hover:border-emerald-300",
+      checkColor: "text-emerald-600",
     },
     {
       icon: MapPin,
-      title: "Online + Offline",
-      description: "Learn from home or connect with tutors nearby for in-person classes.",
-      gradient: "from-rose-600 to-rose-700",
-      bg: "bg-rose-50 text-rose-600",
+      tag: "Mode",
+      title: "Home & Online Learning",
+      desc: "Opt for in-person home tuition nearby or interactive online sessions.",
+      badge: "Home + Digital",
+      iconBg: "bg-rose-50 text-rose-600 border-rose-200/80",
+      tagStyle: "bg-rose-50 text-rose-700 border-rose-200/60",
+      accentBorder: "hover:border-rose-300",
+      checkColor: "text-rose-600",
     },
     {
       icon: BadgeCheck,
-      title: "Trusted Platform",
-      description: "Transparent tutor profiles for confident education decisions.",
-      gradient: "from-violet-600 to-violet-700",
-      bg: "bg-violet-50 text-violet-600",
+      tag: "Safety",
+      title: "Transparent & Trusted",
+      desc: "Direct reviews from verified families and straightforward hourly pricing.",
+      badge: "Fair Rates",
+      iconBg: "bg-indigo-50 text-indigo-600 border-indigo-200/80",
+      tagStyle: "bg-indigo-50 text-indigo-700 border-indigo-200/60",
+      accentBorder: "hover:border-indigo-300",
+      checkColor: "text-indigo-600",
     },
   ];
 
   return (
     <div className="relative">
       
-      {/* HEADER SECTION CHIP & TITLES */}
+      {/* HEADER SECTION */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mx-auto max-w-3xl text-center"
+        className="mx-auto max-w-2xl text-center"
       >
-        <div className="inline-flex items-center gap-2 rounded-lg border border-sky-100 bg-white px-3 py-1.5 shadow-sm">
-          <Sparkles size={14} className="text-sky-600" />
-          <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-            For Parents
-          </span>
-        </div>
-
-        <h2 className="mt-6 text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
-          Helping parents make{" "}
-          <span className="bg-gradient-to-r from-sky-600 via-indigo-700 to-violet-700 bg-clip-text text-transparent">
-            smarter education
-          </span>{" "}
-          decisions
+        <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.2]">
+          Designed for <span className="text-[#0606cc]">Parent Confidence</span>
         </h2>
 
-        <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-500 max-w-2xl mx-auto font-medium">
-          FastTutors helps parents discover trusted educators, personalized 1-on-1 matches, and flexible learning options for their children.
+        <p className="mt-3 text-base sm:text-lg leading-[1.5] text-slate-600 font-normal">
+          Discover, compare, and connect with trusted educators for your child.
         </p>
       </motion.div>
 
-      {/* CORE EXPERIENCE WORKFLOW AND BENTO MATRIX */}
-      <div className="mt-12 sm:mt-16 grid gap-6 xl:grid-cols-12 items-start">
-        
-        {/* LEFT COLUMN: HERO CONTEXT/TRUST CARD */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-2xl bg-slate-900 p-5 sm:p-8 text-white shadow-md xl:col-span-5"
-        >
-          <div className="absolute right-0 top-0 h-[200px] w-[200px] rounded-full bg-indigo-500/10 blur-[70px]" />
-
-          <div className="relative">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 border border-white/10 backdrop-blur-md">
-              <GraduationCap size={24} className="text-sky-400" />
-            </div>
-
-            <p className="mt-6 text-[15px] font-bold uppercase tracking-wider text-slate-400">
-              Parent Experience
-            </p>
-
-            <h3 className="mt-2 text-xl sm:text-2xl font-black leading-tight text-white tracking-tight">
-              Find the right tutor with confidence
-            </h3>
-
-            <p className="mt-3 text-[14px] sm:text-[17px] leading-relaxed text-slate-400 font-medium">
-              We simplify local tutor discovery by helping parents review credentials, verify track records, and schedule targeted trial matches safely.
-            </p>
-
-            {/* FLOATING CAPABILITY DATA BADGES */}
-            <div className="mt-8 grid grid-cols-3 gap-3">
-              {[
-                { value: "98%", label: "Satisfaction" },
-                { value: "10K+", label: "Students" },
-                { value: "4.9★", label: "Rating" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl bg-white/5 border border-white/5 p-3 text-center backdrop-blur-md"
-                >
-                  <h4 className="text-[15px] sm:text-[17px]  font-black text-white">{item.value}</h4>
-                  <p className="mt-0.5 text-[10px] text-slate-400 font-bold uppercase tracking-wider">{item.label}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* LIVE FEEDBACK ACCENT ELEMENT */}
+      {/* 6-CARD ALL-WHITE GRID WITH COLORFUL ICONS */}
+      <div className="mt-10 sm:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {benefits.map((item, index) => {
+          const Icon = item.icon;
+          return (
             <motion.div
-              animate={{ y: [0, -4, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="mt-6 rounded-xl bg-white/5 border border-white/5 p-4 backdrop-blur-md"
+              key={item.title}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05, duration: 0.35 }}
+              whileHover={{ y: -4 }}
+              className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg border border-slate-200/90 ${item.accentBorder} transition-all duration-300 flex flex-col justify-between`}
             >
-              <div className="flex items-center gap-2">
-                <div className="flex text-amber-400 gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="text-[14px] font-bold text-white tracking-tight">
-                  Trusted by local families
-                </span>
-              </div>
-              <p className="mt-2 text-xs sm:text-[17px] text-slate-300 font-medium italic">
-                "Finding an experienced physics tutor near our neighborhood became completely seamless and secure."
-              </p>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* RIGHT COLUMN: DETAILED BENEFIT CARD TILES */}
-        <div className="grid gap-4 sm:grid-cols-2 xl:col-span-7">
-          {benefits.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05, duration: 0.4 }}
-                whileHover={{ y: -4 }}
-                className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs transition-all"
-              >
-                <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.gradient}`} />
-
-                <div className="flex items-start justify-between">
-                  <div className={`flex h-11 w-11 items-center justify-center rounded-lg ${item.bg}`}>
-                    <Icon size={23} />
+              <div>
+                {/* TOP BAR WITH COLORFUL ICON */}
+                <div className="flex items-center justify-between">
+                  <div className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border ${item.iconBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}>
+                    <Icon size={20} />
                   </div>
 
-                  <ArrowUpRight
-                    size={16}
-                    className="text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 text-slate-400 group-hover:text-slate-700 transition-colors">
+                    <ArrowUpRight size={14} />
+                  </div>
                 </div>
 
-                <h3 className="mt-5 text-[15px] sm:text-[19px]  text-base font-black text-slate-900 tracking-tight">
+                {/* TITLE */}
+                <h3 className="mt-4 text-base sm:text-lg font-bold tracking-tight text-slate-900">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-[14px] sm:text-[16px] leading-relaxed text-slate-600 font-medium">
-                  {item.description}
+                {/* DESCRIPTION */}
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 font-normal">
+                  {item.desc}
                 </p>
-              </motion.div>
-            );
-          })}
-        </div>
+              </div>
 
+              {/* FOOTER BADGE PILL */}
+              <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                  <CheckCircle2 size={13} className={item.checkColor} />
+                  {item.badge}
+                </span>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
+
     </div>
   );
 }

@@ -1,10 +1,247 @@
 @import "tailwindcss";
 
-.scrollbar-hide::-webkit-scrollbar {
+/* ----------------------------------------------------
+   FASTTUTORS TYPOGRAPHY DESIGN SYSTEM (Inter)
+---------------------------------------------------- */
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748B;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: #F8FAFC;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  /* Form Elements & Buttons inherit Inter */
+  input, select, textarea, button, optgroup, option {
+    font-family: inherit;
+  }
+
+  /* Default Headings styling */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  h1 {
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  h4 {
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  h5 {
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+}
+
+/* ----------------------------------------------------
+   REUSABLE TYPOGRAPHY TOKENS & UTILITY CLASSES
+---------------------------------------------------- */
+
+/* Hero Heading: 56px desktop / 36px mobile, weight 700, line-height 1.15, tracking -0.03em */
+.font-hero, .typo-hero {
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 640px) {
+  .font-hero, .typo-hero { font-size: 48px; }
+}
+@media (min-width: 1024px) {
+  .font-hero, .typo-hero { font-size: 56px; }
+}
+
+/* H1 Page Title: 40px desktop / 30px mobile, weight 700, line-height 1.2, tracking -0.025em */
+.font-h1, .typo-h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 640px) {
+  .font-h1, .typo-h1 { font-size: 36px; }
+}
+@media (min-width: 1024px) {
+  .font-h1, .typo-h1 { font-size: 40px; }
+}
+
+/* H2 Section Heading: 32px desktop / 24px mobile, weight 700, line-height 1.25, tracking -0.02em */
+.font-h2, .typo-h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  .font-h2, .typo-h2 { font-size: 28px; }
+}
+@media (min-width: 1024px) {
+  .font-h2, .typo-h2 { font-size: 32px; }
+}
+
+/* H3 Subsection Heading: 24px desktop / 20px mobile, weight 600, line-height 1.3, tracking -0.01em */
+.font-h3, .typo-h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 1024px) {
+  .font-h3, .typo-h3 { font-size: 24px; }
+}
+
+/* H4 Card Heading: 20px desktop / 18px mobile, weight 600, line-height 1.4, tracking -0.01em */
+.font-h4, .typo-h4 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 1024px) {
+  .font-h4, .typo-h4 { font-size: 20px; }
+}
+
+/* H5 Small Heading: 18px desktop / 16px mobile, weight 600, line-height 1.4 */
+.font-h5, .typo-h5 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .font-h5, .typo-h5 { font-size: 18px; }
+}
+
+/* Body Large: 18px desktop / 16px mobile, weight 400, line-height 1.6 */
+.font-body-large, .typo-body-lg {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+@media (min-width: 640px) {
+  .font-body-large, .typo-body-lg { font-size: 18px; }
+}
+
+/* Body Regular: 16px desktop & mobile, weight 400, line-height 1.55 */
+.font-body, .typo-body {
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+/* Body Small: 14px desktop & mobile, weight 400, line-height 1.5 */
+.font-body-small, .typo-body-sm {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+/* Caption: 12px, weight 400, line-height 1.4 */
+.font-caption, .typo-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* Eyebrow / Uppercase Label: 11-12px, weight 600, tracking 0.07em */
+.font-eyebrow, .typo-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* Form Label: 14px, weight 500 */
+.font-label, .typo-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+/* Primary/Secondary Button: 15-16px, weight 600 */
+.font-button, .typo-button {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* Hourly/Monthly Price: 22-24px, weight 700 */
+.font-price, .typo-price {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+@media (min-width: 640px) {
+  .font-price, .typo-price { font-size: 24px; }
+}
+
+/* Dashboard Metric Number: 28-36px, weight 700 */
+.font-metric, .typo-metric {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+@media (min-width: 640px) {
+  .font-metric, .typo-metric { font-size: 36px; }
+}
+
+/* Scrollbar utilities */
+.scrollbar-hide::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
   display: none;
 }
 
-.scrollbar-hide {
+.scrollbar-hide,
+.scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }

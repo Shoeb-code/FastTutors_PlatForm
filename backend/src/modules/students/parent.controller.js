@@ -11,6 +11,9 @@ import {
   updateTuitionService,
   verifyParentLoginOtpService,
   verifyParentOtpService,
+  addSavedTutorService,
+  getSavedTutorsService,
+  removeSavedTutorService,
 } from "./parent.service.js";
 
 import { env } from "../../app/config/env.js";
@@ -296,5 +299,51 @@ export const updateParentProfile = async (req, res) => {
       success: false,
       message: error.message || "Internal Server Error",
     });
+  }
+};
+
+// =====================================================
+// SAVED / CART TUTORS
+// =====================================================
+
+export const addSavedTutor = async (req, res, next) => {
+  try {
+    const parentId = req.user.id;
+    const { tutorId } = req.params;
+    const result = await addSavedTutorService(parentId, tutorId);
+    return res.status(200).json({
+      success: true,
+      ...result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getSavedTutors = async (req, res, next) => {
+  try {
+    const parentId = req.user.id;
+    const savedTutors = await getSavedTutorsService(parentId);
+    return res.status(200).json({
+      success: true,
+      data: savedTutors,
+      savedTutors,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const removeSavedTutor = async (req, res, next) => {
+  try {
+    const parentId = req.user.id;
+    const { tutorId } = req.params;
+    const result = await removeSavedTutorService(parentId, tutorId);
+    return res.status(200).json({
+      success: true,
+      ...result,
+    });
+  } catch (error) {
+    next(error);
   }
 };

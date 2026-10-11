@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   LayoutDashboard,
   BookOpen,
-
+  ShoppingCart,
   User,
   Settings,
   LogOut,
@@ -12,7 +12,6 @@ import {
   Users,
   Plus,
   X,
-
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext.jsx";
 
@@ -32,7 +31,12 @@ export default function ParentSidebar({ closeSidebar }) {
       icon: BookOpen,
     },
     {
-      name: "Tutors",
+      name: "Saved Tutors",
+      path: "/parent/saved-tutors",
+      icon: ShoppingCart,
+    },
+    {
+      name: "Find Tutors",
       path: "/find-tutors",
       icon: Users,
     },

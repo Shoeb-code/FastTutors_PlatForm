@@ -97,6 +97,16 @@ const parentSchema = new mongoose.Schema(
       type: String,
       default: "parent",
     },
+
+    // -----------------------------
+    // SAVED / SHORTLISTED TUTORS
+    // -----------------------------
+    savedTutors: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Tutor",
+      },
+    ],
   },
   {
     timestamps: true,

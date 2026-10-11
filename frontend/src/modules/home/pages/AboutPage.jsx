@@ -5,9 +5,7 @@ import AboutHero from "../components/about/AboutHero";
 import AboutMission from "../components/about/AboutMission";
 import HowFastTutorsWorks from "../components/about/HowFastTutorsWorks";
 import ParentBenefits from "../components/about/ParentBenefits";
-import TrustSafety from "../components/about/TrustSafety";
 import TutorBenefits from "../components/about/TutorBenefits";
-import VisionSection from "../components/about/VisionSection";
 
 export default function AboutPage() {
   return (
@@ -41,19 +39,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* TRUST, VERIFICATION & SAFETY LAYERS */}
-      <section className="py-14 sm:py-20 md:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <TrustSafety />
-        </div>
-      </section>
 
-      {/* FUTURE VISION MATRIX */}
-      <section className="bg-slate-900 text-white py-14 sm:py-20 md:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <VisionSection />
-        </div>
-      </section>
 
       {/* FINAL ENGAGEMENT CONVERSION CALL TO ACTION */}
       <AboutCTA />
