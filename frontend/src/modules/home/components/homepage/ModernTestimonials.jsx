@@ -58,12 +58,12 @@ export default function PremiumTestimonials() {
         <div className="text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-sm">
             <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs sm:text-sm font-semibold text-slate-600">
+            <span className="text-xs sm:text-sm font-medium text-slate-600">
               Testimonials
             </span>
           </div>
 
-          <h2 className="mx-auto mt-5 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+          <h2 className="mx-auto mt-5 text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-[-0.02em] leading-[1.25] text-slate-900">
             Students love FastTutors
           </h2>
         </div>
@@ -103,7 +103,7 @@ export default function PremiumTestimonials() {
               </div>
 
               {/* Review Text Display */}
-              <p className="mx-auto mt-5 sm:mt-7 text-center text-base sm:text-lg md:text-2xl font-medium leading-relaxed sm:leading-relaxed text-slate-800 tracking-tight">
+              <p className="mx-auto mt-5 sm:mt-7 text-center text-base sm:text-lg font-normal leading-[1.6] text-slate-800">
                 “{testimonials[current].review}”
               </p>
 
@@ -116,10 +116,10 @@ export default function PremiumTestimonials() {
                     className="h-11 w-11 sm:h-14 sm:w-14 rounded-xl object-cover"
                   />
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+                    <h3 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight">
                       {testimonials[current].name}
                     </h3>
-                    <p className="text-xs text-slate-500 font-medium mt-0.5">
+                    <p className="text-xs font-normal text-slate-500 mt-0.5">
                       {testimonials[current].role}
                     </p>
                   </div>

@@ -2,137 +2,173 @@
 
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, GraduationCap, Users, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  GraduationCap,
+  Users,
+  Sparkles,
+  CheckCircle2,
+} from "lucide-react";
 
 export default function AboutCTA() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-16 sm:py-24 border-t border-slate-900">
-      
-      {/* Background Gradient Overlays */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.12),transparent_35%)]" />
-      <div className="absolute left-[-5%] top-0 h-[250px] w-[250px] rounded-full bg-indigo-500/10 blur-[80px]" />
-      <div className="absolute right-[-5%] bottom-0 h-[280px] w-[280px] rounded-full bg-sky-500/10 blur-[90px]" />
-
-      {/* Grid Overlay Matrix */}
-      <div className="absolute inset-0 opacity-[0.02] bg-[linear-gradient(rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[size:40px_40px]" />
-
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-white py-10 sm:py-16 border-t border-slate-200/80">
+      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         
-        {/* HEADER SECTION CHIP & TITLES */}
+        {/* HEADER SECTION */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-3xl text-center"
+          transition={{ duration: 0.35 }}
+          className="mx-auto max-w-2xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 shadow-sm backdrop-blur-md">
-            <Sparkles size={14} className="text-sky-400" />
-            <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
-              Get Started Today
-            </span>
-          </div>
-
-          <h2 className="mt-6 text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-            Ready to transform{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
-              learning?
-            </span>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 leading-tight">
+            Two pathways. <span className="text-[#0606cc]">One trusted platform.</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-400 max-w-2xl mx-auto font-medium">
-            Whether you're searching for the right tutor or building your local teaching career, FastTutors helps you move forward with complete confidence.
+          <p className="mt-2 text-sm sm:text-base text-slate-600 font-normal">
+            Find the right educator for your child, or grow your independent teaching career.
           </p>
         </motion.div>
 
-        {/* DOUBLE-GRID CTA CARD HOUSING */}
-        <div className="mt-12 sm:mt-16 grid gap-6 lg:grid-cols-2">
-
-          {/* PARENT INTENT CTA */}
+        {/* COMPACT DUAL PREMIUM BOXES */}
+        <div className="mt-8 sm:mt-10 grid gap-5 sm:gap-6 md:grid-cols-2">
+          
+          {/* FOR PARENTS */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.35 }}
             whileHover={{ y: -4 }}
-            className="group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-xl transition duration-300 hover:border-sky-500/20 hover:bg-white/[0.04]"
+            className="group flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-sky-500/0 to-indigo-500/0 opacity-0 transition duration-500 group-hover:opacity-100 group-hover:from-sky-500/5 group-hover:to-indigo-500/5" />
-
-            <div className="relative flex flex-col justify-between h-full">
-              <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/10">
-                  <Users size={22} />
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-[#0606cc] shadow-2xs transition-transform group-hover:scale-105">
+                  <Users size={20} />
                 </div>
+                <span className="text-[11px] font-mono font-bold text-slate-400">
+                  4.9 ★ Rated
+                </span>
+              </div>
 
-                <p className="mt-6 text-[10px] font-bold uppercase tracking-wider text-sky-400">
-                  For Parents
-                </p>
-
-                <h3 className="mt-2 text-xl sm:text-2xl font-black text-white tracking-tight">
+              <div className="mt-4">
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
                   Find the perfect tutor
                 </h3>
-
-                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-400 font-medium">
-                  Discover trusted local educators based on verified credentials, subjects, flexible rates, and specialized learning requirements.
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  Connect with verified, background-screened educators for 1-on-1 home or online learning.
                 </p>
               </div>
 
-              <div className="mt-8 pt-2">
-                <Link
-                  to="/tutors"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-indigo-600/10 transition-transform duration-200 hover:scale-[1.02]"
-                >
-                  Find Tutors
-                  <ArrowRight size={14} />
-                </Link>
+              {/* CONCISE HIGHLIGHTS */}
+              <div className="mt-4 space-y-2 pt-3.5 border-t border-slate-100">
+                <div className="flex items-center gap-2 text-xs text-slate-700">
+                  <CheckCircle2 size={14} className="text-[#0606cc] shrink-0" />
+                  <span>100% verified credentials & background checks</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-slate-700">
+                  <CheckCircle2 size={14} className="text-[#0606cc] shrink-0" />
+                  <span>Direct tutor chat & free trial class available</span>
+                </div>
               </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <Link
+                to="/find-tutors"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0606cc] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#0505b0]"
+              >
+                <span>Find Tutors</span>
+                <ArrowRight size={14} />
+              </Link>
+              <span className="text-[11px] font-mono text-slate-400">
+                Match in &lt; 24h
+              </span>
             </div>
           </motion.div>
 
-          {/* TUTOR INTENT CTA */}
+          {/* FOR TUTORS */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.35, delay: 0.08 }}
             whileHover={{ y: -4 }}
-            className="group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-xl transition duration-300 hover:border-violet-500/20 hover:bg-white/[0.04]"
+            className="group flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-violet-500/0 to-indigo-500/0 opacity-0 transition duration-500 group-hover:opacity-100 group-hover:from-violet-500/5 group-hover:to-indigo-500/5" />
-
-            <div className="relative flex flex-col justify-between h-full">
-              <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-md shadow-violet-500/10">
-                  <GraduationCap size={22} />
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800 shadow-2xs transition-transform group-hover:scale-105">
+                  <GraduationCap size={20} />
                 </div>
+                <span className="text-[11px] font-mono font-bold text-slate-400">
+                  Verified Badge
+                </span>
+              </div>
 
-                <p className="mt-6 text-[10px] font-bold uppercase tracking-wider text-violet-400">
-                  For Tutors
-                </p>
-
-                <h3 className="mt-2 text-xl sm:text-2xl font-black text-white tracking-tight">
-                  Start teaching today
+              <div className="mt-4">
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                  Teach & earn flexibly
                 </h3>
-
-                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-400 font-medium">
-                  Build your digital footprint, connect verified client requirements, set flexible fee caps, and manage your schedules seamlessly.
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  Build your independent profile, set your fees, and connect directly with local students.
                 </p>
               </div>
 
-              <div className="mt-8 pt-2">
-                <Link
-                  to="/become-tutor"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-violet-600/10 transition-transform duration-200 hover:scale-[1.02]"
-                >
-                  Become a Tutor
-                  <ArrowRight size={14} />
-                </Link>
+              {/* CONCISE HIGHLIGHTS */}
+              <div className="mt-4 space-y-2 pt-3.5 border-t border-slate-100">
+                <div className="flex items-center gap-2 text-xs text-slate-700">
+                  <CheckCircle2 size={14} className="text-[#0606cc] shrink-0" />
+                  <span>Zero commission on direct student leads</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-slate-700">
+                  <CheckCircle2 size={14} className="text-[#0606cc] shrink-0" />
+                  <span>Flexible schedules: home tuition or online</span>
+                </div>
               </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <Link
+                to="/become-tutor"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-slate-800"
+              >
+                <span>Become a Tutor</span>
+                <ArrowRight size={14} />
+              </Link>
+              <span className="text-[11px] font-mono text-slate-400">
+                Free signup
+              </span>
             </div>
           </motion.div>
 
         </div>
+
+        {/* COMPACT METRIC BAR */}
+        <div className="mt-8 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 sm:p-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            <div className="py-1">
+              <span className="text-base sm:text-lg font-black text-slate-900 font-mono">10,000+</span>
+              <p className="text-[11px] text-slate-500">Students Mentored</p>
+            </div>
+            <div className="py-1">
+              <span className="text-base sm:text-lg font-black text-slate-900 font-mono">100%</span>
+              <p className="text-[11px] text-slate-500">Verified Credentials</p>
+            </div>
+            <div className="py-1">
+              <span className="text-base sm:text-lg font-black text-slate-900 font-mono">&lt; 24h</span>
+              <p className="text-[11px] text-slate-500">Fast Matching</p>
+            </div>
+            <div className="py-1">
+              <span className="text-base sm:text-lg font-black text-slate-900 font-mono">4.9 / 5</span>
+              <p className="text-[11px] text-slate-500">Parent Rating</p>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );

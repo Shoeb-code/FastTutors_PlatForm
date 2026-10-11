@@ -1,181 +1,120 @@
 // src/modules/home/components/about/AboutMission.jsx
 
-import { motion } from "framer-motion"; // Fixed import source here
-import { Target, Eye, HeartHandshake, Sparkles, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Target, Compass, ShieldCheck, Sparkles, CheckCircle2, ArrowUpRight } from "lucide-react";
 
 export default function AboutMission() {
-  const containerVariants = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
-
-  const values = [
+  const cards = [
     {
-      title: "Student First",
-      description: "Every feature we build focuses on improving learning outcomes and making education more accessible.",
-      color: "from-indigo-600 to-indigo-700",
+      icon: Target,
+      tag: "Our Mission",
+      title: "Accessible Quality Learning",
+      desc: "Connecting learners with verified educators for structured 1-on-1 home and online lessons.",
+      points: ["1-on-1 Mentorship", "Verified Tutors", "Personalized Pace"],
+      iconBg: "bg-blue-50 text-[#0606cc] border-blue-200/80",
+      tagStyle: "bg-blue-50 text-[#0606cc] border-blue-200/60",
+      accentBorder: "hover:border-[#0606cc]/40",
+      checkColor: "text-[#0606cc]",
+      accentGlow: "group-hover:bg-[#0606cc]/5",
     },
     {
+      icon: Compass,
+      tag: "Our Vision",
+      title: "India’s #1 Tutor Network",
+      desc: "Creating an open, trustworthy ecosystem where students excel and top educators thrive.",
+      points: ["Pan-India Reach", "Outcome Driven", "Continuous Growth"],
+      iconBg: "bg-purple-50 text-purple-600 border-purple-200/80",
+      tagStyle: "bg-purple-50 text-purple-700 border-purple-200/60",
+      accentBorder: "hover:border-purple-300",
+      checkColor: "text-purple-600",
+      accentGlow: "group-hover:bg-purple-500/5",
+    },
+    {
+      icon: ShieldCheck,
+      tag: "Our Standard",
       title: "Trust & Transparency",
-      description: "We help parents confidently choose tutors through verified profiles and honest information.",
-      color: "from-sky-600 to-sky-700",
-    },
-    {
-      title: "Tutor Empowerment",
-      description: "FastTutors gives educators tools, visibility, and opportunities to build long-term careers.",
-      color: "from-emerald-600 to-emerald-700",
+      desc: "Thorough background verification and honest parent reviews for total peace of mind.",
+      points: ["100% Background Check", "Verified Feedback", "Fair Pricing"],
+      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-200/80",
+      tagStyle: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
+      accentBorder: "hover:border-emerald-300",
+      checkColor: "text-emerald-600",
+      accentGlow: "group-hover:bg-emerald-500/5",
     },
   ];
 
   return (
     <div className="relative">
-      {/* SECTION HEADER CHIP & TITLES */}
+      {/* SECTION HEADER */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mx-auto max-w-3xl text-center"
+        className="mx-auto max-w-2xl text-center"
       >
-        <div className="inline-flex items-center gap-2 rounded-lg border border-indigo-100 bg-white px-3 py-1.5 shadow-sm">
-          <Sparkles size={14} className="text-indigo-600" />
-          <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-            Why We Exist
-          </span>
-        </div>
-
-        <h2 className="mt-6 text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
-          Reimagining{" "}
-          <span className="bg-gradient-to-r from-indigo-600 via-violet-700 to-sky-600 bg-clip-text text-transparent">
-            education
-          </span>{" "}
-          for modern learning
+        <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.2]">
+          Built for <span className="text-[#0606cc]">Impact & Trust</span>
         </h2>
 
-        <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-500 max-w-2xl mx-auto font-medium">
-          FastTutors was created to bridge the gap between students seeking high-quality local or digital instructions and verified educators looking to create measurable impact.
+        <p className="mt-3 text-base sm:text-lg leading-[1.5] text-slate-600 font-normal">
+          Bridging the gap between ambitious students and verified educators.
         </p>
       </motion.div>
 
-      {/* CORE BENTO BATCH MATRIX */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="mt-12 sm:mt-16 grid gap-6 lg:grid-cols-12"
-      >
-        {/* BENTO CARD: THE MISSION PANEL */}
-        <motion.div
-          variants={itemVariants}
-          whileHover={{ y: -4 }}
-          className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm lg:col-span-7 flex flex-col justify-between"
-        >
-          <div className="absolute right-0 top-0 h-[200px] w-[200px] rounded-full bg-indigo-400/5 blur-[60px]" />
-
-          <div className="relative">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-md shadow-indigo-200">
-              <Target size={22} />
-            </div>
-
-            <p className="mt-6 text-[13px] font-bold uppercase tracking-wider text-indigo-600">
-              Our Core Mission
-            </p>
-
-            <h3 className="mt-2 text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-              Making quality education accessible for everyone
-            </h3>
-
-            <p className="mt-3 text-[14px] sm:text-[16px] leading-relaxed text-slate-500 font-medium">
-              We help parents discover verified local educators while empowering professional tutors to build sustainable teaching careers through our responsive tracking frameworks.
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-1.5 relative">
-            {["Accessible", "Trusted", "Flexible", "Personalized"].map((chip) => (
-              <span
-                key={chip}
-                className="rounded-md bg-indigo-50 border border-indigo-100 px-2.5 py-1 text-[13px] font-bold text-indigo-700"
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* BENTO CARD: THE VISION PANEL */}
-        <motion.div
-          variants={itemVariants}
-          whileHover={{ y: -4 }}
-          className="relative overflow-hidden rounded-2xl bg-slate-900 p-5 sm:p-8 text-white shadow-md lg:col-span-5"
-        >
-          <div className="absolute -top-10 right-0 h-[180px] w-[180px] rounded-full bg-indigo-500/10 blur-[60px]" />
-
-          <div className="relative h-full flex flex-col justify-between">
-            <div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 border border-white/10 backdrop-blur-md">
-                <Eye size={22} className="text-sky-400" />
-              </div>
-
-              <p className="mt-6 text-[15px] font-bold uppercase tracking-wider text-sky-400">
-                Our Long-term Vision
-              </p>
-
-              <h3 className="mt-2 text-xl sm:text-2xl font-black tracking-tight leading-tight text-white">
-                India’s most trusted tutoring ecosystem
-              </h3>
-            </div>
-
-            <p className="mt-4 sm:mt-8 text-[14px] sm:text-[16px] leading-relaxed text-slate-400 font-medium">
-              We imagine an active learning network where every unique student variant instantly connects with their optimized match, and every professional instructor operates at scale.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* VALUES TRIPTYCH ARCHITECTURE GRID */}
-        <div className="grid gap-6 md:grid-cols-3 lg:col-span-12 mt-2">
-          {values.map((value) => (
+      {/* ENHANCED PURE-WHITE 3-COLUMN CARDS GRID */}
+      <div className="mt-10 sm:mt-12 grid gap-6 md:grid-cols-3">
+        {cards.map((card, idx) => {
+          const Icon = card.icon;
+          return (
             <motion.div
-              key={value.title}
-              variants={itemVariants}
+              key={card.title}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: idx * 0.08 }}
               whileHover={{ y: -4 }}
-              className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs transition-all"
+              className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg border border-slate-200/90 ${card.accentBorder} transition-all duration-300 flex flex-col justify-between`}
             >
-              <div className="flex items-center justify-between">
-                <div className={`flex h-11 w-11 items-center justify-center rounded-lg bg-gradient-to-r ${value.color} text-white shadow-sm`}>
-                  <HeartHandshake size={18} />
+              <div>
+                {/* TOP BAR WITH COLORFUL ICON */}
+                <div className="flex items-center justify-between">
+                  <div className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border ${card.iconBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}>
+                    <Icon size={20} />
+                  </div>
+
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 text-slate-400 group-hover:text-slate-700 transition-colors">
+                    <ArrowUpRight size={14} />
+                  </div>
                 </div>
 
-                <ArrowUpRight
-                  size={16}
-                  className="text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+                {/* CARD TITLE */}
+                <h3 className="mt-4 text-base sm:text-lg font-bold tracking-tight text-slate-900">
+                  {card.title}
+                </h3>
+
+                {/* CARD SHORT DESCRIPTION */}
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 font-normal">
+                  {card.desc}
+                </p>
               </div>
 
-              <h4 className="mt-5 text-base font-black text-slate-900 tracking-tight">
-                {value.title}
-              </h4>
-
-              <p className="mt-2 text-[14px] sm:text-[16px] leading-relaxed text-slate-500 font-medium">
-                {value.description}
-              </p>
+              {/* BOTTOM FEATURE CHIPS */}
+              <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                {card.points.map((pt) => (
+                  <span
+                    key={pt}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700"
+                  >
+                    <CheckCircle2 size={12} className={card.checkColor} />
+                    {pt}
+                  </span>
+                ))}
+              </div>
             </motion.div>
-          ))}
-        </div>
-      </motion.div>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -127,15 +127,15 @@ export default function WhyChooseSection() {
 
         {/* TEXT CONTENT SIDE */}
         <div className="text-left">
-          <span className="inline-flex rounded-full bg-orange-50 px-3.5 py-1 text-xs font-semibold tracking-wider text-orange-600 uppercase">
+          <span className="inline-flex rounded-full bg-orange-50 px-3.5 py-1 text-[12px] font-semibold tracking-[0.07em] text-orange-600 uppercase">
             Why Choose Us
           </span>
 
-          <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+          <h2 className="mt-4 text-[24px] sm:text-[28px] lg:text-[32px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.25]">
             Why Choose FastTutors?
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600">
+          <p className="mt-4 text-[16px] font-normal leading-[1.6] text-slate-600">
             FastTutors provides students with a seamless way to connect with expert tutors across academics, music, coding, fitness, and more. Our platform ensures verified teachers, flexible scheduling, and a premium educational experience.
           </p>
 
@@ -151,7 +151,7 @@ export default function WhyChooseSection() {
                 <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-orange-100">
                   <CheckCircle2 size={14} className="text-orange-600" />
                 </div>
-                <p className="text-sm sm:text-base font-semibold text-slate-800 tracking-tight">
+                <p className="text-[15px] sm:text-[16px] font-medium text-slate-800 tracking-tight">
                   {item}
                 </p>
               </div>
@@ -161,7 +161,7 @@ export default function WhyChooseSection() {
           {/* Native Conversion CTA Button */}
           <button 
             onClick={() => navigate('/about')}
-            className="mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-slate-950 px-8 h-14 text-sm sm:text-base font-bold text-white shadow-lg transition-all active:scale-[0.98] hover:bg-slate-900"
+            className="mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-slate-950 px-8 h-12 sm:h-14 text-[15px] sm:text-[16px] font-semibold text-white shadow-md transition-all active:scale-[0.98] hover:bg-slate-900"
           >
             <span>Learn More About Us</span>
             <Users size={16} />

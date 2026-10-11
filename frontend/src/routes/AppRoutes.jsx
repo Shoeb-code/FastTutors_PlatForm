@@ -42,6 +42,9 @@ import TuitionDetailsPage from "../modules/home/pages/TuitionDetailsPage";
 import ViewPost from "../modules/parent/components/posts/ViewPost";
 import EditPost from "../modules/parent/components/posts/EditPost";
 
+import CityTutorsPage from "../modules/home/pages/CityTutorsPage";
+import SavedTutorsPage from "../modules/parent/pages/SavedTutorsPage";
+
 const router = createBrowserRouter([
     /* ================= HOME ================= */
     {
@@ -91,6 +94,40 @@ const router = createBrowserRouter([
         {
           index: true,
           element: <FindTutorsPage />,
+        },
+      ],
+    },
+    {
+      path: "/tutors/city",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <CityTutorsPage />,
+        },
+        {
+          path: ":cityParam",
+          element: <CityTutorsPage />,
+        },
+      ],
+    },
+    {
+      path: "/tutors-by-city",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <CityTutorsPage />,
+        },
+      ],
+    },
+    {
+      path: "/cities",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <CityTutorsPage />,
         },
       ],
     },
@@ -186,6 +223,26 @@ const router = createBrowserRouter([
         },
       ],
     },
+    {
+      path: "/parent/saved-tutors",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <SavedTutorsPage />,
+        },
+      ],
+    },
+    {
+      path: "/parent/cart",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <SavedTutorsPage />,
+        },
+      ],
+    },
       {
       path: "/parent/dashboard/posts/:postId",
       element: <MainLayout />,
@@ -236,6 +293,14 @@ const router = createBrowserRouter([
             {
               path: "posts",
               element:<MyTuitionPosts />,
+            },
+            {
+              path: "saved-tutors",
+              element: <SavedTutorsPage />,
+            },
+            {
+              path: "cart",
+              element: <SavedTutorsPage />,
             },
     
             {

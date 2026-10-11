@@ -1,8 +1,10 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
   Share2,
   Heart,
+  ShoppingCart,
   Star,
   MapPin,
   BadgeCheck,
@@ -12,11 +14,69 @@ import {
   BookOpen,
   Globe,
   Briefcase,
+  Check,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+
+import { useAuth } from "../../../../context/AuthContext.jsx";
+import ShareModal from "../../../../shared/components/ShareModal.jsx";
+import ParentLoginModal from "../../../../shared/components/ParentLoginModal.jsx";
+import { isTutorSaved, addTutorToCart, removeTutorFromCart } from "../../../../shared/utils/cartManager.js";
 
 export default function TutorProfileHeader({ tutor = {} }) {
   const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
+
+  const [shareOpen, setShareOpen] = useState(false);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  const tutorId = tutor?._id || tutor?.id;
+  const tutorName = tutor?.userId?.name || tutor?.name || "Tutor";
+
+  useEffect(() => {
+    if (tutorId) {
+      setSaved(isTutorSaved(tutorId));
+    }
+  }, [tutorId]);
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: `${tutorName} - FastTutors`,
+        text: `Check out ${tutorName}'s verified tutor profile on FastTutors`,
+        url: window.location.href,
+      }).catch(() => {
+        setShareOpen(true);
+      });
+    } else {
+      setShareOpen(true);
+    }
+  };
+
+  const handleAddToCart = async () => {
+    if (!isAuthenticated) {
+      setLoginModalOpen(true);
+      return;
+    }
+
+    if (saved) {
+      await removeTutorFromCart(tutorId, true);
+      setSaved(false);
+      toast.success(`${tutorName} removed from your cart`);
+    } else {
+      await addTutorToCart(tutor, true);
+      setSaved(true);
+      toast.success(`🎉 ${tutorName} added to your shortlisted cart!`);
+    }
+  };
+
+  const handleLoginSuccess = async (parentUser) => {
+    await addTutorToCart(tutor, true);
+    setSaved(true);
+    toast.success(`🎉 ${tutorName} has been added to your shortlisted cart!`);
+  };
 
   // Parse languages safely (handles array or string formats)
   const languageList = Array.isArray(tutor?.languages)
@@ -30,34 +90,72 @@ export default function TutorProfileHeader({ tutor = {} }) {
     .join(", ");
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 25 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45 }}
-      className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm"
-    >
-      {/* --- TOP ACTION BAR --- */}
-      <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 sm:px-8">
-        <button
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-        >
-          <ArrowLeft size={18} />
-          Back
-        </button>
+    <>
+      <ShareModal
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+        tutorName={tutorName}
+        profileUrl={window.location.href}
+      />
 
-        <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
-            <Share2 size={18} />
-            <span className="hidden sm:inline">Share</span>
+      <ParentLoginModal
+        isOpen={loginModalOpen}
+        onClose={() => setLoginModalOpen(false)}
+        onSuccess={handleLoginSuccess}
+        tutorName={tutorName}
+      />
+
+      <motion.section
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm"
+      >
+        {/* --- TOP ACTION BAR --- */}
+        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 sm:px-8">
+          <button
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+          >
+            <ArrowLeft size={18} />
+            Back
           </button>
 
-          <button className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
-            <Heart size={18} />
-            <span className="hidden sm:inline">Save</span>
-          </button>
+          <div className="flex items-center gap-3">
+            {/* Share Profile Button */}
+            <button
+              type="button"
+              onClick={handleShare}
+              className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 hover:text-indigo-600 hover:border-indigo-200"
+            >
+              <Share2 size={18} />
+              <span className="hidden sm:inline">Share</span>
+            </button>
+
+            {/* Add to Cart / Save Button */}
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition shadow-xs ${
+                saved
+                  ? "border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                  : "border border-slate-900 bg-slate-900 text-white hover:bg-indigo-600 hover:border-indigo-600"
+              }`}
+            >
+              {saved ? (
+                <>
+                  <Check size={18} className="text-emerald-600 stroke-[3]" />
+                  <span>In Cart</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingCart size={18} />
+                  <span>Add to Cart</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
-      </div>
 
       {/* --- MAIN HEADER BODY --- */}
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
@@ -89,12 +187,12 @@ export default function TutorProfileHeader({ tutor = {} }) {
           <div className="flex-1 space-y-4 text-center sm:text-left">
             {/* Name & Verification */}
             <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-              <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              <h1 className="text-[28px] sm:text-[34px] lg:text-[40px] font-bold tracking-[-0.025em] text-slate-900 leading-tight">
                 {tutor?.userId?.name || "Tutor Profile"}
               </h1>
 
               {tutor?.isVerified && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[12px] font-medium text-blue-700">
                   <BadgeCheck size={16} className="text-blue-600" />
                   Verified
                 </span>
@@ -103,22 +201,22 @@ export default function TutorProfileHeader({ tutor = {} }) {
 
             {/* Headline */}
             {tutor?.headline && (
-              <p className="text-base font-semibold leading-relaxed text-slate-700 sm:text-lg">
+              <p className="text-[16px] sm:text-[18px] font-normal leading-[1.6] text-slate-700">
                 {tutor.headline}
               </p>
             )}
 
             {/* Location & Reviews */}
-            <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-semibold text-slate-600 sm:justify-start sm:text-base">
+            <div className="flex flex-wrap items-center justify-center gap-4 text-[14px] font-medium text-slate-600 sm:justify-start">
               {locationString && (
                 <div className="flex items-center gap-1.5">
-                  <MapPin size={18} className="text-indigo-600" />
+                  <MapPin size={16} className="text-indigo-600" />
                   <span>{locationString}</span>
                 </div>
               )}
 
               <div className="flex items-center gap-1.5">
-                <Star size={18} className="fill-amber-400 text-amber-400" />
+                <Star size={16} className="fill-amber-400 text-amber-400" />
                 <span className="font-bold text-slate-900">
                   {Number(tutor?.averageRating || 0).toFixed(1)}
                 </span>
@@ -131,28 +229,28 @@ export default function TutorProfileHeader({ tutor = {} }) {
             {/* Key Metrics Grid */}
             <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap">
               {tutor?.totalStudents !== undefined && (
-                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-xs font-bold text-slate-800 sm:text-sm">
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-[13px] sm:text-[14px] font-medium text-slate-800">
                   <UserCheck size={16} className="text-indigo-600" />
                   {tutor.totalStudents} Students
                 </div>
               )}
 
               {tutor?.totalClasses !== undefined && (
-                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-xs font-bold text-slate-800 sm:text-sm">
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-[13px] sm:text-[14px] font-medium text-slate-800">
                   <BookOpen size={16} className="text-indigo-600" />
                   {tutor.totalClasses} Classes
                 </div>
               )}
 
               {tutor?.experience !== undefined && (
-                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-xs font-bold text-slate-800 sm:text-sm">
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-[13px] sm:text-[14px] font-medium text-slate-800">
                   <Briefcase size={16} className="text-indigo-600" />
                   {tutor.experience}+ Yrs Exp.
                 </div>
               )}
 
               {languageList.length > 0 && (
-                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-xs font-bold text-slate-800 sm:text-sm">
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-100/80 px-3.5 py-2 text-[13px] sm:text-[14px] font-medium text-slate-800">
                   <Globe size={16} className="text-indigo-600" />
                   {languageList.length} Languages
                 </div>
@@ -266,6 +364,7 @@ export default function TutorProfileHeader({ tutor = {} }) {
         </div>
 
       </div>
-    </motion.section>
+      </motion.section>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const cities = [
   {
@@ -36,6 +37,12 @@ const cities = [
 ];
 
 export default function CitiesSection() {
+  const navigate = useNavigate();
+
+  const handleCityClick = (cityName) => {
+    navigate(`/tutors/city/${encodeURIComponent(cityName.toLowerCase())}`);
+  };
+
   return (
     <section className="relative overflow-hidden bg-[#fafafa] px-4 py-16 sm:py-24 md:px-6">
       
@@ -49,30 +56,29 @@ export default function CitiesSection() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-sm">
               <MapPin size={14} className="text-orange-500" />
-              <span className="text-xs sm:text-sm font-semibold text-slate-600">
+              <span className="text-[12px] font-semibold tracking-[0.06em] text-slate-600 uppercase">
                 Available Across India
               </span>
             </div>
 
-            <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-tight">
+            <h2 className="mt-4 text-[24px] sm:text-[28px] lg:text-[32px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.25]">
               Find tutors in your city
             </h2>
           </div>
 
-          <p className="max-w-md text-sm sm:text-base md:text-lg leading-relaxed text-slate-500 md:mt-6">
+          <p className="max-w-md text-[16px] font-normal leading-[1.6] text-slate-600 md:mt-6">
             Explore verified tutors across major cities and connect with expert mentors near you.
           </p>
         </div>
 
         {/* 
           Cities Layout Container 
-          - Horizontally scrolls on mobile viewports for instant modern web UX.
-          - Snaps cleanly back into an enterprise responsive multi-column grid system starting at tablets.
         */}
         <div className="mt-10 sm:mt-16 -mx-4 flex gap-4 overflow-x-auto px-4 pb-6 snap-x snap-mandatory hide-scrollbar sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 lg:grid-cols-4">
           {cities.map((city) => (
             <button
               key={city.name}
+              onClick={() => handleCityClick(city.name)}
               className="group relative w-[85%] sm:w-full flex-shrink-0 snap-center overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/70 bg-white/70 p-4 sm:p-5 shadow-[0_10px_30px_rgba(15,23,42,0.04)] backdrop-blur-xl transition-all duration-300 md:hover:-translate-y-1.5 md:hover:shadow-2xl"
             >
               {/* Gradient Interactive Hover Background */}
@@ -95,11 +101,11 @@ export default function CitiesSection() {
 
                   {/* Context Metadata Text Stack */}
                   <div className="text-left">
-                    <h3 className="text-base sm:text-lg md:text-xl font-black text-slate-900 leading-tight">
+                    <h3 className="text-[18px] sm:text-[20px] font-semibold text-slate-900 leading-tight">
                       {city.name}
                     </h3>
-                    <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm font-medium text-slate-500">
-                      2,000+ Tutors
+                    <p className="mt-0.5 sm:mt-1 text-[13px] sm:text-[14px] font-medium text-slate-500">
+                      Explore Tutors →
                     </p>
                   </div>
                 </div>

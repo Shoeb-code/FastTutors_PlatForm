@@ -31,45 +31,45 @@ export default function ParentLoginForm({ setStep, setEmail }) {
     >
       {/* HEADER */}
       <div className="text-center mb-8 px-4">
-        <h1 className="text-3xl font-black text-indigo-900 tracking-tight">Parent Access</h1>
-        <p className="text-slate-600 mt-2">Sign in to your private dashboard.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900">Parent Access</h1>
+        <p className="text-sm font-normal text-slate-600 mt-2">Sign in to your private dashboard.</p>
       </div>
 
       {/* FEATURE ROW */}
       <div className="grid grid-cols-3 gap-3 mb-8 px-3">
         {[
-          { icon: <Zap size={20} className="text-amber-700" />, label: "Fast" },
-          { icon: <Lock size={20} className="text-pink-600" />, label: "Secure" },
-          { icon: <ShieldCheck size={20} className="text-indigo-700" />, label: "Verified" },
+          { icon: <Zap size={18} className="text-amber-600" />, label: "Fast" },
+          { icon: <Lock size={18} className="text-indigo-600" />, label: "Secure" },
+          { icon: <ShieldCheck size={18} className="text-emerald-600" />, label: "Verified" },
         ].map((item, i) => (
-          <div key={i} className="flex flex-col transition-transform duration-300 ease-in-out hover:-translate-y-2 items-center justify-center gap-2 py-3 bg-slate-100 rounded-2xl border border-slate-200">
-            <div className="text-slate-600 ">{item.icon}</div>
-            <span className="text-[12px] font-bold text-slate-600 uppercase tracking-widest">{item.label}</span>
+          <div key={i} className="flex flex-col transition-transform duration-300 ease-in-out hover:-translate-y-1 items-center justify-center gap-1.5 py-3 bg-slate-50 rounded-2xl border border-slate-200/80">
+            <div>{item.icon}</div>
+            <span className="text-xs font-medium text-slate-600 uppercase tracking-wider">{item.label}</span>
           </div>
         ))}
       </div>
 
       {/* FORM: Input width is now explicitly stretched to match the card edges */}
-      <form onSubmit={handleSubmit} className="space-y-4  sm:px-5">
+      <form onSubmit={handleSubmit} className="space-y-4 sm:px-5">
         
         <input
           type="email"
           placeholder="your.email@example.com"
           value={email}
           onChange={(e) => setEmailInput(e.target.value)}
-          className="h-14 w-full px-2 rounded-2xl border border-slate-200 bg-white shadow-sm outline-none  focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 transition-all text-black text-base font-medium placeholder:text-slate-400"
+          className="h-12 w-full px-4 rounded-xl border border-slate-200 bg-white shadow-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/10 transition-all text-slate-900 text-base font-normal placeholder:text-slate-400"
         />
 
         <button 
           disabled={loading}
-          className="h-16 w-full bg-slate-950 text-white rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-slate-800 transition-all active:scale-[0.99] shadow-lg shadow-slate-900/10 text-lg"
+          className="h-12 w-full bg-slate-900 text-white rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition-all active:scale-[0.99] shadow-sm text-base"
         >
-          {loading ? "Verifying..." : <>Continue <ArrowRight size={20} /></>}
+          {loading ? "Verifying..." : <>Continue <ArrowRight size={18} /></>}
         </button>
       </form>
       
-      <p className="text-center text-[12px] sm:text-[14px] text-slate-500 mt-8 px-4 leading-relaxed">
-        By continuing, you agree to our Terms of Service <br /> and Privacy Policy.
+      <p className="text-center text-xs font-normal text-slate-500 mt-8 px-4 leading-relaxed">
+        By continuing, you agree to our Terms of Service and Privacy Policy.
       </p>
     </motion.div>
   );
