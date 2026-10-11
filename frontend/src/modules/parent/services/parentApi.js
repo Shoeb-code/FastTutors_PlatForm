@@ -124,8 +124,6 @@ export const updateTuition = async (id,payload) => {
   }
 };
 
-// update Profile 
-
 export const updateParentProfile = async(payload) =>{
   try {
           
@@ -134,4 +132,32 @@ export const updateParentProfile = async(payload) =>{
   } catch (error) {
        throw(error.response?.parent || { message:"Failed to update Profile" })
   }
-}
+};
+
+/* SAVED / CART TUTORS API */
+export const addSavedTutorApi = async (tutorId) => {
+  try {
+    const { data } = await api.post(`/parents/saved-tutors/${tutorId}`);
+    return data;
+  } catch (error) {
+    throw (error.response?.data || { message: "Failed to add tutor to saved list" });
+  }
+};
+
+export const getSavedTutorsApi = async () => {
+  try {
+    const { data } = await api.get("/parents/saved-tutors");
+    return data;
+  } catch (error) {
+    throw (error.response?.data || { message: "Failed to fetch saved tutors" });
+  }
+};
+
+export const removeSavedTutorApi = async (tutorId) => {
+  try {
+    const { data } = await api.delete(`/parents/saved-tutors/${tutorId}`);
+    return data;
+  } catch (error) {
+    throw (error.response?.data || { message: "Failed to remove tutor" });
+  }
+};
