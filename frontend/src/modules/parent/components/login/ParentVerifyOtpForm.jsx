@@ -82,59 +82,58 @@ export default function ParentVerifyOtpForm({ email, setStep }) {
       <div className="bg-gray-100 rounded-[2rem] border border-slate-100 shadow-xl overflow-hidden">
         {/* HEADER: Soft & clean */}
         <div className="p-8 pb-4 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-6">
-            <ShieldCheck size={32} />
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-5">
+            <ShieldCheck size={28} />
           </div>
-          <h1 className="text-2xl font-black text-green-900">Verify Identity</h1>
-          <p className="text-slate-600 text-[14px] sm:text-[16px] mt-2">We sent a 6-digit code to</p>
-          <p className="text-blue-800 font-bold mt-1 text-[15px] sm:text-[16px]">{email}</p>
+          <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900">Verify Identity</h1>
+          <p className="text-slate-600 text-sm font-normal mt-2">We sent a 6-digit code to</p>
+          <p className="text-blue-600 font-semibold mt-1 text-sm">{email}</p>
         </div>
 
         {/* FORM */}
-        <form onSubmit={handleVerify} className="px-2 pb-8 pt-4">
+        <form onSubmit={handleVerify} className="px-4 pb-8 pt-4">
           
           {/* OTP INPUT GRID */}
-          <div className="flex justify-center gap-1.5 sm:gap-3 mb-8" onPaste={handlePaste}>
-  {otp.map((digit, index) => (
-    <input
-      key={index}
-      ref={(el) => (inputRefs.current[index] = el)}
-      type="text"
-      maxLength={1}
-      value={digit}
-      onChange={(e) => handleChange(index, e.target.value)}
-      onKeyDown={(e) => handleKeyDown(index, e)}
-      // Updated sizing to be responsive and fit within the container
-      className="w-full max-w-[45px] h-12 sm:h-14 text-center text-xl font-bold text-slate-900 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 transition-all"
-    />
-  ))}
-</div>
+          <div className="flex justify-center gap-1.5 sm:gap-2.5 mb-8" onPaste={handlePaste}>
+            {otp.map((digit, index) => (
+              <input
+                key={index}
+                ref={(el) => (inputRefs.current[index] = el)}
+                type="text"
+                maxLength={1}
+                value={digit}
+                onChange={(e) => handleChange(index, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(index, e)}
+                className="w-full max-w-[45px] h-12 sm:h-14 text-center text-xl font-bold text-slate-900 bg-white rounded-xl border border-slate-200 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/10 transition-all"
+              />
+            ))}
+          </div>
 
           <button 
             disabled={loading || otp.join("").length < 6}
-            className="h-14 w-full bg-slate-950 text-white rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-slate-800 transition-all disabled:opacity-50 mb-6"
+            className="h-12 w-full bg-slate-900 text-white rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition-all disabled:opacity-50 mb-6 text-base"
           >
             {loading ? "Verifying..." : "Verify & Login"}
           </button>
 
           {/* ACTIONS */}
-          <div className="flex flex-col gap-4 text-center">
+          <div className="flex flex-col gap-3 text-center">
             <button
               type="button"
               disabled={resendLoading}
               onClick={handleResendOtp}
-              className="text-14px font-semibold text-indigo-600 hover:text-indigo-700 transition-colors flex items-center justify-center gap-2"
+              className="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors flex items-center justify-center gap-2"
             >
-              <RefreshCcw size={18} className={resendLoading ? "animate-spin" : ""} />
+              <RefreshCcw size={16} className={resendLoading ? "animate-spin" : ""} />
               {resendLoading ? "Sending..." : "Resend Code"}
             </button>
             
             <button
               type="button"
               onClick={() => setStep("login")}
-              className="text-[14px] sm:text-[15px] text-slate-700 hover:text-slate-600 transition-colors flex items-center justify-center gap-1"
+              className="text-sm font-normal text-slate-600 hover:text-slate-800 transition-colors flex items-center justify-center gap-1"
             >
-              <ArrowLeft size={16} className="text-red-600" />
+              <ArrowLeft size={15} className="text-slate-500" />
               Back to email entry
             </button>
           </div>
