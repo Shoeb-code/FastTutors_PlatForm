@@ -60,18 +60,18 @@ export default function AchievementSection() {
               {/* Badge Element */}
               <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 shadow-sm">
                 <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs sm:text-sm font-semibold text-slate-700">
+                <span className="text-xs sm:text-sm font-medium text-slate-700">
                   Trusted by Thousands
                 </span>
               </div>
 
               {/* Heading */}
-              <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-slate-900">
+              <h2 className="mt-5 text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-[-0.02em] leading-[1.25] text-slate-900">
                 Modern tutoring platform built for real results
               </h2>
 
               {/* Description Context */}
-              <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600">
+              <p className="mt-4 text-base sm:text-lg font-normal leading-[1.6] text-slate-600">
                 FastTutors connects students with verified teachers across academics, coding, music, fitness, and professional skills through a premium learning experience.
               </p>
 
@@ -87,7 +87,7 @@ export default function AchievementSection() {
                     <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm">
                       <ArrowUpRight size={14} className="text-slate-800" />
                     </div>
-                    <p className="text-sm sm:text-base font-semibold text-slate-700">
+                    <p className="text-sm sm:text-base font-medium text-slate-700">
                       {item}
                     </p>
                   </div>
@@ -126,7 +126,7 @@ export default function AchievementSection() {
                   <p className="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">
                     Success Rate
                   </p>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
                     98%
                   </h3>
                 </div>
@@ -151,11 +151,11 @@ export default function AchievementSection() {
                 >
                   <div className="flex items-center md:items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+                      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                         {item.value.toLocaleString()}
                         {item.suffix}
                       </h3>
-                      <p className="mt-1 text-xs sm:text-sm font-semibold text-slate-500">
+                      <p className="mt-1 text-xs sm:text-sm font-medium text-slate-500">
                         {item.title}
                       </p>
                     </div>
