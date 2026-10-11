@@ -10,10 +10,23 @@ export const getSubjectTuitions = async (subject,page=1,limit=10) => {
     }
   };
 
-  // get all tutors 
- export const getAllTutorsApi = async (page = 1) => {
-    const response =   await api.get(`/tutor?page=${page}&limit=12`);
-    return response.data;
+// get all tutors with filter and pagination support
+export const getAllTutorsApi = async (params = {}) => {
+  let queryStr = "";
+  if (typeof params === "number") {
+    queryStr = `page=${params}&limit=12`;
+  } else if (typeof params === "object" && params !== null) {
+    const searchParams = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== "") {
+        searchParams.append(key, value);
+      }
+    });
+    queryStr = searchParams.toString();
+  }
+  const endpoint = queryStr ? `/tutor?${queryStr}` : "/tutor";
+  const response = await api.get(endpoint);
+  return response.data;
 };
 
 export const getTutorByIdApi = async(id)=>{
