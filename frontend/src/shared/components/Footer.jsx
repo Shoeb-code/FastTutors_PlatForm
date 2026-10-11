@@ -19,11 +19,11 @@ const footerLinks = {
     { name: "Privacy Policy", path: "/privacy-policy" },
   ],
   cities: [
-    { name: "Delhi", path: "/find-tutors?city=Delhi" },
-    { name: "Mumbai", path: "/find-tutors?city=Mumbai" },
-    { name: "Bengaluru", path: "/find-tutors?city=Bengaluru" },
-    { name: "Hyderabad", path: "/find-tutors?city=Hyderabad" },
-    { name: "Pune", path: "/find-tutors?city=Pune" },
+    { name: "Delhi", path: "/tutors/city/delhi" },
+    { name: "Mumbai", path: "/tutors/city/mumbai" },
+    { name: "Bengaluru", path: "/tutors/city/bengaluru" },
+    { name: "Hyderabad", path: "/tutors/city/hyderabad" },
+    { name: "Pune", path: "/tutors/city/pune" },
   ],
   tuition: [
     { name: "Math Tutors", path: "/find-tutors?subject=Math" },
@@ -142,7 +142,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 border-b border-white/[0.06] py-12 lg:py-16">
           {Object.entries(footerLinks).map(([key, links]) => (
             <div key={key}>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+              <h3 className="font-eyebrow text-slate-300">
                 {key === "tuition" ? "Popular Subjects"
                   : key === "cities" ? "Tutors By City"
                   : key === "useful" ? "Useful Links"
@@ -153,7 +153,7 @@ export default function Footer() {
                   <Link
                     key={item.name}
                     to={item.path}
-                    className="group flex items-center text-xs font-medium text-slate-400 transition-colors hover:text-white sm:text-sm"
+                    className="group flex items-center text-sm font-normal text-slate-400 transition-colors hover:text-white"
                   >
                     <span className="transition-transform duration-300 group-hover:translate-x-1 flex items-center gap-1.5">
                       <ArrowUpRight size={12} className="text-blue-500 opacity-80" />
@@ -168,7 +168,7 @@ export default function Footer() {
 
         {/* COMPLIANCE FOOTER FOOTNOTE */}
         <div className="flex flex-col items-center justify-between gap-4 py-6 text-center md:flex-row md:text-left">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs font-normal text-slate-500">
             &copy; 2026 FastTutors. All rights reserved. Powered by premium match infrastructure.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
@@ -176,7 +176,7 @@ export default function Footer() {
               <Link
                 key={item.name}
                 to={item.path}
-                className="text-xs text-slate-600 transition-colors hover:text-slate-400"
+                className="text-xs font-normal text-slate-500 transition-colors hover:text-slate-300"
               >
                 {item.name}
               </Link>
