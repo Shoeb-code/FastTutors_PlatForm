@@ -1,453 +1,173 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import {
+  Clock3,
+  ShoppingCart,
+  Check,
+  Phone,
+  CalendarDays,
+  Sparkles,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
+import toast from "react-hot-toast";
 
-import {Globe,BookOpen,GraduationCap,Languages,BadgeCheck,Clock3,
-  MapPin} from "lucide-react";
+import { useAuth } from "../../../../context/AuthContext.jsx";
+import ParentLoginModal from "../../../../shared/components/ParentLoginModal.jsx";
+import { isTutorSaved, addTutorToCart, removeTutorFromCart } from "../../../../shared/utils/cartManager.js";
 
 export default function TutorSidebar({ tutor }) {
+  const { isAuthenticated } = useAuth();
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  const tutorId = tutor?._id || tutor?.id;
+  const tutorName = tutor?.userId?.name || tutor?.name || "Tutor";
+  const hourlyRate = tutor?.pricing?.hourlyRate;
+  const monthlyRate = tutor?.pricing?.monthlyRate;
+  const freeDemo = tutor?.pricing?.freeDemoClass;
+
+  useEffect(() => {
+    if (tutorId) {
+      setSaved(isTutorSaved(tutorId));
+    }
+  }, [tutorId]);
+
+  const handleAddToCart = async () => {
+    if (!isAuthenticated) {
+      setLoginModalOpen(true);
+      return;
+    }
+
+    if (saved) {
+      await removeTutorFromCart(tutorId, true);
+      setSaved(false);
+      toast.success(`${tutorName} removed from your cart`);
+    } else {
+      await addTutorToCart(tutor, true);
+      setSaved(true);
+      toast.success(`🎉 ${tutorName} added to your shortlisted cart!`);
+    }
+  };
+
+  const handleLoginSuccess = async () => {
+    await addTutorToCart(tutor, true);
+    setSaved(true);
+    toast.success(`🎉 ${tutorName} has been added to your shortlisted cart!`);
+  };
+
   return (
-
     <motion.aside
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.4 }}
-      className="space-y-5"
+      transition={{ duration: 0.35 }}
+      className="space-y-4"
     >
-      {/* Profile Card */}
-      
-      <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-sm">
+      {/* Primary Sticky Action Card */}
+      <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm">
+        
+        {/* Pricing Header */}
+        <div className="border-b border-slate-100 pb-5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            Tuition Fee
+          </span>
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="text-3xl font-black text-slate-900">
+              {hourlyRate ? `₹${Number(hourlyRate).toLocaleString("en-IN")}` : monthlyRate ? `₹${Number(monthlyRate).toLocaleString("en-IN")}` : "Flexible"}
+            </span>
+            <span className="text-sm font-medium text-slate-500">
+              {hourlyRate ? "/ hour" : monthlyRate ? "/ month" : ""}
+            </span>
+          </div>
 
-        <div className="border-b border-slate-200 p-6">
-
-          <h2 className="text-xl font-black text-slate-900">
-            Tutor Details
-          </h2>
-
-          <p className="mt-1 text-sm text-slate-500">
-            Quick information
-          </p>
-
+          {freeDemo && (
+            <div className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800">
+              <Sparkles size={14} className="text-emerald-600" />
+              <span>Free 30-min trial session included</span>
+            </div>
+          )}
         </div>
 
-        <div className="space-y-5 p-6">
-
-          {/* Location */}
-
-          <div className="flex items-start gap-3">
-
-            <div className="rounded-xl bg-blue-50 p-3">
-
-              <MapPin
-                size={18}
-                className="text-blue-600"
-              />
-
-            </div>
-
-            <div>
-
-              <p className="text-xs uppercase tracking-wide text-slate-400">
-                Location
-              </p>
-
-              <h4 className="font-semibold text-slate-900">
-
-                {tutor.location?.city},{" "}
-                {tutor.location?.state}
-
-              </h4>
-
-            </div>
-
-          </div>
-
-          {/* Languages */}
-
-          <div className="flex items-start gap-3">
-
-            <div className="rounded-xl bg-emerald-50 p-3">
-
-              <Languages
-                size={18}
-                className="text-emerald-600"
-              />
-
-            </div>
-
-            <div className="flex-1">
-
-              <p className="text-xs uppercase tracking-wide text-slate-400">
-                Languages
-              </p>
-
-              <div className="mt-2 flex flex-wrap gap-2">
-
-                {tutor.languages?.map((lang) => (
-
-                  <span
-                    key={lang}
-                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700"
-                  >
-                    {lang}
-                  </span>
-
-                ))}
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* Subjects */}
-
-          <div className="flex items-start gap-3">
-
-            <div className="rounded-xl bg-orange-50 p-3">
-
-              <BookOpen
-                size={18}
-                className="text-orange-600"
-              />
-
-            </div>
-
-            <div className="flex-1">
-
-              <p className="text-xs uppercase tracking-wide text-slate-400">
-                Subjects
-              </p>
-
-              <div className="mt-2 flex flex-wrap gap-2">
-
-                {tutor.subjects?.map((subject) => (
-
-                  <span
-                    key={subject}
-                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700" >
-                    {subject}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-                    {/* Classes */}
-
-          <div className="flex items-start gap-3">
-
-            <div className="rounded-xl bg-purple-50 p-3">
-
-              <GraduationCap
-                size={18}
-                className="text-purple-600"
-              />
-
-            </div>
-
-            <div className="flex-1">
-
-              <p className="text-xs uppercase tracking-wide text-slate-400">
-                Classes
-              </p>
-
-              <div className="mt-2 flex flex-wrap gap-2">
-
-                {tutor.classes?.map((item) => (
-
-                  <span
-                    key={item}
-                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700" >
-                    Class {item}
-                  </span>
-                ))}
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* Teaching Mode */}
-
-          <div className="flex items-start gap-3">
-
-            <div className="rounded-xl bg-cyan-50 p-3">
-
-              <Globe
-                size={18}
-                className="text-cyan-600"
-              />
-
-            </div>
-
-            <div className="flex-1">
-
-              <p className="text-xs uppercase tracking-wide text-slate-400">
-                Teaching Mode
-              </p>
-
-              <div className="mt-2 flex flex-wrap gap-2">
-
-                {tutor.teachingModes?.map((mode) => (
-
-                  <span
-                    key={mode}
-                    className="rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold capitalize text-cyan-700"
-                  >
-                    {mode}
-                  </span>
-                ))}
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* Expertise */}
-
-          <div className="flex items-start gap-3">
-
-            <div className="rounded-xl bg-amber-50 p-3">
-
-              <BadgeCheck
-                size={18}
-                className="text-amber-600"
-              />
-
-            </div>
-
-            <div className="flex-1">
-
-              <p className="text-xs uppercase tracking-wide text-slate-400">
-                Expertise
-              </p>
-
-              <div className="mt-2 flex flex-wrap gap-2">
-
-                {tutor.expertise?.map((item) => (
-
-                  <span
-                    key={item}
-                    className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700"
-                  >
-                    {item}
-                  </span>
-
-                ))}
-              </div>
-            </div>
-          </div>
+        {/* Action Buttons */}
+        <div className="mt-5 space-y-3">
+          {/* Add to Cart Button */}
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className={`flex h-12 w-full items-center justify-center gap-2 rounded-2xl font-bold transition shadow-xs ${
+              saved
+                ? "border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                : "bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-md"
+            }`}
+          >
+            {saved ? (
+              <>
+                <Check size={18} className="stroke-[3]" />
+                <span>Shortlisted in Cart</span>
+              </>
+            ) : (
+              <>
+                <ShoppingCart size={18} />
+                <span>Add to Cart</span>
+              </>
+            )}
+          </button>
+
+          {/* Book Free Demo Button */}
+          <button
+            type="button"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white text-sm font-bold text-slate-800 transition hover:bg-slate-50"
+          >
+            <CalendarDays size={17} />
+            <span>Book Free Demo</span>
+          </button>
+
+          {/* Contact Tutor Button */}
+          <button
+            type="button"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 text-sm font-bold text-white transition hover:bg-slate-800"
+          >
+            <Phone size={17} />
+            <span>Contact Tutor</span>
+          </button>
         </div>
 
-      </div>
-
-      {/* Availability Card */}
-
-      <div className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
-
-        <div className="flex items-center justify-between">
-
-          <div>
-
-            <h3 className="font-bold text-slate-900">
-              Availability
-            </h3>
-
-            <p className="text-sm text-slate-500">
-              Current tutor status
-            </p>
-
-          </div>
-
-          <div
-            className={`h-3 w-3 rounded-full ${
-              tutor.isAvailable ? "bg-emerald-500": "bg-red-500" }`}
-          />
-
-        </div>
-
-        <div className="mt-5 space-y-4">
-
+        {/* Quick Highlights */}
+        <div className="mt-6 space-y-2.5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
           <div className="flex items-center justify-between">
-
-            <span className="text-slate-500">
-              Status
+            <span className="flex items-center gap-1.5">
+              <Clock3 size={14} className="text-slate-400" />
+              <span>Response Time</span>
             </span>
-
-            <span
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                tutor.isAvailable ? "bg-emerald-100 text-emerald-700"
-                  : "bg-red-100 text-red-700" }`} >
-
-                 {tutor.isAvailable ? "Available": "Busy"}
-            </span>
-
+            <span className="font-bold text-slate-800">Within 1 Hour</span>
           </div>
 
           <div className="flex items-center justify-between">
-
-            <span className="text-slate-500">
-              Response Time
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck size={14} className="text-emerald-500" />
+              <span>Background Verified</span>
             </span>
-
-            <div className="flex items-center gap-2">
-
-              <Clock3
-                size={15}
-                className="text-slate-400"
-              />
-
-              <span className="font-medium text-slate-900">
-                Within 1 Hour
-              </span>
-
-            </div>
-
+            <span className="font-bold text-emerald-700">100% Secure</span>
           </div>
 
-          {tutor.pricing?.freeDemoClass && (
-
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-
-              <div className="flex items-center gap-2">
-
-                <BadgeCheck
-                  size={18}
-                  className="text-emerald-600"
-                />
-
-                <span className="font-semibold text-emerald-700">
-                  Free Demo Available
-                </span>
-              </div>
-            </div> )}
-        </div>
-
-      </div>
-            {/* ================= Quick Stats ================= */}
-
-      <div className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
-
-        <h3 className="text-lg font-bold text-slate-900">
-          Tutor Statistics
-        </h3>
-
-        <div className="mt-5 grid grid-cols-2 gap-4">
-
-          <div className="rounded-2xl bg-slate-50 p-4">
-
-            <p className="text-xs uppercase tracking-wide text-slate-400">
-              Students
-            </p>
-
-            <h4 className="mt-2 text-2xl font-black text-slate-900">
-              {tutor.totalStudents || 0}
-            </h4>
-
-          </div>
-
-          <div className="rounded-2xl bg-slate-50 p-4">
-
-            <p className="text-xs uppercase tracking-wide text-slate-400">
-              Classes
-            </p>
-
-            <h4 className="mt-2 text-2xl font-black text-slate-900">
-              {tutor.totalClasses || 0}
-            </h4>
-
-          </div>
-
-          <div className="rounded-2xl bg-slate-50 p-4">
-
-            <p className="text-xs uppercase tracking-wide text-slate-400">
-              Reviews
-            </p>
-
-            <h4 className="mt-2 text-2xl font-black text-slate-900">
-              {tutor.totalReviews || 0}
-            </h4>
-
-          </div>
-
-          <div className="rounded-2xl bg-slate-50 p-4">
-
-            <p className="text-xs uppercase tracking-wide text-slate-400">
-              Rating
-            </p>
-
-            <h4 className="mt-2 flex items-center gap-1 text-2xl font-black text-slate-900">
-
-              <span>
-                {Number( tutor.averageRating || 0  ).toFixed(1)}
-              </span>
-
-              <span className="text-yellow-500"> ★ </span>
-            </h4>
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-1.5">
+              <Zap size={14} className="text-amber-500" />
+              <span>Direct Connect</span>
+            </span>
+            <span className="font-bold text-slate-800">Instant Access</span>
           </div>
         </div>
 
       </div>
 
-      {/* ================= Trust Card ================= */}
-
-      <div className="rounded-[26px] bg-gradient-to-br from-slate-900 via-slate-800 to-black p-6 text-white shadow-lg">
-
-        <div className="flex items-center gap-3">
-          <div className="rounded-2xl bg-white/10 p-3">
-            <BadgeCheck
-              size={22}
-              className="text-emerald-400"
-            />
-          </div>
-          <div>
-
-            <h3 className="text-lg font-bold">
-              FastTutors Verified
-            </h3>
-
-            <p className="text-sm text-slate-300">
-              Safe & Trusted Platform
-            </p>
-          </div>
-        </div>
-
-        <p className="mt-5 text-sm leading-7 text-slate-300">
-
-          FastTutors verifies tutor profiles, reviews,
-          and academic information to help parents
-          choose the right tutor with confidence.
-
-        </p>
-
-      </div>
-
-      {/* ================= CTA ================= */}
-
-      <div className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
-
-        <motion.button
-          whileHover={{ y: -2,}}
-          whileTap={{ scale: 0.97,}}
-          className="w-full rounded-2xl bg-black py-4 font-semibold text-white transition hover:bg-slate-900" >
-          Contact Tutor
-        </motion.button>
-
-        <motion.button
-          whileHover={{ y: -2, }}
-          whileTap={{ scale: 0.97,}}
-          className="mt-3 w-full rounded-2xl border border-slate-300 bg-white py-4 font-semibold text-slate-700 transition hover:bg-slate-100" >
-
-          Book Free Demo
-        </motion.button>
-
-        <motion.button
-          whileHover={{ y: -2,}}
-          whileTap={{ scale: 0.97,}}
-          className="mt-3 w-full rounded-2xl border border-slate-300 py-4 font-semibold text-slate-700 transition hover:bg-slate-50">
-
-          Save Tutor
-        </motion.button>
-
-      </div>
-    </motion.aside>  );
-
+      {/* Parent Login Modal if needed */}
+      <ParentLoginModal
+        isOpen={loginModalOpen}
+        onClose={() => setLoginModalOpen(false)}
+        onSuccess={handleLoginSuccess}
+        tutorName={tutorName}
+      />
+    </motion.aside>
+  );
 }
