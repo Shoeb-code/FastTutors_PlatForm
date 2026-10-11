@@ -67,38 +67,38 @@ export default function LoginForm({ setStep }) {
           <GraduationCap size={18} />
         </div>
         <div className="text-left">
-          <h1 className="text-lg font-black text-slate-900 leading-none tracking-tight">FastTutors</h1>
-          <p className="text-[10px] text-slate-400 font-medium tracking-wide mt-0.5 uppercase">Learn Faster</p>
+          <h1 className="text-lg font-bold text-slate-900 leading-none tracking-tight">FastTutors</h1>
+          <p className="text-[10px] text-slate-500 font-medium tracking-wider mt-0.5 uppercase">Learn Faster</p>
         </div>
       </div>
 
       {/* BRAND & SECURITY META HEADER */}
       <div className="mb-6 text-center sm:text-left">
-        <div className="mb-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-600 tracking-wide uppercase">
+        <div className="mb-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 tracking-wide uppercase">
           <ShieldCheck size={14} className="text-emerald-500" />
           Secure Access
         </div>
 
-        <h2 className="hidden sm:block text-2xl sm:text-3xl font-black tracking-tight text-slate-900 mb-1.5">
+        <h2 className="hidden sm:block text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900 mb-1.5">
           Welcome Back
         </h2>
 
-        <p className="text-xs sm:text-sm leading-relaxed text-slate-500 max-w-sm mx-auto sm:mx-0">
+        <p className="text-sm font-normal leading-relaxed text-slate-600 max-w-sm mx-auto sm:mx-0">
           Sign in to continue learning and manage your academic progress seamlessly.
         </p>
       </div>
 
       {/* ACTION TRANSACTION FORM INPUT CONTAINER */}
       <div>
-        <form onSubmit={handleSubmit} className="space-y-3.5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           
           {/* EMAIL CONTROLLER CARD */}
-          <div className="space-y-1">
-            <label className="block text-[12px] sm:text-[16px] font-bold text-blue-700 tracking-wide uppercase">
+          <div className="space-y-1.5">
+            <label className="block text-sm font-medium text-slate-700">
               Email Address
             </label>
-            <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-3 h-11 sm:h-13 transition-all focus-within:border-blue-400 focus-within:shadow-xs">
-              <Mail size={18} className="text-blue-500 shrink-0 mr-2.5" />
+            <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-3.5 h-11 sm:h-12 transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/10">
+              <Mail size={18} className="text-slate-400 shrink-0 mr-2.5" />
               <input
                 type="email"
                 name="email"
@@ -106,18 +106,18 @@ export default function LoginForm({ setStep }) {
                 placeholder="name@example.com"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-transparent text-[14px] sm:text-[16px] outline-none text-black placeholder:text-slate-400"
+                className="w-full bg-transparent text-base font-normal outline-none text-slate-900 placeholder:text-slate-400"
               />
             </div>
           </div>
 
           {/* PASSWORD CONTROLLER CARD */}
-          <div className="space-y-1">
-            <label className="block text-[12px] sm:text-[16px] font-bold text-green-700 tracking-wide uppercase">
+          <div className="space-y-1.5">
+            <label className="block text-sm font-medium text-slate-700">
               Password
             </label>
-            <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-3 h-11 sm:h-13 transition-all focus-within:border-green-500 focus-within:shadow-xs">
-              <Lock size={18} className="text-green-600 shrink-0 mr-2.5" />
+            <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-3.5 h-11 sm:h-12 transition-all focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/10">
+              <Lock size={18} className="text-slate-400 shrink-0 mr-2.5" />
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
@@ -125,7 +125,7 @@ export default function LoginForm({ setStep }) {
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full bg-transparent text-[14px] sm:text-[16px] outline-none text-black placeholder:text-slate-400"
+                className="w-full bg-transparent text-base font-normal outline-none text-slate-900 placeholder:text-slate-400"
               />
               <button
                 type="button"
@@ -139,13 +139,13 @@ export default function LoginForm({ setStep }) {
 
           {/* SECONDARY ATTRIBUTE INTERACTIONS */}
           <div className="flex items-center justify-between pt-0.5">
-            <label className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-medium text-slate-600 select-none">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-600 select-none">
               <input
                 type="checkbox"
                 name="remember"
                 checked={formData.remember}
                 onChange={handleChange}
-                className="h-4 w-4 rounded border-slate-300  focus:ring-black accent-black cursor-pointer"
+                className="h-4 w-4 rounded border-slate-300 focus:ring-black accent-black cursor-pointer"
               />
               Remember me
             </label>
@@ -153,7 +153,7 @@ export default function LoginForm({ setStep }) {
             <button
               type="button"
               onClick={() => setStep("forgot-password")}
-              className="text-xs sm:text-sm font-bold text-blue-500 hover:underline underline-offset-4 active:scale-95 transition-all cursor-pointer"
+              className="text-sm font-medium text-blue-600 hover:underline underline-offset-4 active:scale-95 transition-all cursor-pointer"
             >
               Forgot Password?
             </button>
@@ -163,7 +163,7 @@ export default function LoginForm({ setStep }) {
           <button
             type="submit"
             disabled={loading}
-            className="group flex h-11 sm:h-13 w-full items-center justify-center gap-2 rounded-xl bg-black text-sm sm:text-base font-semibold text-white transition-all hover:bg-slate-900 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 shadow-xs"
+            className="group flex h-11 sm:h-12 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 text-base font-semibold text-white transition-all hover:bg-slate-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 shadow-sm"
           >
             {loading ? "Signing In..." : "Sign In"}
             <ArrowRight
@@ -175,11 +175,11 @@ export default function LoginForm({ setStep }) {
       </div>
 
       {/* CORE FOOTER NAVIGATION COMPLEMENT */}
-      <p className="mt-5 text-center text-xs sm:text-sm text-slate-500 font-medium">
+      <p className="mt-5 text-center text-sm font-normal text-slate-500">
         Don&apos;t have an account?{" "}
         <button
           onClick={() => navigate("/tutor-register")}
-          className="font-bold text-violet-600 transition hover:underline underline-offset-4 ml-0.5"
+          className="font-medium text-blue-600 transition hover:underline underline-offset-4 ml-0.5"
         >
           Create account
         </button>

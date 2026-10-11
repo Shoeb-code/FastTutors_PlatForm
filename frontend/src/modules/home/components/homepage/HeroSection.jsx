@@ -47,13 +47,13 @@ export default function HeroSection() {
       <div className="relative mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black leading-[1.05] md:leading-[0.95] tracking-tight text-slate-950">
+          <h1 className="text-[36px] sm:text-[48px] lg:text-[56px] font-bold leading-[1.15] tracking-[-0.03em] text-slate-950">
             Find your
             <br />
             perfect Tuition
           </h1>
 
-          <p className="mx-auto mt-4 sm:mt-6 max-w-xl sm:max-w-2xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-slate-700/95 px-2">
+          <p className="mx-auto mt-4 sm:mt-6 max-w-xl sm:max-w-2xl text-[16px] sm:text-[18px] font-normal leading-[1.6] text-slate-700/95 px-2">
             Discover expert tutors for academics, music, fitness,
             languages, and more — all in one premium learning platform.
           </p>
@@ -71,12 +71,12 @@ export default function HeroSection() {
               <input
                 type="text"
                 placeholder="Search subjects like Maths, Coding..."
-                className="w-full bg-transparent text-sm sm:text-base md:text-lg font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                className="w-full bg-transparent text-sm sm:text-[16px] font-normal text-slate-900 outline-none placeholder:text-slate-400"
               />
             </div>
 
             {/* Search Button */}
-            <button className="h-12 sm:h-16 rounded-xl sm:rounded-2xl bg-[#0a296b] px-8 text-sm sm:text-lg font-bold text-white shadow-md transition-all duration-200 active:scale-[0.99] hover:bg-[#1e427b]">
+            <button className="h-12 sm:h-16 rounded-xl sm:rounded-2xl bg-[#0a296b] px-8 text-sm sm:text-[16px] font-semibold text-white shadow-md transition-all duration-200 active:scale-[0.99] hover:bg-[#1e427b]">
               Search
             </button>
           </div>
@@ -107,7 +107,7 @@ export default function HeroSection() {
                     </div>
 
                     {/* Name */}
-                    <span className="text-xs sm:text-sm font-semibold text-slate-700 tracking-tight">
+                    <span className="text-xs sm:text-sm font-medium text-slate-700 tracking-tight">
                       {item.name}
                     </span>
                   </button>
