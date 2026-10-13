@@ -1,6 +1,7 @@
 import Tutor from "./tutor.model.js";
 import User from "../auth/auth.model.js";
 import Tuition from "../tuitions/tuition.model.js";
+import { escapeRegex } from "../tuitions/tuitionAlert.service.js";
 
 export const getTutorProfileService =async (userId) => {
 
@@ -55,6 +56,7 @@ export const getTutorProfileService =async (userId) => {
       isProfileCompleted: tutor.isProfileCompleted,
       isAvailable: tutor.isAvailable,
       fastCoins: tutor.fastCoins,
+      notifications: tutor.notifications,
     };
   };
 
@@ -244,4 +246,120 @@ export const getTutorByIdService = async (id) => {
     }
 
     return tutor;
+};
+
+export const getTutorNotificationsService = async (userId) => {
+  const tutor = await Tutor.findOne({ userId });
+  if (!tutor) {
+    throw new Error("Tutor profile not found");
+  }
+
+  const tutorCity = tutor.location?.city ? tutor.location.city.trim() : "";
+  const tutorPin = tutor.location?.pincode ? String(tutor.location.pincode).trim() : "";
+  const tutorPins = (tutor.location?.pincodes || []).map((p) => String(p).trim()).filter(Boolean);
+  const tutorAreas = [
+    tutor.location?.area,
+    ...(tutor.location?.areas || []),
+  ].filter(Boolean).map((a) => a.trim().toLowerCase());
+  const tutorSubjects = (tutor.subjects || []).map((s) => s.trim().toLowerCase()).filter(Boolean);
+
+  const queryOrConditions = [];
+
+  if (tutorPin) {
+    queryOrConditions.push({ "address.pincode": tutorPin });
+  }
+  for (const pin of tutorPins) {
+    queryOrConditions.push({ "address.pincode": pin });
+  }
+
+  if (tutorCity) {
+    queryOrConditions.push({ "address.city": new RegExp(`^${escapeRegex(tutorCity)}$`, "i") });
+  }
+
+  if (tutorSubjects.length > 0) {
+    queryOrConditions.push({
+      subject: { $in: tutorSubjects.map((sub) => new RegExp(`^${escapeRegex(sub)}$`, "i")) },
+    });
+  }
+
+  const filter = { status: "active" };
+  if (queryOrConditions.length > 0) {
+    filter.$or = queryOrConditions;
+  }
+
+  const candidateTuitions = await Tuition.find(filter)
+    .sort({ createdAt: -1 })
+    .limit(30)
+    .select(`_id studentClass board subject teachingMode preferredTutorGender description classesPerWeek fee fastCoins address createdAt`)
+    .lean();
+
+  const scoredNotifications = candidateTuitions.map((tuition) => {
+    const tuitionCity = (tuition.address?.city || "").trim().toLowerCase();
+    const tuitionPin = (tuition.address?.pincode || "").trim();
+    const tuitionArea = (tuition.address?.area || "").trim().toLowerCase();
+    const tuitionSubjects = (tuition.subject || []).map((s) => s.trim().toLowerCase());
+
+    const matchTags = [];
+    let priority = 0;
+
+    // PIN Match
+    if ((tutorPin && tuitionPin === tutorPin) || tutorPins.includes(tuitionPin)) {
+      matchTags.push({ type: "pincode", label: `PIN: ${tuitionPin}` });
+      priority += 4;
+    }
+
+    // Area Match
+    if (tuitionArea && tutorAreas.includes(tuitionArea) && tuitionCity === tutorCity.toLowerCase()) {
+      matchTags.push({ type: "area", label: `Area: ${tuition.address.area}` });
+      priority += 3;
+    }
+
+    // Subject Match
+    const matchedSubject = (tuition.subject || []).find((sub) =>
+      tutorSubjects.includes(sub.trim().toLowerCase())
+    );
+    if (matchedSubject) {
+      matchTags.push({ type: "subject", label: `Subject: ${matchedSubject}` });
+      priority += 2.5;
+    }
+
+    // City Match
+    if (tutorCity && tuitionCity === tutorCity.toLowerCase()) {
+      matchTags.push({ type: "city", label: `City: ${tuition.address.city}` });
+      priority += 1;
+    }
+
+    const isApplied = (tutor.appliedTuitions || []).some(
+      (app) => app.tuitionId.toString() === tuition._id.toString()
+    );
+
+    return {
+      _id: tuition._id,
+      studentClass: tuition.studentClass,
+      board: tuition.board,
+      subject: tuition.subject,
+      teachingMode: tuition.teachingMode,
+      fee: tuition.fee,
+      fastCoins: tuition.fastCoins,
+      address: tuition.address,
+      createdAt: tuition.createdAt,
+      matchTags,
+      priority,
+      isApplied,
+    };
+  });
+
+  scoredNotifications.sort(
+    (a, b) => b.priority - a.priority || new Date(b.createdAt) - new Date(a.createdAt)
+  );
+
+  return {
+    tutorCriteria: {
+      city: tutor.location?.city || "",
+      pincode: tutor.location?.pincode || "",
+      subjects: tutor.subjects || [],
+    },
+    notifications: scoredNotifications.slice(0, 20),
+    totalMatched: scoredNotifications.length,
+  };
 };

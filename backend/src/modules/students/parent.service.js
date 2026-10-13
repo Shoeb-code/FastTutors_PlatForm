@@ -6,6 +6,7 @@ import generateOtp from "../../app/utils/generateOtp.js";
 import sendOtpMail from "../../app/utils/sendOtpMail.js";
 import generateTokens from "../../app/utils/generateTokens.js";
 import { calculateFastCoins } from "../tuitions/tuition.validation.js";
+import { processTuitionAlerts } from "../tuitions/tuitionAlert.service.js";
 
 export const sendParentOtpService = async (payload) => {
     const {parentName,email,phone,} = payload;
@@ -182,6 +183,13 @@ export const verifyParentOtpService = async (payload) => {
       formattedAddress:
         tuitionData.formattedAddress,
     },
+  });
+
+  // Asynchronously process location-based email alerts (non-blocking)
+  setImmediate(() => {
+    processTuitionAlerts(tuition._id).catch((err) => {
+      console.error("[TuitionAlert] Background alert processing error:", err?.message || err);
+    });
   });
 
   // --------------------------------------------------
@@ -451,6 +459,13 @@ export const createQuickTuitionService = async (parentId,payload) => {
     fastCoins:fastCoins,
     status:"active",});
 
+  // Asynchronously process location-based email alerts (non-blocking)
+  setImmediate(() => {
+    processTuitionAlerts(tuition._id).catch((err) => {
+      console.error("[TuitionAlert] Background alert processing error:", err?.message || err);
+    });
+  });
+
   return tuition;
 };
 
@@ -464,12 +479,22 @@ export const  updateParentProfileService = async(parentId,data)=>{
            error.statusCode = 404;
            throw error;
      }
-      parent.name = data.name;
-      parent.phone = data.phone;
-      parent.city = data.city;
-      parent.state = data.state;
-      parent.country = data.country;
-      parent.pincode = data.pincode;
+      if (data.name !== undefined) parent.name = data.name;
+      if (data.phone !== undefined) parent.phone = data.phone;
+      if (data.city !== undefined) parent.city = data.city;
+      if (data.state !== undefined) parent.state = data.state;
+      if (data.country !== undefined) parent.country = data.country;
+      if (data.pincode !== undefined) parent.pincode = data.pincode;
+      if (data.area !== undefined) parent.area = data.area;
+      if (data.address !== undefined) parent.address = data.address;
+      if (data.formattedAddress !== undefined) parent.formattedAddress = data.formattedAddress;
+      if (data.placeId !== undefined) parent.placeId = data.placeId;
+      if (data.coordinates && Array.isArray(data.coordinates) && data.coordinates.length === 2) {
+        parent.location = {
+          type: "Point",
+          coordinates: data.coordinates,
+        };
+      }
 
       await parent.save();
       return parent;
