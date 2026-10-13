@@ -1,188 +1,165 @@
+// src/modules/home/components/becomeTutor/TutorBenefits.jsx
+
 import { motion } from "framer-motion";
-import { Wallet, Clock3, Users, BadgeCheck, Sparkles, ArrowUpRight } from "lucide-react";
+import { Wallet, Clock3, Users, Award, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import benefitImg from "../../../../assets/tutors/student-teacher3.webp";
 
 export default function TutorBenefits() {
   const benefits = [
     {
       icon: Wallet,
-      title: "Earn on Your Terms",
-      description: "Set your own pricing, teach online or offline, and build a stable tutoring income.",
-      stat: "₹80K+ Potential",
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
-      borderColor: "group-hover:border-blue-200",
+      title: "Set Your Own Rates",
+      description: "Direct student fee arrangements with zero commission cuts on your regular classes.",
+      badge: "100% Retained",
     },
     {
       icon: Clock3,
-      title: "Flexible Schedule",
-      description: "Choose your preferred timings and availability without fixed working hours.",
-      stat: "100% Flexible",
-      color: "text-emerald-600",
-      bgColor: "bg-emerald-50",
-      borderColor: "group-hover:border-emerald-200",
+      title: "Complete Flexibility",
+      description: "You decide when, where, and how you teach—in-person home tuitions or virtual online sessions.",
+      badge: "Your Schedule",
     },
     {
       icon: Users,
-      title: "Verified Leads",
-      description: "Connect with serious parents and students actively searching for local and online tutors.",
-      stat: "10K+ Students",
-      color: "text-indigo-600",
-      bgColor: "bg-indigo-50",
-      borderColor: "group-hover:border-indigo-200",
+      title: "Verified Student Inquiries",
+      description: "Skip cold outreach. Match with serious parents looking for subject experts in your area.",
+      badge: "10,000+ Learners",
     },
     {
-      icon: BadgeCheck,
-      title: "Build Reputation",
-      description: "Grow ratings, reviews, and trust while becoming a top-rated tutor in your subject.",
-      stat: "Trusted Platform",
-      color: "text-purple-600",
-      bgColor: "bg-purple-50",
-      borderColor: "group-hover:border-purple-200",
+      icon: Award,
+      title: "Reputation & Growth",
+      description: "Earn verified badges, collect parent reviews, and rise to the top of local search listings.",
+      badge: "Verified Badge",
     },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white py-16 md:py-24">
-      {/* Dynamic Background Glows */}
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.08, 0.15, 0.08],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute right-0 top-12 h-[350px] w-[350px] rounded-full bg-indigo-100/40 blur-[100px] will-change-transform"
-      />
-
-      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-slate-50/60 py-16 sm:py-24 lg:py-28 border-b border-slate-200/80">
+      <div className="relative mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         
-        {/* HEADER SECTION */}
+        {/* HEADER SECTION - CRISP & AIRY */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          transition={{ duration: 0.4 }}
+          className="mx-auto max-w-2xl text-center"
         >
-          {/* Badge */}
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-sm"
-          >
-            <Sparkles size={14} className="text-blue-600" />
-            <span className="text-xs font-bold text-slate-700 tracking-wide">
-              Why Tutors Love FastTutors
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-2xs">
+            <Sparkles size={14} className="text-[#0606cc]" />
+            <span className="text-xs font-semibold text-slate-700 tracking-wide">
+              Why Teach With FastTutors
             </span>
-          </motion.div>
+          </div>
 
-          {/* Title */}
-          <h2 className="mt-6 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Everything you need to{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              scale your tutoring brand
-            </span>
+          <h2 className="mt-5 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-[1.2]">
+            Built for educators who <span className="text-[#0606cc]">value freedom</span>
           </h2>
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
-            We provide the tools, verified leads, and booking infrastructure so you can focus 
-            entirely on delivering world-class instruction.
+          <p className="mt-3 text-base text-slate-600 font-normal">
+            Everything you need to run your private tutoring practice with zero administrative headaches.
           </p>
         </motion.div>
 
-        {/* BENEFITS GRID */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                whileHover={{ y: -8 }}
-                className={`group relative overflow-hidden rounded-[28px] border border-slate-200/70 bg-white p-6 transition-all duration-300 hover:shadow-xl hover:shadow-slate-100/80 ${item.borderColor}`}
-              >
-                {/* Background Card Hover Glow */}
-                <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-slate-50/50 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
+        {/* BENTO GRID: IMAGE SPOTLIGHT + BENEFIT CARDS */}
+        <div className="mt-12 sm:mt-16 grid gap-6 lg:grid-cols-12 items-stretch">
+          
+          {/* LEFT 5 COLS: DEDICATED IMAGE SHOWCASE CARD */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm lg:col-span-5 flex flex-col justify-between min-h-[420px]"
+          >
+            {/* Image Container with Framing */}
+            <div className="relative h-[280px] sm:h-[320px] w-full overflow-hidden bg-slate-100">
+              <img
+                src={benefitImg}
+                alt="1-on-1 tutoring mentorship session"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent pointer-events-none" />
 
-                {/* Animated Index Card Number */}
-                <div className="absolute right-6 top-6 text-4xl font-black tracking-tight text-slate-50 select-none transition-colors duration-300 group-hover:text-slate-100/70">
-                  0{index + 1}
-                </div>
+              {/* Floating Tag inside Image */}
+              <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-slate-800 shadow-sm">
+                <CheckCircle2 size={13} className="text-[#0606cc]" />
+                Direct 1-on-1 Mentorship
+              </div>
 
-                {/* Styled Icon Wrapper */}
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${item.bgColor} ${item.color} transition-transform duration-300 group-hover:scale-105`}>
-                  <Icon size={22} />
-                </div>
-
-                {/* Stat Pill */}
-                <div className="mt-6 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
-                  {item.stat}
-                </div>
-
-                {/* Content */}
-                <h3 className="mt-5 text-[15px] sm:text-[19px] font-bold tracking-tight text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[13px] sm:text-[15px]  leading-relaxed text-slate-500 sm:text-sm">
-                  {item.description}
-                </p>
-
-                {/* Inline CTA Anchor */}
-                <div className="mt-6 flex items-center gap-1.5 text-[13px] sm:text-[16px]  font-bold text-slate-800">
-                  <span>Learn More</span>
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* BOTTOM TELEMETRY CTA SECTION */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-16 overflow-hidden rounded-[32px] border border-slate-200/70 bg-white p-6 shadow-lg shadow-slate-100/50 sm:p-8 lg:p-10"
-        >
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl lg:text-3xl">
-                Join thousands of educators growing with FastTutors
-              </h3>
-              <p className="mt-2 text-[15px] sm:text-[17px]  leading-relaxed text-slate-500 sm:text-sm">
-
-                Get discovered instantly by student networks, build trust reviews, and 
-                securely claim tutoring packages tailored perfectly to your schedule.
-              </p>
+              {/* Floating Bottom Info inside Image */}
+              <div className="absolute bottom-4 left-4 right-4 text-white">
+                <p className="text-xs font-medium text-slate-300">FastTutors Educator Experience</p>
+                <h4 className="text-lg font-bold text-white mt-0.5">Focus on Teaching, Not Admin</h4>
+              </div>
             </div>
 
-            {/* Simulated Live Average Earnings Widget */}
-            <motion.div
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full rounded-2xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-900/10 sm:w-auto sm:min-w-[240px]"
-            >
-              <p className=" text-[14px] sm:text-[17px] font-bold uppercase tracking-wider text-slate-300">
-                Average Active Earnings
+            {/* Bottom Card Summary */}
+            <div className="p-6 sm:p-7 flex flex-col justify-between flex-1 bg-white">
+              <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                Join an ecosystem crafted to give tutors respect, transparent client interactions, 
+                and guaranteed payment autonomy.
               </p>
-              <h2 className="mt-1 text-2xl font-black text-blue-500 tracking-tight sm:text-3xl">
-                ₹25K + <span className="text-sm font-medium text-slate-300">/ month</span>
-              </h2>
-              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-300">
-                Based on current active tutor metrics
-              </p>
-            </motion.div>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-500">
+                  Ready to step up?
+                </span>
+                <Link
+                  to="/tutor-register?role=tutor"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0606cc] hover:text-[#0505a8] transition-colors"
+                >
+                  <span>Apply Now</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* RIGHT 7 COLS: 4 CLEAN SPACIOUS BENEFIT CARDS */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            {benefits.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08, duration: 0.4 }}
+                  whileHover={{ y: -4 }}
+                  className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300"
+                >
+                  <div>
+                    {/* Top row with icon & badge */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#0606cc] border border-blue-100/60 transition-transform group-hover:scale-105">
+                        <Icon size={20} />
+                      </div>
+                      <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-600">
+                        {item.badge}
+                      </span>
+                    </div>
+
+                    {/* Content */}
+                    <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-900">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 font-normal">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-3.5 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-[#0606cc] opacity-90 group-hover:opacity-100 transition-opacity">
+                    <span>Verified Feature</span>
+                    <CheckCircle2 size={13} />
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
-        </motion.div>
+
+        </div>
 
       </div>
     </section>

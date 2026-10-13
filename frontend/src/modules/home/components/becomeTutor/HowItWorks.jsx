@@ -1,172 +1,169 @@
+// src/modules/home/components/becomeTutor/HowItWorks.jsx
+
 import { motion } from "framer-motion";
-import { UserPlus, BadgeCheck, BookOpen, IndianRupee, Sparkles } from "lucide-react";
+import { UserPlus, ShieldCheck, MessageSquare, IndianRupee, Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import stepImg from "../../../../assets/tutors/student-teacher4.webp";
 
 export default function HowItWorks() {
   const steps = [
     {
       step: "01",
       title: "Create Profile",
-      description: "Sign up and build your tutor showcase with subjects, credentials, and custom scheduling options.",
+      description: "Build your tutor card with your degrees, taught subjects, and preferred localities or online slots.",
       icon: UserPlus,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
     },
     {
       step: "02",
       title: "Get Verified",
-      description: "Complete our standard credential check to build immediate trust parameters with parents.",
-      icon: BadgeCheck,
-      color: "text-emerald-600",
-      bgColor: "bg-emerald-50",
+      description: "Submit basic ID and credentials to earn the FastTutors Verified badge within 24 hours.",
+      icon: ShieldCheck,
     },
     {
       step: "03",
-      title: "Receive Leads",
-      description: "Get targeted match notifications matching your immediate proximity, pricing, and subjects.",
-      icon: BookOpen,
-      color: "text-purple-600",
-      bgColor: "bg-purple-50",
+      title: "Receive Inquiries",
+      description: "Get direct notifications from parents and students looking for tutors in your subject area.",
+      icon: MessageSquare,
     },
     {
       step: "04",
       title: "Teach & Earn",
-      description: "Instruct clients online or locally, stack high reviews, and claim direct platform payouts.",
+      description: "Conduct 1-on-1 home or virtual sessions and receive 100% of your tuition fees directly.",
       icon: IndianRupee,
-      color: "text-indigo-600",
-      bgColor: "bg-indigo-50",
     },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white py-16 md:py-24">
-      
-      {/* Dynamic Background Glow Layer */}
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.08, 0.15, 0.08],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute left-0 top-12 h-[350px] w-[350px] rounded-full bg-slate-200/50 blur-[100px] will-change-transform"
-      />
-
-      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-slate-50/60 py-16 sm:py-24 lg:py-28 border-b border-slate-200/80">
+      <div className="relative mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         
-        {/* HEADER BLOCK */}
+        {/* HEADER SECTION */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          transition={{ duration: 0.4 }}
+          className="mx-auto max-w-2xl text-center"
         >
-          {/* Section Indicator Badge */}
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-sm"
-          >
-            <Sparkles size={14} className="text-blue-600" />
-            <span className="text-xs font-bold text-slate-700 tracking-wide">
-              Simple Pipeline
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-2xs">
+            <Sparkles size={14} className="text-[#0606cc]" />
+            <span className="text-xs font-semibold text-slate-700 tracking-wide">
+              How It Works
             </span>
-          </motion.div>
+          </div>
 
-          {/* Headline Typography */}
-          <h2 className="mt-6 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Start teaching in{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              4 frictionless steps
-            </span>
+          <h2 className="mt-5 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-[1.2]">
+            Start teaching in <span className="text-[#0606cc]">4 simple steps</span>
           </h2>
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
-            FastTutors provides an immediate launch track. Set your preferences, claim matching client inquiries, 
-            and elevate your educational career.
+          <p className="mt-3 text-base text-slate-600 font-normal">
+            A frictionless path from registration to your first confirmed student booking.
           </p>
         </motion.div>
 
-        {/* UNIFIED FULLY RESPONSIVE FLOW GRID */}
-        <div className="mt-16 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4 HORIZONTAL / RESPONSIVE STEP CARDS */}
+        <div className="mt-12 sm:mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((item, index) => {
             const Icon = item.icon;
-
             return (
               <motion.div
                 key={item.step}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                whileHover={{ y: -8 }}
-                className="group relative rounded-[28px] border border-slate-200/70 bg-white p-6 shadow-sm hover:shadow-xl hover:shadow-slate-100/80 transition-all duration-300"
+                transition={{ delay: index * 0.08, duration: 0.4 }}
+                whileHover={{ y: -5 }}
+                className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300"
               >
-                {/* Flow Step Telemetry Overlay Badge */}
-                <div className="absolute right-6 top-6 text-3xl font-black tracking-tight text-slate-900 select-none group-hover:text-slate-700/70 transition-colors duration-300">
-                  {item.step}
+                <div>
+                  {/* Step Number & Icon Row */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#0606cc] border border-blue-100/60 transition-transform group-hover:scale-105">
+                      <Icon size={20} />
+                    </div>
+                    <span className="text-2xl font-bold font-mono tracking-tight text-slate-300 group-hover:text-[#0606cc] transition-colors">
+                      {item.step}
+                    </span>
+                  </div>
+
+                  {/* Title & Description */}
+                  <h3 className="mt-6 text-lg font-bold tracking-tight text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 font-normal">
+                    {item.description}
+                  </p>
                 </div>
 
-                {/* Micro Icon Framing Panel */}
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${item.bgColor} ${item.color} transition-transform duration-300 group-hover:scale-105`}>
-                  <Icon size={22} />
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-slate-400 group-hover:text-slate-700 transition-colors">
+                  <span>Step {item.step}</span>
                 </div>
-
-                {/* Sub-Badging Status Details */}
-                <div className="mt-6">
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[12px] sm:text-[14px]  font-bold tracking-wider text-slate-600 uppercase">
-                    Phase {item.step}
-                  </span>
-                </div>
-
-                {/* Step Metadata Card Body */}
-                <h3 className="mt-4 text-[15px] sm:text-[19px] font-bold tracking-tight text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[14px] sm:text-[16px] leading-relaxed text-slate-500 sm:text-sm">
-                  {item.description}
-                </p>
               </motion.div>
             );
           })}
         </div>
 
-        {/* BOTTOM METRIC SIGNUP INCENTIVE BOX */}
+        {/* DEDICATED VISUAL ONBOARDING BANNER WITH IMAGE */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-16 overflow-hidden rounded-[32px] border border-slate-200/70 bg-white p-6 shadow-lg shadow-slate-100/50 sm:p-8 lg:p-10"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-12 sm:mt-16 overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm"
         >
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h3 className="text-[16px] sm:text-[21px] font-bold tracking-tight text-slate-900 sm:text-2xl">
-                Ready to spin up your student portal?
+          <div className="grid lg:grid-cols-12 items-center">
+            
+            {/* Left Content Column */}
+            <div className="p-7 sm:p-10 lg:p-12 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-semibold border border-emerald-200/60 mb-3">
+                <CheckCircle2 size={13} />
+                Average Onboarding Time: Under 10 Minutes
+              </div>
+
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+                Ready to meet your first student?
               </h3>
-              <p className="mt-2 text-[14px] sm:text-[16px] leading-relaxed text-slate-500 sm:text-sm">
-                Complete your baseline onboarding application sequence today and activate direct access matching metrics 
-                targeting active local pools instantly.
+
+              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-xl">
+                Create your profile today and connect with serious parents who are actively looking for private tutoring in your subject area.
               </p>
+
+              <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Link
+                  to="/tutor-register?role=tutor"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0606cc] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0505a8] transition-all"
+                >
+                  Create Tutor Profile
+                  <ArrowRight size={16} />
+                </Link>
+
+                <span className="text-xs text-slate-400 text-center sm:text-left">
+                  100% Free registration • No credit card required
+                </span>
+              </div>
             </div>
 
-            {/* Simulated Speed Verification Metric */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              className="w-full rounded-2xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-900/10 sm:w-auto sm:min-w-[240px]"
-            >
-              <p className="text-[13px] font-bold uppercase tracking-wider text-slate-400">
-                Setup Execution Window
-              </p>
-              <h2 className="mt-1 text-[20px] sm:text-[23px] font-black tracking-tight sm:text-3xl">
-                &lt; 10 Mins
-              </h2>
-              <p className="mt-1 text-[14px] text-slate-300">
-                Optimized mobile setup wizard
-              </p>
-            </motion.div>
+            {/* Right Image Frame Column */}
+            <div className="relative h-[240px] sm:h-[300px] lg:h-full min-h-[280px] lg:col-span-5 bg-slate-100 overflow-hidden">
+              <img
+                src={stepImg}
+                alt="Interactive teaching session"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent lg:bg-gradient-to-l lg:from-transparent lg:to-white/20 pointer-events-none" />
+
+              {/* Floating Live Chip */}
+              <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:bottom-4 rounded-2xl bg-white/95 backdrop-blur-md p-3.5 border border-slate-200/80 shadow-lg flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 shrink-0">
+                  <CheckCircle2 size={18} />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Match Speed</p>
+                  <p className="text-xs font-bold text-slate-900">&lt; 4 Hours to First Lead</p>
+                </div>
+              </div>
+            </div>
+
           </div>
         </motion.div>
 

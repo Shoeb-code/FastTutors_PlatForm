@@ -126,7 +126,7 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
               value={digit}
               onChange={(e) => handleOtpChange(e.target.value, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="h-11 w-10 sm:h-14 sm:w-12 rounded-xl border border-slate-200 text-center text-lg sm:text-2xl font-black outline-none transition-all focus:border-black focus:shadow-xs bg-white shadow-xs"
+              className="h-11 w-10 sm:h-14 sm:w-12 rounded-xl border border-slate-200 text-center text-lg sm:text-2xl font-black outline-none transition-all focus:border-black bg-white"
             />
           ))}
         </div>

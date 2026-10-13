@@ -44,6 +44,8 @@ import EditPost from "../modules/parent/components/posts/EditPost";
 
 import CityTutorsPage from "../modules/home/pages/CityTutorsPage";
 import SavedTutorsPage from "../modules/parent/pages/SavedTutorsPage";
+import UnsubscribeAlertsPage from "../modules/home/pages/UnsubscribeAlertsPage";
+import PrivacyPolicyPage from "../modules/home/pages/PrivacyPolicyPage";
 
 const router = createBrowserRouter([
     /* ================= HOME ================= */
@@ -84,6 +86,16 @@ const router = createBrowserRouter([
         {
           index: true,
           element: <AboutPage />,
+        },
+      ],
+    },
+    {
+      path: "/privacy-policy",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <PrivacyPolicyPage />,
         },
       ],
     },
@@ -156,6 +168,17 @@ const router = createBrowserRouter([
       
     },
 
+    {
+      path: "/unsubscribe-alerts",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <UnsubscribeAlertsPage />,
+        },
+      ],
+    },
+
     /* ================= AUTH ================= */
     {
       path: "/tutor-register",
@@ -175,6 +198,16 @@ const router = createBrowserRouter([
         {
           index: true,
           element: <LoginPage />,
+        },
+      ],
+    },
+    {
+      path: "/forgot-password",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <LoginPage initialStep="forgot-password" />,
         },
       ],
     },

@@ -102,7 +102,7 @@ const ViewPost = () => {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              Class {post.studentClass} • {post.subject}
+              Class {post.studentClass} • {Array.isArray(post.subject) ? post.subject.join(", ") : post.subject}
             </h1>
             <span className={`px-3 py-1 text-xs font-semibold rounded-full border capitalize ${getStatusBadge(post.status)}`}>
               {post.status}

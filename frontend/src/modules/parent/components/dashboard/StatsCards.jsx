@@ -1,63 +1,87 @@
 import { motion } from "framer-motion";
 
-export default function StatsCards({ stats = [], }) {
+export default function StatsCards({ stats = [] }) {
+  const colorMap = {
+    "Active Posts": {
+      iconBg: "bg-indigo-50 text-indigo-600 border-indigo-100/80",
+      accent: "text-indigo-600",
+      badge: "bg-indigo-50/70 text-indigo-700",
+      label: "Live on platform",
+    },
+    "Tutor Responses": {
+      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-100/80",
+      accent: "text-emerald-600",
+      badge: "bg-emerald-50/70 text-emerald-700",
+      label: "Educator proposals",
+    },
+    "Responses": {
+      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-100/80",
+      accent: "text-emerald-600",
+      badge: "bg-emerald-50/70 text-emerald-700",
+      label: "Educator proposals",
+    },
+    "Pending": {
+      iconBg: "bg-amber-50 text-amber-600 border-amber-100/80",
+      accent: "text-amber-600",
+      badge: "bg-amber-50/70 text-amber-700",
+      label: "Awaiting review",
+    },
+    "Matched": {
+      iconBg: "bg-sky-50 text-sky-600 border-sky-100/80",
+      accent: "text-sky-600",
+      badge: "bg-sky-50/70 text-sky-700",
+      label: "Tutors connected",
+    },
+  };
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {stats.map((item, index) => {
+        const Icon = item.icon;
+        const conf = colorMap[item.title] || {
+          iconBg: "bg-slate-100 text-slate-700 border-slate-200",
+          accent: "text-slate-900",
+          badge: "bg-slate-100 text-slate-600",
+          label: "Total count",
+        };
 
-      {stats.map( (item,index) => {
-          const Icon =item.icon;
-
-          return (
-            <motion.div
-              key={ item.title}
-              initial={{ opacity: 0, y: 15, }}
-              animate={{opacity: 1, y: 0,}}
-              transition={{ delay: index * 0.06,}}
-              whileHover={{ y: -4,}}
-              className="group relative overflow-hidden rounded-[30px] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-xl"
-            >
-
-              {/* BACKGROUND GLOW */}
-              <div className="absolute right-[-30px] top-[-30px] h-[120px] w-[120px] rounded-full bg-slate-100 opacity-50 blur-[50px]" />
-
-              <div className="relative z-10 flex items-start justify-between">
-
-                {/* LEFT */}
-                <div>
-
-                  <p className="text-sm font-medium text-slate-500">
-                    { item.title}
-                  </p>
-
-                  <h2 className="mt-3 text-4xl font-black text-slate-900">
-                    {item.value}
-                  </h2>
-
-                  {item.change && (
-                    <div className="mt-3 inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-600">
-                      { item.change}
-                    </div>
-                  )}
-                </div>
-
-                {/* ICON */}
-                <div
-                  className={`flex h-14 w-14 items-center justify-center rounded-[22px] transition-transform duration-300 group-hover:scale-110 ${
-                    item.iconBg || "bg-slate-100"
-                  }`}
-                >
-
-                  <Icon
-                    size={26}
-                    className={ item.iconColor || "text-slate-700" }
-                  />
-                </div>
+        return (
+          <motion.div
+            key={item.title}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.05, duration: 0.2 }}
+            whileHover={{ y: -3 }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4.5 sm:p-5 shadow-xs transition-all duration-200 hover:border-slate-300 hover:shadow-md"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold text-slate-500">
+                  {item.title}
+                </p>
+                <h3 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+                  {item.value}
+                </h3>
               </div>
-            </motion.div>
-          );
-        }
-      )}
+
+              <div
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105 ${conf.iconBg}`}
+              >
+                <Icon size={20} />
+              </div>
+            </div>
+
+            <div className="mt-3 pt-2 border-t border-slate-100/80 flex items-center justify-between text-[11px]">
+              <span className="text-slate-400 font-medium">
+                {conf.label}
+              </span>
+              <span className={`px-2 py-0.5 rounded-full font-bold ${conf.badge}`}>
+                {item.value > 0 ? "Active" : "None"}
+              </span>
+            </div>
+          </motion.div>
+        );
+      })}
     </div>
   );
 }

@@ -32,11 +32,10 @@ const RegisterForm = ({ setStep, setEmail }) => {
   };
 
   return (
-    // UPDATED: Used w-[95%] and px-4 for mobile to maximize width
-    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="w-[95%] sm:w-full max-w-lg  px-1 sm:px-6">
+    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md mx-auto px-1">
       <div className="mb-6">
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900">Create Tutor Account</h2>
-        <p className="mt-1.5 text-sm sm:text-base text-slate-600">Start your teaching journey today</p>
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900 mb-1.5">Create Tutor Account</h2>
+        <p className="text-sm font-normal text-slate-600">Start your teaching journey today</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -67,7 +66,7 @@ const RegisterForm = ({ setStep, setEmail }) => {
         value={formData.phone} 
         onChange={handleChange} />
 
-        <div className="flex items-center rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm focus-within:border-black transition-all">
+        <div className="flex items-center rounded-xl border border-slate-200 bg-white px-4 py-3.5 focus-within:border-black transition-all">
 
           <Lock size={18} 
           className="mr-3 text-violet-600 shrink-0" />
@@ -103,15 +102,28 @@ const RegisterForm = ({ setStep, setEmail }) => {
           </label>
         </div>
 
-        <button disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-black py-4 text-base font-semibold text-white hover:bg-slate-900 disabled:opacity-70 transition-all">
-          {loading ? "Sending OTP..." : <>Continue with OTP <ArrowRight size={18} /></>}
+        <button
+          type="submit"
+          disabled={loading}
+          className="group flex h-11 sm:h-12 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 text-base font-semibold text-white transition-all hover:bg-slate-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 shadow-sm"
+        >
+          {loading ? "Sending OTP..." : (
+            <>
+              Continue with OTP
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+            </>
+          )}
         </button>
       </form>
 
-      <p className="mt-6 text-center  text-slate-500">
-        Already have an account? 
-        <span onClick={() => navigate("/login")} 
-        className="cursor-pointer text-[15px] sm:text-[17px]  font-semibold text-blue-500 hover:underline"> Login</span>
+      <p className="mt-5 text-center text-sm font-normal text-slate-500">
+        Already have an account?{" "}
+        <button
+          onClick={() => navigate("/login")}
+          className="font-medium text-blue-600 transition hover:underline underline-offset-4 ml-0.5"
+        >
+          Login
+        </button>
       </p>
     </motion.div>
   );
