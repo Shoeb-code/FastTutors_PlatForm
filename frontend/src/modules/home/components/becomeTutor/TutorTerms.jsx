@@ -1,211 +1,150 @@
+// src/modules/home/components/becomeTutor/TutorTerms.jsx
+
 import { motion } from "framer-motion";
-import { ShieldCheck, BadgeCheck, FileText, Ban, CheckCircle2, CircleX } from "lucide-react";
+import { ShieldCheck, CheckCircle2, Award, Users, Lock } from "lucide-react";
 
 export default function TutorTerms() {
-  const requirements = [
-    "Provide accurate educational and personal credentials",
-    "Maintain respectful, transparent communication loops",
-    "Complete identity and verification checkpoints",
-    "Adhere explicitly to FastTutors platform guidelines",
-  ];
-
-  const responsibilities = [
-    "Attend scheduled classes punctually and professionally",
-    "Keep immediate availability profiles updated",
-    "Maintain exceptional teaching quality and syllabus focus",
-    "Avoid misleading claims regarding credentials or success metrics",
-  ];
-
-  const prohibited = [
-    "Fabricating profiles, qualifications, or experience levels",
-    "Engaging in unprofessional behavior with clients",
-    "Spamming inquiries or misrepresenting hourly rates",
-    "Bypassing platform framework or security layers",
+  const standards = [
+    {
+      title: "Educator Verification",
+      subtitle: "Baseline requirements to earn your badge",
+      icon: ShieldCheck,
+      items: [
+        "Verified academic credentials & degrees",
+        "Valid government photo identification",
+        "Clear subject-matter proficiency check",
+      ],
+    },
+    {
+      title: "Teaching Excellence",
+      subtitle: "Delivering quality 1-on-1 sessions",
+      icon: Award,
+      items: [
+        "Punctual attendance for all scheduled classes",
+        "Personalized lesson plans per student needs",
+        "Respectful, transparent parent communication",
+      ],
+    },
+    {
+      title: "Community Safety",
+      subtitle: "Maintaining a trusted environment",
+      icon: Lock,
+      items: [
+        "Strict adherence to child safety protocols",
+        "Accurate representation of experience levels",
+        "Zero hidden fees or unauthorized solicitations",
+      ],
+    },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white to-slate-50 py-16 md:py-24">
+    <section className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-28 border-b border-slate-200/80">
       
-      {/* Dynamic Background Glow Layer */}
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.08, 0.15, 0.08],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute left-0 top-12 h-[350px] w-[350px] rounded-full bg-slate-200/60 blur-[100px] will-change-transform"
-      />
+      {/* Background Subtle Gradient */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
 
-      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         
-        {/* HEADER BLOCK */}
+        {/* HEADER SECTION */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          transition={{ duration: 0.4 }}
+          className="mx-auto max-w-2xl text-center"
         >
-          {/* Badge */}
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-sm"
-          >
-            <ShieldCheck size={14} className="text-blue-600" />
-            <span className="text-xs font-bold text-slate-700 tracking-wide">
-              Terms & Guidelines
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-2xs">
+            <ShieldCheck size={14} className="text-[#0606cc]" />
+            <span className="text-xs font-semibold text-slate-700 tracking-wide">
+              Trust & Quality Benchmarks
             </span>
-          </motion.div>
+          </div>
 
-          {/* Heading */}
-          <h2 className="mt-6 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Tutor standards &{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              platform expectations
-            </span>
+          <h2 className="mt-5 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-[1.2]">
+            Built on transparency & <span className="text-[#0606cc]">mutual respect</span>
           </h2>
 
-          {/* Description */}
-          <p className="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
-            FastTutors is built on quality match telemetry and verified trust metrics. 
-            Here is the functional baseline expected from our active tutor network.
+          <p className="mt-3 text-base text-slate-600 font-normal">
+            Our clear standards ensure an elite, high-trust environment where serious tutors thrive.
           </p>
         </motion.div>
 
-        {/* GUIDELINES GRID */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
-          
-          {/* 1. REQUIREMENTS CARD */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            whileHover={{ y: -8 }}
-            className="group flex flex-col overflow-hidden rounded-[32px] border border-slate-200/70 bg-white shadow-sm hover:shadow-xl hover:shadow-slate-100/80 transition-all duration-300"
-          >
-            <div className="border-b border-slate-100 bg-slate-50/50 p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-transform duration-300 group-hover:scale-105">
-                <BadgeCheck size={22} />
-              </div>
-              <h3 className="mt-5 text-[15px] sm:text-[19px] font-black tracking-tight text-slate-900">
-                Onboarding Requirements
-              </h3>
-              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-500">
-                Prerequisites before launching your tutor portal.
-              </p>
-            </div>
-            <div className="space-y-4 p-6 flex-1">
-              {requirements.map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-600" />
-                  <p className="text-[14px] sm:text-[16px] leading-relaxed text-slate-600 sm:text-sm">{item}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+        {/* 3 SPACIOUS STANDARDS CARDS */}
+        <div className="mt-12 sm:mt-16 grid gap-6 lg:grid-cols-3 items-stretch">
+          {standards.map((col, index) => {
+            const Icon = col.icon;
+            return (
+              <motion.div
+                key={col.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1, duration: 0.45 }}
+                whileHover={{ y: -5 }}
+                className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-8 shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300"
+              >
+                <div>
+                  {/* Top Icon & Titles */}
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#0606cc] border border-blue-100/60 transition-transform group-hover:scale-105">
+                    <Icon size={22} />
+                  </div>
 
-          {/* 2. RESPONSIBILITIES CARD (SPOTLIGHT) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.08, duration: 0.5 }}
-            whileHover={{ y: -8 }}
-            className="group flex flex-col overflow-hidden rounded-[32px] border border-slate-950 bg-slate-950 text-white shadow-xl shadow-indigo-950/20 transition-all duration-300"
-          >
-            <div className="border-b border-white/[0.08] bg-white/[0.02] p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-indigo-400 transition-transform duration-300 group-hover:scale-105">
-                <FileText size={22} />
-              </div>
-              <h3 className="mt-5 text-[15px] sm:text-[19px] font-black tracking-tight">
-                Tutor Responsibilities
-              </h3>
-              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-400">
-                Core behavioral guidelines during active classes.
-              </p>
-            </div>
-            <div className="space-y-4 p-6 flex-1">
-              {responsibilities.map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-400" />
-                  <p className="text-[14px] sm:text-[16px] leading-relaxed text-slate-300 sm:text-sm">{item}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+                  <h3 className="mt-6 text-xl font-bold tracking-tight text-slate-900">
+                    {col.title}
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-slate-500 font-normal">
+                    {col.subtitle}
+                  </p>
 
-          {/* 3. RESTRICTIONS CARD */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.16, duration: 0.5 }}
-            whileHover={{ y: -8 }}
-            className="group flex flex-col overflow-hidden rounded-[32px] border border-red-200 bg-white shadow-sm hover:shadow-xl hover:shadow-red-50/20 transition-all duration-300"
-          >
-            <div className="border-b border-red-50 bg-red-50/30 p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600 transition-transform duration-300 group-hover:scale-105">
-                <Ban size={22} />
-              </div>
-              <h3 className="mt-5 text-[15px] sm:text-[19px] font-black tracking-tight text-slate-900">
-                Prohibited Conduct
-              </h3>
-              <p className="mt-1 text-[14px] sm:text-[17px] text-slate-400">
-                Parameters that trigger account suspension cascades.
-              </p>
-            </div>
-            <div className="space-y-4 p-6 flex-1">
-              {prohibited.map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CircleX size={20} className="mt-0.5 shrink-0 text-red-500" />
-                  <p className="text-[14px] sm:text-[16px] leading-relaxed text-slate-600 sm:text-sm">{item}</p>
+                  {/* Bullet Points with Generous Space */}
+                  <div className="mt-6 space-y-3 pt-2">
+                    {col.items.map((item) => (
+                      <div key={item} className="flex items-start gap-2.5">
+                        <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#0606cc]" />
+                        <span className="text-xs sm:text-sm leading-relaxed text-slate-600 font-normal">
+                          {item}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              ))}
-            </div>
-          </motion.div>
 
+                <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
+                  <span>Standard Verified</span>
+                  <span className="text-emerald-600 font-bold">100% Guaranteed</span>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* BOTTOM METRIC TRUST FOOTER */}
+        {/* TRUST ACCREDITATION STRIP */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-16 overflow-hidden rounded-[32px] border border-slate-200/70 bg-white p-6 shadow-lg shadow-slate-100/50 sm:p-8 lg:p-10"
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-8"
         >
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                Why these metrics matter
-              </h3>
-              <p className="mt-2 text-[14px] sm:text-[17px] leading-relaxed text-slate-600 sm:text-sm">
-                Enforcing explicit platform rules protects professional tutors from unfair bidding pools, 
-                retains higher-ticket clientele, and secures matching longevity.
+          <div className="flex items-center gap-4 text-center sm:text-left">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-emerald-600 border border-slate-200/80 shadow-2xs">
+              <ShieldCheck size={24} />
+            </div>
+            <div>
+              <h4 className="text-base sm:text-lg font-bold text-slate-900">
+                100% Verified Community Protection
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 font-normal mt-0.5">
+                Every tutor and student on FastTutors passes identity and phone verification checkpoints.
               </p>
             </div>
+          </div>
 
-            {/* Simulated Trust Rating Widget */}
-            <motion.div
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full rounded-2xl bg-slate-900 p-5 text-white shadow-xl shadow-slate-900/10 sm:w-auto sm:min-w-[240px]"
-            >
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Network Trust Index
-              </p>
-              <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
-                99.4%
-              </h2>
-              <p className="mt-1 text-[10px] text-slate-500">
-                Verified, risk-mitigated interactions
-              </p>
-            </motion.div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-2xs">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              99.8% Safety Satisfaction
+            </span>
           </div>
         </motion.div>
 

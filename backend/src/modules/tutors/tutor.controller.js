@@ -1,6 +1,7 @@
 
 import uploadToCloudinary from "../../app/utils/uploadToCloudinary.js";
-import { buyFastCoinsService, getAllTutorsService, getAppliedTuitionDetailsService, getAppliedTuitionsService, getPurchaseHistoryService, getTutorByIdService, getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
+import { buyFastCoinsService, getAllTutorsService, getAppliedTuitionDetailsService, getAppliedTuitionsService, getPurchaseHistoryService, getTutorByIdService, getTutorNotificationsService, getTutorProfileService, updateTutorProfileService } from "./tutor.service.js";
+import { updateTutorAlertPreferencesService } from "../tuitions/tuitionAlert.service.js";
 
 export const getTutorProfile =async (req, res, next) => {
     try {
@@ -122,6 +123,32 @@ export const getTutorById = async (req, res, next) => {
       tutor,
     });
 
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateTutorAlertPreferences = async (req, res, next) => {
+  try {
+    const preferences = await updateTutorAlertPreferencesService(req.user.id, req.body);
+    return res.status(200).json({
+      success: true,
+      message: "Alert preferences updated successfully",
+      data: preferences,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getTutorNotifications = async (req, res, next) => {
+  try {
+    const data = await getTutorNotificationsService(req.user.id);
+    return res.status(200).json({
+      success: true,
+      message: "Notifications fetched successfully",
+      data,
+    });
   } catch (error) {
     next(error);
   }

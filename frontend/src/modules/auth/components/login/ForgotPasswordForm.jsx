@@ -45,29 +45,29 @@ export default function ForgotPasswordForm({ setStep, setEmail }) {
       className="w-full max-w-md mx-auto px-1"
     >
       {/* BRAND & NAVIGATION HEADER */}
-      <div className="mb-6 sm:mb-8 text-center sm:text-left">
+      <div className="mb-6">
         <motion.button
           whileHover={{ x: -3 }}
           type="button"
           onClick={() => setStep("login")}
-          className="mb-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 transition hover:text-black"
+          className="mb-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 transition hover:text-slate-900"
         >
-          <ArrowLeft size={18} className="text-amber-800" />
-              Back to Login
-         </motion.button>
+          <ArrowLeft size={16} className="text-slate-600" />
+          Back to Login
+        </motion.button>
         
         <div className="mb-3 block">
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-600 tracking-wide uppercase">
-            <ShieldCheck size={18} className="text-emerald-500" />
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 tracking-wide uppercase">
+            <ShieldCheck size={14} className="text-emerald-500" />
             Secure Recovery
           </div>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-pink-600">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900 mb-1.5">
           Forgot Password?
         </h2>
 
-        <p className="mt-1.5 text-[14px] text-slate-600 leading-relaxed max-w-xs mx-auto sm:mx-0">
+        <p className="text-sm font-normal text-slate-600 leading-relaxed max-w-sm">
           Enter your registered email and we’ll send you a verification OTP to reset your password.
         </p>
       </div>
@@ -88,7 +88,7 @@ export default function ForgotPasswordForm({ setStep, setEmail }) {
             Email Address
           </label>
 
-          <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-2 h-11 sm:h-13 transition-all focus-within:border-black focus-within:shadow-xs">
+          <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-2 h-11 sm:h-13 transition-all focus-within:border-black">
             <Mail size={18} className="text-blue-600 shrink-0 mr-2.5" />
             <input
               type="email"

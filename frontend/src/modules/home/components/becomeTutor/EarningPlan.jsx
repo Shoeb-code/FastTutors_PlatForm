@@ -1,216 +1,221 @@
+// src/modules/home/components/becomeTutor/EarningPlan.jsx
+
 import { motion } from "framer-motion";
-import { IndianRupee, Coins, Wallet, TrendingUp, BadgeCheck, Check } from "lucide-react";
+import { IndianRupee, TrendingUp, Sparkles, Check, Zap, Coins, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function EarningPlan() {
-  const earningPlans = [
+  const plans = [
     {
-      title: "Starter Tutor",
-      students: "5–10 Students",
-      earning: "₹10K – ₹25K",
-      description: "Perfect for part-time tutors beginning their teaching journey.",
-      icon: Wallet,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
+      title: "Part-Time",
+      hours: "5–10 hrs / week",
+      earning: "₹15,000 – ₹25,000",
+      description: "Ideal for college graduates or working professionals teaching after hours.",
+      popular: false,
+      features: [
+        "1 to 3 student assignments",
+        "Flexible evening/weekend slots",
+        "Direct parental fee transfers",
+      ],
     },
     {
-      title: "Professional Tutor",
-      students: "10–25 Students",
-      earning: "₹25K – ₹60K",
-      description: "Ideal for experienced tutors teaching multiple subjects or classes.",
-      icon: TrendingUp,
-      color: "text-indigo-400",
-      bgColor: "bg-white/10",
-      highlighted: true,
+      title: "Professional",
+      hours: "15–25 hrs / week",
+      earning: "₹35,000 – ₹65,000",
+      description: "For dedicated tutors offering multiple subjects across home and online batches.",
+      popular: true,
+      features: [
+        "5 to 8 student assignments",
+        "Priority match lead routing",
+        "Verified Educator profile badge",
+        "Higher parent discovery ranking",
+      ],
     },
     {
-      title: "Top Tutor",
-      students: "25+ Students",
-      earning: "₹60K – ₹1L+",
-      description: "Premium tutors with strong ratings, reviews, and high platform visibility.",
-      icon: BadgeCheck,
-      color: "text-emerald-600",
-      bgColor: "bg-emerald-50",
+      title: "Master Educator",
+      hours: "25+ hrs / week",
+      earning: "₹70,000 – ₹1,20,000+",
+      description: "Top-tier subject specialists coaching competitive exams and premium boards.",
+      popular: false,
+      features: [
+        "Full-time tutoring schedule",
+        "Customized high-ticket pricing",
+        "Top search placement guaranteed",
+        "VIP dedicated platform support",
+      ],
     },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white to-slate-50 py-16 md:py-24">
+    <section className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-28 border-b border-slate-200/80">
       
-      {/* Background Radial Glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.08, 0.15, 0.08],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute right-0 top-12 h-[350px] w-[350px] rounded-full bg-indigo-100/40 blur-[100px] will-change-transform"
-      />
+      {/* Background Soft Glow */}
+      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-80 w-full max-w-4xl rounded-full bg-blue-50/60 blur-3xl" />
 
-      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         
-        {/* HEADER SECTION */}
+        {/* SECTION HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          transition={{ duration: 0.4 }}
+          className="mx-auto max-w-2xl text-center"
         >
-          {/* Badge */}
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-sm"
-          >
-            <IndianRupee size={14} className="text-blue-600" />
-            <span className="text-xs font-bold text-slate-700 tracking-wide">
-              Tutor Earnings
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-2xs">
+            <TrendingUp size={14} className="text-[#0606cc]" />
+            <span className="text-xs font-semibold text-slate-700 tracking-wide">
+              Earning Potential
             </span>
-          </motion.div>
+          </div>
 
-          {/* Heading */}
-          <h2 className="mt-6 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Earn based on{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              your effort & expertise
-            </span>
+          <h2 className="mt-5 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-[1.2]">
+            Predictable growth. <span className="text-[#0606cc]">Zero ceilings.</span>
           </h2>
 
-          {/* Description */}
-          <p className="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
-            Your income scales directly with experience, student count, and consistency. 
-            Grow your student base rapidly with high ratings and premium matching parameters.
+          <p className="mt-3 text-base text-slate-600 font-normal">
+            You dictate your fees. Here is an honest view of what educators make based on commitment.
           </p>
         </motion.div>
 
-        {/* PLANS GRID */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          {earningPlans.map((item, index) => {
-            const Icon = item.icon;
+        {/* 3 SPACIOUS PRICING / EARNING CARDS */}
+        <div className="mt-12 sm:mt-16 grid gap-6 lg:grid-cols-3 items-stretch">
+          {plans.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.45 }}
+              whileHover={{ y: -6 }}
+              className={`relative flex flex-col justify-between rounded-3xl p-7 sm:p-8 transition-all duration-300 ${
+                item.popular
+                  ? "border-2 border-[#0606cc] bg-slate-950 text-white shadow-xl shadow-blue-950/20"
+                  : "border border-slate-200/90 bg-white text-slate-900 shadow-xs hover:shadow-xl hover:border-slate-300"
+              }`}
+            >
+              {/* Popular Pill */}
+              {item.popular && (
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0606cc] px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                    <Sparkles size={12} /> Most Popular
+                  </span>
+                </div>
+              )}
 
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                whileHover={{ y: -8 }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-6 sm:p-8 transition-all duration-300 ${
-                  item.highlighted
-                    ? "border-slate-950 bg-slate-950 text-white shadow-xl shadow-indigo-950/20"
-                    : "border-slate-200 bg-white text-slate-900 shadow-sm hover:shadow-xl hover:shadow-slate-100/80"
-                }`}
-              >
-                {/* Background Card glow for the highlighted element */}
-                {item.highlighted && (
-                  <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-indigo-500/10 blur-[60px]" />
-                )}
-
-                <div>
-                  {/* Card Header Row */}
-                  <div className="flex items-center justify-between">
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${item.bgColor} ${item.color} transition-transform duration-300 group-hover:scale-105`}>
-                      <Icon size={22} />
-                    </div>
-
-                    {item.highlighted && (
-                      <span className="rounded-full bg-indigo-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-                        Most Popular
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Title & Students Subhead */}
-                  <h3 className="mt-6 text-[15px] sm:text-[19px] font-black tracking-tight">
+              <div>
+                {/* Title & Hours */}
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xl font-bold tracking-tight">
                     {item.title}
                   </h3>
-                  <p className={`mt-1 text-[14px] sm:text-[17px] font-semibold ${item.highlighted ? "text-slate-400" : "text-blue-600"}`}>
-                    {item.students}
-                  </p>
+                  <span className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                    item.popular ? "bg-white/10 text-slate-300" : "bg-slate-100 text-slate-600"
+                  }`}>
+                    {item.hours}
+                  </span>
+                </div>
 
-                  {/* Earnings Breakdown */}
-                  <div className="mt-6 rounded-2xl bg-slate-50/50 p-4 border border-slate-100/60 dark:bg-white/[0.03] dark:border-white/[0.05]">
-                    <p className={`text-[12px] sm:text-[17px] font-bold uppercase tracking-wider ${item.highlighted ? "text-slate-300" : "text-slate-700"}`}>
-                      Est. Monthly Income
-                    </p>
-                    <h2 className="mt-0.5 text-[26px] sm:text-[35px] font-black text-pink-800 tracking-tight sm:text-3xl">
+                <p className={`mt-2 text-xs sm:text-sm font-normal ${item.popular ? "text-slate-400" : "text-slate-500"}`}>
+                  {item.description}
+                </p>
+
+                {/* Earning Number Box */}
+                <div className={`mt-6 rounded-2xl p-4 sm:p-5 border ${
+                  item.popular
+                    ? "bg-white/[0.04] border-white/10"
+                    : "bg-slate-50/70 border-slate-200/60"
+                }`}>
+                  <p className={`text-[11px] font-bold uppercase tracking-wider ${
+                    item.popular ? "text-slate-400" : "text-slate-500"
+                  }`}>
+                    Estimated Monthly Income
+                  </p>
+                  <div className="mt-1 flex items-baseline gap-1">
+                    <span className={`text-2xl sm:text-3xl font-bold tracking-tight ${
+                      item.popular ? "text-white" : "text-slate-900"
+                    }`}>
                       {item.earning}
-                    </h2>
+                    </span>
+                    <span className={`text-xs font-medium ${item.popular ? "text-slate-400" : "text-slate-500"}`}>
+                      / mo
+                    </span>
                   </div>
-
-                  {/* Description */}
-                  <p className={`mt-5 text-[15px] sm:text-[18px] leading-relaxed sm:text-sm ${item.highlighted ? "text-indigo-300" : "text-green-700"}`}>
-                    {item.description}
-                  </p>
                 </div>
 
-                <div>
-                  {/* Divider */}
-                  <div className={`my-6 border-t ${item.highlighted ? "border-white/[0.08]" : "border-slate-100"}`} />
-
-                  {/* Feature Checks */}
-                  <div className="space-y-3.5">
-                    {[
-                      "Flexible scheduling parameters",
-                      "Online & offline classes",
-                      "Direct student inquiries",
-                      "Performance-based growth",
-                    ].map((feature) => (
-                      <div key={feature} className="flex items-center gap-3">
-                        <div className={`flex h-4 w-4 items-center justify-center rounded-full ${item.highlighted ? "bg-indigo-500/20 text-indigo-400" : "bg-blue-50 text-blue-600"}`}>
-                          <Check size={20} strokeWidth={3} />
-                        </div>
-                        <span className={`text-[14px] sm:text-[17px] font-medium ${item.highlighted ? "text-slate-300" : "text-slate-600"}`}>
-                          {feature}
-                        </span>
+                {/* Bullets List */}
+                <div className="mt-7 space-y-3 pt-2">
+                  {item.features.map((feature) => (
+                    <div key={feature} className="flex items-center gap-2.5">
+                      <div className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                        item.popular ? "bg-[#0606cc] text-white" : "bg-blue-50 text-[#0606cc]"
+                      }`}>
+                        <Check size={11} strokeWidth={3} />
                       </div>
-                    ))}
-                  </div>
+                      <span className={`text-xs sm:text-sm font-medium ${
+                        item.popular ? "text-slate-300" : "text-slate-600"
+                      }`}>
+                        {feature}
+                      </span>
+                    </div>
+                  ))}
                 </div>
+              </div>
 
-              </motion.div>
-            );
-          })}
+              {/* Action Button */}
+              <div className="mt-8 pt-5 border-t border-slate-100 dark:border-white/10">
+                <Link
+                  to="/tutor-register?role=tutor"
+                  className={`w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-all ${
+                    item.popular
+                      ? "bg-[#0606cc] text-white hover:bg-[#0505a8] shadow-sm"
+                      : "bg-slate-900 text-white hover:bg-slate-800"
+                  }`}
+                >
+                  Start at this level
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+
+            </motion.div>
+          ))}
         </div>
 
-        {/* BOTTOM METRIC CARD: FASTCOINS ENGAGEMENT */}
+        {/* FASTCOINS BOOST BANNER: CLEAN & MINIMALIST */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-14 overflow-hidden rounded-[32px] border border-slate-200/70 bg-white p-6 shadow-lg shadow-slate-100/50 sm:p-8 lg:p-10"
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="mt-12 sm:mt-16 overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-50/60 p-6 sm:p-8 lg:p-10"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                Want to accelerate your growth?
-              </h3>
-              <p className="mt-2 text-[14px] sm:text-[17px] leading-relaxed text-slate-600 sm:text-sm">
-                Tutors using <span className="font-bold text-pink-700">FastCoins</span> can 
-                boost profile parameters, rise high in student search indices, and double 
-                the inflow of verified parent leads.
-              </p>
-            </div>
-
-            {/* FastCoins Badge Widget */}
-            <div className="flex items-center gap-4 rounded-2xl bg-amber-500/10 p-4 border border-amber-500/10 min-w-[240px]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-amber-600 shadow-sm">
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200/70">
                 <Coins size={22} />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-amber-800">
-                  Premium Booster
+                <div className="flex items-center gap-2">
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                    Accelerate with FastCoins
+                  </h3>
+                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800 uppercase">
+                    Optional Boost
+                  </span>
+                </div>
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 font-normal max-w-2xl">
+                  Boost your tutor card to the top of student searches in high-demand subject areas and unlock 2x faster bookings.
                 </p>
-                <h3 className="text-base font-black text-slate-900">
-                  FastCoins Boost
-                </h3>
               </div>
             </div>
+
+            <Link
+              to="/fast-coins"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 shadow-2xs hover:bg-slate-50 transition-all"
+            >
+              <span>Explore FastCoins</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
         </motion.div>
 

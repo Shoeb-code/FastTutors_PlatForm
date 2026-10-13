@@ -61,29 +61,18 @@ export default function LoginForm({ setStep }) {
       transition={{ duration: 0.4 }}
       className="w-full max-w-md mx-auto px-1"
     >
-      {/* MOBILE HEADER IDENTITY PROJECTION */}
-      <div className="mb-5 flex items-center justify-center gap-2.5 lg:hidden">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white shadow-xs">
-          <GraduationCap size={18} />
-        </div>
-        <div className="text-left">
-          <h1 className="text-lg font-bold text-slate-900 leading-none tracking-tight">FastTutors</h1>
-          <p className="text-[10px] text-slate-500 font-medium tracking-wider mt-0.5 uppercase">Learn Faster</p>
-        </div>
-      </div>
-
       {/* BRAND & SECURITY META HEADER */}
-      <div className="mb-6 text-center sm:text-left">
+      <div className="mb-6">
         <div className="mb-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 tracking-wide uppercase">
           <ShieldCheck size={14} className="text-emerald-500" />
           Secure Access
         </div>
 
-        <h2 className="hidden sm:block text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900 mb-1.5">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900 mb-1.5">
           Welcome Back
         </h2>
 
-        <p className="text-sm font-normal leading-relaxed text-slate-600 max-w-sm mx-auto sm:mx-0">
+        <p className="text-sm font-normal leading-relaxed text-slate-600 max-w-sm">
           Sign in to continue learning and manage your academic progress seamlessly.
         </p>
       </div>

@@ -27,3 +27,8 @@ export const getAppliedTuitions = async () => {
   return response.data;
 };
 
+export const getTutorNotificationsApi = async () => {
+  const response = await api.get("/tutor/notifications");
+  return response.data;
+};
+

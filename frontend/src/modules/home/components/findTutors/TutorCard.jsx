@@ -1,271 +1,139 @@
-// src/modules/tutors/components/findTutors/TutorCard.jsx
+// src/modules/home/components/findTutors/TutorCard.jsx
 
+import React from "react";
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Star, Clock3, IndianRupee, Video, Home, BadgeCheck, ArrowUpRight, } from "lucide-react";
+import { MapPin, Star, BadgeCheck, Video, Home, ArrowRight, IndianRupee } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function TutorCard({ tutor }) {
-  
+  if (!tutor) return null;
+
   const isOnline = tutor.teachingModes?.includes("online");
   const isOffline = tutor.teachingModes?.includes("offline");
+  const tutorName = tutor.userId?.name || tutor.name || "Verified Tutor";
+  const tutorCity = tutor.location?.city || tutor.city || "Available Online";
+  const rating = Number(tutor.averageRating || tutor.rating || 5.0).toFixed(1);
+  const reviewsCount = tutor.totalReviews || tutor.reviewsCount || 0;
+  const hourlyRate = tutor.pricing?.hourlyRate || tutor.hourlyRate || 500;
+  const experience = tutor.experience ? `${tutor.experience}y exp` : null;
+  const subjects = Array.isArray(tutor.subjects) ? tutor.subjects : [];
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45 }}
-      whileHover={{ y: -6 }}
-      className="group relative overflow-hidden rounded-3xl lg:rounded-[34px] border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,0.06)] transition-all duration-500 hover:border-slate-300 hover:shadow-[0_20px_60px_rgba(15,23,42,0.12)]"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2 }}
+      className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-2xs hover:shadow-xl hover:border-slate-300 transition-all duration-300"
     >
-      {/* Background Glow */}
-      <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-slate-100 blur-[80px] transition duration-700 group-hover:scale-125" />
-
-      {/* Premium Badge */}
-      {tutor.isVerified && (
-        <div className="absolute right-3 top-3 sm:right-5 sm:top-5 z-20 flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] sm:text-xs font-semibold text-amber-700 shadow-sm">
-          <BadgeCheck size={14} />
-           Verified Tutor
-        </div>
-      )}
-
-      <div className="relative z-10 p-4 sm:p-5 lg:p-6">
-
-        {/* ================= TOP ================= */}
-
-        <div className="flex items-start gap-3 sm:gap-4">
-
-          {/* Avatar */}
-          <motion.div
-            whileHover={{ scale: 1.04 }}
-            className="relative shrink-0"
-          >
+      <div>
+        {/* TOP ROW: AVATAR + BASIC INFO */}
+        <div className="flex items-start gap-3.5">
+          {/* Avatar with Ring */}
+          <div className="relative shrink-0">
             <img
-              src={ tutor.profilePhoto ||"https://ui-avatars.com/api/?name=Tutor"}
-              alt={tutor.userId?.name}
-              className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 rounded-2xl lg:rounded-[28px] object-cover shadow-md ring-4 ring-slate-100"
+              src={
+                tutor.profilePhoto ||
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(tutorName)}&background=0606cc&color=fff&bold=true`
+              }
+              alt={tutorName}
+              className="h-13 w-13 sm:h-14 sm:w-14 rounded-2xl object-cover ring-2 ring-slate-100 bg-slate-100"
             />
+            {tutor.isVerified && (
+              <div
+                title="Verified Tutor"
+                className="absolute -bottom-1 -right-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-white"
+              >
+                <BadgeCheck size={11} strokeWidth={2.5} />
+              </div>
+            )}
+          </div>
 
-            {/* Rating */}
-            <div className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-white px-2 py-1 sm:px-3 shadow-md">
-              <Star
-                size={12}
-                className="fill-yellow-400 text-yellow-400"
-              />
-
-              <span className="text-[11px] sm:text-xs font-bold text-slate-700">
-                {Number(tutor.averageRating || 0).toFixed(1)}
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Tutor Info */}
+          {/* Name, Location & Rating */}
           <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1">
+              <h3 className="truncate text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#0606cc] transition-colors">
+                {tutorName}
+              </h3>
 
-            <div className="flex items-start justify-between gap-3">
-
-              <div className="min-w-0">
-
-                <h3 className="truncate text-lg sm:text-xl font-black text-slate-900 transition group-hover:text-black">
-                  {tutor.userId?.name || tutor.name || "Tutor"}
-                </h3>
-
-                <div className="mt-1 flex items-center gap-1 text-xs sm:text-sm text-slate-500">
-
-                  <MapPin size={14} />
-
-                  <span className="truncate">
-                    {[ tutor.location?.city, tutor.location?.state,].filter(Boolean).join(", ")}
-                  </span>
-
-                </div>
-
+              {/* Rating */}
+              <div className="flex items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-xs font-bold text-amber-700 shrink-0">
+                <Star size={11} className="fill-amber-400 text-amber-400" />
+                <span>{rating}</span>
+                {reviewsCount > 0 && (
+                  <span className="text-[10px] text-amber-600 font-normal">({reviewsCount})</span>
+                )}
               </div>
-
             </div>
 
-            {/* Subjects */}
-
-            <div className="mt-3 flex flex-wrap gap-2">
-
-              {tutor.subjects?.map((subject) => (
-
-                <span
-                  key={subject}
-                  className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
-                >
-                  {subject}
-                </span>
-
-              ))}
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Bio */}
-
-        <p className="mt-5 line-clamp-2 text-sm sm:text-[15px] leading-6 text-slate-600">
-          {tutor.bio}
-        </p>
-
-        {/* DETAILS */}
-
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
-
-          {/* Experience */}
-
-          <div className="rounded-2xl bg-slate-50 p-3 sm:p-4 transition hover:bg-slate-100">
-
-            <div className="flex items-center gap-2 text-slate-500">
-
-              <Clock3 size={16} />
-
-              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wide">
-                Experience
+            {/* Location & Experience */}
+            <div className="mt-1 flex items-center gap-2 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-0.5 truncate max-w-[130px]">
+                <MapPin size={11} className="shrink-0 text-slate-400" />
+                <span className="truncate">{tutorCity}</span>
               </span>
 
+              {experience && (
+                <>
+                  <span className="text-slate-300">•</span>
+                  <span className="shrink-0 font-medium text-slate-600">{experience}</span>
+                </>
+              )}
             </div>
-
-            <h4 className="mt-2 text-sm sm:text-base font-bold text-slate-900">
-              {tutor.experience} Years
-            </h4>
-
           </div>
-
-          {/* Reviews */}
-
-          <div className="rounded-2xl bg-slate-50 p-3 sm:p-4 transition hover:bg-slate-100">
-
-            <div className="flex items-center gap-2 text-slate-500">
-
-              <Star size={16} />
-
-              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wide">
-                Reviews
-              </span>
-
-            </div>
-
-            <h4 className="mt-2 text-sm sm:text-base font-bold text-slate-900">
-              {tutor.totalReviews} Reviews
-            </h4>
-
-          </div>
-
-        </div>
-                {/* ================= TEACHING MODE ================= */}
-
-        <div className="mt-6">
-
-          <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
-
-            <GraduationCap size={17} />
-
-            <span>Teaching Mode</span>
-
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-
-            {isOnline && (
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="flex items-center gap-2 rounded-full bg-blue-50 px-3 py-2 text-xs sm:px-4 sm:text-sm font-medium text-blue-700"
-              >
-                <Video size={15} />
-                Online
-              </motion.div>
-            )}
-
-            {isOffline && (
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-xs sm:px-4 sm:text-sm font-medium text-emerald-700"
-              >
-                <Home size={15} />
-                Offline
-              </motion.div>
-            )}
-
-          </div>
-
         </div>
 
-        {/* ================= PRICE & CTA ================= */}
-
-        <div className="mt-6 border-t border-slate-100 pt-5">
-
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-
-            {/* Price */}
-       
-             {tutor.pricing?.freeDemoClass && (
-            <div className="mt-2 inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-             🎉 Free Demo Available
-               </div>
-                        )}
-            <div>
-              <p className="text-xs sm:text-sm text-slate-500">
-                Starting from
-              </p>
-
-              <div className="mt-1 flex items-center gap-1">
-                <IndianRupee
-                  size={20}
-                  className="text-slate-900"
-                />
-
-                <span className="text-xl sm:text-2xl font-black text-slate-900">
-                  {tutor.pricing?.hourlyRate}
-                </span>
-
-                <span className="text-xs sm:text-sm font-medium text-slate-500">
-                  /hour
-                </span>
-                 
-
-              </div>
-
-            </div>
-            
-
-            {/* Buttons */}
-
-          <div className="grid w-full grid-cols-2 gap-3 lg:w-auto">
-
-  <motion.div
-    whileHover={{ y: -2 }}
-    whileTap={{ scale: 0.97 }}
-  >
-    <Link
-      to={`/tutors/${tutor._id || tutor.id}`}
-      className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-    >
-      View Profile
-    </Link>
-  </motion.div>
-
-  <motion.button
-    whileHover={{ y: -2 }}
-    whileTap={{ scale: 0.97 }}
-    className="flex items-center justify-center gap-2 rounded-2xl bg-black px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-900"
-  >
-    Contact
-
-    <ArrowUpRight size={16} />
-  </motion.button>
-
-</div>
-
-          </div>
-
+        {/* SUBJECTS TAGS */}
+        <div className="mt-3.5 flex flex-wrap gap-1.5">
+          {subjects.slice(0, 3).map((sub) => (
+            <span
+              key={sub}
+              className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700"
+            >
+              {sub}
+            </span>
+          ))}
+          {subjects.length > 3 && (
+            <span className="rounded-lg bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-400">
+              +{subjects.length - 3} more
+            </span>
+          )}
         </div>
 
+        {/* TEACHING MODES PILLS */}
+        <div className="mt-2.5 flex items-center gap-2 text-[11px] text-slate-500 font-medium">
+          {isOnline && (
+            <span className="inline-flex items-center gap-1 text-blue-700">
+              <Video size={12} /> Online
+            </span>
+          )}
+          {isOnline && isOffline && <span className="text-slate-300">•</span>}
+          {isOffline && (
+            <span className="inline-flex items-center gap-1 text-emerald-700">
+              <Home size={12} /> Home Tuition
+            </span>
+          )}
+        </div>
       </div>
 
+      {/* BOTTOM FOOTER: HOURLY RATE + VIEW PROFILE CTA */}
+      <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+        {/* Hourly Rate */}
+        <div>
+          <div className="flex items-baseline text-slate-900 font-bold text-base sm:text-lg tracking-tight">
+            <span className="text-xs font-semibold text-slate-500 mr-0.5">₹</span>
+            <span>{hourlyRate}</span>
+            <span className="text-[11px] font-normal text-slate-400 ml-1">/hr</span>
+          </div>
+        </div>
+
+        {/* Compact View Profile Button */}
+        <Link
+          to={`/tutors/${tutor._id || tutor.id}`}
+          className="group/btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-all hover:bg-[#0606cc] active:scale-95"
+        >
+          <span>View Profile</span>
+          <ArrowRight size={13} className="transition-transform group-hover/btn:translate-x-0.5" />
+        </Link>
+      </div>
     </motion.div>
   );
 }

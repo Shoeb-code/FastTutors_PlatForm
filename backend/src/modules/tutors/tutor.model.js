@@ -1,5 +1,6 @@
 
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
+import crypto from "crypto";
 
 const tutorSchema= new mongoose.Schema({
     userId:{
@@ -254,7 +255,45 @@ const tutorSchema= new mongoose.Schema({
           default: "India",
         },
   
-        pincode: String,
+        pincode: {
+          type: String,
+          trim: true,
+          index: true,
+        },
+
+        areas: [
+          {
+            type: String,
+            trim: true,
+          },
+        ],
+
+        pincodes: [
+          {
+            type: String,
+            trim: true,
+          },
+        ],
+      },
+
+      /* ---------------- NOTIFICATIONS / ALERTS ---------------- */
+
+    notifications: {
+        emailAlerts: {
+          type: Boolean,
+          default: true,
+          index: true,
+        },
+
+        cityWideAlerts: {
+          type: Boolean,
+          default: false,
+        },
+
+        unsubscribeToken: {
+          type: String,
+          index: true,
+        },
       },
 
       
@@ -343,6 +382,16 @@ const tutorSchema= new mongoose.Schema({
   })
 
 
+  /* ---------------- HOOKS ---------------- */
+  tutorSchema.pre("save", function () {
+    if (!this.notifications) {
+      this.notifications = {};
+    }
+    if (!this.notifications.unsubscribeToken) {
+      this.notifications.unsubscribeToken = crypto.randomBytes(24).toString("hex");
+    }
+  });
+
   /* ---------------- INDEXES ---------------- */
 
   tutorSchema.index({
@@ -363,6 +412,25 @@ const tutorSchema= new mongoose.Schema({
   tutorSchema.index({
     userId: 1,
     isVerified: 1,
+  });
+
+  tutorSchema.index({
+    "location.city": 1,
+    "location.areas": 1,
+  });
+
+  tutorSchema.index({
+    "location.pincode": 1,
+  });
+
+  tutorSchema.index({
+    "location.pincodes": 1,
+  });
+
+  tutorSchema.index({
+    status: 1,
+    isAvailable: 1,
+    "notifications.emailAlerts": 1,
   });
 
 

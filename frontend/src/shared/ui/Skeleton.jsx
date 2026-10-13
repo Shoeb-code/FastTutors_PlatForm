@@ -19,49 +19,37 @@ export function Skeleton({ className = "", ...props }) {
  */
 export function TutorCardSkeleton() {
   return (
-    <div className="relative overflow-hidden rounded-3xl lg:rounded-[34px] border border-slate-200 bg-white p-4 sm:p-5 lg:p-6 shadow-[0_10px_35px_rgba(15,23,42,0.04)]">
-      {/* Top Section */}
-      <div className="flex items-start gap-3 sm:gap-4">
-        {/* Avatar skeleton */}
-        <Skeleton className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 shrink-0 rounded-2xl lg:rounded-[28px]" />
-
-        {/* Info */}
-        <div className="min-w-0 flex-1 space-y-2.5">
-          <Skeleton className="h-6 w-3/4 rounded-lg" />
-          <Skeleton className="h-4 w-1/2 rounded-md" />
-
-          {/* Subjects Pills */}
-          <div className="mt-2 flex flex-wrap gap-2 pt-1">
-            <Skeleton className="h-6 w-16 rounded-full" />
-            <Skeleton className="h-6 w-20 rounded-full" />
-            <Skeleton className="h-6 w-14 rounded-full" />
+    <div className="flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-2xs">
+      <div>
+        {/* Top: Avatar & Info */}
+        <div className="flex items-start gap-3.5">
+          <Skeleton className="h-13 w-13 sm:h-14 sm:w-14 shrink-0 rounded-2xl" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <Skeleton className="h-4 w-3/5 rounded-md" />
+              <Skeleton className="h-4 w-12 rounded-md" />
+            </div>
+            <Skeleton className="h-3.5 w-2/5 rounded-md" />
           </div>
         </div>
-      </div>
 
-      {/* Bio text lines */}
-      <div className="mt-5 space-y-2">
-        <Skeleton className="h-4 w-full rounded-md" />
-        <Skeleton className="h-4 w-4/5 rounded-md" />
-      </div>
-
-      {/* Details 2-col Grid */}
-      <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
-        <Skeleton className="h-16 rounded-2xl bg-slate-100" />
-        <Skeleton className="h-16 rounded-2xl bg-slate-100" />
-      </div>
-
-      {/* Pricing and Action Buttons */}
-      <div className="mt-5 space-y-3 pt-4 border-t border-slate-100">
-        <div className="flex items-center justify-between">
-          <Skeleton className="h-4 w-20 rounded-md" />
-          <Skeleton className="h-6 w-28 rounded-lg" />
+        {/* Subjects tags */}
+        <div className="mt-3.5 flex flex-wrap gap-1.5">
+          <Skeleton className="h-5 w-16 rounded-lg" />
+          <Skeleton className="h-5 w-14 rounded-lg" />
+          <Skeleton className="h-5 w-12 rounded-lg" />
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-2">
-          <Skeleton className="h-12 rounded-2xl" />
-          <Skeleton className="h-12 rounded-2xl bg-slate-300/80" />
+        {/* Mode pill */}
+        <div className="mt-2.5">
+          <Skeleton className="h-3.5 w-20 rounded-md" />
         </div>
+      </div>
+
+      {/* Footer: Price & CTA */}
+      <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+        <Skeleton className="h-5 w-16 rounded-md" />
+        <Skeleton className="h-8 w-24 rounded-xl" />
       </div>
     </div>
   );
@@ -70,9 +58,9 @@ export function TutorCardSkeleton() {
 /**
  * Skeleton Grid for Tutors list
  */
-export function TutorGridSkeleton({ count = 6 }) {
+export function TutorGridSkeleton({ count = 9 }) {
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
       {Array.from({ length: count }).map((_, index) => (
         <TutorCardSkeleton key={index} />
       ))}

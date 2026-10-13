@@ -1,4 +1,5 @@
 import {  applyTuitionService, getRecentTuitionsService, getSingleTuitionService, getTuitionsBySubjectService, unlockContactService,} from "./tuition.service.js";
+import { unsubscribeAlertsService } from "./tuitionAlert.service.js";
   
   export const getRecentTuitions = async (req,res,next) => {
     try {
@@ -99,6 +100,19 @@ export const unlockContactController = async (req, res) => {
       success: false,
       message: error.message,
     });
+  }
+};
+
+export const unsubscribeAlertsController = async (req, res, next) => {
+  try {
+    const token = req.query.token || req.body.token;
+    const result = await unsubscribeAlertsService(token);
+    return res.status(200).json({
+      success: true,
+      message: result.message,
+    });
+  } catch (error) {
+    next(error);
   }
 };
 
