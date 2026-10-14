@@ -7,13 +7,11 @@ import { getTutorByIdApi } from "../service/tuitionApi";
 
 import TutorProfileHeader from "../components/tutorProfile/TutorProfileHeader";
 import TutorTabs from "../components/tutorProfile/TutorTabs";
-import TutorSidebar from "../components/tutorProfile/TutorSidebar";
 import TutorAbout from "../components/tutorProfile/TutorAbout";
 import TutorTeaching from "../components/tutorProfile/TutorTeaching";
 import TutorEducation from "../components/tutorProfile/TutorEducation";
 import TutorWorkExperience from "../components/tutorProfile/TutorExperience";
 import TutorAvailability from "../components/tutorProfile/TutorAvailability";
-import TutorReviews from "../components/tutorProfile/TutorReviews";
 import { TutorProfileSkeleton } from "../../../shared/ui/Skeleton";
 
 export default function TutorProfilePage() {
@@ -94,34 +92,25 @@ export default function TutorProfilePage() {
           <TutorTabs activeTab={activeTab} setActiveTab={setActiveTab} />
         </div>
 
-        {/* Main Content + Sidebar */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
-          <main className="lg:col-span-2">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="space-y-8 text-base leading-relaxed text-slate-700"
-              >
-                {activeTab === "about" && <TutorAbout tutor={tutor} />}
-                {activeTab === "teaching" && <TutorTeaching tutor={tutor} />}
-                {activeTab === "education" && <TutorEducation tutor={tutor} />}
-                {activeTab === "experience" && <TutorWorkExperience tutor={tutor} />}
-                {activeTab === "availability" && <TutorAvailability tutor={tutor} />}
-                {activeTab === "reviews" && <TutorReviews tutor={tutor} />}
-              </motion.div>
-            </AnimatePresence>
-          </main>
-
-          <aside className="lg:col-span-1">
-            <div className="sticky top-28">
-              <TutorSidebar tutor={tutor} />
-            </div>
-          </aside>
-        </div>
+        {/* Main Content */}
+        <main className="w-full">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-8 text-base leading-relaxed text-slate-700"
+            >
+              {activeTab === "about" && <TutorAbout tutor={tutor} />}
+              {activeTab === "teaching" && <TutorTeaching tutor={tutor} />}
+              {activeTab === "education" && <TutorEducation tutor={tutor} />}
+              {activeTab === "experience" && <TutorWorkExperience tutor={tutor} />}
+              {activeTab === "availability" && <TutorAvailability tutor={tutor} />}
+            </motion.div>
+          </AnimatePresence>
+        </main>
       </div>
     </div>
   );

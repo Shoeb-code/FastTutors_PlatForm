@@ -3,14 +3,13 @@ import {
   BookOpen,
   GraduationCap,
   Briefcase,
-  Clock3,
-  Star,
+  Clock,
 } from "lucide-react";
 
 const tabs = [
   {
     id: "about",
-    label:"About",
+    label: "About",
     icon: User,
   },
   {
@@ -31,45 +30,35 @@ const tabs = [
   {
     id: "availability",
     label: "Availability",
-    icon: Clock3,
-  },
-  {
-    id: "reviews",
-    label: "Reviews",
-    icon: Star,
+    icon: Clock,
   },
 ];
 
-export default function TutorTabs({
-  activeTab,
-  setActiveTab,
-}) {
+export default function TutorTabs({ activeTab, setActiveTab }) {
   return (
-    <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
-
-      <div className="flex min-w-max gap-2 p-3">
-
+    <div className="w-full overflow-x-auto rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white/95 p-2 shadow-xs backdrop-blur-md">
+      <div className="flex w-full min-w-max sm:min-w-0 items-center justify-between gap-1.5 sm:gap-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
 
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition ${
-                activeTab === tab.id
-                  ? "bg-black text-white"
-                  : "text-slate-600 hover:bg-slate-100"
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl sm:rounded-2xl px-3 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-sm font-bold transition-all duration-200 ${
+                isActive
+                  ? "bg-slate-900 text-white shadow-sm"
+                  : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
               }`}
             >
-              <Icon size={18} />
-              {tab.label}
+              <Icon size={17} className={isActive ? "text-indigo-400" : "text-slate-400"} />
+              <span>{tab.label}</span>
             </button>
           );
         })}
-
       </div>
-
     </div>
   );
 }
