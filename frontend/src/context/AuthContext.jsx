@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import {getCurrentUserApi,loginUserApi,logoutApi,registerUserApi,resendOtpApi,verifyUserOtp,} from "../modules/auth/api/authApi.js";
 
 import {getCurrentParent,} from "../modules/parent/services/parentApi.js";
+import { setCurrentCartUser } from "../shared/utils/cartManager.js";
 
 const AuthContext =createContext();
 
@@ -81,6 +82,7 @@ export const AuthProvider =({children,}) => {
     setUser(parent);
     setIsAuthenticated(true);
     localStorage.setItem("isLoggedIn", "true");
+    setCurrentCartUser(parent?._id || parent?.id);
   };
 
   /* RESEND OTP */
@@ -106,6 +108,7 @@ export const AuthProvider =({children,}) => {
       localStorage.removeItem("isLoggedIn");
       setUser(null);
       setIsAuthenticated(false);
+      setCurrentCartUser(null);
     }
   };
 
@@ -117,6 +120,7 @@ export const AuthProvider =({children,}) => {
         setUser(null);
         setIsAuthenticated(false);
         setLoading(false);
+        setCurrentCartUser(null);
         return;
       }
 
@@ -127,6 +131,7 @@ export const AuthProvider =({children,}) => {
           if (tutor?.user) {
             setUser(tutor.user);
             setIsAuthenticated(true);
+            setCurrentCartUser(null);
             return;
           }
         } catch (error) {
@@ -139,6 +144,7 @@ export const AuthProvider =({children,}) => {
           if (parent?.parent) {
             setUser(parent.parent);
             setIsAuthenticated(true);
+            setCurrentCartUser(parent.parent._id || parent.parent.id);
             return;
           }
         } catch (error) {
@@ -149,10 +155,12 @@ export const AuthProvider =({children,}) => {
         localStorage.removeItem("isLoggedIn");
         setUser(null);
         setIsAuthenticated(false);
+        setCurrentCartUser(null);
       } catch (error) {
         localStorage.removeItem("isLoggedIn");
         setUser(null);
         setIsAuthenticated(false);
+        setCurrentCartUser(null);
       } finally {
         setLoading(false);
       }
@@ -160,6 +168,24 @@ export const AuthProvider =({children,}) => {
 
     restoreUser();
   }, []);
+
+  /* UPDATE FASTCOINS IN STATE */
+  const updateFastCoins = (coins) => {
+    setUser((prev) => (prev ? { ...prev, fastCoins: Number(coins) } : prev));
+  };
+
+  /* REFRESH USER DATA */
+  const refreshUser = async () => {
+    try {
+      const tutor = await getCurrentUserApi();
+      if (tutor?.user) {
+        setUser(tutor.user);
+        setIsAuthenticated(true);
+      }
+    } catch (error) {
+      console.error("Failed to refresh user:", error);
+    }
+  };
 
   return (
     <AuthContext.Provider
@@ -172,6 +198,8 @@ export const AuthProvider =({children,}) => {
         verifyOtp,
         loginUser,
         setUser,
+        updateFastCoins,
+        refreshUser,
         loginParent,
         resendOtp,
         logoutUser,

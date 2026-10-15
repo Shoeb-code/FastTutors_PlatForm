@@ -6,9 +6,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   ChevronDown, LayoutDashboard, BookOpen, 
   Coins, Settings, LogOut, Bell, UserCheck, Menu, X, GraduationCap,
-  Sparkles, ArrowRight, User
+  Sparkles, ArrowRight, User, Plus, ShoppingCart
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { getLocalSavedTutors } from "../utils/cartManager.js";
 import logo from "../../../src/assets/logo.svg";
 import TutorNotificationDropdown from "./TutorNotificationDropdown.jsx";
 
@@ -21,8 +22,20 @@ export default function Navbar() {
   const [loginDrawerOpen, setLoginDrawerOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
 
   const profileRef = useRef(null);
+
+  useEffect(() => {
+    const updateCartCount = () => {
+      const items = getLocalSavedTutors();
+      setCartCount(items.length);
+    };
+
+    updateCartCount();
+    window.addEventListener("fasttutors_cart_updated", updateCartCount);
+    return () => window.removeEventListener("fasttutors_cart_updated", updateCartCount);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 15);
@@ -89,10 +102,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+        className={`sticky top-0 z-40 w-full bg-white transition-all duration-200 ${
           scrolled
-            ? "border-b border-slate-200/80 bg-white/90 shadow-2xs backdrop-blur-xl"
-            : "border-b border-slate-200/60 bg-white/95 backdrop-blur-md"
+            ? "border-b border-slate-200/80 shadow-2xs"
+            : "border-b border-slate-200/60"
         }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-[1720px] items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
@@ -146,16 +159,43 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex items-center gap-2.5">
+                {/* PARENT SHORTLISTED CART */}
+                {user?.role === "parent" && (
+                  <button
+                    onClick={() => navigate("/parent/saved-tutors")}
+                    className="relative flex items-center justify-center rounded-xl border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+                    title="Shortlisted Tutors Cart"
+                  >
+                    <ShoppingCart size={17} />
+                    {cartCount > 0 && (
+                      <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-black text-white shadow-xs">
+                        {cartCount}
+                      </span>
+                    )}
+                  </button>
+                )}
+
                 {/* TUTOR FASTCOINS PILL */}
                 {user?.role === "tutor" && (
                   <button
                     onClick={() => navigate("/tutors/fastcoins")}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50/80 border border-amber-200/80 px-3 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100/80 transition-colors shadow-2xs cursor-pointer"
-                    title="FastCoins Balance"
+                    className="group relative inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white hover:border-blue-400 hover:bg-blue-50/20 pl-2 pr-2.5 py-1.5 transition-all duration-200 shadow-2xs hover:shadow-xs cursor-pointer active:scale-[0.98]"
+                    title="FastCoins Wallet - Click to manage or buy coins"
                   >
-                    <Coins size={14} className="text-amber-600" />
-                    <span>{user?.fastCoins ?? 0}</span>
-                    <span className="text-[10px] text-amber-700 font-medium uppercase">Coins</span>
+                    <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white shadow-2xs shadow-amber-500/25 ring-1 ring-amber-400/40 shrink-0 group-hover:scale-105 transition-transform">
+                      <Coins size={13} className="fill-amber-100/30 text-white" />
+                    </div>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-xs font-black text-slate-900 tabular-nums group-hover:text-blue-600 transition-colors">
+                        {user?.fastCoins ?? 0}
+                      </span>
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider hidden sm:inline">
+                        Coins
+                      </span>
+                    </div>
+                    <div className="flex h-4 w-4 items-center justify-center rounded-md bg-blue-50 border border-blue-200/70 text-blue-600 group-hover:bg-blue-600 group-hover:border-blue-600 group-hover:text-white transition-all shrink-0 ml-0.5">
+                      <Plus size={10} strokeWidth={3} />
+                    </div>
                   </button>
                 )}
 
@@ -236,6 +276,23 @@ export default function Navbar() {
                             <span>Profile Settings</span>
                           </Link>
 
+                          {user?.role === "parent" && (
+                            <Link
+                              to="/parent/saved-tutors"
+                              className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+                            >
+                              <div className="flex items-center gap-2">
+                                <ShoppingCart size={15} className="text-slate-500" />
+                                <span>Shortlisted Cart</span>
+                              </div>
+                              {cartCount > 0 && (
+                                <span className="rounded-lg bg-indigo-50 border border-indigo-200/60 px-2 py-0.5 text-[11px] font-bold text-indigo-700 tabular-nums">
+                                  {cartCount}
+                                </span>
+                              )}
+                            </Link>
+                          )}
+
                           {user?.role === "tutor" && (
                             <>
                               <Link
@@ -247,10 +304,15 @@ export default function Navbar() {
                               </Link>
                               <Link
                                 to="/tutors/fastcoins"
-                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+                                className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
                               >
-                                <Coins size={15} className="text-amber-500" />
-                                <span>FastCoins Wallet</span>
+                                <div className="flex items-center gap-2">
+                                  <Coins size={15} className="text-amber-500" />
+                                  <span>FastCoins Wallet</span>
+                                </div>
+                                <span className="rounded-lg bg-amber-50 border border-amber-200/60 px-2 py-0.5 text-[11px] font-bold text-amber-800 tabular-nums">
+                                  {user?.fastCoins ?? 0}
+                                </span>
                               </Link>
                             </>
                           )}
@@ -276,14 +338,38 @@ export default function Navbar() {
 
           {/* MOBILE CONTROLS */}
           <div className="flex md:hidden items-center gap-2">
+            {isAuthenticated && user?.role === "parent" && (
+              <button
+                onClick={() => navigate("/parent/saved-tutors")}
+                className="relative flex items-center justify-center rounded-xl border border-slate-200/90 bg-white p-2 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                title="Shortlisted Tutors Cart"
+                aria-label="Shortlisted Cart"
+              >
+                <ShoppingCart size={17} />
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-black text-white shadow-xs">
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+            )}
+
             {isAuthenticated && user?.role === "tutor" && (
               <>
                 <button
                   onClick={() => navigate("/tutors/fastcoins")}
-                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 border border-amber-200/60 px-2.5 py-1 text-xs font-bold text-amber-800"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 pl-1.5 pr-2 py-1 text-xs font-bold text-slate-900 shadow-2xs active:scale-95 transition-all cursor-pointer"
+                  title="FastCoins Balance"
                 >
-                  <Coins size={13} className="text-amber-600" />
-                  <span>{user?.fastCoins ?? 0}</span>
+                  <div className="flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white shadow-2xs shrink-0">
+                    <Coins size={11} className="fill-amber-100/30 text-white" />
+                  </div>
+                  <span className="text-xs font-black text-slate-900 tabular-nums">
+                    {user?.fastCoins ?? 0}
+                  </span>
+                  <div className="flex h-3.5 w-3.5 items-center justify-center rounded-xs bg-blue-50 text-blue-600">
+                    <Plus size={8} strokeWidth={3} />
+                  </div>
                 </button>
                 <TutorNotificationDropdown />
               </>
@@ -331,7 +417,35 @@ export default function Navbar() {
                 </div>
 
                 {/* User section in mobile */}
-                <div className="border-t border-slate-100 pt-3">
+                <div className="border-t border-slate-100 pt-3 space-y-2.5">
+                  {isAuthenticated && user?.role === "tutor" && (
+                    <div className="flex items-center justify-between rounded-2xl border border-slate-200/90 bg-gradient-to-r from-blue-50/40 via-white to-indigo-50/30 p-2.5">
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white shadow-xs shrink-0">
+                          <Coins size={16} className="fill-amber-100/30 text-white" />
+                        </div>
+                        <div>
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-sm font-black text-slate-900 tabular-nums">
+                              {user?.fastCoins ?? 0}
+                            </span>
+                            <span className="text-[11px] font-bold text-slate-500">FastCoins</span>
+                          </div>
+                          <p className="text-[10px] text-slate-500 font-medium">Balance for lead unlocks</p>
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          navigate("/tutors/fastcoins");
+                        }}
+                        className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-blue-700 active:scale-95 transition-all cursor-pointer"
+                      >
+                        <Plus size={11} strokeWidth={3} />
+                        <span>Top Up</span>
+                      </button>
+                    </div>
+                  )}
                   {!isAuthenticated ? (
                     <div className="grid grid-cols-2 gap-2">
                       <button
