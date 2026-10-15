@@ -31,31 +31,84 @@ import jwt from "jsonwebtoken";
 
     /* ---------------- HASH PASSWORD ---------------- */
 
-    const hashedPassword = await bcrypt.hash(password,10);
+    const hashedPassword = await bcrypt.hash(password, 10);
     const otp = generateOtp();
-    const redisKey = `otp:${email}`;
-    const existingOtpSession = await redisClient.get(redisKey);
-    if (existingOtpSession) {
-      throw new Error(
-        "OTP already sent. Please wait before requesting again."
-      );
-    }
+    const normalizedEmail = email.toLowerCase().trim();
+    const redisKey = `otp:${normalizedEmail}`;
+    const attemptKey = `otp:attempts:${normalizedEmail}`;
 
+    // Store OTP in Redis with 120 seconds (2 minutes) expiration
     await redisClient.setEx(
       redisKey,
-      300, // 5 MINUTES
-      JSON.stringify({otp,
-        userData: {name,email,phone,password: hashedPassword,role,},
+      120, // 2 MINUTES (120 SECONDS)
+      JSON.stringify({
+        otp,
+        userData: { name, email: normalizedEmail, phone, password: hashedPassword, role },
       })
     );
 
-    await sendOtpMail(email, otp);
+    // Reset attempt counter
+    await redisClient.del(attemptKey);
+
+    await sendOtpMail(normalizedEmail, otp);
     return {
-      email,
+      email: normalizedEmail,
       message: "OTP sent successfully",
     };
-
  }
+
+ /* ---------------- RESEND OTP SERVICE ---------------- */
+ export const resendOtpService = async (payload) => {
+   const { email } = payload;
+   if (!email) {
+     throw new Error("Email is required");
+   }
+
+   const normalizedEmail = email.toLowerCase().trim();
+   const redisKey = `otp:${normalizedEmail}`;
+   const attemptKey = `otp:attempts:${normalizedEmail}`;
+   const forgotKey = `forgot:${normalizedEmail}`;
+
+   const regSession = await redisClient.get(redisKey);
+   const forgotSession = await redisClient.get(forgotKey);
+
+   if (!regSession && !forgotSession) {
+     throw new Error("OTP session expired or not found. Please register again.");
+   }
+
+   const newOtp = generateOtp();
+
+   if (regSession) {
+     const parsedData = JSON.parse(regSession);
+     // Reset OTP with fresh 120s (2 minutes) expiration
+     await redisClient.setEx(
+       redisKey,
+       120, // 2 MINUTES (120 SECONDS)
+       JSON.stringify({
+         ...parsedData,
+         otp: newOtp,
+       })
+     );
+     await redisClient.del(attemptKey);
+     await sendOtpMail(normalizedEmail, newOtp);
+   } else if (forgotSession) {
+     const parsedData = JSON.parse(forgotSession);
+     await redisClient.setEx(
+       forgotKey,
+       120, // 2 MINUTES (120 SECONDS)
+       JSON.stringify({
+         ...parsedData,
+         otp: newOtp,
+       })
+     );
+     await sendOtpMail(normalizedEmail, newOtp);
+   }
+
+   return {
+     email: normalizedEmail,
+     message: "New OTP generated and sent successfully",
+   };
+ };
 
  // verify Otp
  export const  verifyOtpService= async(payload)=>{
@@ -111,19 +164,40 @@ import jwt from "jsonwebtoken";
     // create a new user 
     const newUser = await User.create({...userData,isEmailVerified:true});
     
-  if (newUser.role ==="tutor") {
-    await Tutor.create({userId:newUser._id,});
-  } 
+    let tutor = null;
+    if (newUser.role ==="tutor") {
+      tutor = await Tutor.create({userId:newUser._id,});
+    } 
     // Delete OTP from Redis after successful verification
-     await redisClient.del(redisKey);
-  await redisClient.del(attemptKey);
+    await redisClient.del(redisKey);
+    await redisClient.del(attemptKey);
+
+    const tokenPayload = {
+      id: newUser._id,
+      email: newUser.email,
+      role: newUser.role,
+    };
+
+    const tokens = generateTokens(tokenPayload);
+
+    if (redisClient.isOpen) {
+      try {
+        await redisClient.setEx(`refresh:${newUser._id}`, 7 * 24 * 60 * 60, tokens.refreshToken);
+      } catch (err) {
+        console.warn("Redis token save skipped:", err.message);
+      }
+    }
     
-     return {
+    return {
+      accessToken: tokens.accessToken,
+      refreshToken: tokens.refreshToken,
       user: {
         id: newUser._id,
         name: newUser.name,
         email: newUser.email,
         role: newUser.role,
+        phone: newUser.phone,
+        fastCoins: tutor?.fastCoins ?? 0,
       },
       message: "Account verified successfully",
     };

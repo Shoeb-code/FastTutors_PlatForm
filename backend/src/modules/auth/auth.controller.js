@@ -1,6 +1,6 @@
 import { env } from "../../app/config/env.js";
 import User from "./auth.model.js";
-import { forgotPasswordService, loginUserService, logoutUserService, refreshTokenService, registerUserService, resetPasswordService, verifyForgotOtpService, verifyOtpService } from "./auth.service.js";
+import { forgotPasswordService, loginUserService, logoutUserService, refreshTokenService, registerUserService, resendOtpService, resetPasswordService, verifyForgotOtpService, verifyOtpService } from "./auth.service.js";
 
 export const registerUser = async(req,res,next)=>{
   
@@ -25,15 +25,51 @@ export const registerUser = async(req,res,next)=>{
 export const verifyOtp = async (req, res, next) => {
     try {
       const result = await verifyOtpService(req.body);
+      const isProduction = env.NODE_ENV === "production";
+
+      if (result.accessToken && result.refreshToken) {
+        /* ACCESS TOKEN */
+        res.cookie("accessToken", result.accessToken, {
+          httpOnly: true,
+          secure: isProduction,
+          sameSite: isProduction ? "none" : "lax",
+          maxAge: 15 * 60 * 1000,
+        });
+
+        /* REFRESH TOKEN */
+        res.cookie("refreshToken", result.refreshToken, {
+          httpOnly: true,
+          secure: isProduction,
+          sameSite: isProduction ? "none" : "lax",
+          maxAge: 7 * 24 * 60 * 60 * 1000,
+        });
+      }
        
       res.status(200).json({
         success: true,
-        message: "Account verified successfully",
+        message: result.message || "Account verified successfully",
+        user: result.user,
         data: result,
       });
   
     } catch (error) {
-        console.log("Otp verify error",error)
+        console.log("Otp verify error", error);
+      next(error);
+    }
+  };
+
+/* ---------------- RESEND OTP ---------------- */
+
+export const resendOtp = async (req, res, next) => {
+    try {
+      const result = await resendOtpService(req.body);
+      res.status(200).json({
+        success: true,
+        message: result.message || "OTP resent successfully",
+        data: result,
+      });
+    } catch (error) {
+      console.log("Resend OTP error:", error);
       next(error);
     }
   };

@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Tutor from "./tutor.model.js";
 import User from "../auth/auth.model.js";
 import Tuition from "../tuitions/tuition.model.js";
@@ -18,7 +19,10 @@ export const getTutorProfileService =async (userId) => {
     }
     // merge user + tutor data
     return {
-      id: user._id,
+      id: tutor._id,
+      _id: tutor._id,
+      tutorId: tutor._id,
+      userId: user._id,
       name: user.name,
       email: user.email,
       phone: user.phone,
@@ -238,14 +242,45 @@ export const getAllTutorsService = async (query = {}) => {
 };
 
 export const getTutorByIdService = async (id) => {
+  if (!id) {
+    throw new Error("Tutor ID is required");
+  }
 
-    const tutor = await Tutor.findById(id).populate("userId"," name ");
+  let tutor = null;
 
-    if (!tutor) {
-        throw new Error("Tutor not found");
+  // 1. Try finding by Tutor _id
+  if (mongoose.Types.ObjectId.isValid(id)) {
+    try {
+      tutor = await Tutor.findById(id).populate("userId", "name email phone profilePhoto");
+    } catch (err) {
+      // ignore cast error
     }
 
-    return tutor;
+    // 2. If not found by Tutor _id, try finding by userId (in case user._id was passed)
+    if (!tutor) {
+      try {
+        tutor = await Tutor.findOne({ userId: id }).populate("userId", "name email phone profilePhoto");
+      } catch (err) {
+        // ignore error
+      }
+    }
+  }
+
+  if (!tutor) {
+    throw new Error("Tutor not found");
+  }
+
+  const tutorObj = tutor.toObject ? tutor.toObject() : { ...tutor };
+  if (tutorObj.userId && typeof tutorObj.userId === "object") {
+    tutorObj.name = tutorObj.name || tutorObj.userId.name;
+    tutorObj.email = tutorObj.email || tutorObj.userId.email;
+    tutorObj.phone = tutorObj.phone || tutorObj.userId.phone;
+    if (!tutorObj.profilePhoto && tutorObj.userId.profilePhoto) {
+      tutorObj.profilePhoto = tutorObj.userId.profilePhoto;
+    }
+  }
+
+  return tutorObj;
 };
 
 export const getTutorNotificationsService = async (userId) => {
