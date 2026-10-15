@@ -146,7 +146,7 @@ export function TutorProfileSkeleton() {
     <div className="min-h-screen bg-slate-50/70 pb-20">
       {/* Cover / Header Skeleton */}
       <div className="relative border-b border-slate-200/80 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 py-8 sm:px-6 md:px-8 lg:px-10 xl:px-12">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             {/* Avatar */}
             <Skeleton className="h-28 w-28 sm:h-36 sm:w-36 rounded-3xl shrink-0" />
@@ -174,7 +174,7 @@ export function TutorProfileSkeleton() {
       </div>
 
       {/* Body Content Skeleton */}
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1720px] mx-auto px-4 py-8 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
           {/* Main section */}
           <div className="space-y-6">

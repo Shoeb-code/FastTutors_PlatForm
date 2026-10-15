@@ -32,12 +32,17 @@ export const AuthProvider =({children,}) => {
     try {
       setLoading(true);
       const response = await verifyUserOtp(otpData);
-      setUser(response.user);
-      setIsAuthenticated(true);
-      localStorage.setItem("isLoggedIn", "true");
+      const verifiedUser = response?.user || response?.data?.user;
+      if (verifiedUser) {
+        setUser(verifiedUser);
+        setIsAuthenticated(true);
+        localStorage.setItem("isLoggedIn", "true");
+      }
       return response;
     } catch (error) {
-      toast.error(error.message || "OTP verification failed");
+      const msg = error.response?.data?.message || error.message || "OTP verification failed";
+      toast.error(msg);
+      throw error;
     } finally {
       setLoading(false);
     }
@@ -85,6 +90,7 @@ export const AuthProvider =({children,}) => {
       return await resendOtpApi(email);
     } catch (error) {
       toast.error(error.response?.data?.message || "OTP failed");
+      throw error;
     } finally {
       setLoading(false);
     }
