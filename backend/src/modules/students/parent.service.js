@@ -500,15 +500,43 @@ export const  updateParentProfileService = async(parentId,data)=>{
       return parent;
 }
 
-export const addSavedTutorService = async (parentId, tutorId) => {
-  const parent = await Parent.findById(parentId);
+export const addSavedTutorService = async (parentId, tutorId, userInfo = {}) => {
+  let parent = await Parent.findById(parentId);
+  if (!parent && userInfo.email) {
+    parent = await Parent.findOne({ email: userInfo.email.toLowerCase().trim() });
+  }
+
+  if (!parent && userInfo.email) {
+    parent = await Parent.create({
+      name: userInfo.name || "Parent",
+      email: userInfo.email.toLowerCase().trim(),
+      phone: userInfo.phone || "0000000000",
+      savedTutors: [],
+    });
+  }
+
   if (!parent) {
-    const error = new Error("Parent not found");
+    const error = new Error("Parent account not found");
     error.statusCode = 404;
     throw error;
   }
 
-  const tutor = await Tutor.findById(tutorId);
+  // Find tutor by either Tutor._id OR by Tutor.userId
+  let tutor = null;
+  try {
+    tutor = await Tutor.findById(tutorId);
+  } catch (e) {
+    // ignore
+  }
+
+  if (!tutor) {
+    try {
+      tutor = await Tutor.findOne({ userId: tutorId });
+    } catch (e) {
+      // ignore
+    }
+  }
+
   if (!tutor) {
     const error = new Error("Tutor not found");
     error.statusCode = 404;
@@ -519,9 +547,10 @@ export const addSavedTutorService = async (parentId, tutorId) => {
     parent.savedTutors = [];
   }
 
-  const exists = parent.savedTutors.some((id) => id.toString() === tutorId.toString());
+  const actualTutorIdStr = tutor._id.toString();
+  const exists = parent.savedTutors.some((id) => id.toString() === actualTutorIdStr);
   if (!exists) {
-    parent.savedTutors.push(tutorId);
+    parent.savedTutors.push(tutor._id);
     await parent.save();
   }
 
@@ -531,8 +560,17 @@ export const addSavedTutorService = async (parentId, tutorId) => {
   };
 };
 
-export const getSavedTutorsService = async (parentId) => {
-  const parent = await Parent.findById(parentId).populate({
+export const getSavedTutorsService = async (parentId, userInfo = {}) => {
+  let parent = await Parent.findById(parentId);
+  if (!parent && userInfo.email) {
+    parent = await Parent.findOne({ email: userInfo.email.toLowerCase().trim() });
+  }
+
+  if (!parent) {
+    return [];
+  }
+
+  await parent.populate({
     path: "savedTutors",
     populate: {
       path: "userId",
@@ -540,17 +578,15 @@ export const getSavedTutorsService = async (parentId) => {
     },
   });
 
-  if (!parent) {
-    const error = new Error("Parent not found");
-    error.statusCode = 404;
-    throw error;
-  }
-
   return parent.savedTutors || [];
 };
 
-export const removeSavedTutorService = async (parentId, tutorId) => {
-  const parent = await Parent.findById(parentId);
+export const removeSavedTutorService = async (parentId, tutorId, userInfo = {}) => {
+  let parent = await Parent.findById(parentId);
+  if (!parent && userInfo.email) {
+    parent = await Parent.findOne({ email: userInfo.email.toLowerCase().trim() });
+  }
+
   if (!parent) {
     const error = new Error("Parent not found");
     error.statusCode = 404;
@@ -561,8 +597,19 @@ export const removeSavedTutorService = async (parentId, tutorId) => {
     parent.savedTutors = [];
   }
 
+  // Match Tutor._id as well as possible Tutor.userId
+  let tutorIdsToMatch = [tutorId.toString()];
+  try {
+    const tutor = await Tutor.findOne({ userId: tutorId });
+    if (tutor) {
+      tutorIdsToMatch.push(tutor._id.toString());
+    }
+  } catch (e) {
+    // ignore
+  }
+
   parent.savedTutors = parent.savedTutors.filter(
-    (id) => id.toString() !== tutorId.toString()
+    (id) => !tutorIdsToMatch.includes(id.toString())
   );
 
   await parent.save();

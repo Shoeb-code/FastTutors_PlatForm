@@ -1,5 +1,6 @@
 import { env } from "../../app/config/env.js";
 import User from "./auth.model.js";
+import Tutor from "../tutors/tutor.model.js";
 import { forgotPasswordService, loginUserService, logoutUserService, refreshTokenService, registerUserService, resendOtpService, resetPasswordService, verifyForgotOtpService, verifyOtpService } from "./auth.service.js";
 
 export const registerUser = async(req,res,next)=>{
@@ -186,11 +187,24 @@ export const logoutUser = async (req, res, next) => {
 
 export const getCurrentUser = async(req,res) => {
   try {
-    const user =await User.findById(req.user.id).select("-password");
+    const userId = req.user.id || req.user._id;
+    const user = await User.findById(userId).select("-password");
     if (!user) {
-      return res.status(404).json({success:false,message:"User not found",});
+      return res.status(404).json({ success: false, message: "User not found" });
     }
-    return res.status(200).json({success:true, user,});
+
+    const userObj = user.toObject();
+    userObj.id = user._id;
+
+    if (user.role === "tutor") {
+      const tutor = await Tutor.findOne({ userId: user._id }).select("fastCoins profilePhoto");
+      userObj.fastCoins = tutor?.fastCoins ?? 0;
+      if (tutor?.profilePhoto && !userObj.profilePhoto) {
+        userObj.profilePhoto = tutor.profilePhoto;
+      }
+    }
+
+    return res.status(200).json({ success: true, user: userObj });
   } catch (
     error
   ) {

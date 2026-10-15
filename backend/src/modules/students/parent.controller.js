@@ -308,9 +308,9 @@ export const updateParentProfile = async (req, res) => {
 
 export const addSavedTutor = async (req, res, next) => {
   try {
-    const parentId = req.user.id;
+    const parentId = req.user.id || req.user._id;
     const { tutorId } = req.params;
-    const result = await addSavedTutorService(parentId, tutorId);
+    const result = await addSavedTutorService(parentId, tutorId, req.user);
     return res.status(200).json({
       success: true,
       ...result,
@@ -322,8 +322,8 @@ export const addSavedTutor = async (req, res, next) => {
 
 export const getSavedTutors = async (req, res, next) => {
   try {
-    const parentId = req.user.id;
-    const savedTutors = await getSavedTutorsService(parentId);
+    const parentId = req.user.id || req.user._id;
+    const savedTutors = await getSavedTutorsService(parentId, req.user);
     return res.status(200).json({
       success: true,
       data: savedTutors,
@@ -336,9 +336,9 @@ export const getSavedTutors = async (req, res, next) => {
 
 export const removeSavedTutor = async (req, res, next) => {
   try {
-    const parentId = req.user.id;
+    const parentId = req.user.id || req.user._id;
     const { tutorId } = req.params;
-    const result = await removeSavedTutorService(parentId, tutorId);
+    const result = await removeSavedTutorService(parentId, tutorId, req.user);
     return res.status(200).json({
       success: true,
       ...result,
