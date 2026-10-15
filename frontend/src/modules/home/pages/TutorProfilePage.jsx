@@ -31,7 +31,8 @@ export default function TutorProfilePage() {
       const tutorData =
         response?.data?.tutor ||
         response?.tutor ||
-        (response?.data?._id ? response.data : null);
+        (response?.data?._id ? response.data : null) ||
+        (response?._id ? response : null);
 
       setTutor(tutorData);
     } catch (error) {
@@ -81,8 +82,8 @@ export default function TutorProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20 text-slate-800 text-base lg:text-lg">
-      <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+    <div className="min-h-screen bg-slate-50/60 pb-24 text-slate-800 text-base lg:text-lg">
+      <div className="w-full max-w-[1720px] mx-auto px-4 py-6 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         
         {/* Header Hero */}
         <TutorProfileHeader tutor={tutor} />

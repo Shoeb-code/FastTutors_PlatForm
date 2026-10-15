@@ -1,89 +1,87 @@
 // src/modules/tutors/components/tutorDashboard/TutorWorkExperience.jsx
 
-import { Briefcase, CalendarDays, BadgeCheck, Building2 } from "lucide-react";
+import { Briefcase, CalendarDays, Building2 } from "lucide-react";
 
 export default function TutorWorkExperience({ tutor = {} }) {
   const experiences = tutor?.workExperience || [];
 
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white shadow-xs overflow-hidden">
+    <div className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
       {/* HEADER */}
-      <div className="border-b border-slate-100 px-6 py-5">
-        <h2 className="text-xl font-semibold text-slate-900 tracking-tight">
+      <div className="border-b border-slate-100 px-6 py-5 bg-slate-50/40">
+        <h2 className="text-lg font-bold text-slate-900 tracking-tight">
           Work Experience
         </h2>
-        <p className="text-base font-normal text-slate-500 mt-0.5">
-          Professional career journey
+        <p className="text-xs text-slate-500 mt-0.5">
+          Teaching history, academic roles and institutional experience
         </p>
       </div>
 
-      <div className="p-6 space-y-8">
-        {/* COMPACT SUMMARY CARD */}
-        <div className="flex items-center gap-4 p-4 rounded-xl border border-indigo-100 bg-indigo-50/60">
-          <div className="p-3 rounded-xl bg-indigo-600 text-white shadow-xs">
-            <Briefcase size={22} />
-          </div>
-          <div>
-            <p className="text-base font-semibold text-slate-900 uppercase tracking-wider">
-              Total Roles
-            </p>
-            <p className="text-base font-normal text-slate-700">
-              {experiences.length} Positions Held
-            </p>
-          </div>
-        </div>
-
-        {/* TIMELINE */}
-        <div>
-          <h3 className="text-base font-semibold text-slate-900 uppercase tracking-wider mb-6">
-            Experience Timeline
-          </h3>
-          
-          {experiences.length === 0 ? (
-            <div className="text-center py-10 border-2 border-dashed border-slate-100 rounded-xl text-slate-400 text-base font-normal">
-              No experience added yet
+      <div className="p-6">
+        {experiences.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500 mb-3">
+              <Briefcase size={20} />
             </div>
-          ) : (
-            <div className="relative space-y-8 pl-4">
-              {/* Vertical Connector Line */}
-              <div className="absolute left-[21px] top-2 bottom-0 w-0.5 bg-slate-100" />
+            <p className="text-sm font-semibold text-slate-800">No work experience listed</p>
+            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              No previous appointments or tutoring positions recorded.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {experiences.map((item, index) => {
+              const startFormatted = item.startDate ? new Date(item.startDate).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "N/A";
+              const endFormatted = item.currentlyWorking
+                ? "Present"
+                : item.endDate
+                ? new Date(item.endDate).toLocaleDateString("en-US", { month: "short", year: "numeric" })
+                : "N/A";
 
-              {experiences.map((item, index) => (
-                <div key={item._id || index} className="relative flex gap-4">
-                  {/* Timeline Badge */}
-                  <div className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-600">
-                    <BadgeCheck size={16} />
-                  </div>
-
-                  {/* Content Card */}
-                  <div className="flex-1 pb-2">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-                      <h4 className="text-base font-semibold text-slate-900">
-                        {item.role || "N/A"}
-                      </h4>
-                      <span className="flex items-center gap-1.5 text-base font-normal text-amber-700 bg-amber-50 border border-amber-100 px-3 py-1 rounded-full w-fit">
-                        <CalendarDays size={16} className="text-amber-600" />
-                        {item.startDate ? new Date(item.startDate).getFullYear() : "N/A"} - 
-                        {item.currentlyWorking ? "Present" : item.endDate ? new Date(item.endDate).getFullYear() : "N/A"}
-                      </span>
+              return (
+                <div
+                  key={item._id || index}
+                  className="rounded-xl border border-slate-200/80 bg-white p-4 hover:border-slate-300 transition-colors"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-600 shrink-0">
+                        <Briefcase size={16} />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-slate-900">
+                          {item.role || "Educator"}
+                        </h3>
+                        <p className="text-xs text-slate-500 flex items-center gap-1">
+                          <Building2 size={12} className="text-slate-400" />
+                          <span>{item.organization || "Independent Practice"}</span>
+                        </p>
+                      </div>
                     </div>
-                    
-                    <p className="text-base font-normal text-slate-700 mb-2 flex items-center gap-2">
-                      <span className="p-1 rounded bg-purple-50 text-purple-600 border border-purple-100">
-                        <Building2 size={16} />
+
+                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+                        <CalendarDays size={12} className="text-slate-400" />
+                        {startFormatted} – {endFormatted}
                       </span>
-                      {item.organization}
-                    </p>
-                    
-                    <p className="text-base font-normal leading-relaxed text-slate-600">
-                      Worked as {item.role} at {item.organization}.
-                    </p>
+                      {item.currentlyWorking && (
+                        <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                          Current
+                        </span>
+                      )}
+                    </div>
                   </div>
+
+                  {item.description && (
+                    <p className="mt-3 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                      {item.description}
+                    </p>
+                  )}
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

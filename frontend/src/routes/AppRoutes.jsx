@@ -230,7 +230,17 @@ const router = createBrowserRouter([
       children: [
         {
           index: true,
-          element:< TutorProfilePage />,
+          element: <TutorProfilePage />,
+        },
+      ],
+    },
+    {
+      path: "/tutor/:id",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <TutorProfilePage />,
         },
       ],
     },

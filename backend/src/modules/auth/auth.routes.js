@@ -1,7 +1,7 @@
 
 import express from 'express'
 import { forgotPassword, getCurrentUser, loginUser, logoutUser, 
-    refreshAccessToken, registerUser, resetPassword,  verifyForgotOtp, verifyOtp }
+    refreshAccessToken, registerUser, resendOtp, resetPassword,  verifyForgotOtp, verifyOtp }
      from './auth.controller.js';
 import authenticateUser from '../../app/middlewares/authenticateUser.js';
 import { loginRateLimiter, verifyOtpRateLimiter, forgotPasswordRateLimiter, refreshTokenRateLimiter }
@@ -16,6 +16,7 @@ router.post("/verify-forgot-otp",verifyOtpRateLimiter,verifyForgotOtp);
 router.post("/reset-password",resetPassword);
 
 router.post("/verify-otp",verifyOtpRateLimiter,verifyOtp);
+router.post("/resend-otp",resendOtp);
 router.post("/login",loginRateLimiter,loginUser);
 
 router.post("/logout",authenticateUser,logoutUser);

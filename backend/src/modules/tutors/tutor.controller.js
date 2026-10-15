@@ -121,6 +121,7 @@ export const getTutorById = async (req, res, next) => {
     return res.status(200).json({
       success: true,
       tutor,
+      data: tutor,
     });
 
   } catch (error) {
