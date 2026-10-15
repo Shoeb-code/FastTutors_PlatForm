@@ -1,60 +1,53 @@
-import { Coins, ArrowUpRight, TrendingUp, CheckCircle2 } from "lucide-react";
+// src/modules/fastCoins/components/WalletBalanceCard.jsx
 
-export default function WalletBalanceCard({ balance = 0 }) {
+import { Coins, Plus, ShieldCheck, Zap } from "lucide-react";
+
+export default function WalletBalanceCard({ balance = 0, onScrollToPricing }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-      <div className="grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
-        
-        {/* Left Column: Balance & Actions */}
-        <div className="p-6 lg:p-8 flex flex-col justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-              <Coins size={14} />
-              FastCoins Balance
-            </div>
-            
-            <div className="mt-4">
-              <h2 className="text-5xl font-extrabold tracking-tight text-slate-900">
-                {balance}
-              </h2>
-              <p className="text-sm text-slate-500 font-medium mt-1">Available coins</p>
-            </div>
+    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 xl:p-10 shadow-2xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Left: Balance telemetry */}
+        <div>
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/70 px-3 py-1 text-xs font-semibold text-amber-900">
+            <Coins size={13} className="text-amber-600" />
+            <span>FastCoins Balance</span>
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <button className="flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 font-semibold text-white transition hover:bg-slate-800 shadow-sm active:scale-95">
-              Buy Coins
-              <ArrowUpRight size={16} />
-            </button>
-            
-            <button className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 font-semibold text-slate-700 hover:bg-slate-50 transition active:scale-95">
-              <TrendingUp size={16} />
-              Referrals
-            </button>
+          <div className="mt-3 flex items-baseline gap-3">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 tabular-nums">
+              {balance}
+            </h2>
+            <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">
+              Coins Available
+            </span>
           </div>
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-xl">
+            Use FastCoins to apply directly to student tuition postings and unlock verified parent contacts.
+          </p>
         </div>
 
-        {/* Right Column: Benefits (Cleaned up for better readability) */}
-        <div className="p-6 lg:p-8 bg-slate-50/50">
-          <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-6">
-            Unlock These Features
-          </h3>
+        {/* Right: Quick action & telemetry */}
+        <div className="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-3 shrink-0">
+          <button
+            onClick={onScrollToPricing}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-5 py-3 text-xs sm:text-sm font-bold shadow-md shadow-blue-600/25 transition-all active:scale-[0.98] cursor-pointer"
+          >
+            <Plus size={16} />
+            <span>Add FastCoins</span>
+          </button>
 
-          <div className="space-y-4">
-            {[
-              "Boost tutor profile visibility",
-              "Get featured in search results",
-              "Unlock premium tutor badge",
-              "Receive priority parent leads",
-            ].map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <CheckCircle2 size={18} className="text-emerald-500 flex-shrink-0" />
-                <p className="text-sm text-slate-600 font-medium">{item}</p>
-              </div>
-            ))}
+          <div className="flex items-center gap-3 text-xs text-slate-500 pt-1">
+            <span className="flex items-center gap-1">
+              <Zap size={13} className="text-amber-500" />
+              <span>Instant credit</span>
+            </span>
+            <span className="text-slate-300">•</span>
+            <span className="flex items-center gap-1">
+              <ShieldCheck size={13} className="text-blue-600" />
+              <span>Secure checkout</span>
+            </span>
           </div>
         </div>
-
       </div>
     </div>
   );

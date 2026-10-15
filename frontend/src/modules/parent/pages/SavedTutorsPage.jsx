@@ -9,64 +9,55 @@ import {
 import toast from "react-hot-toast";
 
 import { getSavedTutorsApi, removeSavedTutorApi } from "../services/parentApi.js";
-import { getLocalSavedTutors, removeTutorFromCart, saveLocalSavedTutors } from "../../../shared/utils/cartManager.js";
+import { getLocalSavedTutors, removeTutorFromCart, saveLocalSavedTutors, syncCartWithBackend } from "../../../shared/utils/cartManager.js";
 import { useAuth } from "../../../context/AuthContext.jsx";
+import ParentLoginModal from "../../../shared/components/ParentLoginModal.jsx";
 
 export default function SavedTutorsPage() {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const [tutors, setTutors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [removingId, setRemovingId] = useState(null);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   const fetchSavedTutors = useCallback(async () => {
     try {
       setLoading(true);
-      if (isAuthenticated) {
-        const response = await getSavedTutorsApi();
-        const apiTutors = Array.isArray(response?.savedTutors)
-          ? response.savedTutors
-          : Array.isArray(response?.data)
-          ? response.data
-          : Array.isArray(response)
-          ? response
-          : [];
-
-        // Also merge local storage items if any
-        const localItems = getLocalSavedTutors();
-        const combined = [...apiTutors];
-        localItems.forEach((localTutor) => {
-          const tutorId = localTutor._id || localTutor.id;
-          if (tutorId && !combined.some((t) => (t._id || t.id) === tutorId)) {
-            combined.push(localTutor);
-          }
-        });
-
-        setTutors(combined);
-        saveLocalSavedTutors(combined);
+      const parentId = user?._id || user?.id;
+      if (isAuthenticated && user?.role === "parent") {
+        const synced = await syncCartWithBackend(parentId);
+        setTutors(synced);
       } else {
-        const localItems = getLocalSavedTutors();
-        setTutors(localItems);
+        setTutors([]);
       }
     } catch (err) {
       console.warn("Falling back to local saved tutors:", err);
-      setTutors(getLocalSavedTutors());
+      setTutors(getLocalSavedTutors(user?._id || user?.id));
     } finally {
       setLoading(false);
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, user]);
 
   useEffect(() => {
     fetchSavedTutors();
-  }, [fetchSavedTutors]);
+
+    const handleCartSync = () => {
+      setTutors(getLocalSavedTutors(user?._id || user?.id));
+    };
+
+    window.addEventListener("fasttutors_cart_updated", handleCartSync);
+    return () => window.removeEventListener("fasttutors_cart_updated", handleCartSync);
+  }, [fetchSavedTutors, user]);
 
   const handleRemove = async (tutorId, tutorName = "Tutor") => {
     try {
       setRemovingId(tutorId);
-      await removeTutorFromCart(tutorId, isAuthenticated);
+      const parentId = user?._id || user?.id;
+      await removeTutorFromCart(tutorId, isAuthenticated, parentId);
       setTutors((prev) => prev.filter((t) => (t._id || t.id) !== tutorId));
-      toast.success(`${tutorName} removed from your cart`);
+      toast.success(`${tutorName} removed from your shortlist`);
     } catch (err) {
       toast.error("Failed to remove tutor");
     } finally {
@@ -77,9 +68,10 @@ export default function SavedTutorsPage() {
   const handleClearAll = async () => {
     if (!window.confirm("Are you sure you want to remove all shortlisted tutors?")) return;
     try {
+      const parentId = user?._id || user?.id;
       for (const tutor of tutors) {
         const id = tutor._id || tutor.id;
-        if (id) await removeTutorFromCart(id, isAuthenticated);
+        if (id) await removeTutorFromCart(id, isAuthenticated, parentId);
       }
       setTutors([]);
       toast.success("Shortlist cleared");
@@ -132,12 +124,37 @@ export default function SavedTutorsPage() {
       </div>
 
       {/* Main Grid / Empty State */}
-      {loading ? (
+      {!isAuthenticated || user?.role !== "parent" ? (
+        <div className="my-12 flex flex-col items-center justify-center rounded-3xl border border-slate-200/90 bg-white p-10 sm:p-12 text-center shadow-xs max-w-lg mx-auto">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-2xs">
+            <ShoppingCart size={30} />
+          </div>
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Parent Sign In Required</h2>
+          <p className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-sm">
+            Sign in with your parent email to view your saved shortlist, compare educator profiles, and schedule direct trial classes.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => setLoginModalOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-indigo-600 transition-all cursor-pointer"
+            >
+              <span>Sign In with OTP</span>
+              <ArrowRight size={15} />
+            </button>
+            <Link
+              to="/find-tutors"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 transition-all"
+            >
+              <span>Browse Tutors</span>
+            </Link>
+          </div>
+        </div>
+      ) : loading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-64 rounded-3xl border border-slate-200 bg-white p-5 animate-pulse shadow-xs"
+              className="h-64 rounded-3xl border border-slate-200 bg-white p-5 shadow-2xs"
             />
           ))}
         </div>
@@ -246,7 +263,7 @@ export default function SavedTutorsPage() {
                     <button
                       type="button"
                       onClick={() => navigate(`/tutors/${tutorId}`)}
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-indigo-600 transition-all"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-950 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-indigo-600 transition-all cursor-pointer"
                     >
                       <span>View Profile</span>
                       <ArrowUpRight size={14} />
@@ -286,6 +303,12 @@ export default function SavedTutorsPage() {
         </div>
       )}
 
+      {/* Parent Login Modal */}
+      <ParentLoginModal
+        isOpen={loginModalOpen}
+        onClose={() => setLoginModalOpen(false)}
+        onSuccess={() => fetchSavedTutors()}
+      />
     </div>
   );
 }

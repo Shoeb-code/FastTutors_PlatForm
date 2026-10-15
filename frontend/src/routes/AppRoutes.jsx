@@ -286,6 +286,26 @@ const router = createBrowserRouter([
         },
       ],
     },
+    {
+      path: "/cart",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <SavedTutorsPage />,
+        },
+      ],
+    },
+    {
+      path: "/shortlist",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <SavedTutorsPage />,
+        },
+      ],
+    },
       {
       path: "/parent/dashboard/posts/:postId",
       element: <MainLayout />,

@@ -194,7 +194,7 @@ function ContactModal({ isOpen, onClose, tutor, tutorName }) {
 
 export default function TutorProfileHeader({ tutor = {} }) {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const [shareOpen, setShareOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
@@ -217,10 +217,20 @@ export default function TutorProfileHeader({ tutor = {} }) {
   const totalClasses = Number(tutor?.totalClasses || 0);
 
   useEffect(() => {
+    const parentId = user?._id || user?.id;
     if (tutorId) {
-      setSaved(isTutorSaved(tutorId));
+      setSaved(isTutorSaved(tutorId, null, parentId));
     }
-  }, [tutorId]);
+
+    const handleCartSync = () => {
+      if (tutorId) {
+        setSaved(isTutorSaved(tutorId, null, parentId));
+      }
+    };
+
+    window.addEventListener("fasttutors_cart_updated", handleCartSync);
+    return () => window.removeEventListener("fasttutors_cart_updated", handleCartSync);
+  }, [tutorId, user]);
 
   const handleShare = () => {
     if (navigator.share) {
@@ -239,26 +249,29 @@ export default function TutorProfileHeader({ tutor = {} }) {
   };
 
   const handleAddToCart = async () => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || user?.role !== "parent") {
       setLoginModalOpen(true);
       return;
     }
 
+    const parentId = user?._id || user?.id;
+
     if (saved) {
-      await removeTutorFromCart(tutorId, true);
+      await removeTutorFromCart(tutorId, true, parentId);
       setSaved(false);
       toast.success(`${tutorName} removed from your shortlist`);
     } else {
-      await addTutorToCart(tutor, true);
+      await addTutorToCart(tutor, true, parentId);
       setSaved(true);
       toast.success(`🎉 ${tutorName} added to your shortlist!`);
     }
   };
 
-  const handleLoginSuccess = async () => {
-    await addTutorToCart(tutor, true);
+  const handleLoginSuccess = async (parent) => {
+    const parentId = parent?._id || parent?.id;
+    await addTutorToCart(tutor, true, parentId);
     setSaved(true);
-    toast.success(`🎉 ${tutorName} has been added to your shortlist!`);
+    toast.success(`🎉 Welcome ${parent?.name || ""}! ${tutorName} added to your shortlist.`);
   };
 
   const handleContactClick = () => {
