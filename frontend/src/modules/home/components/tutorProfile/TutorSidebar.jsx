@@ -5,35 +5,28 @@ import {
   ShoppingCart,
   Check,
   Phone,
-  CalendarDays,
   Sparkles,
   ShieldCheck,
   Zap,
-  Bookmark,
-  MessageCircle,
-  X,
-  Send,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { useAuth } from "../../../../context/AuthContext.jsx";
 import ParentLoginModal from "../../../../shared/components/ParentLoginModal.jsx";
+import UnlockTutorContactModal from "../../../parent/components/UnlockTutorContactModal.jsx";
 import { isTutorSaved, addTutorToCart, removeTutorFromCart } from "../../../../shared/utils/cartManager.js";
 
 export default function TutorSidebar({ tutor = {} }) {
   const { user, isAuthenticated } = useAuth();
   const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [unlockModalOpen, setUnlockModalOpen] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [quickContactOpen, setQuickContactOpen] = useState(false);
-  const [message, setMessage] = useState("");
-  const [sending, setSending] = useState(false);
 
   const tutorId = tutor?._id || tutor?.id;
   const tutorName = tutor?.userId?.name || tutor?.name || "Tutor";
   const hourlyRate = tutor?.pricing?.hourlyRate;
   const monthlyRate = tutor?.pricing?.monthlyRate;
   const freeDemo = Boolean(tutor?.pricing?.freeDemoClass);
-  const phone = tutor?.userId?.phone || tutor?.phone || "";
 
   useEffect(() => {
     const parentId = user?._id || user?.id;
@@ -78,22 +71,7 @@ export default function TutorSidebar({ tutor = {} }) {
   };
 
   const handleContactClick = () => {
-    if (!isAuthenticated) {
-      setLoginModalOpen(true);
-      return;
-    }
-    setQuickContactOpen(true);
-  };
-
-  const handleSendMessage = (e) => {
-    e.preventDefault();
-    setSending(true);
-    setTimeout(() => {
-      setSending(false);
-      toast.success(`Inquiry sent to ${tutorName}! They will respond shortly.`);
-      setMessage("");
-      setQuickContactOpen(false);
-    }, 500);
+    setUnlockModalOpen(true);
   };
 
   return (
@@ -201,82 +179,14 @@ export default function TutorSidebar({ tutor = {} }) {
           onSuccess={handleLoginSuccess}
           tutorName={tutorName}
         />
+
+        {/* Secure Unlock Tutor Contact Modal */}
+        <UnlockTutorContactModal
+          isOpen={unlockModalOpen}
+          onClose={() => setUnlockModalOpen(false)}
+          tutor={tutor}
+        />
       </motion.aside>
-
-      {/* Quick Contact Modal */}
-      {quickContactOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-slate-900 to-indigo-950 p-5 text-white">
-              <h3 className="text-base font-bold text-white">Contact {tutorName}</h3>
-              <button
-                type="button"
-                onClick={() => setQuickContactOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-white/80 hover:bg-white/20"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-4">
-              {phone && (
-                <div className="grid grid-cols-2 gap-3">
-                  <a
-                    href={`tel:${phone.replace(/\s+/g, "")}`}
-                    className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 py-3 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
-                  >
-                    <Phone size={14} className="text-indigo-600" />
-                    <span>Call Direct</span>
-                  </a>
-                  <a
-                    href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                      `Hi ${tutorName}, I found your profile on FastTutors and I am interested in tuition classes.`
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50 py-3 text-xs font-bold text-indigo-900 transition hover:bg-indigo-100"
-                  >
-                    <MessageCircle size={14} className="text-indigo-600" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-              )}
-
-              <form onSubmit={handleSendMessage} className="space-y-3">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Send a Direct Inquiry
-                </label>
-                <textarea
-                  rows={3}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder={`Hi ${tutorName}, I would like to inquire about tuition classes for my child...`}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs sm:text-sm text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/20 hover:bg-indigo-700 active:scale-[0.99] disabled:opacity-50"
-                >
-                  {sending ? (
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  ) : (
-                    <>
-                      <Send size={15} />
-                      <span>Send Inquiry</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
-          </motion.div>
-        </div>
-      )}
     </>
   );
 }

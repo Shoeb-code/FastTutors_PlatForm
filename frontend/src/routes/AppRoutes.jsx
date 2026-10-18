@@ -2,6 +2,7 @@ import { createBrowserRouter,} from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
+import PublicRoute from "./PublicRoute";
 
 /* HOME */
 import HomePage from "../modules/home/pages/HomePage";
@@ -32,6 +33,8 @@ import MyTuitionPosts from "../modules/parent/pages/MyTuitionPosts";
 import ParentProfile from "../modules/parent/pages/ParentProfile";
 import Settings from "../modules/parent/pages/Settings";
 import ParentQuickTuitionPage from "../modules/parent/pages/ParentQuickTuitionPage";
+import ParentSubscriptionPage from "../modules/parent/pages/ParentSubscriptionPage";
+import ParentSubscriptionDashboard from "../modules/parent/pages/ParentSubscriptionDashboard";
 import RecentTuitionsPage from "../modules/home/pages/RecentTuitionsPage";
 import SubjectTuitionsPage from "../modules/home/pages/SubjectTuitionsPage";
 import AppliedTuitions from "../modules/tutors/pages/AppliedTuitions";
@@ -96,6 +99,26 @@ const router = createBrowserRouter([
         {
           index: true,
           element: <PrivacyPolicyPage />,
+        },
+      ],
+    },
+    {
+      path: "/pricing",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <ParentSubscriptionPage />,
+        },
+      ],
+    },
+    {
+      path: "/parent-plans",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <ParentSubscriptionPage />,
         },
       ],
     },
@@ -179,45 +202,49 @@ const router = createBrowserRouter([
       ],
     },
 
-    /* ================= AUTH ================= */
+    /* ================= AUTH (GUEST ONLY) ================= */
     {
-      path: "/tutor-register",
-      element: <MainLayout />,
+      element: <PublicRoute />,
       children: [
         {
-          index: true,
-          element: <RegisterPage />,
+          path: "/tutor-register",
+          element: <MainLayout />,
+          children: [
+            {
+              index: true,
+              element: <RegisterPage />,
+            },
+          ],
         },
-      ],
-    },
-
-    {
-      path: "/login",
-      element: <MainLayout />,
-      children: [
         {
-          index: true,
-          element: <LoginPage />,
+          path: "/login",
+          element: <MainLayout />,
+          children: [
+            {
+              index: true,
+              element: <LoginPage />,
+            },
+          ],
         },
-      ],
-    },
-    {
-      path: "/forgot-password",
-      element: <MainLayout />,
-      children: [
         {
-          index: true,
-          element: <LoginPage initialStep="forgot-password" />,
+          path: "/forgot-password",
+          element: <MainLayout />,
+          children: [
+            {
+              index: true,
+              element: <LoginPage initialStep="forgot-password" />,
+            },
+          ],
         },
-      ],
-    },
-    {
-      path: "/parent-login",
-      element: <MainLayout />,
-      children: [
         {
-          index: true,
-          element: <ParentLoginPage />,
+          path: "/parent-login",
+          element: <MainLayout />,
+          children: [
+            {
+              index: true,
+              element: <ParentLoginPage />,
+            },
+          ],
         },
       ],
     },
@@ -245,7 +272,7 @@ const router = createBrowserRouter([
       ],
     },
 
-    /* ================= TUITION ================= */
+    /* ================= TUITION & SHORTLIST (PUBLIC) ================= */
     {
       path: "/post-tuition",
       element: <MainLayout />,
@@ -253,36 +280,6 @@ const router = createBrowserRouter([
         {
           index: true,
           element: <PostTuitionPage />,
-        },
-      ],
-    },
-    {
-      path: "/parent/mytuition",
-      element: <MainLayout />,
-      children: [
-        {
-          index: true,
-          element: <MyEnquiry />,
-        },
-      ],
-    },
-    {
-      path: "/parent/saved-tutors",
-      element: <MainLayout />,
-      children: [
-        {
-          index: true,
-          element: <SavedTutorsPage />,
-        },
-      ],
-    },
-    {
-      path: "/parent/cart",
-      element: <MainLayout />,
-      children: [
-        {
-          index: true,
-          element: <SavedTutorsPage />,
         },
       ],
     },
@@ -306,56 +303,50 @@ const router = createBrowserRouter([
         },
       ],
     },
-      {
-      path: "/parent/dashboard/posts/:postId",
-      element: <MainLayout />,
-      children: [
-        {
-          index: true,
-          element: <ViewPost />,
-        },
-      ],
-    },
-    {
-      path:"/parent/dashboard/posts/:postId/edit",
-      element: <MainLayout />,
-      children: [
-        {
-          index: true,
-          element: <EditPost />,
-        },
-      ],
-    },
 
-
-    /* ================= PARENT PROTECTED ================= */
+    /* ================= PARENT PROTECTED (NAVBAR LAYOUT - NO SIDEBAR) ================= */
     {
       element: (
         <ProtectedRoute
-          allowedRoles={[ "parent",]}
+          allowedRoles={["parent"]}
         />
       ),
-    
       children: [
-    
-        /* PARENT DASHBOARD */
         {
-          path:"/parent/",
-          element:<ParentDashboardPage />,
+          path: "/parent",
+          element: <ParentDashboardPage />,
           children: [
-    
             {
-              path:"dashboard",
-              element:<DashboardHome />,
+              index: true,
+              element: <DashboardHome />,
             },
-             {
-              path:"messages",
-              element:<FindTutors />,
+            {
+              path: "dashboard",
+              element: <DashboardHome />,
             },
-    
+            {
+              path: "dashboard/posts/:postId",
+              element: <ViewPost />,
+            },
+            {
+              path: "dashboard/posts/:postId/edit",
+              element: <EditPost />,
+            },
             {
               path: "posts",
-              element:<MyTuitionPosts />,
+              element: <MyTuitionPosts />,
+            },
+            {
+              path: "posts/:postId",
+              element: <ViewPost />,
+            },
+            {
+              path: "posts/:postId/edit",
+              element: <EditPost />,
+            },
+            {
+              path: "mytuition",
+              element: <MyEnquiry />,
             },
             {
               path: "saved-tutors",
@@ -365,25 +356,32 @@ const router = createBrowserRouter([
               path: "cart",
               element: <SavedTutorsPage />,
             },
-    
             {
-              path:"profile",
-              element:<ParentProfile />,
+              path: "subscription",
+              element: <ParentSubscriptionDashboard />,
             },
-    
             {
-              path:"settings",
-              element:<Settings />,
+              path: "subscription/plans",
+              element: <ParentSubscriptionPage />,
+            },
+            {
+              path: "post-tuition",
+              element: <ParentQuickTuitionPage />,
+            },
+            {
+              path: "profile",
+              element: <ParentProfile />,
+            },
+            {
+              path: "settings",
+              element: <Settings />,
+            },
+            {
+              path: "messages",
+              element: <FindTutors />,
             },
           ],
         },
-    
-        /* QUICK TUITION */
-        {
-          path:"/parent/post-tuition",
-          element:<ParentQuickTuitionPage />,
-        },
-    
       ],
     },
 

@@ -28,6 +28,7 @@ import { useAuth } from "../../../../context/AuthContext.jsx";
 import ShareModal from "../../../../shared/components/ShareModal.jsx";
 import ParentLoginModal from "../../../../shared/components/ParentLoginModal.jsx";
 import { isTutorSaved, addTutorToCart, removeTutorFromCart } from "../../../../shared/utils/cartManager.js";
+import UnlockTutorContactModal from "../../../parent/components/UnlockTutorContactModal.jsx";
 
 // Modal for Direct Tutor Contact & Inquiry
 function ContactModal({ isOpen, onClose, tutor, tutorName }) {
@@ -329,11 +330,10 @@ export default function TutorProfileHeader({ tutor = {} }) {
         tutorName={tutorName}
       />
 
-      <ContactModal
+      <UnlockTutorContactModal
         isOpen={contactModalOpen}
         onClose={() => setContactModalOpen(false)}
         tutor={tutor}
-        tutorName={tutorName}
       />
 
       <motion.section

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   ChevronDown, LayoutDashboard, BookOpen, 
   Coins, Settings, LogOut, Bell, UserCheck, Menu, X, GraduationCap,
-  Sparkles, ArrowRight, User, Plus, ShoppingCart
+  Sparkles, ArrowRight, User, Plus, ShoppingCart, Crown
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { getLocalSavedTutors } from "../utils/cartManager.js";
@@ -68,14 +68,15 @@ export default function Navbar() {
 
   const parentLinks = [
     { name: "Dashboard", path: "/parent/dashboard" },
+    { name: "Subscription", path: "/parent/subscription" },
+    { name: "My Tuitions", path: "/parent/posts" },
+    { name: "Saved Tutors", path: "/parent/saved-tutors" },
     { name: "Find Tutors", path: "/find-tutors" },
-    { name: "Recent Tuitions", path: "/recent-tuitions" },
-    { name: "My Postings", path: "/parent/posts" },
-    { name: "Tutors By City", path: "/tutors/city" },
   ];
 
   const publicLinks = [
     { name: "Find Tutors", path: "/find-tutors" },
+    { name: "Pricing", path: "/pricing" },
     { name: "Tuition Requests", path: "/recent-tuitions" },
     { name: "By City", path: "/tutors/city" },
     { name: "Become a Tutor", path: "/become-tutor" },
@@ -159,20 +160,30 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex items-center gap-2.5">
-                {/* PARENT SHORTLISTED CART */}
+                {/* PARENT QUICK ACTIONS */}
                 {user?.role === "parent" && (
-                  <button
-                    onClick={() => navigate("/parent/saved-tutors")}
-                    className="relative flex items-center justify-center rounded-xl border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
-                    title="Shortlisted Tutors Cart"
-                  >
-                    <ShoppingCart size={17} />
-                    {cartCount > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-black text-white shadow-xs">
-                        {cartCount}
-                      </span>
-                    )}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to="/parent/post-tuition"
+                      className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs shadow-indigo-600/20 hover:bg-indigo-700 transition active:scale-95"
+                    >
+                      <Plus size={14} strokeWidth={2.5} />
+                      <span>Post Tuition</span>
+                    </Link>
+
+                    <button
+                      onClick={() => navigate("/parent/saved-tutors")}
+                      className="relative flex items-center justify-center rounded-xl border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+                      title="Shortlisted Tutors Cart"
+                    >
+                      <ShoppingCart size={17} />
+                      {cartCount > 0 && (
+                        <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-black text-white shadow-xs">
+                          {cartCount}
+                        </span>
+                      )}
+                    </button>
+                  </div>
                 )}
 
                 {/* TUTOR FASTCOINS PILL */}
@@ -277,20 +288,43 @@ export default function Navbar() {
                           </Link>
 
                           {user?.role === "parent" && (
-                            <Link
-                              to="/parent/saved-tutors"
-                              className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                            >
-                              <div className="flex items-center gap-2">
-                                <ShoppingCart size={15} className="text-slate-500" />
-                                <span>Shortlisted Cart</span>
-                              </div>
-                              {cartCount > 0 && (
-                                <span className="rounded-lg bg-indigo-50 border border-indigo-200/60 px-2 py-0.5 text-[11px] font-bold text-indigo-700 tabular-nums">
-                                  {cartCount}
-                                </span>
-                              )}
-                            </Link>
+                            <>
+                              <Link
+                                to="/parent/subscription"
+                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+                              >
+                                <Crown size={15} className="text-amber-500" />
+                                <span>Subscription & Unlocks</span>
+                              </Link>
+                              <Link
+                                to="/parent/posts"
+                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+                              >
+                                <BookOpen size={15} className="text-slate-500" />
+                                <span>My Tuition Requests</span>
+                              </Link>
+                              <Link
+                                to="/parent/saved-tutors"
+                                className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+                              >
+                                <div className="flex items-center gap-2">
+                                  <ShoppingCart size={15} className="text-slate-500" />
+                                  <span>Shortlisted Cart</span>
+                                </div>
+                                {cartCount > 0 && (
+                                  <span className="rounded-lg bg-indigo-50 border border-indigo-200/60 px-2 py-0.5 text-[11px] font-bold text-indigo-700 tabular-nums">
+                                    {cartCount}
+                                  </span>
+                                )}
+                              </Link>
+                              <Link
+                                to="/parent/post-tuition"
+                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 transition-colors"
+                              >
+                                <Plus size={15} />
+                                <span>Post New Tuition</span>
+                              </Link>
+                            </>
                           )}
 
                           {user?.role === "tutor" && (
@@ -445,6 +479,17 @@ export default function Navbar() {
                         <span>Top Up</span>
                       </button>
                     </div>
+                  )}
+
+                  {isAuthenticated && user?.role === "parent" && (
+                    <Link
+                      to="/parent/post-tuition"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-xs hover:bg-indigo-700 active:scale-95 transition"
+                    >
+                      <Plus size={14} strokeWidth={2.5} />
+                      <span>Post New Tuition</span>
+                    </Link>
                   )}
                   {!isAuthenticated ? (
                     <div className="grid grid-cols-2 gap-2">
