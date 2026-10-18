@@ -21,6 +21,19 @@ router.post("/coins/buy",authenticateUser,buyFastCoins);
 
 
 
+import requireParent from "../../app/middlewares/requireParent.js";
+import optionalAuth from "../../app/middlewares/optionalAuth.js";
+import {
+  unlockTutorContact,
+  getUnlockedTutors,
+  checkTutorUnlockStatus,
+} from "../subscriptions/subscription.controller.js";
+
+/* PARENT CONTACT UNLOCKS (Must be before /:id) */
+router.get("/unlocked", authenticateUser, requireParent, getUnlockedTutors);
+router.post("/:tutorId/unlock-contact", authenticateUser, requireParent, unlockTutorContact);
+router.get("/:tutorId/unlock-status", optionalAuth, checkTutorUnlockStatus);
+
 // public can see 
 router.get('/',getAllTutors);
 router.get("/:id",getTutorById);
