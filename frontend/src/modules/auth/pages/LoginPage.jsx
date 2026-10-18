@@ -1,7 +1,8 @@
 // src/modules/auth/pages/LoginPage.jsx
 
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../context/AuthContext";
 import LoginLayout from "../layouts/LoginLayout";
 import CreateNewPassword from "../components/login/CreateNewPassword";
 import LoginForm from "../components/login/LoginForm.jsx";
@@ -10,6 +11,21 @@ import VerifyOtpForm from "../components/tutor-register/VerifyOtpForm.jsx";
 
 export default function LoginPage({ initialStep }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, isAuthenticated, loading } = useAuth();
+
+  useEffect(() => {
+    if (!loading && isAuthenticated) {
+      if (user?.role === "parent") {
+        navigate("/parent/dashboard", { replace: true });
+      } else if (user?.role === "tutor") {
+        navigate("/tutor/dashboard", { replace: true });
+      } else {
+        navigate("/", { replace: true });
+      }
+    }
+  }, [loading, isAuthenticated, user, navigate]);
+
   const getInitialStep = () => {
     if (initialStep) return initialStep;
     if (location.pathname === "/forgot-password") return "forgot-password";

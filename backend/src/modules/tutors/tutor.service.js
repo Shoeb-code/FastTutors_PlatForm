@@ -216,7 +216,7 @@ export const getAllTutorsService = async (query = {}) => {
 
   const [tutors, totalTutors, distinctCities] = await Promise.all([
     Tutor.find(filter)
-      .populate("userId", "name email phone profilePhoto")
+      .populate("userId", "name profilePhoto")
       .sort(sortObj)
       .skip(skip)
       .limit(limit)
@@ -225,10 +225,24 @@ export const getAllTutorsService = async (query = {}) => {
     Tutor.distinct("location.city", { "location.city": { $exists: true, $ne: "" } }),
   ]);
 
+  // Ensure contact details are stripped from listing responses
+  const sanitizedTutors = tutors.map((tut) => {
+    const copy = { ...tut };
+    delete copy.phone;
+    delete copy.email;
+    if (copy.userId && typeof copy.userId === "object") {
+      copy.name = copy.name || copy.userId.name;
+      copy.profilePhoto = copy.profilePhoto || copy.userId.profilePhoto;
+      delete copy.userId.phone;
+      delete copy.userId.email;
+    }
+    return copy;
+  });
+
   const totalPages = Math.ceil(totalTutors / limit) || 1;
 
   return {
-    tutors,
+    tutors: sanitizedTutors,
     distinctCities: distinctCities.filter(Boolean),
     pagination: {
       page,
@@ -251,7 +265,7 @@ export const getTutorByIdService = async (id) => {
   // 1. Try finding by Tutor _id
   if (mongoose.Types.ObjectId.isValid(id)) {
     try {
-      tutor = await Tutor.findById(id).populate("userId", "name email phone profilePhoto");
+      tutor = await Tutor.findById(id).populate("userId", "name profilePhoto");
     } catch (err) {
       // ignore cast error
     }
@@ -259,7 +273,7 @@ export const getTutorByIdService = async (id) => {
     // 2. If not found by Tutor _id, try finding by userId (in case user._id was passed)
     if (!tutor) {
       try {
-        tutor = await Tutor.findOne({ userId: id }).populate("userId", "name email phone profilePhoto");
+        tutor = await Tutor.findOne({ userId: id }).populate("userId", "name profilePhoto");
       } catch (err) {
         // ignore error
       }
@@ -273,12 +287,16 @@ export const getTutorByIdService = async (id) => {
   const tutorObj = tutor.toObject ? tutor.toObject() : { ...tutor };
   if (tutorObj.userId && typeof tutorObj.userId === "object") {
     tutorObj.name = tutorObj.name || tutorObj.userId.name;
-    tutorObj.email = tutorObj.email || tutorObj.userId.email;
-    tutorObj.phone = tutorObj.phone || tutorObj.userId.phone;
     if (!tutorObj.profilePhoto && tutorObj.userId.profilePhoto) {
       tutorObj.profilePhoto = tutorObj.userId.profilePhoto;
     }
+    delete tutorObj.userId.phone;
+    delete tutorObj.userId.email;
   }
+
+  // Never return raw contact info in public profile response
+  delete tutorObj.phone;
+  delete tutorObj.email;
 
   return tutorObj;
 };
