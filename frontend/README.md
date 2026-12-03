@@ -1,16 +1,14 @@
-# React + Vite
+# FastTutors frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Updated: 6 October 2026, 16:45 IST (UTC+5:30).
 
-Currently, two official plugins are available:
+React 19 + Vite app in this folder. It is not a blank Vite starter.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Read the repo docs in the root folder before changing behavior:
 
-## React Compiler
+- [../ARCHITECTURE-SOURCE-OF-TRUTH.md](../ARCHITECTURE-SOURCE-OF-TRUTH.md)
+- [../ARCHITECTURE.md](../ARCHITECTURE.md)
+- [../FLOWS.md](../FLOWS.md)
+- [../API.md](../API.md)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`npm run dev` starts Vite. API base is `VITE_API_URL/api`, or `http://localhost:8000/api` when that variable is missing. Auth state is `src/context/AuthContext.jsx`. Routes are `src/routes/AppRoutes.jsx`.
