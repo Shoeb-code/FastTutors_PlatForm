@@ -3,7 +3,7 @@ import api from "../../../services/api.js"
 /* GET SUBJECT TUITIONS */
 export const getSubjectTuitions = async (subject,page=1,limit=10) => {
     try {
-      const response = await api.get(`/tuition/subject/${subject}?page=${page} &limit=${limit}`);
+      const response = await api.get(`/tuition/subject/${subject}?page=${page}&limit=${limit}`);
       return response.data;
     } catch (error) {
       throw (error.response?.data || {message:"Failed to fetch tuitions",});
