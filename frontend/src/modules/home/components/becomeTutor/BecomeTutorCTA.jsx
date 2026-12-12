@@ -1,147 +1,117 @@
-// src/modules/home/components/becomeTutor/BecomeTutorCTA.jsx
-
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Sparkles, Star, TrendingUp, ShieldCheck } from "lucide-react";
-import ctaTutorImg from "../../../../assets/tutors/student-teacher5.webp";
+import { ArrowRight, BookOpen, UserCheck } from "lucide-react";
 
-export default function BecomeTutorCTA() {
+export default function BecomeTutorCTA({ content, isTutorUser = false }) {
+  if (!content) return null;
+
+  const primaryHref = isTutorUser
+    ? content.primaryCta?.authTutorHref || "/tutor/edit-profile"
+    : content.primaryCta?.href || "/tutor-register";
+
+  const scrollToProcess = (e) => {
+    if (content.secondaryCta?.href === "#how-it-works") {
+      e.preventDefault();
+      const target = document.getElementById("how-it-works");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
-    <section className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-28">
-      <div className="relative mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        
-        {/* CONTAINER CARD WITH AIRY PADDING & RADIAL GRADIENT */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-3xl sm:rounded-[36px] border border-slate-200/90 bg-slate-50/70 p-7 sm:p-12 lg:p-16 shadow-sm"
-        >
-          {/* Subtle Ambient Radial Glows */}
-          <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-100/50 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-indigo-50/50 blur-3xl" />
+    <section
+      aria-labelledby="become-cta-heading"
+      className="relative overflow-hidden bg-gradient-to-br from-[#070b24] via-[#0d1546] to-[#0606cc]/90 py-18 sm:py-24 text-white"
+    >
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* LEFT: CONVERSION COPY */}
+          <div className="lg:col-span-7">
+            {content.eyebrow && (
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-200">
+                {content.eyebrow}
+              </p>
+            )}
+            <h2
+              id="become-cta-heading"
+              className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.03em] text-white leading-[1.08]"
+            >
+              {content.title}
+            </h2>
+            {content.description && (
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl">
+                {content.description}
+              </p>
+            )}
 
-          <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            
-            {/* LEFT 7 COLS: VALUE & CONVERSION ACTIONS */}
-            <div className="lg:col-span-7">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-2xs">
-                <Sparkles size={14} className="text-[#0606cc]" />
-                <span className="text-xs font-semibold text-slate-700 tracking-wide">
-                  Fast-Track 24h Onboarding
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <Link
+                to={primaryHref}
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-slate-950 shadow-lg hover:bg-slate-100 transition-colors"
+              >
+                <span>
+                  {isTutorUser ? "Edit Your Tutor Profile" : content.primaryCta?.label}
                 </span>
-              </div>
-
-              {/* Headline */}
-              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-slate-900 leading-[1.18]">
-                Ready to launch your <br />
-                <span className="text-[#0606cc]">private tutoring practice?</span>
-              </h2>
-
-              {/* Subtitle */}
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 font-normal max-w-xl">
-                Join thousands of verified educators earning independently. 
-                Keep 100% of your earnings, set your own hourly rates, and connect with serious students today.
-              </p>
-
-              {/* Concise Benefits List */}
-              <div className="mt-7 space-y-3">
-                {[
-                  "Zero registration fees or hidden subscription costs",
-                  "Direct student connections for home and online tuitions",
-                  "Fast verification badge awarded within 24 hours",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-2.5">
-                    <CheckCircle2 size={16} className="text-[#0606cc] shrink-0" />
-                    <span className="text-xs sm:text-sm font-medium text-slate-700">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                <Link
-                  to="/tutor-register?role=tutor"
-                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#0606cc] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-[#0505a8] transition-all active:scale-[0.99]"
-                >
-                  <span>Apply to Teach</span>
-                  <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-
-                <Link
-                  to="/recent-tuitions"
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 shadow-2xs hover:bg-slate-50 transition-all active:scale-[0.99]"
-                >
-                  Browse Available Tuitions
-                </Link>
-              </div>
-
-              {/* Footer Note */}
-              <p className="mt-5 text-xs text-slate-400">
-                Over 10,000+ tuition inquiries matched this year across India.
-              </p>
-            </div>
-
-            {/* RIGHT 5 COLS: DEDICATED IMAGE SHOWCASE WITH GLASS BADGES */}
-            <div className="relative flex justify-center lg:col-span-5">
-              <div className="relative w-full max-w-[380px] aspect-[4/5] rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xl group">
-                <img
-                  src={ctaTutorImg}
-                  alt="Thriving FastTutors Educator"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
                 />
+              </Link>
 
-                {/* Ambient Scrim Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+              <a
+                href={content.secondaryCta?.href || "#how-it-works"}
+                onClick={scrollToProcess}
+                className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-white hover:bg-white/15 transition-colors"
+              >
+                {content.secondaryCta?.label || "Explore How It Works"}
+              </a>
+            </div>
+          </div>
 
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-xs font-semibold text-white border border-white/20 mb-1">
-                    <ShieldCheck size={13} className="text-emerald-400" />
-                    Verified FastTutors Educator
+          {/* RIGHT: REFINED 3D CONNECTION VISUAL */}
+          <div className="lg:col-span-5 [perspective:1200px]">
+            <div className="rounded-3xl border border-white/15 bg-white/8 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
+              <div className="rounded-2xl border border-white/15 bg-slate-950/70 p-5">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0606cc] text-white">
+                    <UserCheck size={20} aria-hidden="true" />
                   </div>
-                  <h4 className="text-base font-bold text-white">Academic Excellence</h4>
-                  <p className="text-xs text-slate-200">Personalized 1-on-1 tutoring sessions</p>
+                  <div>
+                    <p className="text-sm font-bold text-white">
+                      Your Tutor Profile
+                    </p>
+                    <p className="text-xs text-slate-300">
+                      Subjects · Experience · Fee
+                    </p>
+                  </div>
+                </div>
+
+                <div className="my-4 flex items-center gap-2">
+                  <div className="h-px flex-1 bg-white/15" />
+                  <span className="rounded-full border border-indigo-400/30 bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-200">
+                    Connects to
+                  </span>
+                  <div className="h-px flex-1 bg-white/15" />
+                </div>
+
+                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
+                    <BookOpen size={18} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-white">
+                      Students &amp; Parents Searching
+                    </p>
+                    <p className="text-[11px] text-slate-300">
+                      Directory discovery &amp; tuition requests
+                    </p>
+                  </div>
                 </div>
               </div>
-
-              {/* Top-Right Floating Rating Badge */}
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-3.5 -right-2 sm:-right-4 rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-md p-3 shadow-lg flex items-center gap-2"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-500">
-                  <Star size={16} className="fill-amber-400" />
-                </div>
-                <div>
-                  <p className="text-[10px] font-bold uppercase text-slate-400">Rating</p>
-                  <p className="text-xs font-bold text-slate-900">4.9 / 5.0</p>
-                </div>
-              </motion.div>
-
-              {/* Bottom-Left Floating Average Earning Badge */}
-              <motion.div
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-4 -left-2 sm:-left-4 rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-md p-3 shadow-lg flex items-center gap-2.5"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-                  <TrendingUp size={16} />
-                </div>
-                <div>
-                  <p className="text-[10px] font-bold uppercase text-slate-400">Top Monthly Earning</p>
-                  <p className="text-xs font-bold text-slate-900">₹80,000+</p>
-                </div>
-              </motion.div>
             </div>
-
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );
