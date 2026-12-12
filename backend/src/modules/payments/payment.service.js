@@ -30,14 +30,14 @@ const FASTCOIN_PACKAGES ={
 }
 
 
-export const createFastCoinOrderService=async(userId,pakageId)=>{
+export const createFastCoinOrderService=async(userId,packageId)=>{
 
     const tutor = await Tutor.findOne({userId});
 
     if(!tutor){
         throw new Error("Tutor not found")
     }
-    const selectedPackage = FASTCOIN_PACKAGES[pakageId]
+    const selectedPackage = FASTCOIN_PACKAGES[packageId]
 
     if(!selectedPackage){
         throw new Error("Invalid FastCoin package")
