@@ -1,0 +1,31 @@
+:root {
+  /* Brand Colors */
+  --ft-brand-primary: #0606cc;
+  --ft-brand-primary-hover: #0505a8;
+  --ft-brand-indigo: #4f46e5;
+  --ft-brand-accent-warm: #f59e0b;
+  --ft-brand-accent-emerald: #10b981;
+
+  /* Surfaces & Neutrals */
+  --ft-surface-white: #ffffff;
+  --ft-surface-subtle: #f8fafc;
+  --ft-surface-muted: #f1f5f9;
+  --ft-surface-dark: #020617;
+  --ft-border-subtle: rgba(226, 232, 240, 0.85);
+
+  /* Typography */
+  --ft-text-primary: #0f172a;
+  --ft-text-secondary: #475569;
+  --ft-text-muted: #64748b;
+
+  /* Radii & Layout */
+  --ft-radius-md: 0.75rem;
+  --ft-radius-lg: 1rem;
+  --ft-radius-xl: 1.5rem;
+  --ft-radius-2xl: 1.75rem;
+  --ft-container-max: 1440px;
+
+  /* Shadows */
+  --ft-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+  --ft-shadow-elevated: 0 20px 50px rgba(15, 23, 42, 0.08);
+}

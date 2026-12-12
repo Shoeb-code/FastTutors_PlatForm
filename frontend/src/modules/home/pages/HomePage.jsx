@@ -1,19 +1,12 @@
-import AchievementSection from "../components/homepage/AchievementSection";
-import CitiesSection from "../components/homepage/CitiesSection";
-import HeroSection from "../components/homepage/HeroSection";
-import ModernTestimonials from "../components/homepage/ModernTestimonials";
-import TestimonialsSection from "../components/homepage/TestimonialsSection";
-import WhyChooseSection from "../components/homepage/WhyChooseSection";
+import SectionRenderer from "../../../components/sections/SectionRenderer";
+import { usePageContent } from "../../../hooks/usePageContent";
 
 export default function HomePage() {
-    return (
-      <div>
-        <HeroSection />
-        <TestimonialsSection />
-        <WhyChooseSection />
-        <AchievementSection />
-        <ModernTestimonials />
-        <CitiesSection />
-      </div>
-    );
-  }
+  const { content } = usePageContent("home");
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden">
+      <SectionRenderer sections={content?.sections || []} />
+    </div>
+  );
+}

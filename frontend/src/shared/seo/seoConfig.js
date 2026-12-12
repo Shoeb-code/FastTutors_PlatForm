@@ -1,18 +1,18 @@
 const SITE_URL = "https://fasttutors.in";
 
 export const DEFAULT_SEO = {
-  title: "FastTutors — Find Verified Home & Online Tutors",
+  title: "FastTutors | Find the Right Tutor & Teaching Opportunities",
   description:
-    "FastTutors connects parents and students with verified home and online tutors. Browse tutors by city or subject, post tuition requirements, and connect directly.",
+    "FastTutors connects families with learning support and helps passionate educators discover teaching opportunities.",
   robots: "index, follow",
   canonical: `${SITE_URL}/`,
 };
 
 export const ROUTE_SEO = {
   "/": {
-    title: "FastTutors — Find Verified Home & Online Tutors",
+    title: "FastTutors | Find the Right Tutor & Teaching Opportunities",
     description:
-      "FastTutors connects parents and students with verified home and online tutors. Browse tutors by city or subject, post tuition requirements, and connect directly.",
+      "FastTutors connects families with learning support and helps passionate educators discover teaching opportunities.",
     robots: "index, follow",
   },
   "/find-tutors": {

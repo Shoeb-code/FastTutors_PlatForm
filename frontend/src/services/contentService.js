@@ -1,0 +1,24 @@
+import { homePageContent } from "../content/pages/homeContent";
+
+const LOCAL_PAGE_REGISTRY = {
+  home: homePageContent,
+};
+
+/**
+ * Synchronous lookup for instant first paint (prevents layout shift / LCP delay)
+ */
+export function getPageContentSync(slug) {
+  return LOCAL_PAGE_REGISTRY[slug] || null;
+}
+
+/**
+ * Future-ready CMS content abstraction.
+ * Currently resolves from local structured configs; later can fetch from `/api/cms/pages/${slug}`.
+ */
+export async function getPageContent(slug) {
+  const localContent = LOCAL_PAGE_REGISTRY[slug];
+  if (!localContent) {
+    throw new Error(`Page content not found for slug: "${slug}"`);
+  }
+  return localContent;
+}
