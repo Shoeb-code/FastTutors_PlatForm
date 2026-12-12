@@ -2,12 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastTutors — Find Verified Home & Online Tutors</title>
+    <meta
+      name="description"
+      content="FastTutors connects parents and students with verified home and online tutors. Browse tutors by city or subject, post tuition requirements, and connect directly."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://fasttutors.in/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FastTutors" />
+    <meta property="og:title" content="FastTutors — Find Verified Home & Online Tutors" />
+    <meta
+      property="og:description"
+      content="FastTutors connects parents and students with verified home and online tutors. Browse tutors by city or subject, post tuition requirements, and connect directly."
+    />
+    <meta property="og:url" content="https://fasttutors.in/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FastTutors — Find Verified Home & Online Tutors" />
+    <meta
+      name="twitter:description"
+      content="FastTutors connects parents and students with verified home and online tutors."
+    />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>FastTutors — Premium Tutor Discovery & Tuition Platform</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Base Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "FastTutors",
+            "url": "https://fasttutors.in/",
+            "logo": "https://fasttutors.in/favicon.svg"
+          },
+          {
+            "@type": "WebSite",
+            "name": "FastTutors",
+            "url": "https://fasttutors.in/",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://fasttutors.in/find-tutors?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
     <div id="root"></div>

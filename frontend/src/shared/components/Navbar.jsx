@@ -1,30 +1,43 @@
-// src/shared/components/Navbar.jsx
-
 import { useEffect, useState, useRef } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-  ChevronDown, LayoutDashboard, BookOpen, 
-  Coins, Settings, LogOut, Bell, UserCheck, Menu, X, GraduationCap,
-  Sparkles, ArrowRight, User, Plus, ShoppingCart, Crown
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  Coins,
+  Settings,
+  LogOut,
+  Bell,
+  Menu,
+  X,
+  ArrowRight,
+  User,
+  Plus,
+  ShoppingCart,
+  GraduationCap,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { getLocalSavedTutors } from "../utils/cartManager.js";
 import logo from "../../../src/assets/logo.svg";
 import TutorNotificationDropdown from "./TutorNotificationDropdown.jsx";
+import { PUBLIC_MEGA_MENUS, PUBLIC_DIRECT_LINKS } from "./NavbarMenus.jsx";
 
 export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, isAuthenticated, logoutUser } = useAuth();
-  
+  const shouldReduceMotion = useReducedMotion();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileAccordion, setMobileAccordion] = useState(null);
   const [loginDrawerOpen, setLoginDrawerOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [activeMegaMenu, setActiveMegaMenu] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [cartCount, setCartCount] = useState(0);
 
   const profileRef = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const updateCartCount = () => {
@@ -38,25 +51,56 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 15);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menus on outside click or navigation
+  // Close menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setProfileOpen(false);
+    setActiveMegaMenu(null);
   }, [location.pathname]);
 
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  // Close dropdowns on outside click or Escape key
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (profileRef.current && !profileRef.current.contains(e.target)) {
         setProfileOpen(false);
       }
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setActiveMegaMenu(null);
+      }
     };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setActiveMegaMenu(null);
+        setProfileOpen(false);
+        setMobileMenuOpen(false);
+        setLoginDrawerOpen(false);
+      }
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const tutorLinks = [
@@ -74,85 +118,195 @@ export default function Navbar() {
     { name: "Find Tutors", path: "/find-tutors" },
   ];
 
-  const publicLinks = [
-    { name: "Find Tutors", path: "/find-tutors" },
-    { name: "Pricing", path: "/pricing" },
-    { name: "Tuition Requests", path: "/recent-tuitions" },
-    { name: "By City", path: "/tutors/city" },
-    { name: "Become a Tutor", path: "/become-tutor" },
-    { name: "Post Tuition", path: "/post-tuition" },
-    { name: "About", path: "/about" },
-  ];
-
-  const navLinks = !isAuthenticated 
-    ? publicLinks 
-    : user?.role === "tutor"
+  const authNavLinks =
+    user?.role === "tutor"
       ? tutorLinks
       : user?.role === "parent"
-        ? parentLinks
-        : publicLinks;
+      ? parentLinks
+      : [];
 
   const handleLogout = () => {
     logoutUser();
+    setProfileOpen(false);
     navigate("/");
   };
 
-  const avatarUrl = user?.avatar || user?.profilePhoto || 
-    `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || "User")}&background=0f172a&color=ffffff&bold=true`;
+  const avatarUrl =
+    user?.avatar ||
+    user?.profilePhoto ||
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(
+      user?.name || "User"
+    )}&background=0f172a&color=ffffff&bold=true`;
+
+  const dropdownMotion = shouldReduceMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.1 } }
+    : {
+        initial: { opacity: 0, y: 8, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 6, scale: 0.98 },
+        transition: { duration: 0.16, ease: [0.16, 1, 0.3, 1] },
+      };
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full bg-white transition-all duration-200 ${
+        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
           scrolled
-            ? "border-b border-slate-200/80 shadow-2xs"
-            : "border-b border-slate-200/60"
+            ? "bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-2xs"
+            : "bg-white/95 backdrop-blur-xs border-b border-slate-200/60"
         }`}
       >
-        <div className="mx-auto flex h-16 w-full max-w-[1720px] items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-          
+        <div
+          ref={navRef}
+          className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8"
+        >
           {/* LEFT: BRAND LOGO */}
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
+          <Link
+            to="/"
+            aria-label="FastTutors Home"
+            className="flex items-center gap-2.5 shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+          >
             <img
               src={logo}
               alt="FastTutors"
-              className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-102"
+              className="h-8 w-auto object-contain"
             />
           </Link>
 
-          {/* CENTER: DESKTOP PILL NAVIGATION */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 bg-slate-100/60 p-1 rounded-2xl border border-slate-200/60">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                to={link.path}
-                end={link.path === "/"}
-                className={({ isActive }) =>
-                  `px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold transition-all duration-150 ${
-                    isActive
-                      ? "bg-white text-slate-950 shadow-2xs border border-slate-200/60"
-                      : "text-slate-600 hover:text-slate-950 hover:bg-white/60"
-                  }`
-                }
-              >
-                {link.name}
-              </NavLink>
-            ))}
-          </nav>
+          {/* CENTER: DESKTOP NAVIGATION */}
+          {!isAuthenticated ? (
+            <nav
+              aria-label="Main navigation"
+              className="hidden md:flex items-center gap-1"
+            >
+              {Object.values(PUBLIC_MEGA_MENUS).map((menu) => {
+                const isOpen = activeMegaMenu === menu.id;
+                return (
+                  <div
+                    key={menu.id}
+                    className="relative"
+                    onMouseEnter={() => setActiveMegaMenu(menu.id)}
+                    onMouseLeave={() => setActiveMegaMenu(null)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-haspopup="true"
+                      onClick={() =>
+                        setActiveMegaMenu(isOpen ? null : menu.id)
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                        isOpen
+                          ? "bg-slate-100 text-slate-950"
+                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                      }`}
+                    >
+                      <span>{menu.label}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`text-slate-400 transition-transform duration-150 ${
+                          isOpen ? "rotate-180 text-slate-700" : ""
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          {...dropdownMotion}
+                          role="menu"
+                          aria-label={`${menu.label} submenu`}
+                          className="absolute left-0 top-full pt-2 w-[380px] z-50"
+                        >
+                          <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xl shadow-slate-900/8 ring-1 ring-slate-950/5">
+                            <div className="grid gap-1">
+                              {menu.items.map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                  <Link
+                                    key={item.to}
+                                    to={item.to}
+                                    role="menuitem"
+                                    onClick={() => setActiveMegaMenu(null)}
+                                    className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-900"
+                                  >
+                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-slate-50 text-slate-600 transition-colors group-hover:border-slate-300 group-hover:bg-white group-hover:text-slate-950">
+                                      <Icon size={17} />
+                                    </div>
+                                    <div className="min-w-0">
+                                      <p className="text-[13.5px] font-semibold text-slate-900 group-hover:text-slate-950">
+                                        {item.title}
+                                      </p>
+                                      <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                        {item.description}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+
+              {PUBLIC_DIRECT_LINKS.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  className={({ isActive }) =>
+                    `rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                      isActive
+                        ? "bg-slate-100 text-slate-950 font-semibold"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                    }`
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </nav>
+          ) : (
+            <nav
+              aria-label="Account navigation"
+              className="hidden md:flex items-center gap-1 rounded-xl border border-slate-200/70 bg-slate-50/80 p-1"
+            >
+              {authNavLinks.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  end={link.path === "/"}
+                  className={({ isActive }) =>
+                    `rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                      isActive
+                        ? "bg-white text-slate-950 font-semibold shadow-2xs ring-1 ring-slate-200/70"
+                        : "text-slate-600 hover:text-slate-950 hover:bg-white/60"
+                    }`
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </nav>
+          )}
 
           {/* RIGHT: ACTIONS & USER PROFILE */}
           <div className="hidden md:flex items-center gap-2.5">
             {!isAuthenticated ? (
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => setLoginDrawerOpen(true)}
-                  className="rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all cursor-pointer"
+                  className="rounded-lg px-3.5 py-2 text-[13.5px] font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                 >
-                  Log In
+                  Log in
                 </button>
                 <Link
                   to="/tutor-register"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-slate-800 transition-all active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 px-3.5 py-2 text-[13.5px] font-semibold text-white shadow-xs hover:bg-slate-800 transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
                 >
                   <span>Get Started</span>
                   <ArrowRight size={14} />
@@ -160,25 +314,25 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex items-center gap-2.5">
-                {/* PARENT QUICK ACTIONS */}
                 {user?.role === "parent" && (
                   <div className="flex items-center gap-2">
                     <Link
                       to="/parent/post-tuition"
-                      className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs shadow-indigo-600/20 hover:bg-indigo-700 transition active:scale-95"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 transition active:scale-[0.98]"
                     >
                       <Plus size={14} strokeWidth={2.5} />
                       <span>Post Tuition</span>
                     </Link>
 
                     <button
+                      type="button"
                       onClick={() => navigate("/parent/saved-tutors")}
-                      className="relative flex items-center justify-center rounded-xl border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
-                      title="Shortlisted Tutors Cart"
+                      aria-label="Shortlisted Tutors"
+                      className="relative flex items-center justify-center rounded-lg border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
                     >
                       <ShoppingCart size={17} />
                       {cartCount > 0 && (
-                        <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-black text-white shadow-xs">
+                        <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white shadow-xs">
                           {cartCount}
                         </span>
                       )}
@@ -186,38 +340,30 @@ export default function Navbar() {
                   </div>
                 )}
 
-                {/* TUTOR FASTCOINS PILL */}
                 {user?.role === "tutor" && (
                   <button
+                    type="button"
                     onClick={() => navigate("/tutors/fastcoins")}
-                    className="group relative inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white hover:border-blue-400 hover:bg-blue-50/20 pl-2 pr-2.5 py-1.5 transition-all duration-200 shadow-2xs hover:shadow-xs cursor-pointer active:scale-[0.98]"
-                    title="FastCoins Wallet - Click to manage or buy coins"
+                    className="group inline-flex items-center gap-2 rounded-lg border border-slate-200/90 bg-white hover:border-blue-400 hover:bg-blue-50/20 pl-2 pr-2.5 py-1.5 transition-all shadow-2xs cursor-pointer"
+                    title="FastCoins Wallet"
                   >
-                    <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white shadow-2xs shadow-amber-500/25 ring-1 ring-amber-400/40 shrink-0 group-hover:scale-105 transition-transform">
-                      <Coins size={13} className="fill-amber-100/30 text-white" />
+                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-amber-400 to-amber-600 text-white shrink-0">
+                      <Coins size={13} />
                     </div>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-xs font-black text-slate-900 tabular-nums group-hover:text-blue-600 transition-colors">
-                        {user?.fastCoins ?? 0}
-                      </span>
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider hidden sm:inline">
-                        Coins
-                      </span>
-                    </div>
-                    <div className="flex h-4 w-4 items-center justify-center rounded-md bg-blue-50 border border-blue-200/70 text-blue-600 group-hover:bg-blue-600 group-hover:border-blue-600 group-hover:text-white transition-all shrink-0 ml-0.5">
-                      <Plus size={10} strokeWidth={3} />
-                    </div>
+                    <span className="text-xs font-bold text-slate-900 tabular-nums">
+                      {user?.fastCoins ?? 0}
+                    </span>
                   </button>
                 )}
 
-                {/* NOTIFICATIONS */}
                 {user?.role === "tutor" ? (
                   <TutorNotificationDropdown />
                 ) : (
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => navigate("/parent/dashboard")}
-                    className="relative rounded-xl border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
-                    title="Dashboard Notifications"
+                    aria-label="Dashboard Notifications"
+                    className="relative rounded-lg border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
                   >
                     <Bell size={16} />
                   </button>
@@ -226,25 +372,28 @@ export default function Navbar() {
                 {/* USER PROFILE DROPDOWN */}
                 <div className="relative" ref={profileRef}>
                   <button
+                    type="button"
+                    aria-expanded={profileOpen}
+                    aria-haspopup="true"
                     onClick={() => setProfileOpen(!profileOpen)}
-                    className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white p-1.5 hover:border-slate-300 hover:bg-slate-50/80 transition-all text-left shadow-2xs cursor-pointer"
+                    className="flex items-center gap-2 rounded-lg border border-slate-200/80 bg-white p-1.5 hover:border-slate-300 hover:bg-slate-50/80 transition-all text-left shadow-2xs cursor-pointer"
                   >
                     <img
                       src={avatarUrl}
-                      alt={user?.name || "Avatar"}
-                      className="h-8 w-8 rounded-lg object-cover ring-1 ring-slate-200 bg-slate-100"
+                      alt={user?.name || "User avatar"}
+                      className="h-7 w-7 rounded-md object-cover ring-1 ring-slate-200 bg-slate-100"
                     />
                     <div className="hidden lg:block pr-1 min-w-0">
-                      <p className="text-xs font-bold text-slate-900 max-w-[120px] truncate leading-tight">
+                      <p className="text-xs font-semibold text-slate-900 max-w-[110px] truncate leading-tight">
                         {user?.name || "Account"}
                       </p>
-                      <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
+                      <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">
                         {user?.role || "Member"}
                       </p>
                     </div>
                     <ChevronDown
-                      size={15}
-                      className={`text-slate-400 transition-transform duration-200 ${
+                      size={14}
+                      className={`text-slate-400 transition-transform duration-150 ${
                         profileOpen ? "rotate-180 text-slate-700" : ""
                       }`}
                     />
@@ -253,115 +402,46 @@ export default function Navbar() {
                   <AnimatePresence>
                     {profileOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute right-0 mt-2 w-56 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xl shadow-slate-900/5 z-50"
+                        {...dropdownMotion}
+                        role="menu"
+                        className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200/90 bg-white p-1.5 shadow-xl shadow-slate-900/8 z-50"
                       >
-                        {/* Profile Header Inside Dropdown */}
-                        <div className="px-3 py-2.5 border-b border-slate-100">
-                          <p className="text-xs font-bold text-slate-900 truncate">
-                            {user?.name}
-                          </p>
-                          <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                            {user?.email}
-                          </p>
-                        </div>
-
-                        {/* Dropdown Options */}
-                        <div className="py-1 space-y-0.5">
-                          <Link
-                            to={user?.role === "parent" ? "/parent/dashboard" : "/tutor/dashboard"}
-                            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                          >
-                            <LayoutDashboard size={15} className="text-slate-500" />
-                            <span>Dashboard</span>
-                          </Link>
-
-                          <Link
-                            to={user?.role === "parent" ? "/parent/profile" : "/tutor/edit-profile"}
-                            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                          >
-                            <Settings size={15} className="text-slate-500" />
-                            <span>Profile Settings</span>
-                          </Link>
-
-                          {user?.role === "parent" && (
-                            <>
-                              <Link
-                                to="/parent/subscription"
-                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                              >
-                                <Crown size={15} className="text-amber-500" />
-                                <span>Subscription & Unlocks</span>
-                              </Link>
-                              <Link
-                                to="/parent/posts"
-                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                              >
-                                <BookOpen size={15} className="text-slate-500" />
-                                <span>My Tuition Requests</span>
-                              </Link>
-                              <Link
-                                to="/parent/saved-tutors"
-                                className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                              >
-                                <div className="flex items-center gap-2">
-                                  <ShoppingCart size={15} className="text-slate-500" />
-                                  <span>Shortlisted Cart</span>
-                                </div>
-                                {cartCount > 0 && (
-                                  <span className="rounded-lg bg-indigo-50 border border-indigo-200/60 px-2 py-0.5 text-[11px] font-bold text-indigo-700 tabular-nums">
-                                    {cartCount}
-                                  </span>
-                                )}
-                              </Link>
-                              <Link
-                                to="/parent/post-tuition"
-                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 transition-colors"
-                              >
-                                <Plus size={15} />
-                                <span>Post New Tuition</span>
-                              </Link>
-                            </>
-                          )}
-
-                          {user?.role === "tutor" && (
-                            <>
-                              <Link
-                                to="/tutors/applied-tuitions"
-                                className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                              >
-                                <BookOpen size={15} className="text-slate-500" />
-                                <span>Applied Tuitions</span>
-                              </Link>
-                              <Link
-                                to="/tutors/fastcoins"
-                                className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-                              >
-                                <div className="flex items-center gap-2">
-                                  <Coins size={15} className="text-amber-500" />
-                                  <span>FastCoins Wallet</span>
-                                </div>
-                                <span className="rounded-lg bg-amber-50 border border-amber-200/60 px-2 py-0.5 text-[11px] font-bold text-amber-800 tabular-nums">
-                                  {user?.fastCoins ?? 0}
-                                </span>
-                              </Link>
-                            </>
-                          )}
-                        </div>
-
-                        {/* Sign Out */}
-                        <div className="border-t border-slate-100 pt-1">
-                          <button
-                            onClick={handleLogout}
-                            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                          >
-                            <LogOut size={15} />
-                            <span>Sign Out</span>
-                          </button>
-                        </div>
+                        <Link
+                          to={
+                            user?.role === "tutor"
+                              ? "/tutor/dashboard"
+                              : "/parent/dashboard"
+                          }
+                          role="menuitem"
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                        >
+                          <LayoutDashboard size={15} />
+                          <span>Dashboard</span>
+                        </Link>
+                        <Link
+                          to={
+                            user?.role === "tutor"
+                              ? "/tutor/edit-profile"
+                              : "/parent/settings"
+                          }
+                          role="menuitem"
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                        >
+                          <Settings size={15} />
+                          <span>
+                            {user?.role === "tutor" ? "Edit Profile" : "Settings"}
+                          </span>
+                        </Link>
+                        <div className="my-1 border-t border-slate-100" />
+                        <button
+                          type="button"
+                          onClick={handleLogout}
+                          role="menuitem"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 cursor-pointer"
+                        >
+                          <LogOut size={15} />
+                          <span>Log out</span>
+                        </button>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -370,271 +450,280 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* MOBILE CONTROLS */}
+          {/* MOBILE HAMBURGER BUTTON */}
           <div className="flex md:hidden items-center gap-2">
             {isAuthenticated && user?.role === "parent" && (
               <button
+                type="button"
                 onClick={() => navigate("/parent/saved-tutors")}
-                className="relative flex items-center justify-center rounded-xl border border-slate-200/90 bg-white p-2 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
-                title="Shortlisted Tutors Cart"
-                aria-label="Shortlisted Cart"
+                aria-label="Shortlisted Tutors"
+                className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-700"
               >
-                <ShoppingCart size={17} />
+                <ShoppingCart size={18} />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-black text-white shadow-xs">
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white">
                     {cartCount}
                   </span>
                 )}
               </button>
             )}
-
-            {isAuthenticated && user?.role === "tutor" && (
-              <>
-                <button
-                  onClick={() => navigate("/tutors/fastcoins")}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 pl-1.5 pr-2 py-1 text-xs font-bold text-slate-900 shadow-2xs active:scale-95 transition-all cursor-pointer"
-                  title="FastCoins Balance"
-                >
-                  <div className="flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white shadow-2xs shrink-0">
-                    <Coins size={11} className="fill-amber-100/30 text-white" />
-                  </div>
-                  <span className="text-xs font-black text-slate-900 tabular-nums">
-                    {user?.fastCoins ?? 0}
-                  </span>
-                  <div className="flex h-3.5 w-3.5 items-center justify-center rounded-xs bg-blue-50 text-blue-600">
-                    <Plus size={8} strokeWidth={3} />
-                  </div>
-                </button>
-                <TutorNotificationDropdown />
-              </>
-            )}
-
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 transition-colors"
-              aria-label="Toggle menu"
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              <Menu size={20} />
             </button>
           </div>
         </div>
-
-        {/* MOBILE NAVIGATION DRAWER */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden border-b border-slate-200 bg-white shadow-lg overflow-hidden"
-            >
-              <div className="p-4 space-y-4">
-                {/* Navigation links */}
-                <div className="grid grid-cols-2 gap-1.5">
-                  {navLinks.map((link) => (
-                    <NavLink
-                      key={link.name}
-                      to={link.path}
-                      end={link.path === "/"}
-                      className={({ isActive }) =>
-                        `px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                          isActive
-                            ? "bg-slate-900 text-white"
-                            : "text-slate-700 bg-slate-50 hover:bg-slate-100"
-                        }`
-                      }
-                    >
-                      {link.name}
-                    </NavLink>
-                  ))}
-                </div>
-
-                {/* User section in mobile */}
-                <div className="border-t border-slate-100 pt-3 space-y-2.5">
-                  {isAuthenticated && user?.role === "tutor" && (
-                    <div className="flex items-center justify-between rounded-2xl border border-slate-200/90 bg-gradient-to-r from-blue-50/40 via-white to-indigo-50/30 p-2.5">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white shadow-xs shrink-0">
-                          <Coins size={16} className="fill-amber-100/30 text-white" />
-                        </div>
-                        <div>
-                          <div className="flex items-baseline gap-1">
-                            <span className="text-sm font-black text-slate-900 tabular-nums">
-                              {user?.fastCoins ?? 0}
-                            </span>
-                            <span className="text-[11px] font-bold text-slate-500">FastCoins</span>
-                          </div>
-                          <p className="text-[10px] text-slate-500 font-medium">Balance for lead unlocks</p>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          navigate("/tutors/fastcoins");
-                        }}
-                        className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-blue-700 active:scale-95 transition-all cursor-pointer"
-                      >
-                        <Plus size={11} strokeWidth={3} />
-                        <span>Top Up</span>
-                      </button>
-                    </div>
-                  )}
-
-                  {isAuthenticated && user?.role === "parent" && (
-                    <Link
-                      to="/parent/post-tuition"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-xs hover:bg-indigo-700 active:scale-95 transition"
-                    >
-                      <Plus size={14} strokeWidth={2.5} />
-                      <span>Post New Tuition</span>
-                    </Link>
-                  )}
-                  {!isAuthenticated ? (
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          setLoginDrawerOpen(true);
-                        }}
-                        className="rounded-xl border border-slate-200 py-2.5 text-center text-xs font-bold text-slate-800 bg-white hover:bg-slate-50 transition-colors"
-                      >
-                        Log In
-                      </button>
-                      <Link
-                        to="/tutor-register"
-                        className="rounded-xl bg-slate-950 py-2.5 text-center text-xs font-bold text-white shadow-xs hover:bg-slate-800 transition-colors"
-                      >
-                        Get Started
-                      </Link>
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-between bg-slate-50/80 rounded-2xl p-3 border border-slate-200/80">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <img
-                          src={avatarUrl}
-                          alt="avatar"
-                          className="h-10 w-10 rounded-xl object-cover ring-1 ring-slate-200 shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 truncate">
-                            {user?.name}
-                          </p>
-                          <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">
-                            {user?.role}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <Link
-                          to={user?.role === "parent" ? "/parent/profile" : "/tutor/edit-profile"}
-                          className="rounded-xl p-2 text-slate-600 bg-white border border-slate-200/80 hover:text-slate-950 transition-colors shadow-2xs"
-                        >
-                          <Settings size={16} />
-                        </Link>
-                        <button
-                          onClick={handleLogout}
-                          className="rounded-xl p-2 text-rose-600 bg-white border border-slate-200/80 hover:bg-rose-50 transition-colors shadow-2xs"
-                        >
-                          <LogOut size={16} />
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
-      {/* LOGIN SELECTION MODAL (SAAS DRAWER) */}
+      {/* MOBILE SLIDE-IN DRAWER */}
       <AnimatePresence>
-        {loginDrawerOpen && (
-          <>
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 md:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setLoginDrawerOpen(false)}
-              className="fixed inset-0 z-[9998] bg-slate-950/60 backdrop-blur-sm"
+              transition={{ duration: shouldReduceMotion ? 0.05 : 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs"
             />
-
-            <motion.div
-              initial={{ y: "100%", opacity: 0.8 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "100%", opacity: 0 }}
-              transition={{ type: "spring", damping: 30, stiffness: 320 }}
-              className="fixed bottom-0 left-0 right-0 z-[9999] max-h-[90vh] overflow-y-auto rounded-t-3xl border-t border-slate-200 bg-white p-6 shadow-2xl backdrop-blur-2xl sm:p-8"
+            <motion.aside
+              initial={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
+              animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              aria-label="Mobile navigation"
+              className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl"
             >
-              <div className="mx-auto max-w-lg">
-                <div className="mx-auto mb-6 h-1 w-10 rounded-full bg-slate-300" />
-
-                <div className="space-y-1.5 text-center">
-                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
-                    Welcome to FastTutors
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-500">
-                    Choose your portal to sign in to your dashboard
-                  </p>
-                </div>
-
-                <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
-                  {/* Tutor Login Option */}
-                  <button
-                    onClick={() => {
-                      setLoginDrawerOpen(false);
-                      navigate("/login");
-                    }}
-                    className="group flex flex-col items-start gap-3 rounded-2xl border border-slate-200/90 bg-white p-5 text-left transition-all hover:border-slate-900 hover:shadow-md cursor-pointer"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 text-white shadow-xs group-hover:scale-105 transition-transform">
-                      <GraduationCap size={22} />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-slate-900">
-                        Tutor Portal
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                        Access student inquiries, manage availability and unlock leads.
-                      </p>
-                    </div>
-                  </button>
-
-                  {/* Parent Login Option */}
-                  <button
-                    onClick={() => {
-                      setLoginDrawerOpen(false);
-                      navigate("/parent-login");
-                    }}
-                    className="group flex flex-col items-start gap-3 rounded-2xl border border-slate-200/90 bg-white p-5 text-left transition-all hover:border-indigo-600 hover:shadow-md cursor-pointer"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs group-hover:scale-105 transition-transform">
-                      <UserCheck size={22} />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-slate-900">
-                        Parent & Student
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                        Track tuition postings, review applications and hire verified tutors.
-                      </p>
-                    </div>
-                  </button>
-                </div>
-
-                <button
-                  onClick={() => setLoginDrawerOpen(false)}
-                  className="mt-6 w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
+              <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5">
+                <Link
+                  to="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2"
                 >
-                  Cancel
+                  <img src={logo} alt="FastTutors" className="h-7 w-auto" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                >
+                  <X size={20} />
                 </button>
               </div>
+
+              <div className="flex-1 overflow-y-auto px-4 py-5 space-y-2">
+                {!isAuthenticated ? (
+                  <>
+                    {Object.values(PUBLIC_MEGA_MENUS).map((menu) => {
+                      const isExpanded = mobileAccordion === menu.id;
+                      return (
+                        <div
+                          key={menu.id}
+                          className="rounded-xl border border-slate-200/70 bg-slate-50/50 overflow-hidden"
+                        >
+                          <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            onClick={() =>
+                              setMobileAccordion(isExpanded ? null : menu.id)
+                            }
+                            className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-slate-900 cursor-pointer"
+                          >
+                            <span>{menu.label}</span>
+                            <ChevronDown
+                              size={16}
+                              className={`text-slate-400 transition-transform ${
+                                isExpanded ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+                          {isExpanded && (
+                            <div className="border-t border-slate-200/60 bg-white px-2 py-2 space-y-1">
+                              {menu.items.map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                  <Link
+                                    key={item.to}
+                                    to={item.to}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                                  >
+                                    <Icon size={16} className="text-slate-500" />
+                                    <span>{item.title}</span>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+
+                    <div className="pt-1 space-y-1">
+                      {PUBLIC_DIRECT_LINKS.map((link) => (
+                        <NavLink
+                          key={link.path}
+                          to={link.path}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={({ isActive }) =>
+                            `flex items-center rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                              isActive
+                                ? "bg-slate-100 text-slate-950"
+                                : "text-slate-700 hover:bg-slate-50"
+                            }`
+                          }
+                        >
+                          {link.name}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="space-y-1">
+                    {authNavLinks.map((link) => (
+                      <NavLink
+                        key={link.path}
+                        to={link.path}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={({ isActive }) =>
+                          `flex items-center rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                            isActive
+                              ? "bg-slate-100 text-slate-950"
+                              : "text-slate-700 hover:bg-slate-50"
+                          }`
+                        }
+                      >
+                        {link.name}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="border-t border-slate-200/80 p-4 space-y-2.5 bg-slate-50/60">
+                {!isAuthenticated ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setLoginDrawerOpen(true);
+                      }}
+                      className="flex h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
+                    >
+                      Log in
+                    </button>
+                    <Link
+                      to="/tutor-register"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 text-sm font-semibold text-white hover:bg-slate-800"
+                    >
+                      <span>Get Started</span>
+                      <ArrowRight size={15} />
+                    </Link>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 text-sm font-semibold text-rose-600 hover:bg-rose-100 cursor-pointer"
+                  >
+                    <LogOut size={16} />
+                    <span>Log out</span>
+                  </button>
+                )}
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* LOGIN ROLE MODAL */}
+      <AnimatePresence>
+        {loginDrawerOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setLoginDrawerOpen(false)}
+              className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            />
+            <motion.div
+              {...dropdownMotion}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="login-modal-title"
+              className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+            >
+              <div className="flex items-center justify-between mb-5">
+                <div>
+                  <h2
+                    id="login-modal-title"
+                    className="text-lg font-bold text-slate-950"
+                  >
+                    Log in to FastTutors
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Choose your account type to continue
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLoginDrawerOpen(false)}
+                  aria-label="Close login dialog"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="grid gap-3">
+                <Link
+                  to="/parent-login"
+                  onClick={() => setLoginDrawerOpen(false)}
+                  className="flex items-center gap-3.5 rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition-all"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                    <User size={20} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-950">
+                      Parent / Student
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Manage tuition posts and shortlisted tutors
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/login"
+                  onClick={() => setLoginDrawerOpen(false)}
+                  className="flex items-center gap-3.5 rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition-all"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-900">
+                    <GraduationCap size={20} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-950">
+                      Tutor
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Access tuition leads, FastCoins, and profile
+                    </p>
+                  </div>
+                </Link>
+              </div>
             </motion.div>
-          </>
+          </div>
         )}
       </AnimatePresence>
     </>

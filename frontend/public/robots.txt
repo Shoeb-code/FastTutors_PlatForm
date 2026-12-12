@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /parent/
+Disallow: /tutor/dashboard
+Disallow: /tutor/edit-profile
+Disallow: /tutors/applied-tuitions
+Disallow: /tutors/fastcoins
+Disallow: /login
+Disallow: /parent-login
+Disallow: /forgot-password
+Disallow: /unsubscribe-alerts
+
+Sitemap: https://fasttutors.in/sitemap.xml
