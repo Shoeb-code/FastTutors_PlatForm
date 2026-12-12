@@ -1,105 +1,80 @@
-// src/modules/home/components/findTutors/Pagination.jsx
-
-import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function Pagination({ pagination, onPageChange }) {
-  if (!pagination || pagination.totalPages <= 1) {
-    return null;
-  }
+export default function Pagination({ pagination, visibleCount = 0, onPageChange }) {
+  if (!pagination) return null;
 
-  const { page, totalPages, hasNextPage, hasPrevPage } = pagination;
+  const page = Number(pagination.page) || 1;
+  const totalPages = Number(pagination.totalPages) || 1;
+  const totalTutors = Number(pagination.totalTutors ?? visibleCount);
 
-  const getPages = () => {
-    const pages = [];
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-      return pages;
-    }
+  if (totalTutors === 0) return null;
 
-    pages.push(1);
-    if (page > 3) pages.push("...");
+  const summaryText =
+    totalPages <= 1
+      ? `Showing all ${totalTutors} tutor${totalTutors === 1 ? "" : "s"}`
+      : `Showing ${visibleCount} of ${totalTutors} tutors`;
 
-    const start = Math.max(2, page - 1);
-    const end = Math.min(totalPages - 1, page + 1);
-
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
-
-    if (page < totalPages - 2) pages.push("...");
-    pages.push(totalPages);
-
-    return pages;
-  };
-
-  const handlePageSelect = (newPage) => {
+  const handleSelect = (newPage) => {
+    if (newPage < 1 || newPage > totalPages || newPage === page) return;
     onPageChange(newPage);
-    window.scrollTo({ top: 120, behavior: "smooth" });
+    window.scrollTo({ top: 100, behavior: "smooth" });
   };
 
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-      {/* Previous Button */}
-      <button
-        type="button"
-        disabled={!hasPrevPage && page <= 1}
-        onClick={() => handlePageSelect(page - 1)}
-        className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
-          page > 1
-            ? "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-2xs"
-            : "cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300"
-        }`}
-      >
-        <ChevronLeft size={16} />
-        <span className="hidden sm:inline">Previous</span>
-      </button>
+    <nav
+      aria-label="Tutor listing summary and pagination"
+      className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)]"
+    >
+      <p className="text-xs sm:text-sm text-slate-600">
+        {summaryText.split(String(totalTutors)).map((part, idx, arr) =>
+          idx < arr.length - 1 ? (
+            <span key={idx}>
+              {part}
+              <span className="font-bold text-slate-950">{totalTutors}</span>
+            </span>
+          ) : (
+            <span key={idx}>{part}</span>
+          )
+        )}
+      </p>
 
-      {/* Page Numbers */}
-      <div className="flex items-center gap-1">
-        {getPages().map((item, index) => {
-          if (item === "...") {
-            return (
-              <span key={`ellipsis-${index}`} className="px-2 text-xs text-slate-400 font-bold">
-                …
-              </span>
-            );
-          }
-
-          const isActive = item === page;
-          return (
+      <div className="flex items-center gap-2">
+        {totalPages > 1 && (
+          <div className="flex items-center gap-1.5 mr-1">
             <button
-              key={item}
               type="button"
-              onClick={() => handlePageSelect(item)}
-              className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl text-xs sm:text-sm font-bold transition ${
-                isActive
-                  ? "bg-[#0606cc] text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300"
+              disabled={page <= 1}
+              onClick={() => handleSelect(page - 1)}
+              aria-label="Previous page"
+              className={`inline-flex items-center justify-center h-8 w-8 rounded-lg border transition-colors ${
+                page > 1
+                  ? "border-slate-200 bg-white text-slate-800 hover:bg-slate-50 cursor-pointer"
+                  : "border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed"
               }`}
             >
-              {item}
+              <ChevronLeft size={15} aria-hidden="true" />
             </button>
-          );
-        })}
-      </div>
 
-      {/* Next Button */}
-      <button
-        type="button"
-        disabled={!hasNextPage && page >= totalPages}
-        onClick={() => handlePageSelect(page + 1)}
-        className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
-          page < totalPages
-            ? "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-2xs"
-            : "cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300"
-        }`}
-      >
-        <span className="hidden sm:inline">Next</span>
-        <ChevronRight size={16} />
-      </button>
-    </div>
+            <button
+              type="button"
+              disabled={page >= totalPages}
+              onClick={() => handleSelect(page + 1)}
+              aria-label="Next page"
+              className={`inline-flex items-center justify-center h-8 w-8 rounded-lg border transition-colors ${
+                page < totalPages
+                  ? "border-slate-200 bg-white text-slate-800 hover:bg-slate-50 cursor-pointer"
+                  : "border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed"
+              }`}
+            >
+              <ChevronRight size={15} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        <span className="inline-flex items-center rounded-lg border border-emerald-200/70 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 tabular-nums">
+          Page {page} of {totalPages}
+        </span>
+      </div>
+    </nav>
   );
 }
