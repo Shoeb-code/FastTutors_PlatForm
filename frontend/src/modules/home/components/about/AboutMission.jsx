@@ -1,120 +1,114 @@
-// src/modules/home/components/about/AboutMission.jsx
+import { motion, useReducedMotion } from "framer-motion";
+import { Compass, HeartHandshake, TrendingUp, CheckCircle2 } from "lucide-react";
+import missionPhoto from "../../../../assets/about/mission-learning.jpg";
 
-import { motion } from "framer-motion";
-import { Target, Compass, ShieldCheck, Sparkles, CheckCircle2, ArrowUpRight } from "lucide-react";
+const PRINCIPLES = [
+  {
+    title: "Personalized learning.",
+    icon: Compass,
+  },
+  {
+    title: "Meaningful connections.",
+    icon: HeartHandshake,
+  },
+  {
+    title: "Growth through guidance.",
+    icon: TrendingUp,
+  },
+];
 
 export default function AboutMission() {
-  const cards = [
-    {
-      icon: Target,
-      tag: "Our Mission",
-      title: "Accessible Quality Learning",
-      desc: "Connecting learners with verified educators for structured 1-on-1 home and online lessons.",
-      points: ["1-on-1 Mentorship", "Verified Tutors", "Personalized Pace"],
-      iconBg: "bg-blue-50 text-[#0606cc] border-blue-200/80",
-      tagStyle: "bg-blue-50 text-[#0606cc] border-blue-200/60",
-      accentBorder: "hover:border-[#0606cc]/40",
-      checkColor: "text-[#0606cc]",
-      accentGlow: "group-hover:bg-[#0606cc]/5",
-    },
-    {
-      icon: Compass,
-      tag: "Our Vision",
-      title: "India’s #1 Tutor Network",
-      desc: "Creating an open, trustworthy ecosystem where students excel and top educators thrive.",
-      points: ["Pan-India Reach", "Outcome Driven", "Continuous Growth"],
-      iconBg: "bg-purple-50 text-purple-600 border-purple-200/80",
-      tagStyle: "bg-purple-50 text-purple-700 border-purple-200/60",
-      accentBorder: "hover:border-purple-300",
-      checkColor: "text-purple-600",
-      accentGlow: "group-hover:bg-purple-500/5",
-    },
-    {
-      icon: ShieldCheck,
-      tag: "Our Standard",
-      title: "Trust & Transparency",
-      desc: "Thorough background verification and honest parent reviews for total peace of mind.",
-      points: ["100% Background Check", "Verified Feedback", "Fair Pricing"],
-      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-200/80",
-      tagStyle: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-      accentBorder: "hover:border-emerald-300",
-      checkColor: "text-emerald-600",
-      accentGlow: "group-hover:bg-emerald-500/5",
-    },
-  ];
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative">
-      {/* SECTION HEADER */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mx-auto max-w-2xl text-center"
-      >
-        <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.2]">
-          Built for <span className="text-[#0606cc]">Impact & Trust</span>
-        </h2>
+    <section
+      aria-labelledby="mission-heading"
+      className="bg-white py-16 sm:py-24 border-y border-slate-200/70"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* LEFT: 3D LAYERED PHOTOGRAPH */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+            className="relative lg:col-span-6 [perspective:1200px]"
+          >
+            {/* Soft layered backdrop */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-indigo-100/80 via-slate-100 to-amber-50/70 -rotate-2"
+            />
+            <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/8">
+              <div className="relative overflow-hidden rounded-2xl aspect-[4/3]">
+                <img
+                  src={missionPhoto}
+                  alt="Tutor and student engaged in a one-to-one discussion over books and a laptop"
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-        <p className="mt-3 text-base sm:text-lg leading-[1.5] text-slate-600 font-normal">
-          Bridging the gap between ambitious students and verified educators.
-        </p>
-      </motion.div>
-
-      {/* ENHANCED PURE-WHITE 3-COLUMN CARDS GRID */}
-      <div className="mt-10 sm:mt-12 grid gap-6 md:grid-cols-3">
-        {cards.map((card, idx) => {
-          const Icon = card.icon;
-          return (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.08 }}
-              whileHover={{ y: -4 }}
-              className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg border border-slate-200/90 ${card.accentBorder} transition-all duration-300 flex flex-col justify-between`}
-            >
-              <div>
-                {/* TOP BAR WITH COLORFUL ICON */}
-                <div className="flex items-center justify-between">
-                  <div className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border ${card.iconBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}>
-                    <Icon size={20} />
-                  </div>
-
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 text-slate-400 group-hover:text-slate-700 transition-colors">
-                    <ArrowUpRight size={14} />
-                  </div>
+              {/* Floating mini info card 1 */}
+              <div className="hidden sm:flex absolute left-5 bottom-5 items-center gap-2.5 rounded-2xl border border-white/80 bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur-md">
+                <CheckCircle2 size={17} className="text-[#0606cc]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold text-slate-900">1-on-1 Mentorship</p>
+                  <p className="text-[11px] text-slate-500">Tailored to every pace</p>
                 </div>
-
-                {/* CARD TITLE */}
-                <h3 className="mt-4 text-base sm:text-lg font-bold tracking-tight text-slate-900">
-                  {card.title}
-                </h3>
-
-                {/* CARD SHORT DESCRIPTION */}
-                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 font-normal">
-                  {card.desc}
-                </p>
               </div>
 
-              {/* BOTTOM FEATURE CHIPS */}
-              <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap gap-1.5">
-                {card.points.map((pt) => (
-                  <span
-                    key={pt}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700"
+              {/* Floating mini info card 2 */}
+              <div className="hidden sm:flex absolute right-5 top-5 items-center gap-2 rounded-xl border border-white/80 bg-slate-950/90 px-3 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span>Direct Tutor Access</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* RIGHT: MISSION STORYTELLING */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-6"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.09em] text-[#0606cc]">
+              Our Mission
+            </p>
+            <h2
+              id="mission-heading"
+              className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.025em] text-slate-950 leading-[1.15]"
+            >
+              Education should open doors, not create barriers.
+            </h2>
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 max-w-xl">
+              We believe every student deserves access to the right guidance and every passionate teacher deserves an opportunity to make a difference.
+            </p>
+
+            <div className="mt-8 space-y-3.5">
+              {PRINCIPLES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3.5 transition-colors hover:border-indigo-200 hover:bg-indigo-50/30"
                   >
-                    <CheckCircle2 size={12} className={card.checkColor} />
-                    {pt}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          );
-        })}
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-slate-200 text-[#0606cc] shadow-2xs">
+                      <Icon size={18} aria-hidden="true" />
+                    </div>
+                    <span className="text-base font-semibold text-slate-900">
+                      {item.title}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
