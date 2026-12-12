@@ -68,10 +68,31 @@ export default function SeoManager() {
       const script = document.createElement("script");
       script.id = "route-breadcrumb-ld";
       script.type = "application/ld+json";
+      const graph = [
+        {
+          "@type": "BreadcrumbList",
+          itemListElement,
+        },
+      ];
+
+      if (pathname === "/about") {
+        graph.push({
+          "@type": "AboutPage",
+          name: seo.title,
+          description: seo.description,
+          url: seo.canonical,
+          mainEntity: {
+            "@type": "Organization",
+            name: "FastTutors",
+            url: "https://fasttutors.in/",
+            logo: "https://fasttutors.in/favicon.svg",
+          },
+        });
+      }
+
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement,
+        "@graph": graph,
       });
       document.head.appendChild(script);
     }
