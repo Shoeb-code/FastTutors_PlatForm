@@ -1,7 +1,17 @@
 import { homePageContent } from "../content/pages/homeContent";
+import { findTutorsPageContent } from "../content/pages/findTutorsContent";
+import { becomeTutorPageContent } from "../content/pages/becomeTutorContent";
+import { recentTuitionsPageContent } from "../content/pages/recentTuitionsContent";
+import { pricingPageContent } from "../content/pages/pricingContent";
+import { subjectPageContent } from "../content/pages/subjectPageContent";
 
 const LOCAL_PAGE_REGISTRY = {
   home: homePageContent,
+  "find-tutors": findTutorsPageContent,
+  "become-tutor": becomeTutorPageContent,
+  "recent-tuitions": recentTuitionsPageContent,
+  pricing: pricingPageContent,
+  "subject-tuitions": subjectPageContent,
 };
 
 /**

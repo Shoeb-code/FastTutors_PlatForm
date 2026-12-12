@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getSeoForPath } from "./seoConfig";
+import { becomeTutorPageContent } from "../../content/pages/becomeTutorContent";
+import { pricingPageContent } from "../../content/pages/pricingContent";
 
 function upsertMeta(attrName, attrValue, content) {
   let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -87,6 +89,53 @@ export default function SeoManager() {
             url: "https://fasttutors.in/",
             logo: "https://fasttutors.in/favicon.svg",
           },
+        });
+      } else if (
+        pathname === "/find-tutors" ||
+        pathname === "/recent-tuitions" ||
+        pathname.startsWith("/subject/")
+      ) {
+        graph.push({
+          "@type": "WebPage",
+          name: seo.title,
+          description: seo.description,
+          url: seo.canonical,
+        });
+      } else if (pathname === "/become-tutor") {
+        graph.push({
+          "@type": "WebPage",
+          name: seo.title,
+          description: seo.description,
+          url: seo.canonical,
+        });
+        graph.push({
+          "@type": "FAQPage",
+          mainEntity: (becomeTutorPageContent.faqs?.items || []).map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        });
+      } else if (pathname === "/pricing" || pathname === "/parent-plans") {
+        graph.push({
+          "@type": "WebPage",
+          name: seo.title,
+          description: seo.description,
+          url: seo.canonical,
+        });
+        graph.push({
+          "@type": "FAQPage",
+          mainEntity: (pricingPageContent.faqs?.items || []).map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
         });
       }
 

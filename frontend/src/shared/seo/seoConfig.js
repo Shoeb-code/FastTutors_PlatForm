@@ -16,9 +16,9 @@ export const ROUTE_SEO = {
     robots: "index, follow",
   },
   "/find-tutors": {
-    title: "Find Tutors — Browse Verified Home & Online Tutors | FastTutors",
+    title: "Find Tutors Online | Discover Expert Tutors | FastTutors",
     description:
-      "Search and filter verified home and online tutors on FastTutors by subject, class, and location.",
+      "Discover tutors on FastTutors. Explore teaching expertise and find learning support that matches your subject and educational goals.",
     robots: "index, follow",
   },
   "/tutors/city": {
@@ -28,9 +28,9 @@ export const ROUTE_SEO = {
     robots: "index, follow",
   },
   "/recent-tuitions": {
-    title: "Recent Tuition Requests — Active Student Leads | FastTutors",
+    title: "Recent Tuition Requirements in India | FastTutors",
     description:
-      "Browse recent tuition requests posted by parents and students looking for qualified tutors.",
+      "Explore recent tuition requirements on FastTutors. Discover teaching opportunities by subject, class, location, and teaching mode.",
     robots: "index, follow",
   },
   "/post-tuition": {
@@ -40,21 +40,21 @@ export const ROUTE_SEO = {
     robots: "index, follow",
   },
   "/become-tutor": {
-    title: "Become a Tutor — Teach Students Nearby & Online | FastTutors",
+    title: "Become a Tutor with FastTutors | Create Your Teaching Profile",
     description:
-      "Join FastTutors as a tutor, create your profile, and connect with parents and students looking for tuition.",
+      "Join FastTutors as a tutor. Create your teaching profile, showcase your expertise, connect with students, and explore teaching opportunities.",
     robots: "index, follow",
   },
   "/pricing": {
-    title: "Pricing & Parent Plans | FastTutors",
+    title: "Pricing Plans | FastTutors – Find Your Perfect Learning Plan",
     description:
-      "View FastTutors parent subscription plans to unlock tutor contact details and manage tuition enquiries.",
+      "Explore FastTutors pricing plans. Compare available features and choose the right subscription for your tutoring and learning needs.",
     robots: "index, follow",
   },
   "/parent-plans": {
-    title: "Parent Subscription Plans | FastTutors",
+    title: "Pricing Plans | FastTutors – Parent Subscriptions",
     description:
-      "Compare FastTutors parent plans and choose the right option for your family.",
+      "Explore FastTutors parent subscription plans to unlock direct tutor contacts and manage tuition enquiries.",
     robots: "index, follow",
   },
   "/about": {
@@ -110,6 +110,19 @@ export function getSeoForPath(pathname) {
       title: "Account | FastTutors",
       description: "Manage your FastTutors account.",
       robots: "noindex, nofollow",
+      canonical: `${SITE_URL}${pathname}`,
+    };
+  }
+
+  if (pathname.startsWith("/subject/")) {
+    const rawSubject = decodeURIComponent(pathname.replace("/subject/", "")).trim();
+    const formatted = rawSubject
+      ? rawSubject.charAt(0).toUpperCase() + rawSubject.slice(1)
+      : "Subject";
+    return {
+      title: `${formatted} Tuitions & Teaching Opportunities | FastTutors`,
+      description: `Explore ${formatted} tuition requirements and connect with ${formatted} tutors on FastTutors by class, city, and teaching mode.`,
+      robots: "index, follow",
       canonical: `${SITE_URL}${pathname}`,
     };
   }
