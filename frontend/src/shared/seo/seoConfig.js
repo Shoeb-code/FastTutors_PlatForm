@@ -58,9 +58,9 @@ export const ROUTE_SEO = {
     robots: "index, follow",
   },
   "/about": {
-    title: "About FastTutors — Tutor Discovery & Tuition Platform",
+    title: "About FastTutors | Making Learning Personal",
     description:
-      "Learn how FastTutors helps parents, students, and tutors connect for home and online learning.",
+      "Discover FastTutors, a platform connecting students, parents, and passionate educators to make learning more personal and rewarding.",
     robots: "index, follow",
   },
   "/privacy-policy": {
