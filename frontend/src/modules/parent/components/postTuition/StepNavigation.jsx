@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, ShieldCheck } from "lucide-react";
 
 export default function StepNavigation({
   currentStep,
@@ -8,123 +7,81 @@ export default function StepNavigation({
   prevStep,
   isLoading = false,
 }) {
+  const isOtpTriggerStep = currentStep === 5;
   const isLastStep = currentStep === totalSteps;
 
+  const primaryLabel = isLastStep
+    ? "Verify & Post Tuition"
+    : isOtpTriggerStep
+    ? "Send Verification OTP"
+    : "Continue";
+
   return (
-    <>
-      {/* DESKTOP DESPATCH FLOW */}
-      <div className="hidden items-center justify-between border-t border-slate-100 bg-slate-50 p-5 md:flex">
-        
-        {/* BACK ACTION */}
-        <motion.button
-          whileHover={{ y: -1 }}
-          whileTap={{ scale: 0.98 }}
-          disabled={currentStep === 1}
+    <div className="border-t border-[#E6E2DA] bg-[#F7F5F0]/75 px-4 py-4 sm:px-7 sm:py-5">
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Back Button */}
+        <button
+          type="button"
+          disabled={currentStep === 1 || isLoading}
           onClick={prevStep}
-          className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold transition-all duration-200 ${
-            currentStep === 1
-              ? "cursor-not-allowed bg-slate-100 text-slate-400"
-              : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+          className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-5 text-sm font-medium transition-colors sm:w-auto ${
+            currentStep === 1 || isLoading
+              ? "cursor-not-allowed border-[#E6E2DA] bg-white/60 text-[#65717C]/50"
+              : "cursor-pointer border-[#E6E2DA] bg-white text-[#192B3A] hover:border-[#192B3A]/40"
           }`}
         >
-          <ArrowLeft size={14} />
-          Back
-        </motion.button>
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>Back</span>
+        </button>
 
-        {/* STEP DOTS INDICATOR CONTAINER */}
-        <div className="text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Step {currentStep} of {totalSteps}
-          </p>
-          <div className="mt-2 flex gap-1.5 justify-center">
-            {Array.from({ length: totalSteps }).map((_, index) => (
-              <motion.div
-                key={index}
-                animate={{ width: currentStep === index + 1 ? 24 : 8 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className={`h-1.5 rounded-full ${
-                  currentStep > index ? "bg-slate-900" : "bg-slate-200"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+        {/* Step Readout (Desktop) */}
+        <p className="hidden text-xs font-medium text-[#65717C] md:block">
+          Step {currentStep} of {totalSteps}
+        </p>
 
-        {/* ADVANCE SUBMIT MATRIX */}
-        <motion.button
-          whileHover={{ y: -1 }}
-          whileTap={{ scale: 0.98 }}
+        {/* Primary Action Button */}
+        <button
+          type="button"
           disabled={isLoading}
           onClick={nextStep}
-          className="group inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="group inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-6 text-sm font-semibold text-[#F7F5F0] shadow-xs transition-colors duration-200 hover:bg-[#111F2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
         >
           {isLoading ? (
             <>
-              <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-              <span>Processing...</span>
+              <Loader2
+                size={16}
+                className="animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+              <span>
+                {isLastStep
+                  ? "Verifying..."
+                  : isOtpTriggerStep
+                  ? "Sending OTP..."
+                  : "Processing..."}
+              </span>
             </>
           ) : isLastStep ? (
             <>
-              <span>Verify & Submit</span>
-              <ShieldCheck size={14} className="text-emerald-400" />
+              <ShieldCheck
+                size={16}
+                className="text-[#DDE5DC]"
+                aria-hidden="true"
+              />
+              <span>{primaryLabel}</span>
             </>
           ) : (
             <>
-              <span>Continue</span>
+              <span>{primaryLabel}</span>
               <ArrowRight
-                size={14}
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
               />
             </>
           )}
-        </motion.button>
+        </button>
       </div>
-
-      {/* ULTRA-SLIM HIGH DENSITY MOBILE STICKY VIEWPORT */}
-      <div className="sticky bottom-0 z-40 border-t border-slate-200 bg-white/80 p-3 backdrop-blur-md md:hidden">
-        <div className="flex items-center gap-2">
-          
-          {/* MOBILE BACK ACTION */}
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            disabled={currentStep === 1}
-            onClick={prevStep}
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all duration-200 ${
-              currentStep === 1
-                ? "bg-slate-100 text-slate-300"
-                : "border border-slate-200 bg-white text-slate-600 active:bg-slate-50"
-            }`}
-          >
-            <ArrowLeft size={16} />
-          </motion.button>
-
-          {/* MOBILE PRIMARY INTERACTION ACTION */}
-          <motion.button
-            whileTap={{ scale: 0.98 }}
-            disabled={isLoading}
-            onClick={nextStep}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 text-xs font-bold text-white shadow-sm transition-colors active:bg-slate-800 disabled:opacity-60"
-          >
-            {isLoading ? (
-              <>
-                <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                <span>Processing</span>
-              </>
-            ) : isLastStep ? (
-              <>
-                <span>Submit Requirements</span>
-                <ShieldCheck size={15} className="text-emerald-400" />
-              </>
-            ) : (
-              <>
-                <span>Continue</span>
-                <ArrowRight size={15} />
-              </>
-            )}
-          </motion.button>
-          
-        </div>
-      </div>
-    </>
+    </div>
   );
 }

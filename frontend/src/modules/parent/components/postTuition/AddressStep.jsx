@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import {
   Globe,
   MapPinned,
@@ -7,7 +6,6 @@ import {
   MapPin,
   Home,
   Mailbox,
-  ShieldCheck,
   LocateFixed,
   Loader2,
   Navigation,
@@ -15,7 +13,11 @@ import {
 import toast from "react-hot-toast";
 import { AddressAutofill } from "@mapbox/search-js-react";
 
-import {getCurrentLocation,reverseGeocode,parseMapboxAddress,} from "../../../../services/mapboxLocation.js";
+import {
+  getCurrentLocation,
+  reverseGeocode,
+  parseMapboxAddress,
+} from "../../../../services/mapboxLocation.js";
 
 export default function AddressStep({
   formData,
@@ -23,724 +25,372 @@ export default function AddressStep({
   errors = {},
 }) {
   const [locationLoading, setLocationLoading] = useState(false);
-
   const mapboxToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 
-  // --------------------------------------------------
-  // UPDATE ALL ADDRESS FIELDS
-  // --------------------------------------------------
   const applyLocationData = (addressData) => {
-    updateFormData(
-      "country",
-      addressData.country || "India"
-    );
-
-    updateFormData(
-      "state",
-      addressData.state || ""
-    );
-
-    updateFormData(
-      "city",
-      addressData.city || ""
-    );
-
-    updateFormData(
-      "area",
-      addressData.area || ""
-    );
-
-    updateFormData(
-      "address",
-      addressData.address || ""
-    );
-
-    updateFormData(
-      "pincode",
-      addressData.pincode || ""
-    );
-
-    updateFormData(
-      "latitude",
-      addressData.latitude ?? null
-    );
-
-    updateFormData(
-      "longitude",
-      addressData.longitude ?? null
-    );
+    updateFormData("country", addressData.country || "India");
+    updateFormData("state", addressData.state || "");
+    updateFormData("city", addressData.city || "");
+    updateFormData("area", addressData.area || "");
+    updateFormData("address", addressData.address || "");
+    updateFormData("pincode", addressData.pincode || "");
+    updateFormData("latitude", addressData.latitude ?? null);
+    updateFormData("longitude", addressData.longitude ?? null);
   };
 
-  // --------------------------------------------------
-  // MAPBOX ADDRESS SELECTED
-  // --------------------------------------------------
   const handleAddressRetrieve = (response) => {
     const feature = response?.features?.[0];
-
     if (!feature) return;
-
-    const addressData = parseMapboxAddress(feature);
-
-    applyLocationData(addressData);
+    applyLocationData(parseMapboxAddress(feature));
   };
 
-  // --------------------------------------------------
-  // CURRENT LOCATION
-  // --------------------------------------------------
   const handleUseCurrentLocation = async () => {
     try {
       setLocationLoading(true);
-
       const location = await getCurrentLocation();
-
       const result = await reverseGeocode(
         location.latitude,
         location.longitude
       );
-
       const feature = result?.features?.[0];
-
       if (!feature) {
-        throw new Error(
-          "No address could be found for your current location."
-        );
+        throw new Error("No address could be found for your current location.");
       }
-
-      const addressData = parseMapboxAddress(feature);
-
-      applyLocationData(addressData);
-
+      applyLocationData(parseMapboxAddress(feature));
       toast.success("Current location detected successfully");
     } catch (error) {
       toast.error(
-        error?.message ||
-          "Unable to detect your current location."
+        error?.message || "Unable to detect your current location."
       );
     } finally {
       setLocationLoading(false);
     }
   };
 
-  // --------------------------------------------------
-  // PINCODE HANDLER
-  // --------------------------------------------------
   const handlePincodeChange = (e) => {
-    const value = e.target.value
-      .replace(/\D/g, "")
-      .slice(0, 6);
-
+    const value = e.target.value.replace(/\D/g, "").slice(0, 6);
     updateFormData("pincode", value);
   };
 
   return (
-    <motion.form
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      onSubmit={(e) => e.preventDefault()}
-      className="space-y-5 sm:space-y-6"
-    >
-      {/* =====================================================
-          HEADER
-      ====================================================== */}
+    <div className="space-y-6">
       <div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1">
-          <MapPin
-            size={14}
-            className="text-emerald-600"
-          />
-
-          <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-700 sm:text-xs">
-            Tuition Location
-          </span>
-        </div>
-
-        <h2 className="mt-3 text-xl font-black tracking-tight text-slate-900 sm:mt-4 sm:text-3xl">
-          Where should tutoring happen?
-        </h2>
-
-        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-slate-600 sm:text-sm">
-          Search your address or use your current location.
-          We'll automatically fill the location details to
-          help match you with nearby tutors.
+        <h3 className="text-lg font-semibold tracking-tight text-[#192B3A] sm:text-xl">
+          Tuition location &amp; neighbourhood
+        </h3>
+        <p className="mt-1 text-sm leading-relaxed text-[#65717C]">
+          Search your address or detect your location so nearby tutors can
+          discover your requirement.
         </p>
       </div>
 
-      {/* =====================================================
-          LOCATION SEARCH CARD
-      ====================================================== */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+      {/* Address Search Box */}
+      <div className="rounded-xl border border-[#E6E2DA] bg-[#F7F5F0]/75 p-4">
         <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <label className="block text-sm font-bold text-slate-800">
-              Search your address
-              <span className="ml-1 text-red-500">*</span>
+            <label
+              htmlFor="tuition-address-input"
+              className="block text-sm font-medium text-[#192B3A]"
+            >
+              Street Address / Landmark <span className="text-[#B9684D]">*</span>
             </label>
-
-            <p className="mt-0.5 text-[11px] text-slate-500 sm:text-xs">
-              Start typing your house, street, area or
-              pincode.
+            <p className="mt-0.5 text-xs text-[#65717C]">
+              Type to search or fill location details below.
             </p>
           </div>
 
-          {/* CURRENT LOCATION BUTTON */}
           <button
             type="button"
             onClick={handleUseCurrentLocation}
             disabled={locationLoading}
-            className="
-              inline-flex
-              shrink-0
-              items-center
-              justify-center
-              gap-2
-              rounded-xl
-              border
-              border-slate-200
-              bg-slate-50
-              px-3.5
-              py-2.5
-              text-xs
-              font-bold
-              text-slate-700
-              transition-all
-              hover:border-blue-200
-              hover:bg-blue-50
-              hover:text-blue-700
-              active:scale-[0.98]
-              disabled:cursor-not-allowed
-              disabled:opacity-60
-              sm:text-sm
-            "
+            className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E6E2DA] bg-white px-3.5 text-xs font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A]/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {locationLoading ? (
               <Loader2
-                size={15}
-                className="animate-spin"
+                size={14}
+                className="animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
               />
             ) : (
               <LocateFixed
-                size={15}
-                className="text-blue-600"
+                size={14}
+                className="text-[#B9684D]"
+                aria-hidden="true"
               />
             )}
-
-            {locationLoading
-              ? "Detecting..."
-              : "Use current location"}
+            <span>
+              {locationLoading ? "Detecting..." : "Use current location"}
+            </span>
           </button>
         </div>
 
-        {/* MAPBOX ADDRESS AUTOCOMPLETE */}
         {mapboxToken ? (
           <AddressAutofill
             accessToken={mapboxToken}
-            options={{
-              country: "IN",
-              language: "en",
-            }}
+            options={{ country: "IN", language: "en" }}
             onRetrieve={handleAddressRetrieve}
           >
             <div className="relative">
               <Home
-                size={18}
-                className="
-                  pointer-events-none
-                  absolute
-                  left-4
-                  top-1/2
-                  z-10
-                  -translate-y-1/2
-                  text-slate-400
-                "
+                size={16}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3.5 z-10 -translate-y-1/2 text-[#65717C]"
               />
-
               <input
+                id="tuition-address-input"
                 type="text"
                 name="address-line1"
                 autoComplete="address-line1"
-                placeholder="Search house, street, area or pincode..."
+                placeholder="Search house, street, area, or pincode..."
+                aria-invalid={Boolean(errors.address)}
                 value={formData.address || ""}
-                onChange={(e) =>
-                  updateFormData(
-                    "address",
-                    e.target.value
-                  )
-                }
-                className={`
-                  h-12
-                  w-full
-                  rounded-xl
-                  border
-                  bg-slate-50
-                  pl-11
-                  pr-4
-                  text-sm
-                  font-semibold
-                  text-slate-900
-                  outline-none
-                  transition-all
-                  placeholder:font-normal
-                  placeholder:text-slate-400
-                  focus:bg-white
-                  focus:ring-4
-                  ${
-                    errors.address
-                      ? "border-red-400 focus:border-red-500 focus:ring-red-500/5"
-                      : "border-slate-200 focus:border-slate-900 focus:ring-slate-900/5"
-                  }
-                `}
+                onChange={(e) => updateFormData("address", e.target.value)}
+                className={`min-h-[46px] w-full rounded-xl border bg-white pr-4 pl-10 text-base text-[#192B3A] outline-none transition-colors placeholder:text-[#65717C]/65 sm:text-sm ${
+                  errors.address
+                    ? "border-rose-500 ring-2 ring-rose-500/10"
+                    : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+                }`}
               />
             </div>
           </AddressAutofill>
         ) : (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
-            Mapbox access token is not configured.
+          <div className="relative">
+            <Home
+              size={16}
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#65717C]"
+            />
+            <input
+              id="tuition-address-input"
+              type="text"
+              name="address-line1"
+              autoComplete="address-line1"
+              placeholder="Enter street address or landmark"
+              aria-invalid={Boolean(errors.address)}
+              value={formData.address || ""}
+              onChange={(e) => updateFormData("address", e.target.value)}
+              className={`min-h-[46px] w-full rounded-xl border bg-white pr-4 pl-10 text-base text-[#192B3A] outline-none transition-colors placeholder:text-[#65717C]/65 sm:text-sm ${
+                errors.address
+                  ? "border-rose-500 ring-2 ring-rose-500/10"
+                  : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+              }`}
+            />
           </div>
         )}
 
         {errors.address && (
-          <p className="mt-1.5 text-xs font-medium text-red-500">
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
             {errors.address}
           </p>
         )}
 
-        <div className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-500">
-          <Navigation size={12} />
-          <span>
-            Select an address from the suggestions to
-            automatically fill location details.
-          </span>
-        </div>
+        {mapboxToken && (
+          <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#65717C]">
+            <Navigation size={11} aria-hidden="true" />
+            <span>
+              Choose an autocomplete suggestion to auto-fill city, state, and
+              pincode.
+            </span>
+          </p>
+        )}
       </div>
 
-      {/* =====================================================
-          COUNTRY + STATE
-      ====================================================== */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {/* COUNTRY */}
+      {/* Country & State */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-bold text-slate-700">
-            Country
-            <span className="ml-1 text-red-500">*</span>
+          <label
+            htmlFor="tuition-country-input"
+            className="mb-1.5 block text-sm font-medium text-[#192B3A]"
+          >
+            Country <span className="text-[#B9684D]">*</span>
           </label>
-
           <div className="relative">
             <Globe
               size={16}
-              className="
-                pointer-events-none
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-400
-              "
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#65717C]"
             />
-
             <input
+              id="tuition-country-input"
               type="text"
               name="country"
               autoComplete="country-name"
               placeholder="Country"
+              aria-invalid={Boolean(errors.country)}
               value={formData.country || ""}
-              onChange={(e) =>
-                updateFormData(
-                  "country",
-                  e.target.value
-                )
-              }
-              className={`
-                h-11
-                w-full
-                rounded-xl
-                border
-                bg-slate-50
-                pl-10
-                pr-4
-                text-sm
-                font-semibold
-                text-slate-900
-                outline-none
-                transition-all
-                placeholder:font-normal
-                placeholder:text-slate-400
-                focus:bg-white
-                focus:border-slate-900
-                ${
-                  errors.country
-                    ? "border-red-400"
-                    : "border-slate-200"
-                }
-              `}
+              onChange={(e) => updateFormData("country", e.target.value)}
+              className={`min-h-[46px] w-full rounded-xl border bg-white pr-4 pl-10 text-base text-[#192B3A] outline-none transition-colors sm:text-sm ${
+                errors.country
+                  ? "border-rose-500 ring-2 ring-rose-500/10"
+                  : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+              }`}
             />
           </div>
-
           {errors.country && (
-            <p className="mt-1 text-xs font-medium text-red-500">
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
               {errors.country}
             </p>
           )}
         </div>
 
-        {/* STATE */}
         <div>
-          <label className="mb-1.5 block text-sm font-bold text-slate-700">
-            State
-            <span className="ml-1 text-red-500">*</span>
+          <label
+            htmlFor="tuition-state-input"
+            className="mb-1.5 block text-sm font-medium text-[#192B3A]"
+          >
+            State <span className="text-[#B9684D]">*</span>
           </label>
-
           <div className="relative">
             <MapPinned
               size={16}
-              className="
-                pointer-events-none
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-400
-              "
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#65717C]"
             />
-
             <input
+              id="tuition-state-input"
               type="text"
               name="state"
               autoComplete="address-level1"
               placeholder="State"
+              aria-invalid={Boolean(errors.state)}
               value={formData.state || ""}
-              onChange={(e) =>
-                updateFormData(
-                  "state",
-                  e.target.value
-                )
-              }
-              className={`
-                h-11
-                w-full
-                rounded-xl
-                border
-                bg-slate-50
-                pl-10
-                pr-4
-                text-sm
-                font-semibold
-                text-slate-900
-                outline-none
-                transition-all
-                placeholder:font-normal
-                placeholder:text-slate-400
-                focus:bg-white
-                focus:border-slate-900
-                ${
-                  errors.state
-                    ? "border-red-400"
-                    : "border-slate-200"
-                }
-              `}
+              onChange={(e) => updateFormData("state", e.target.value)}
+              className={`min-h-[46px] w-full rounded-xl border bg-white pr-4 pl-10 text-base text-[#192B3A] outline-none transition-colors sm:text-sm ${
+                errors.state
+                  ? "border-rose-500 ring-2 ring-rose-500/10"
+                  : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+              }`}
             />
           </div>
-
           {errors.state && (
-            <p className="mt-1 text-xs font-medium text-red-500">
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
               {errors.state}
             </p>
           )}
         </div>
       </div>
 
-      {/* =====================================================
-          CITY + AREA
-      ====================================================== */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {/* CITY */}
+      {/* City, Area & Pincode */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <div>
-          <label className="mb-1.5 block text-sm font-bold text-slate-700">
-            City
-            <span className="ml-1 text-red-500">*</span>
+          <label
+            htmlFor="tuition-city-input"
+            className="mb-1.5 block text-sm font-medium text-[#192B3A]"
+          >
+            City <span className="text-[#B9684D]">*</span>
           </label>
-
           <div className="relative">
             <Building2
               size={16}
-              className="
-                pointer-events-none
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-400
-              "
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#65717C]"
             />
-
             <input
+              id="tuition-city-input"
               type="text"
               name="city"
               autoComplete="address-level2"
               placeholder="City"
+              aria-invalid={Boolean(errors.city)}
               value={formData.city || ""}
-              onChange={(e) =>
-                updateFormData(
-                  "city",
-                  e.target.value
-                )
-              }
-              className={`
-                h-11
-                w-full
-                rounded-xl
-                border
-                bg-slate-50
-                pl-10
-                pr-4
-                text-sm
-                font-semibold
-                text-slate-900
-                outline-none
-                transition-all
-                placeholder:font-normal
-                placeholder:text-slate-400
-                focus:bg-white
-                focus:border-slate-900
-                ${
-                  errors.city
-                    ? "border-red-400"
-                    : "border-slate-200"
-                }
-              `}
+              onChange={(e) => updateFormData("city", e.target.value)}
+              className={`min-h-[46px] w-full rounded-xl border bg-white pr-4 pl-10 text-base text-[#192B3A] outline-none transition-colors sm:text-sm ${
+                errors.city
+                  ? "border-rose-500 ring-2 ring-rose-500/10"
+                  : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+              }`}
             />
           </div>
-
           {errors.city && (
-            <p className="mt-1 text-xs font-medium text-red-500">
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
               {errors.city}
             </p>
           )}
         </div>
 
-        {/* AREA */}
         <div>
-          <label className="mb-1.5 block text-sm font-bold text-slate-700">
-            Area / Locality
-            <span className="ml-1 text-red-500">*</span>
+          <label
+            htmlFor="tuition-area-input"
+            className="mb-1.5 block text-sm font-medium text-[#192B3A]"
+          >
+            Area / Locality <span className="text-[#B9684D]">*</span>
           </label>
-
           <div className="relative">
             <MapPin
               size={16}
-              className="
-                pointer-events-none
-                absolute
-                left-4
-                top-1/2
-                -translate-y-1/2
-                text-slate-400
-              "
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#65717C]"
             />
-
             <input
+              id="tuition-area-input"
               type="text"
               name="address-level3"
               placeholder="Area or locality"
+              aria-invalid={Boolean(errors.area)}
               value={formData.area || ""}
-              onChange={(e) =>
-                updateFormData(
-                  "area",
-                  e.target.value
-                )
-              }
-              className={`
-                h-11
-                w-full
-                rounded-xl
-                border
-                bg-slate-50
-                pl-10
-                pr-4
-                text-sm
-                font-semibold
-                text-slate-900
-                outline-none
-                transition-all
-                placeholder:font-normal
-                placeholder:text-slate-400
-                focus:bg-white
-                focus:border-slate-900
-                ${
-                  errors.area
-                    ? "border-red-400"
-                    : "border-slate-200"
-                }
-              `}
+              onChange={(e) => updateFormData("area", e.target.value)}
+              className={`min-h-[46px] w-full rounded-xl border bg-white pr-4 pl-10 text-base text-[#192B3A] outline-none transition-colors sm:text-sm ${
+                errors.area
+                  ? "border-rose-500 ring-2 ring-rose-500/10"
+                  : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+              }`}
             />
           </div>
-
           {errors.area && (
-            <p className="mt-1 text-xs font-medium text-red-500">
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
               {errors.area}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="tuition-pincode-input"
+            className="mb-1.5 block text-sm font-medium text-[#192B3A]"
+          >
+            Pincode <span className="text-[#B9684D]">*</span>
+          </label>
+          <div className="relative">
+            <Mailbox
+              size={16}
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#65717C]"
+            />
+            <input
+              id="tuition-pincode-input"
+              type="text"
+              inputMode="numeric"
+              maxLength={6}
+              name="postal-code"
+              autoComplete="postal-code"
+              placeholder="6-digit pincode"
+              aria-invalid={Boolean(errors.pincode)}
+              value={formData.pincode || ""}
+              onChange={handlePincodeChange}
+              className={`min-h-[46px] w-full rounded-xl border bg-white pr-4 pl-10 text-base text-[#192B3A] outline-none transition-colors tabular-nums sm:text-sm ${
+                errors.pincode
+                  ? "border-rose-500 ring-2 ring-rose-500/10"
+                  : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+              }`}
+            />
+          </div>
+          {errors.pincode && (
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
+              {errors.pincode}
             </p>
           )}
         </div>
       </div>
 
-      {/* =====================================================
-          PINCODE
-      ====================================================== */}
-      <div>
-        <label className="mb-1.5 block text-sm font-bold text-slate-700">
-          Pincode
-          <span className="ml-1 text-red-500">*</span>
-        </label>
-
-        <div className="relative">
-          <Mailbox
-            size={17}
-            className="
-              pointer-events-none
-              absolute
-              left-4
-              top-1/2
-              -translate-y-1/2
-              text-slate-400
-            "
-          />
-
-          <input
-            type="text"
-            inputMode="numeric"
-            maxLength={6}
-            name="postal-code"
-            autoComplete="postal-code"
-            placeholder="Enter 6-digit pincode"
-            value={formData.pincode || ""}
-            onChange={handlePincodeChange}
-            className={`
-              h-11
-              w-full
-              rounded-xl
-              border
-              bg-slate-50
-              pl-10
-              pr-4
-              text-sm
-              font-semibold
-              tracking-wide
-              text-slate-900
-              outline-none
-              transition-all
-              placeholder:font-normal
-              placeholder:tracking-normal
-              placeholder:text-slate-400
-              focus:bg-white
-              focus:border-slate-900
-              ${
-                errors.pincode
-                  ? "border-red-400"
-                  : "border-slate-200"
-              }
-            `}
-          />
+      {formData.latitude && formData.longitude && (
+        <div className="flex items-center gap-3 rounded-xl border border-[#DDE5DC] bg-[#DDE5DC]/45 px-4 py-3 text-xs text-[#192B3A]">
+          <LocateFixed size={15} className="shrink-0" aria-hidden="true" />
+          <span className="font-medium">
+            Map coordinates captured ({Number(formData.latitude).toFixed(4)},{" "}
+            {Number(formData.longitude).toFixed(4)})
+          </span>
         </div>
-
-        {errors.pincode && (
-          <p className="mt-1 text-xs font-medium text-red-500">
-            {errors.pincode}
-          </p>
-        )}
-      </div>
-
-      {/* =====================================================
-          LOCATION STATUS
-      ====================================================== */}
-      {(formData.latitude && formData.longitude) && (
-        <motion.div
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="
-            flex
-            items-center
-            gap-3
-            rounded-xl
-            border
-            border-emerald-200
-            bg-emerald-50
-            px-4
-            py-3
-          "
-        >
-          <div className="
-            flex
-            h-8
-            w-8
-            shrink-0
-            items-center
-            justify-center
-            rounded-lg
-            bg-white
-            text-emerald-600
-            shadow-sm
-          ">
-            <LocateFixed size={16} />
-          </div>
-
-          <div className="min-w-0">
-            <p className="text-xs font-bold text-emerald-800">
-              Location coordinates captured
-            </p>
-
-            <p className="mt-0.5 truncate text-[10px] text-emerald-700">
-              {formData.latitude.toFixed(6)},{" "}
-              {formData.longitude.toFixed(6)}
-            </p>
-          </div>
-        </motion.div>
       )}
-
-      {/* =====================================================
-          PRIVACY / TRUST CARD
-      ====================================================== */}
-      <motion.div
-        whileHover={{ y: -1 }}
-        className="
-          rounded-2xl
-          border
-          border-blue-100
-          bg-blue-50/60
-          p-4
-        "
-      >
-        <div className="flex items-start gap-3">
-          <div
-            className="
-              flex
-              h-9
-              w-9
-              shrink-0
-              items-center
-              justify-center
-              rounded-lg
-              border
-              border-blue-100
-              bg-white
-              text-blue-600
-            "
-          >
-            <ShieldCheck size={18} />
-          </div>
-
-          <div>
-            <h3 className="text-sm font-bold text-slate-900">
-              Your location stays protected
-            </h3>
-
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Your address is used to find relevant local
-              tutors. Precise contact and location details
-              are handled securely through the platform.
-            </p>
-          </div>
-        </div>
-      </motion.div>
-    </motion.form>
+    </div>
   );
 }

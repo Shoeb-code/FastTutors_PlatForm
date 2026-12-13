@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   UserRound,
   Users,
@@ -11,6 +10,26 @@ import {
   Check,
 } from "lucide-react";
 
+const TUTOR_GENDERS = [
+  { label: "Any", value: "any", icon: Users },
+  { label: "Female", value: "female", icon: UserRound },
+  { label: "Male", value: "male", icon: UserRound },
+];
+
+const TEACHING_MODES = [
+  { label: "Home / Offline", value: "offline", icon: House },
+  { label: "Online", value: "online", icon: MonitorSmartphone },
+  { label: "Both", value: "both", icon: BadgeCheck },
+];
+
+const EXPERIENCE_LEVELS = [
+  "0-1 Years",
+  "1-3 Years",
+  "3-5 Years",
+  "5+ Years",
+  "Expert",
+];
+
 export default function TutorPreferenceStep({
   formData,
   updateFormData,
@@ -19,53 +38,6 @@ export default function TutorPreferenceStep({
   const [experienceOpen, setExperienceOpen] = useState(false);
   const experienceRef = useRef(null);
 
-  const tutorGender = [
-    {
-      label: "Male",
-      value: "male",
-      icon: UserRound,
-    },
-    {
-      label: "Female",
-      value: "female",
-      icon: UserRound,
-    },
-    {
-      label: "Any",
-      value: "any",
-      icon: Users,
-    },
-  ];
-
-  const teachingModes = [
-    {
-      label: "Online",
-      value: "online",
-      icon: MonitorSmartphone,
-    },
-    {
-      label: "Offline",
-      value: "offline",
-      icon: House,
-    },
-    {
-      label: "Both",
-      value: "both",
-      icon: BadgeCheck,
-    },
-  ];
-
-  const experienceLevels = [
-    "0-1 Years",
-    "1-3 Years",
-    "3-5 Years",
-    "5+ Years",
-    "Expert",
-  ];
-
-  /* -------------------------------------------------------
-     CLOSE EXPERIENCE DROPDOWN WHEN CLICKING OUTSIDE
-  ------------------------------------------------------- */
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -75,315 +47,198 @@ export default function TutorPreferenceStep({
         setExperienceOpen(false);
       }
     };
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setExperienceOpen(false);
+    };
 
     document.addEventListener("mousedown", handleClickOutside);
-
+    document.addEventListener("keydown", handleEscape);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
   const selectedExperience = formData.experienceRequired || "";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
-      className="space-y-5"
-    >
-      {/* =====================================================
-          HEADER
-      ====================================================== */}
+    <div className="space-y-6">
       <div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-50 px-2.5 py-1">
-          <BadgeCheck size={13} className="text-emerald-600" />
-          <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
-            Tutor Preferences
-          </span>
-        </div>
-
-        <h2 className="mt-2 text-lg font-black tracking-tight text-slate-900 sm:mt-3 sm:text-2xl">
-          What kind of tutor are you looking for?
-        </h2>
-
-        <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-slate-500 sm:text-[13px]">
-          Choose your preferred tutor profile and teaching format to help us
-          find a better match.
+        <h3 className="text-lg font-semibold tracking-tight text-[#192B3A] sm:text-xl">
+          Tutor preferences &amp; teaching mode
+        </h3>
+        <p className="mt-1 text-sm leading-relaxed text-[#65717C]">
+          Specify your preferred teaching format, tutor gender preference, and
+          experience level.
         </p>
       </div>
 
-      {/* =====================================================
-          GENDER + TEACHING MODE (SIDE-BY-SIDE ON MOBILE)
-      ====================================================== */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-8">
-        {/* ===================================================
-            PREFERRED TUTOR GENDER
-        ==================================================== */}
-        <div>
-          {/* Section Heading */}
-          <div className="mb-2">
-            <label className="block text-[15px] font-bold text-slate-800 sm:text-[16px]">
-              Tutor Gender 
-            </label>
-            <p className="mt-0.5 text-[12px] text-slate-500 sm:text-[14px]">
-              Choose preference
-            </p>
-          </div>
-
-          {/* Vertical Options */}
-          <div className="w-full sm:w-[50%] space-y-3 sm:space-y-4">
-            {tutorGender.map((item) => {
-              const isSelected = formData.preferredTutorGender === item.value;
-              const Icon = item.icon;
-
-              return (
-                <motion.button
-                  type="button"
-                  key={item.value}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() =>
-                    updateFormData("preferredTutorGender", item.value)
-                  }
-                  className={`group flex h-9 sm:h-10 w-full items-center gap-2 rounded-lg border px-2 sm:px-2.5 transition-all duration-200 ${
+      {/* Teaching Mode Selection Tiles */}
+      <div>
+        <span className="mb-2 block text-sm font-medium text-[#192B3A]">
+          Teaching Mode <span className="text-[#B9684D]">*</span>
+        </span>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {TEACHING_MODES.map((mode) => {
+            const isSelected = formData.teachingMode === mode.value;
+            const Icon = mode.icon;
+            return (
+              <button
+                key={mode.value}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => updateFormData("teachingMode", mode.value)}
+                className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+                  isSelected
+                    ? "border-[#192B3A] bg-[#192B3A] text-[#F7F5F0]"
+                    : "border-[#E6E2DA] bg-white text-[#192B3A] hover:border-[#192B3A]/40 hover:bg-[#F7F5F0]/50"
+                }`}
+              >
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                     isSelected
-                      ? "border-slate-900 bg-slate-900 text-white shadow-sm"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                      ? "bg-white/12 text-[#DDE5DC]"
+                      : "bg-[#F7F5F0] text-[#65717C]"
                   }`}
                 >
-                  {/* Icon */}
-                  <div
-                    className={`flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-md ${
-                      isSelected
-                        ? "bg-white/10 text-white"
-                        : "bg-slate-100 text-slate-500 group-hover:bg-slate-200"
-                    }`}
-                  >
-                    <Icon size={13} className="sm:hidden" />
-                    <Icon size={15} className="hidden sm:block" />
-                  </div>
-
-                  {/* Label */}
-                  <span className="text-[12px] font-semibold sm:text-[14px]">
-                    {item.label}
-                  </span>
-
-                  {/* Selected Check */}
-                  {isSelected && (
-                    <div className="ml-auto flex h-3.5 w-3.5 sm:h-4 sm:w-4 items-center justify-center rounded-full bg-white text-slate-900">
-                      <Check size={9} strokeWidth={3} className="sm:hidden" />
-                      <Check size={10} strokeWidth={3} className="hidden sm:block" />
-                    </div>
-                  )}
-                </motion.button>
-              );
-            })}
-          </div>
-
-          {/* Validation Error */}
-          {errors.preferredTutorGender && (
-            <p className="mt-1.5 text-[10px] font-medium text-red-600 sm:text-[11px]">
-              {errors.preferredTutorGender}
-            </p>
-          )}
+                  <Icon size={16} aria-hidden="true" />
+                </span>
+                <span className="text-sm font-medium">{mode.label}</span>
+              </button>
+            );
+          })}
         </div>
-
-        {/* ===================================================
-            TEACHING MODE
-        ==================================================== */}
-        <div>
-          {/* Section Heading */}
-          <div className="mb-2">
-            <label className="block text-[15px] font-bold text-slate-800 sm:text-[16px]">
-              Teaching Mode
-            </label>
-            <p className="mt-0.5 text-[12px] text-slate-500 sm:text-[14px]">
-              Select format
-            </p>
-          </div>
-
-          {/* Vertical Options */}
-          <div className="w-full sm:w-[60%]  space-y-3 sm:space-y-4">
-            {teachingModes.map((mode) => {
-              const isSelected = formData.teachingMode === mode.value;
-              const Icon = mode.icon;
-
-              return (
-                <motion.button
-                  type="button"
-                  key={mode.value}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => updateFormData("teachingMode", mode.value)}
-                  className={`group flex h-9 sm:h-10 w-full items-center gap-2 rounded-lg border px-2 sm:px-2.5 transition-all duration-200 ${
-                    isSelected
-                      ? "border-slate-900 bg-slate-900 text-white shadow-sm"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
-                  }`}
-                >
-                  {/* Icon */}
-                  <div
-                    className={`flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-md ${
-                      isSelected
-                        ? "bg-white/10 text-white"
-                        : "bg-slate-100 text-slate-500 group-hover:bg-slate-200"
-                    }`}
-                  >
-                    <Icon size={13} className="sm:hidden" />
-                    <Icon size={15} className="hidden sm:block" />
-                  </div>
-
-                  {/* Label */}
-                  <span className="text-[12px] font-semibold sm:text-[14px]">
-                    {mode.label}
-                  </span>
-
-                  {/* Selected Check */}
-                  {isSelected && (
-                    <div className="ml-auto flex h-3.5 w-3.5 sm:h-4 sm:w-4 items-center justify-center rounded-full bg-white text-slate-900">
-                      <Check size={9} strokeWidth={3} className="sm:hidden" />
-                      <Check size={10} strokeWidth={3} className="hidden sm:block" />
-                    </div>
-                  )}
-                </motion.button>
-              );
-            })}
-          </div>
-
-          {/* Validation Error */}
-          {errors.teachingMode && (
-            <p className="mt-1.5 text-[10px] font-medium text-red-600 sm:text-[11px]">
-              {errors.teachingMode}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* =====================================================
-          EXPERIENCE
-      ====================================================== */}
-      <div ref={experienceRef} className="relative">
-        <label className="mb-1.5 block text-[12px] font-bold text-slate-800 sm:text-[13px]">
-          Preferred Experience
-        </label>
-
-        {/* Dropdown Trigger */}
-        <button
-          type="button"
-          onClick={() => setExperienceOpen((prev) => !prev)}
-          className={`flex h-10 sm:h-11 w-full items-center justify-between rounded-xl border bg-white px-3 transition-all duration-200 ${
-            experienceOpen
-              ? "border-slate-900 ring-2 ring-slate-900/5"
-              : errors.experienceRequired
-              ? "border-red-400"
-              : "border-slate-200 hover:border-slate-300"
-          }`}
-        >
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Icon */}
-            <div
-              className={`flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-lg ${
-                selectedExperience
-                  ? "bg-slate-900 text-white"
-                  : "bg-slate-100 text-slate-500"
-              }`}
-            >
-              <Briefcase size={13} className="sm:hidden" />
-              <Briefcase size={14} className="hidden sm:block" />
-            </div>
-
-            {/* Value */}
-            <span
-              className={`text-[12px] font-bold sm:text-[13px] ${
-                selectedExperience ? "text-slate-900" : "text-slate-400"
-              }`}
-            >
-              {selectedExperience || "Select preferred experience"}
-            </span>
-          </div>
-
-          {/* Chevron */}
-          <ChevronDown
-            size={16}
-            className={`text-slate-400 transition-transform duration-200 ${
-              experienceOpen ? "rotate-180 text-slate-900" : ""
-            }`}
-          />
-        </button>
-
-        {/* =================================================
-            CUSTOM EXPERIENCE DROPDOWN
-        ================================================== */}
-        <AnimatePresence>
-          {experienceOpen && (
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: -5,
-                scale: 0.98,
-              }}
-              animate={{
-                opacity: 1,
-                y: 4,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: -5,
-                scale: 0.98,
-              }}
-              transition={{
-                duration: 0.15,
-              }}
-              className="absolute left-0 right-0 z-30 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10"
-            >
-              {/* Scrollable Options */}
-              <div className="max-h-44 overflow-y-auto overscroll-contain pr-1">
-                {experienceLevels.map((level) => {
-                  const isSelected = formData.experienceRequired === level;
-
-                  return (
-                    <button
-                      type="button"
-                      key={level}
-                      onClick={() => {
-                        updateFormData("experienceRequired", level);
-                        setExperienceOpen(false);
-                      }}
-                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12px] font-semibold sm:py-2.5 sm:text-[13px] transition-colors ${
-                        isSelected
-                          ? "bg-slate-900 text-white"
-                          : "text-slate-700 hover:bg-slate-50"
-                      }`}
-                    >
-                      <span>{level}</span>
-
-                      {isSelected && <Check size={14} strokeWidth={2.5} />}
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Validation Error */}
-        {errors.experienceRequired && (
-          <p className="mt-1.5 text-[10px] font-medium text-red-600 sm:text-[11px]">
-            {errors.experienceRequired}
+        {errors.teachingMode && (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.teachingMode}
           </p>
         )}
       </div>
 
-      {/* =====================================================
-          SUPPORTING INFORMATION
-      ====================================================== */}
-      <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 sm:py-2.5">
-        <BadgeCheck size={14} className="shrink-0 text-emerald-600 sm:text-[15px]" />
-        <p className="text-[10px] leading-relaxed text-slate-500 sm:text-[11px]">
-          These preferences help us match your tuition request with suitable
-          tutors.
-        </p>
+      {/* Preferred Tutor Gender Segmented Tiles */}
+      <div>
+        <span className="mb-2 block text-sm font-medium text-[#192B3A]">
+          Preferred Tutor Gender <span className="text-[#B9684D]">*</span>
+        </span>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {TUTOR_GENDERS.map((item) => {
+            const isSelected = formData.preferredTutorGender === item.value;
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.value}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() =>
+                  updateFormData("preferredTutorGender", item.value)
+                }
+                className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+                  isSelected
+                    ? "border-[#192B3A] bg-[#192B3A] text-[#F7F5F0]"
+                    : "border-[#E6E2DA] bg-white text-[#192B3A] hover:border-[#192B3A]/40 hover:bg-[#F7F5F0]/50"
+                }`}
+              >
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                    isSelected
+                      ? "bg-white/12 text-[#DDE5DC]"
+                      : "bg-[#F7F5F0] text-[#65717C]"
+                  }`}
+                >
+                  <Icon size={16} aria-hidden="true" />
+                </span>
+                <span className="text-sm font-medium">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        {errors.preferredTutorGender && (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.preferredTutorGender}
+          </p>
+        )}
       </div>
-    </motion.div>
+
+      {/* Experience Required Dropdown */}
+      <div ref={experienceRef} className="relative">
+        <label className="mb-1.5 block text-sm font-medium text-[#192B3A]">
+          Preferred Experience <span className="text-[#B9684D]">*</span>
+        </label>
+        <button
+          type="button"
+          aria-expanded={experienceOpen}
+          aria-haspopup="listbox"
+          onClick={() => setExperienceOpen((prev) => !prev)}
+          className={`flex min-h-[46px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl border bg-white px-3.5 text-left text-sm transition-colors ${
+            errors.experienceRequired
+              ? "border-rose-500 ring-2 ring-rose-500/10"
+              : experienceOpen
+              ? "border-[#192B3A] ring-2 ring-[#192B3A]/10"
+              : "border-[#E6E2DA] hover:border-[#192B3A]/40"
+          }`}
+        >
+          <span className="flex min-w-0 items-center gap-2.5">
+            <Briefcase
+              size={16}
+              className="shrink-0 text-[#65717C]"
+              aria-hidden="true"
+            />
+            <span
+              className={
+                selectedExperience
+                  ? "truncate font-medium text-[#192B3A]"
+                  : "truncate text-[#65717C]"
+              }
+            >
+              {selectedExperience || "Select preferred experience"}
+            </span>
+          </span>
+          <ChevronDown
+            size={16}
+            aria-hidden="true"
+            className={`shrink-0 text-[#65717C] transition-transform duration-150 ${
+              experienceOpen ? "rotate-180 text-[#192B3A]" : ""
+            }`}
+          />
+        </button>
+
+        {experienceOpen && (
+          <div
+            role="listbox"
+            className="absolute right-0 left-0 top-full z-40 mt-1.5 overflow-hidden rounded-xl border border-[#E6E2DA] bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(25,43,58,0.18)]"
+          >
+            {EXPERIENCE_LEVELS.map((level) => {
+              const isSelected = formData.experienceRequired === level;
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    updateFormData("experienceRequired", level);
+                    setExperienceOpen(false);
+                  }}
+                  className={`flex min-h-[40px] w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                    isSelected
+                      ? "bg-[#192B3A] font-semibold text-[#F7F5F0]"
+                      : "text-[#192B3A] hover:bg-[#F7F5F0]"
+                  }`}
+                >
+                  <span>{level}</span>
+                  {isSelected && <Check size={14} aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {errors.experienceRequired && (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.experienceRequired}
+          </p>
+        )}
+      </div>
+    </div>
   );
 }

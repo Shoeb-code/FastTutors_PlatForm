@@ -1,138 +1,88 @@
-import { motion } from "framer-motion";
-import {
-  IndianRupee,
-  BadgeDollarSign,
-  FileText,
-  CircleDollarSign,
-  Check,
-  Sparkles,
-} from "lucide-react";
+import { IndianRupee, Check } from "lucide-react";
 
-export default function BudgetStep({ formData, updateFormData }) {
-  const feeOptions = [
-    2500,
-    3000,
-    3500,
-    4000,
-    4500,
-    5000,
-    6000,
-    7000,
-    8000,
-  ];
+const FEE_OPTIONS = [2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 8000];
 
+export default function BudgetStep({
+  formData,
+  updateFormData,
+  errors = {},
+}) {
   const isNegotiable = formData.isNegotiable !== false;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, ease: "easeOut" }}
-      className="w-full space-y-6 sm:space-y-7"
-    >
-      {/* =========================================================
-          HEADER
-      ========================================================= */}
-      <div className="max-w-2xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
-          <BadgeDollarSign
-            size={14}
-            strokeWidth={2}
-            className="text-slate-700"
-          />
-
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600">
-            Budget & Expectations
-          </span>
-        </div>
-
-        <h2 className="mt-3 text-[21px] font-black tracking-[-0.025em] text-slate-950 sm:mt-4 sm:text-[30px]">
-          Set your tuition budget
-        </h2>
-
-        <p className="mt-1.5 max-w-xl text-[13px] leading-5 text-slate-500 sm:text-[14px] sm:leading-6">
-          Tell us what you are comfortable spending so we can match tutors
-          within your preferred budget.
+    <div className="space-y-6">
+      <div>
+        <h3 className="text-lg font-semibold tracking-tight text-[#192B3A] sm:text-xl">
+          Monthly budget &amp; learning notes
+        </h3>
+        <p className="mt-1 text-sm leading-relaxed text-[#65717C]">
+          Specify your expected monthly fee in INR and share any specific goals
+          or timings tutors should know.
         </p>
       </div>
 
-      {/* =========================================================
-          MAIN BUDGET SECTION
-      ========================================================= */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-5">
-        {/* SECTION HEADER */}
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <label className="block text-[13px] font-bold text-slate-900 sm:text-sm">
-              Monthly tuition budget
-            </label>
-
-            <p className="mt-0.5 text-[11px] text-slate-500 sm:text-xs">
-              Enter an amount or choose a suggested range
-            </p>
-          </div>
-
-          <div className="hidden items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 sm:flex">
-            <CircleDollarSign size={14} className="text-slate-500" />
-            <span className="text-[11px] font-semibold text-slate-500">
-              INR / month
-            </span>
-          </div>
-        </div>
-
-        {/* =====================================================
-            LARGE INPUT
-        ===================================================== */}
-        <div className="mt-4">
-          <div
-            className={`group relative flex h-[54px] items-center rounded-xl border bg-slate-50 transition-all duration-200 sm:h-[58px] ${
-              formData.fee
-                ? "border-slate-300 bg-white"
-                : "border-slate-200"
-            } focus-within:border-slate-900 focus-within:bg-white focus-within:ring-4 focus-within:ring-slate-900/[0.04]`}
+      {/* Monthly Budget Input */}
+      <div className="rounded-xl border border-[#E6E2DA] bg-[#F7F5F0]/75 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label
+            htmlFor="tuition-fee-input"
+            className="text-sm font-medium text-[#192B3A]"
           >
-            <div className="flex h-full w-11 shrink-0 items-center justify-center border-r border-slate-200">
-              <IndianRupee
-                size={17}
-                strokeWidth={2.2}
-                className="text-slate-500 transition-colors group-focus-within:text-slate-900"
-              />
-            </div>
-
-            <input
-              type="number"
-              min="0"
-              placeholder="Enter monthly budget"
-              value={formData.fee || ""}
-              onChange={(e) =>
-                updateFormData(
-                  "fee",
-                  e.target.value === "" ? "" : Number(e.target.value)
-                )
-              }
-              className="h-full w-full bg-transparent px-3 text-[18px] font-bold tracking-tight text-slate-950 outline-none placeholder:text-[15px] placeholder:font-medium placeholder:text-slate-400 sm:text-[20px]"
-            />
-
-            <span className="mr-4 hidden text-xs font-semibold text-slate-400 sm:block">
-              / month
-            </span>
-          </div>
+            Monthly Tuition Budget <span className="text-[#B9684D]">*</span>
+          </label>
+          <span className="rounded-md border border-[#E6E2DA] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#65717C]">
+            INR / month
+          </span>
         </div>
 
-        {/* =====================================================
-            QUICK BUDGETS
-        ===================================================== */}
-        <div className="mt-5">
-          <div className="mb-2.5 flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400">
-              Suggested budgets
-            </span>
+        <div
+          className={`mt-3 flex min-h-[52px] items-center overflow-hidden rounded-xl border bg-white transition-colors ${
+            errors.fee
+              ? "border-rose-500 ring-2 ring-rose-500/10"
+              : "border-[#E6E2DA] focus-within:border-[#192B3A] focus-within:ring-2 focus-within:ring-[#192B3A]/10"
+          }`}
+        >
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center border-r border-[#E6E2DA] bg-[#F7F5F0]/50 text-[#192B3A]">
+            <IndianRupee size={17} aria-hidden="true" />
+          </div>
+          <input
+            id="tuition-fee-input"
+            type="number"
+            inputMode="numeric"
+            min="0"
+            placeholder="Enter monthly budget"
+            aria-invalid={Boolean(errors.fee)}
+            value={formData.fee || ""}
+            onChange={(e) =>
+              updateFormData(
+                "fee",
+                e.target.value === "" ? "" : Number(e.target.value)
+              )
+            }
+            className="h-12 w-full bg-transparent px-3.5 text-base font-semibold text-[#192B3A] outline-none tabular-nums placeholder:font-normal placeholder:text-[#65717C]/65"
+          />
+          <span className="mr-4 shrink-0 text-xs font-medium text-[#65717C]">
+            / month
+          </span>
+        </div>
 
+        {errors.fee && (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.fee}
+          </p>
+        )}
+
+        {/* Quick Budget Presets */}
+        <div className="mt-4">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-[11px] font-semibold tracking-wider text-[#65717C] uppercase">
+              Suggested Monthly Budgets
+            </span>
             {formData.fee && (
               <button
                 type="button"
                 onClick={() => updateFormData("fee", "")}
-                className="text-[11px] font-semibold text-slate-400 transition-colors hover:text-slate-700"
+                className="cursor-pointer text-xs font-medium text-[#65717C] hover:text-[#192B3A]"
               >
                 Clear
               </button>
@@ -140,178 +90,102 @@ export default function BudgetStep({ formData, updateFormData }) {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {feeOptions.map((amount) => {
+            {FEE_OPTIONS.map((amount) => {
               const isSelected = Number(formData.fee) === amount;
-
               return (
-                <motion.button
+                <button
                   key={amount}
                   type="button"
-                  whileTap={{ scale: 0.97 }}
                   onClick={() => updateFormData("fee", amount)}
-                  className={`relative inline-flex h-9 items-center rounded-lg border px-3 text-[12px] font-bold transition-all duration-150 sm:h-10 sm:px-3.5 sm:text-[13px] ${
+                  className={`min-h-[38px] cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
                     isSelected
-                      ? "border-slate-900 bg-slate-900 text-white shadow-sm"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                      ? "border-[#192B3A] bg-[#192B3A] text-[#F7F5F0]"
+                      : "border-[#E6E2DA] bg-white text-[#192B3A] hover:border-[#192B3A]/40"
                   }`}
                 >
-                  {isSelected && (
-                    <Check
-                      size={13}
-                      strokeWidth={2.5}
-                      className="mr-1.5"
-                    />
-                  )}
-
                   ₹{amount.toLocaleString("en-IN")}
-                </motion.button>
+                </button>
               );
             })}
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* =========================================================
-          NEGOTIABILITY
-      ========================================================= */}
-      <section>
-        <div className="mb-2.5">
-          <label className="block text-[13px] font-bold text-slate-900 sm:text-sm">
-            Is your budget negotiable?
-          </label>
-
-          <p className="mt-0.5 text-[11px] text-slate-500 sm:text-xs">
-            Let tutors know how flexible your budget is.
-          </p>
-        </div>
-
-        <div className="inline-flex w-full max-w-[420px] rounded-xl border border-slate-200 bg-slate-100/70 p-1">
-          {/* YES */}
+      {/* Budget Flexibility Segmented Toggle */}
+      <div>
+        <span className="mb-2 block text-sm font-medium text-[#192B3A]">
+          Budget Flexibility
+        </span>
+        <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#E6E2DA] bg-[#F7F5F0] p-1.5">
           <button
             type="button"
+            aria-pressed={isNegotiable}
             onClick={() => updateFormData("isNegotiable", true)}
-            className={`relative flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-3 text-[12px] font-bold transition-all duration-200 sm:text-[13px] ${
+            className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors ${
               isNegotiable
-                ? "bg-white text-slate-950 shadow-sm ring-1 ring-slate-200"
-                : "text-slate-500 hover:text-slate-700"
+                ? "bg-[#192B3A] text-[#F7F5F0]"
+                : "text-[#65717C] hover:text-[#192B3A]"
             }`}
           >
-            {isNegotiable && (
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-white">
-                <Check size={11} strokeWidth={3} />
-              </span>
-            )}
-
-            {!isNegotiable && (
-              <CircleDollarSign
-                size={15}
-                className="text-slate-400"
-              />
-            )}
-
-            Flexible
+            {isNegotiable && <Check size={14} aria-hidden="true" />}
+            <span>Flexible / Negotiable</span>
           </button>
 
-          {/* NO */}
           <button
             type="button"
+            aria-pressed={!isNegotiable}
             onClick={() => updateFormData("isNegotiable", false)}
-            className={`relative flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-3 text-[12px] font-bold transition-all duration-200 sm:text-[13px] ${
+            className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors ${
               !isNegotiable
-                ? "bg-white text-slate-950 shadow-sm ring-1 ring-slate-200"
-                : "text-slate-500 hover:text-slate-700"
+                ? "bg-[#192B3A] text-[#F7F5F0]"
+                : "text-[#65717C] hover:text-[#192B3A]"
             }`}
           >
-            {!isNegotiable && (
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-white">
-                <Check size={11} strokeWidth={3} />
-              </span>
-            )}
-
-            {isNegotiable && (
-              <CircleDollarSign
-                size={15}
-                className="text-slate-400"
-              />
-            )}
-
-            Fixed budget
+            {!isNegotiable && <Check size={14} aria-hidden="true" />}
+            <span>Fixed budget</span>
           </button>
         </div>
-      </section>
+      </div>
 
-      {/* =========================================================
-          ADDITIONAL NOTES
-      ========================================================= */}
-      <section>
-        <div className="mb-2.5 flex items-end justify-between gap-3">
-          <div>
-            <label className="block text-[13px] font-bold text-slate-900 sm:text-sm">
-              Additional notes
-              <span className="ml-1.5 font-normal text-slate-400">
-                Optional
-              </span>
-            </label>
-
-            <p className="mt-0.5 text-[11px] text-slate-500 sm:text-xs">
-              Share anything tutors should know about your expectations.
-            </p>
-          </div>
-
-          <FileText
-            size={15}
-            className="mb-1 hidden text-slate-400 sm:block"
-          />
+      {/* Requirement Description */}
+      <div>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <label
+            htmlFor="tuition-description-input"
+            className="block text-sm font-medium text-[#192B3A]"
+          >
+            Requirement Description <span className="text-[#B9684D]">*</span>
+          </label>
+          <span className="text-xs text-[#65717C] tabular-nums">
+            {(formData.description || "").length}/500
+          </span>
         </div>
 
-        <div className="relative">
-          <textarea
-            rows={3}
-            maxLength={500}
-            placeholder="For example: Looking for CBSE Class 10 Maths board preparation..."
-            value={formData.description || ""}
-            onChange={(e) =>
-              updateFormData("description", e.target.value)
-            }
-            className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[13px] font-medium leading-5 text-slate-900 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-900/[0.04]"
-          />
+        <textarea
+          id="tuition-description-input"
+          rows={4}
+          maxLength={500}
+          aria-invalid={Boolean(errors.description)}
+          placeholder="Example: Looking for CBSE Class 10 Mathematics support in the evening, 4 days a week..."
+          value={formData.description || ""}
+          onChange={(e) => updateFormData("description", e.target.value)}
+          className={`w-full rounded-xl border bg-white p-3.5 text-base leading-relaxed text-[#192B3A] outline-none transition-colors placeholder:text-[#65717C]/65 sm:text-sm ${
+            errors.description
+              ? "border-rose-500 ring-2 ring-rose-500/10"
+              : "border-[#E6E2DA] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
+          }`}
+        />
 
-          <div className="pointer-events-none absolute bottom-2.5 right-3.5">
-            <span className="text-[10px] font-medium text-slate-400">
-              {(formData.description || "").length}/500
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          SMART MATCHING INFO
-      ========================================================= */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.15 }}
-        className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 sm:p-4"
-      >
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm">
-          <Sparkles
-            size={15}
-            strokeWidth={2}
-            className="text-slate-700"
-          />
-        </div>
-
-        <div className="min-w-0">
-          <h3 className="text-[12px] font-bold text-slate-900 sm:text-[13px]">
-            Better budget details improve matching
-          </h3>
-
-          <p className="mt-0.5 max-w-2xl text-[11px] leading-4.5 text-slate-500 sm:text-xs sm:leading-5">
-            Your budget and flexibility preferences help tutors understand
-            the opportunity before responding.
+        {errors.description ? (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.description}
           </p>
-        </div>
-      </motion.div>
-    </motion.div>
+        ) : (
+          <p className="mt-1.5 text-xs text-[#65717C]">
+            Share preferred days, timing, exam focus, or learning goals.
+          </p>
+        )}
+      </div>
+    </div>
   );
 }

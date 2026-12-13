@@ -1,407 +1,224 @@
-import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import PostTuition3DIcon from "./PostTuition3DIcons";
 
 export default function StepProgress({
   currentStep,
   totalSteps,
   stepTitles,
+  onStepSelect,
 }) {
-  const activeMobileTabRef = useRef(null);
-
   const denominator = Math.max(1, totalSteps - 1);
-
-  const progress =
-    (Math.max(0, currentStep - 1) / denominator) * 100;
-
-  useEffect(() => {
-    if (activeMobileTabRef.current) {
-      activeMobileTabRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
-  }, [currentStep]);
-
-  /*
-   * Each step gets its own visual identity.
-   * The index cycles through these colors automatically.
-   */
-  const iconStyles = [
-    {
-      bg: "bg-blue-50",
-      border: "border-blue-100",
-      icon: "text-blue-600",
-      activeBg: "bg-blue-600",
-      activeShadow: "shadow-blue-600/25",
-    },
-    {
-      bg: "bg-violet-50",
-      border: "border-violet-100",
-      icon: "text-violet-600",
-      activeBg: "bg-violet-600",
-      activeShadow: "shadow-violet-600/25",
-    },
-    {
-      bg: "bg-amber-50",
-      border: "border-amber-100",
-      icon: "text-amber-600",
-      activeBg: "bg-amber-500",
-      activeShadow: "shadow-amber-500/25",
-    },
-    {
-      bg: "bg-emerald-50",
-      border: "border-emerald-100",
-      icon: "text-emerald-600",
-      activeBg: "bg-emerald-600",
-      activeShadow: "shadow-emerald-600/25",
-    },
-    {
-      bg: "bg-rose-50",
-      border: "border-rose-100",
-      icon: "text-rose-600",
-      activeBg: "bg-rose-600",
-      activeShadow: "shadow-rose-600/25",
-    },
-    {
-      bg: "bg-cyan-50",
-      border: "border-cyan-100",
-      icon: "text-cyan-600",
-      activeBg: "bg-cyan-600",
-      activeShadow: "shadow-cyan-600/25",
-    },
-  ];
+  const progress = Math.round(
+    (Math.max(0, currentStep - 1) / denominator) * 100
+  );
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
-
-      {/* =====================================================
-          HEADER
-      ====================================================== */}
-      <div className="border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
-        <div className="flex items-center justify-between gap-4">
-
-          {/* TITLE */}
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:text-[11px]">
-                Tuition Setup
-              </p>
-            </div>
-
-            <h2 className="mt-1 text-base font-black tracking-tight text-slate-950 sm:text-xl">
-              Post Tuition Requirement
-            </h2>
-          </div>
-
-          {/* STEP COUNTER */}
-          <motion.div
-            key={currentStep}
-            initial={{ opacity: 0, scale: 0.9, y: 4 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
-            className="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 shadow-sm"
-          >
-            <span className="text-[11px] font-bold text-slate-900 sm:text-xs">
-              {String(currentStep).padStart(2, "0")}
-            </span>
-
-            <span className="text-[10px] font-medium text-slate-400">
-              /
-            </span>
-
-            <span className="text-[10px] font-semibold text-slate-500 sm:text-xs">
-              {String(totalSteps).padStart(2, "0")}
-            </span>
-          </motion.div>
+    <section
+      aria-label="Requirement Progress"
+      className="rounded-2xl border border-[#E6E2DA] bg-white p-5 shadow-[0_14px_38px_-24px_rgba(25,43,58,0.14)] sm:p-6"
+    >
+      {/* Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E2DA]/80 pb-4">
+        <div>
+          <h2 className="text-base font-semibold tracking-tight text-[#192B3A] sm:text-lg">
+            Requirement Progress
+          </h2>
+          <p className="mt-0.5 text-xs text-[#65717C] sm:text-[13px]">
+            Guided 6-step requirement setup
+          </p>
         </div>
 
-        {/* =====================================================
-            PREMIUM PROGRESS BAR
-        ====================================================== */}
-        <div className="mt-4">
-          <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-slate-400">
-              Progress
-            </span>
-
-            <motion.span
-              key={Math.round(progress)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-[10px] font-bold text-slate-700"
-            >
-              {Math.round(progress)}%
-            </motion.span>
-          </div>
-
-          <div className="relative h-1.5 overflow-hidden rounded-full bg-slate-100">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{
-                duration: 0.5,
-                ease: "easeOut",
-              }}
-              className="relative h-full rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-emerald-500"
-            >
-              {/* Moving highlight */}
-              <motion.div
-                animate={{
-                  x: ["-100%", "300%"],
-                }}
-                transition={{
-                  duration: 1.8,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute inset-y-0 w-16 bg-white/30 blur-sm"
-              />
-            </motion.div>
-          </div>
+        <div className="flex items-center gap-2.5">
+          <span className="rounded-full border border-[#E6E2DA] bg-[#F7F5F0] px-3 py-1 text-xs font-semibold text-[#192B3A] tabular-nums">
+            Step {currentStep} of {totalSteps}
+          </span>
         </div>
       </div>
 
-      {/* =====================================================
-          DESKTOP STEPPER
-      ====================================================== */}
-      <div className="hidden px-6 py-7 lg:block">
-        <div className="relative flex items-start justify-between">
+      {/* DESKTOP & TABLET: CONNECTED 3D HORIZONTAL JOURNEY */}
+      <nav aria-label="Tuition posting steps" className="mt-6 hidden md:block">
+        <div className="relative">
+          {/* Background Track & Animated Progress Line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[26px] right-[8%] left-[8%] h-[3px] rounded-full bg-[#EFECE5]"
+          >
+            <div
+              style={{ width: `${progress}%` }}
+              className="h-full rounded-full bg-gradient-to-r from-[#192B3A] via-[#B9684D] to-[#B9684D] transition-all duration-300 ease-out motion-reduce:transition-none"
+            />
+          </div>
 
-          {/* BACKGROUND CONNECTION LINE */}
-          <div className="absolute left-[7%] right-[7%] top-6 h-px bg-slate-200" />
+          <ol className="relative z-10 grid grid-cols-6 gap-2 lg:gap-3">
+            {stepTitles.map((step, idx) => {
+              const stepNum = idx + 1;
+              const isActive = stepNum === currentStep;
+              const isCompleted = stepNum < currentStep;
+              const canJump = isCompleted && typeof onStepSelect === "function";
 
-          {/* ACTIVE CONNECTION LINE */}
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{
-              width: `${Math.max(
-                0,
-                Math.min(100, progress)
-              ) * 0.86}%`,
-            }}
-            transition={{
-              duration: 0.5,
-              ease: "easeOut",
-            }}
-            className="absolute left-[7%] top-6 h-px bg-gradient-to-r from-blue-500 via-violet-500 to-emerald-500"
-          />
+              return (
+                <li key={step.title} className="min-w-0">
+                  <button
+                    type="button"
+                    disabled={!canJump}
+                    onClick={() => canJump && onStepSelect(stepNum)}
+                    aria-current={isActive ? "step" : undefined}
+                    className={`group flex w-full flex-col items-center rounded-2xl px-1.5 py-1 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] ${
+                      canJump ? "cursor-pointer" : "cursor-default"
+                    }`}
+                  >
+                    {/* 3D Step Pedestal */}
+                    <div className="relative">
+                      <div
+                        className={`flex h-13 w-13 items-center justify-center rounded-2xl border p-1 transition-all duration-200 motion-reduce:transition-none ${
+                          isActive
+                            ? "-translate-y-1 border-[#B9684D] bg-[#F7F5F0] shadow-[0_14px_26px_-12px_rgba(185,104,77,0.45)] ring-4 ring-[#F7F5F0]"
+                            : isCompleted
+                            ? "border-[#DDE5DC] bg-white shadow-[0_8px_18px_-10px_rgba(25,43,58,0.16)] group-hover:-translate-y-0.5"
+                            : "border-[#E6E2DA] bg-[#F7F5F0]/75 opacity-70"
+                        }`}
+                      >
+                        <PostTuition3DIcon
+                          iconKey={step.iconKey}
+                          className={`h-10 w-10 transition-transform duration-200 motion-reduce:transform-none ${
+                            isActive ? "scale-105" : ""
+                          }`}
+                        />
+                      </div>
 
-          {stepTitles.map((item, index) => {
-            const step = index + 1;
-            const isActive = currentStep === step;
-            const isCompleted = currentStep > step;
+                      {/* Status Badge Corner */}
+                      {isCompleted && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -right-1.5 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#192B3A] text-white shadow-xs"
+                        >
+                          <Check size={10} strokeWidth={3} />
+                        </span>
+                      )}
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -right-1.5 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#B9684D] text-[9px] font-bold text-white shadow-xs"
+                        >
+                          {stepNum}
+                        </span>
+                      )}
+                    </div>
 
-            const Icon = item?.icon;
+                    {/* Step Title */}
+                    <span
+                      className={`mt-2.5 line-clamp-2 text-[11.5px] leading-tight lg:text-xs ${
+                        isActive
+                          ? "font-semibold text-[#192B3A]"
+                          : isCompleted
+                          ? "font-medium text-[#192B3A]"
+                          : "font-medium text-[#65717C]"
+                      }`}
+                    >
+                      {step.shortTitle || step.title}
+                    </span>
 
-            const colors =
-              iconStyles[index % iconStyles.length];
+                    <span
+                      className={`mt-0.5 text-[10px] font-medium ${
+                        isActive
+                          ? "text-[#B9684D]"
+                          : isCompleted
+                          ? "text-[#4D8B6F]"
+                          : "text-[#65717C]/75"
+                      }`}
+                    >
+                      {isActive
+                        ? "In progress"
+                        : isCompleted
+                        ? "Completed"
+                        : `Step ${stepNum}`}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </nav>
+
+      {/* MOBILE: VERTICAL CONNECTED 3D TIMELINE */}
+      <nav aria-label="Tuition posting steps" className="mt-5 md:hidden">
+        <ol className="relative space-y-3">
+          {/* Vertical Connecting Line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-5 bottom-5 left-5 w-[2px] bg-[#E6E2DA]"
+          >
+            <div
+              style={{ height: `${progress}%` }}
+              className="w-full bg-[#B9684D] transition-all duration-300 motion-reduce:transition-none"
+            />
+          </div>
+
+          {stepTitles.map((step, idx) => {
+            const stepNum = idx + 1;
+            const isActive = stepNum === currentStep;
+            const isCompleted = stepNum < currentStep;
+            const canJump = isCompleted && typeof onStepSelect === "function";
 
             return (
-              <div
-                key={item.title}
-                className="relative z-10 flex flex-1 flex-col items-center"
-              >
-
-                {/* ICON */}
-                <motion.div
-                  initial={false}
-                  animate={{
-                    scale: isActive ? 1.06 : 1,
-                    y: isActive ? -1 : 0,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 400,
-                    damping: 25,
-                  }}
-                  className={`
-                    relative flex h-12 w-12 items-center justify-center
-                    rounded-2xl border transition-all duration-300
-                    ${
-                      isCompleted
-                        ? "border-slate-900 bg-slate-900 text-white shadow-lg shadow-slate-900/15"
-                        : isActive
-                        ? `${colors.activeBg} border-transparent text-white shadow-lg ${colors.activeShadow}`
-                        : `${colors.bg} ${colors.border} ${colors.icon}`
-                    }
-                  `}
+              <li key={step.title} className="relative">
+                <button
+                  type="button"
+                  disabled={!canJump}
+                  onClick={() => canJump && onStepSelect(stepNum)}
+                  aria-current={isActive ? "step" : undefined}
+                  className={`flex w-full items-center gap-3.5 rounded-xl border p-2.5 text-left transition-colors ${
+                    isActive
+                      ? "border-[#B9684D]/60 bg-[#F7F5F0]"
+                      : isCompleted
+                      ? "cursor-pointer border-[#DDE5DC] bg-white hover:border-[#192B3A]/30"
+                      : "cursor-default border-[#E6E2DA]/70 bg-white/60 opacity-75"
+                  }`}
                 >
-                  {/* Active glow */}
-                  {isActive && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className={`absolute inset-0 rounded-2xl ${colors.activeBg} opacity-20 blur-md`}
-                    />
-                  )}
-
-                  <div className="relative z-10">
-                    {isCompleted ? (
-                      <Check size={18} strokeWidth={2.8} />
-                    ) : Icon ? (
-                      <Icon size={19} strokeWidth={2.2} />
-                    ) : (
-                      <span className="text-sm font-black">
-                        {step}
-                      </span>
-                    )}
+                  <div className="relative z-10 shrink-0">
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border bg-white p-0.5 shadow-xs ${
+                        isActive
+                          ? "border-[#B9684D]"
+                          : isCompleted
+                          ? "border-[#192B3A]/25"
+                          : "border-[#E6E2DA]"
+                      }`}
+                    >
+                      <PostTuition3DIcon
+                        iconKey={step.iconKey}
+                        className="h-8 w-8"
+                      />
+                    </div>
                   </div>
-                </motion.div>
 
-                {/* STEP NUMBER */}
-                <span
-                  className={`
-                    mt-3 text-[9px] font-bold uppercase tracking-[0.16em]
-                    ${
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[10.5px] font-semibold tracking-wider text-[#65717C] uppercase">
+                      Step {String(stepNum).padStart(2, "0")}
+                    </p>
+                    <p className="truncate text-sm font-semibold text-[#192B3A]">
+                      {step.title}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
                       isActive
-                        ? "text-slate-900"
+                        ? "bg-[#B9684D] text-white"
                         : isCompleted
-                        ? "text-slate-500"
-                        : "text-slate-400"
-                    }
-                  `}
-                >
-                  Step {String(step).padStart(2, "0")}
-                </span>
-
-                {/* TITLE */}
-                <p
-                  className={`
-                    mt-0.5 max-w-[110px] text-center text-xs font-bold
-                    ${
-                      isActive
-                        ? "text-slate-950"
-                        : isCompleted
-                        ? "text-slate-600"
-                        : "text-slate-400"
-                    }
-                  `}
-                >
-                  {item.title}
-                </p>
-
-                {/* ACTIVE DOT */}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeStepDot"
-                    className={`mt-2 h-1 w-1 rounded-full ${colors.activeBg}`}
-                  />
-                )}
-              </div>
+                        ? "bg-[#DDE5DC] text-[#192B3A]"
+                        : "bg-[#F7F5F0] text-[#65717C]"
+                    }`}
+                  >
+                    {isActive ? "Active" : isCompleted ? "Done" : "Next"}
+                  </span>
+                </button>
+              </li>
             );
           })}
-        </div>
-      </div>
-
-      {/* =====================================================
-          MOBILE STEPPER
-      ====================================================== */}
-      <div className="scrollbar-none flex gap-2 overflow-x-auto px-3 py-3 lg:hidden">
-
-        {stepTitles.map((item, index) => {
-          const step = index + 1;
-          const isActive = currentStep === step;
-          const isCompleted = currentStep > step;
-
-          const Icon = item?.icon;
-
-          const colors =
-            iconStyles[index % iconStyles.length];
-
-          return (
-            <motion.div
-              ref={
-                isActive
-                  ? activeMobileTabRef
-                  : null
-              }
-              whileTap={{ scale: 0.97 }}
-              key={item.title}
-              className={`
-                relative flex min-w-[145px] shrink-0 items-center
-                gap-3 rounded-2xl border p-2.5
-                transition-all duration-300
-                ${
-                  isActive
-                    ? "border-slate-900 bg-slate-950 text-white shadow-lg shadow-slate-900/10"
-                    : isCompleted
-                    ? "border-slate-200 bg-slate-50"
-                    : "border-slate-100 bg-white"
-                }
-              `}
-            >
-
-              {/* MOBILE ICON */}
-              <div
-                className={`
-                  flex h-9 w-9 shrink-0 items-center justify-center
-                  rounded-xl border transition-all
-                  ${
-                    isCompleted
-                      ? "border-slate-900 bg-slate-900 text-white"
-                      : isActive
-                      ? `${colors.activeBg} border-transparent text-white`
-                      : `${colors.bg} ${colors.border} ${colors.icon}`
-                  }
-                `}
-              >
-                {isCompleted ? (
-                  <Check size={15} strokeWidth={2.8} />
-                ) : Icon ? (
-                  <Icon size={16} strokeWidth={2.2} />
-                ) : (
-                  <span className="text-xs font-black">
-                    {step}
-                  </span>
-                )}
-              </div>
-
-              {/* TEXT */}
-              <div className="min-w-0">
-                <p
-                  className={`
-                    text-[8px] font-bold uppercase tracking-[0.15em]
-                    ${
-                      isActive
-                        ? "text-white/50"
-                        : "text-slate-400"
-                    }
-                  `}
-                >
-                  Step {String(step).padStart(2, "0")}
-                </p>
-
-                <p
-                  className={`
-                    mt-0.5 truncate text-xs font-bold
-                    ${
-                      isActive
-                        ? "text-white"
-                        : isCompleted
-                        ? "text-slate-800"
-                        : "text-slate-500"
-                    }
-                  `}
-                >
-                  {item.title}
-                </p>
-              </div>
-
-              {/* ACTIVE INDICATOR */}
-              {isActive && (
-                <motion.div
-                  layoutId="mobileActiveIndicator"
-                  className="absolute bottom-1.5 left-1/2 h-0.5 w-6 -translate-x-1/2 rounded-full bg-white/70"
-                />
-              )}
-            </motion.div>
-          );
-        })}
-      </div>
-    </div>
+        </ol>
+      </nav>
+    </section>
   );
 }
