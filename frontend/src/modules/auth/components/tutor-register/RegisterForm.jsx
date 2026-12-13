@@ -1,132 +1,217 @@
-// src/modules/auth/components/RegisterForm.jsx
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { User, Mail, Phone, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useAuth } from "../../../../context/AuthContext";
 import AuthInput from "./AuthInput";
 import AuthAlert from "./AuthAlert";
 
-const RegisterForm = ({ setStep, setEmail }) => {
+export default function RegisterForm({ setStep, setEmail }) {
   const { registerUser, loading } = useAuth();
-  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "", password: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+  });
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       setErrorMessage("");
-      if (!formData.name || !formData.email || !formData.phone || !formData.password) return setErrorMessage("All fields are required");
-      if (formData.password.length < 6) return setErrorMessage("Password must be at least 6 characters");
-      await registerUser({ ...formData, role: "tutor" });
-      setEmail(formData.email);
+      const trimmedName = formData.name.trim();
+      const trimmedEmail = formData.email.trim();
+      const trimmedPhone = formData.phone.trim();
+
+      if (!trimmedName || !trimmedEmail || !trimmedPhone || !formData.password) {
+        setErrorMessage("Please fill in all required fields.");
+        return;
+      }
+      if (formData.password.length < 6) {
+        setErrorMessage("Password must be at least 6 characters.");
+        return;
+      }
+
+      await registerUser({
+        name: trimmedName,
+        email: trimmedEmail,
+        phone: trimmedPhone,
+        password: formData.password,
+        role: "tutor",
+      });
+      setEmail(trimmedEmail);
       setStep("verify-otp");
     } catch (error) {
-      setErrorMessage(error.message || "Something went wrong");
+      const msg =
+        typeof error === "string"
+          ? error
+          : error?.message || "Unable to create account right now. Please try again.";
+      setErrorMessage(msg);
     }
   };
 
   return (
-    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md mx-auto px-1">
-      <div className="mb-6">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900 mb-1.5">Create Tutor Account</h2>
-        <p className="text-sm font-normal text-slate-600">Start your teaching journey today</p>
-      </div>
+    <div className="w-full">
+      {/* Clean Form Header */}
+      <header className="mb-7">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B9684D]">
+          JOIN FASTTUTORS
+        </p>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {errorMessage && 
-        <AuthAlert
-         type="error"
-          message={errorMessage} />}
-        
-        <AuthInput
-         icon={<User size={18} className="text-blue-500" />} 
-         placeholder="Full Name" 
-         name="name" 
-         value={formData.name} 
-         onChange={handleChange} />
+        <h1 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#192B3A] sm:text-[1.75rem]">
+          Create your tutor account
+        </h1>
 
-        <AuthInput
-         icon={<Mail size={18} className="text-red-600" />} 
-         placeholder="Email Address"
-         type="email"
-         name="email"
-         value={formData.email}
-         onChange={handleChange} />
+        <p className="mt-1.5 text-sm leading-relaxed text-[#65717C]">
+          A few details to get your teaching journey started.
+        </p>
+      </header>
 
-        <AuthInput 
-        icon={<Phone size={18} className="text-green-700" />} 
-        placeholder="Phone Number" 
-        name="phone" 
-        value={formData.phone} 
-        onChange={handleChange} />
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {errorMessage && <AuthAlert type="error" message={errorMessage} />}
 
-        <div className="flex items-center rounded-xl border border-slate-200 bg-white px-4 py-3.5 focus-within:border-black transition-all">
+        {/* Group 1: Personal Information */}
+        <fieldset className="space-y-4">
+          <legend className="mb-1 w-full border-b border-[#E6E2DA] pb-2 text-xs font-semibold tracking-wide text-[#65717C]">
+            Personal Information
+          </legend>
 
-          <Lock size={18} 
-          className="mr-3 text-violet-600 shrink-0" />
+          <AuthInput
+            id="tutor-register-name"
+            label="Full name"
+            required
+            placeholder="e.g. Aarav Sharma"
+            name="name"
+            autoComplete="name"
+            value={formData.name}
+            onChange={handleChange}
+          />
 
-          <input 
-          type={showPassword ? "text" : "password"} 
-          name="password" 
-          value={formData.password} 
-          onChange={handleChange} 
-          placeholder="Password" 
-          className="w-full bg-transparent text-sm text-black outline-none" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <AuthInput
+              id="tutor-register-email"
+              label="Email address"
+              required
+              placeholder="name@example.com"
+              type="email"
+              name="email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
+            />
 
-          <button 
-          type="button" 
-          onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-black shrink-0 ml-2">
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-          </button>
-        </div>
+            <AuthInput
+              id="tutor-register-phone"
+              label="Phone number"
+              required
+              placeholder="+91 98765 43210"
+              type="tel"
+              inputMode="tel"
+              name="phone"
+              autoComplete="tel"
+              value={formData.phone}
+              onChange={handleChange}
+            />
+          </div>
+        </fieldset>
 
-        <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <input 
-          type="checkbox" 
-          required id="terms" 
-          className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-black" />
-          <label 
-          htmlFor="terms" 
-          className="text-[14px] sm:text-[16px] leading-6 text-slate-600">
-            I agree to 
-            <a href="/terms-and-conditions" 
-            className="font-semibold text-black underline underline-offset-4">   Terms </a> and 
-            <a href="/privacy-policy" 
-            className="font-semibold text-black underline underline-offset-4"> Privacy</a>
+        {/* Group 2: Account Security */}
+        <fieldset className="space-y-4">
+          <legend className="mb-1 w-full border-b border-[#E6E2DA] pb-2 text-xs font-semibold tracking-wide text-[#65717C]">
+            Account Security
+          </legend>
+
+          <AuthInput
+            id="tutor-register-password"
+            label="Password"
+            required
+            type={showPassword ? "text" : "password"}
+            name="password"
+            autoComplete="new-password"
+            placeholder="At least 6 characters"
+            value={formData.password}
+            onChange={handleChange}
+            helperText="Use a strong password with at least 6 characters."
+            rightElement={
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="flex h-9 w-9 items-center justify-center rounded-md text-[#65717C] transition-colors hover:bg-[#F7F5F0] hover:text-[#192B3A] cursor-pointer"
+              >
+                {showPassword ? (
+                  <EyeOff size={16} aria-hidden="true" />
+                ) : (
+                  <Eye size={16} aria-hidden="true" />
+                )}
+              </button>
+            }
+          />
+        </fieldset>
+
+        {/* Terms & Privacy Consent */}
+        <div className="flex items-start gap-2.5 pt-0.5">
+          <input
+            type="checkbox"
+            required
+            id="tutor-register-terms"
+            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#E6E2DA] accent-[#192B3A]"
+          />
+          <label
+            htmlFor="tutor-register-terms"
+            className="text-xs leading-relaxed text-[#65717C] sm:text-[13px]"
+          >
+            I agree to the FastTutors{" "}
+            <Link
+              to="/terms-and-conditions"
+              className="font-medium text-[#192B3A] underline underline-offset-4 hover:text-[#B9684D]"
+            >
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link
+              to="/privacy-policy"
+              className="font-medium text-[#192B3A] underline underline-offset-4 hover:text-[#B9684D]"
+            >
+              Privacy Policy
+            </Link>
+            .
           </label>
         </div>
 
+        {/* Submit Button */}
         <button
           type="submit"
           disabled={loading}
-          className="group flex h-11 sm:h-12 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 text-base font-semibold text-white transition-all hover:bg-slate-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 shadow-sm"
+          className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#192B3A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#101D28] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer"
         >
-          {loading ? "Sending OTP..." : (
+          {loading ? (
             <>
-              Continue with OTP
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+              <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+              <span>Sending Verification Code...</span>
             </>
+          ) : (
+            <span>Create Tutor Account</span>
           )}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-sm font-normal text-slate-500">
+      <p className="mt-6 text-center text-xs sm:text-sm text-[#65717C]">
         Already have an account?{" "}
-        <button
-          onClick={() => navigate("/login")}
-          className="font-medium text-blue-600 transition hover:underline underline-offset-4 ml-0.5"
+        <Link
+          to="/login"
+          className="font-semibold text-[#192B3A] underline-offset-4 hover:text-[#B9684D] hover:underline"
         >
-          Login
-        </button>
+          Log in
+        </Link>
       </p>
-    </motion.div>
+    </div>
   );
-};
-
-export default RegisterForm;
+}

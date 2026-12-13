@@ -164,7 +164,7 @@ export default function RecentTuitionsPage() {
   };
 
   const handleSubmitSearch = (e) => {
-    e.preventDefault();
+    e?.preventDefault?.();
     setFilters((prev) => ({ ...prev, search: searchInput.trim() }));
     setPage(1);
   };
@@ -207,8 +207,16 @@ export default function RecentTuitionsPage() {
     },
   ].filter(Boolean);
 
+  const sortLabelMap = {
+    newest: "Newest first",
+    budget_high: "Highest budget",
+    budget_low: "Lowest budget",
+  };
+  const currentSortLabel = sortLabelMap[filters.sortBy] || "Newest first";
+  const featuredTuition = filteredTuitions[0] || tuitions[0] || null;
+
   return (
-    <div className="min-h-screen bg-[#f8fafc] pb-20">
+    <div className="min-h-screen bg-white pb-20">
       <RecentTuitionsHero
         content={cms?.hero}
         searchValue={searchInput}
@@ -218,6 +226,8 @@ export default function RecentTuitionsPage() {
           setPage(1);
         }}
         onSubmitSearch={handleSubmitSearch}
+        featuredTuition={featuredTuition}
+        loadingTuition={loading}
       />
 
       <TuitionFilterBar
@@ -234,7 +244,30 @@ export default function RecentTuitionsPage() {
         onCloseMobile={() => setMobileFiltersOpen(false)}
       />
 
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="mx-auto max-w-[1380px] px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+        {/* Results Header */}
+        <div className="mb-6 flex flex-col gap-2 border-b border-[#E6E2DA]/75 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-xl font-bold tracking-tight text-[#192B3A] sm:text-2xl">
+              Available Tuition Opportunities
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm text-[#65717C]">
+              {loading
+                ? "Loading matching tuition requirements..."
+                : error
+                ? "Unable to fetch tuition count right now."
+                : `${totalItems} ${totalItems === 1 ? "requirement" : "requirements"} found`}
+            </p>
+          </div>
+
+          {!loading && !error && (
+            <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#E6E2DA] bg-[#F7F5F0]/75 px-3 py-1.5 text-xs font-medium text-[#65717C] sm:self-auto">
+              <span>Sorted by:</span>
+              <span className="font-semibold text-[#192B3A]">{currentSortLabel}</span>
+            </div>
+          )}
+        </div>
+
         {/* Active Filter Chips */}
         {activeChips.length > 0 && (
           <div className="mb-6 flex flex-wrap items-center gap-2">
@@ -246,12 +279,21 @@ export default function RecentTuitionsPage() {
                   if (chip.key === "search") setSearchInput("");
                   handleFilterChange(chip.key, "");
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-slate-300 cursor-pointer"
+                aria-label={`Remove ${chip.label} filter`}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#E6E2DA] bg-[#F7F5F0] px-3 py-1 text-xs font-medium text-[#192B3A] transition-colors hover:border-[#B9684D] hover:bg-white cursor-pointer"
               >
                 <span>{chip.label}</span>
-                <X size={12} className="text-slate-400" aria-hidden="true" />
+                <X size={12} className="text-[#B9684D]" aria-hidden="true" />
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={handleClearAll}
+              className="px-2 py-1 text-xs font-semibold text-[#B9684D] hover:underline cursor-pointer"
+            >
+              Clear all
+            </button>
           </div>
         )}
 

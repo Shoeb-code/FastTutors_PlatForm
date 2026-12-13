@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, UserCheck } from "lucide-react";
+import { ArrowRight, GraduationCap } from "lucide-react";
+import defaultStartTodayArt from "../../../../assets/becomeTutor/start-today-3d.jpg";
 
 export default function BecomeTutorCTA({ content, isTutorUser = false }) {
   if (!content) return null;
@@ -8,106 +9,164 @@ export default function BecomeTutorCTA({ content, isTutorUser = false }) {
     ? content.primaryCta?.authTutorHref || "/tutor/edit-profile"
     : content.primaryCta?.href || "/tutor-register";
 
-  const scrollToProcess = (e) => {
-    if (content.secondaryCta?.href === "#how-it-works") {
-      e.preventDefault();
-      const target = document.getElementById("how-it-works");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
+  const secondaryHref = content.secondaryCta?.href || "/find-tutors";
+  const isHashLink = secondaryHref.startsWith("#");
+
+  const handleHashScroll = (e) => {
+    if (!isHashLink) return;
+    e.preventDefault();
+    const target = document.getElementById(secondaryHref.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  const artworkSrc = content.image || defaultStartTodayArt;
+  const artworkAlt =
+    content.imageAlt ||
+    "3D illustration of an open book beneath a graduation cap and warm knowledge bulb";
 
   return (
     <section
       aria-labelledby="become-cta-heading"
-      className="relative overflow-hidden bg-gradient-to-br from-[#070b24] via-[#0d1546] to-[#0606cc]/90 py-18 sm:py-24 text-white"
+      className="border-t border-[#E6E2DA] bg-[#F7F5F0]/65 py-16 sm:py-20 lg:py-24"
     >
-      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* LEFT: CONVERSION COPY */}
-          <div className="lg:col-span-7">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-10 lg:gap-14">
+          {/* Left Editorial Column */}
+          <div className="md:col-span-6 lg:col-span-6">
             {content.eyebrow && (
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-200">
-                {content.eyebrow}
-              </p>
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-[2px] w-5 bg-[#B9684D]" aria-hidden="true" />
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B9684D]">
+                  {content.eyebrow}
+                </p>
+              </div>
             )}
+
             <h2
               id="become-cta-heading"
-              className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.03em] text-white leading-[1.08]"
+              className="mt-3.5 max-w-[16ch] text-3xl font-bold leading-[1.1] tracking-[-0.028em] text-[#192B3A] sm:text-4xl lg:text-[2.75rem]"
             >
-              {content.title}
+              {content.titlePrefix ? (
+                <>
+                  {content.titlePrefix}
+                  <span className="text-[#B9684D]">{content.titleHighlight}</span>
+                </>
+              ) : (
+                content.title || (
+                  <>
+                    Start today.{" "}
+                    <span className="text-[#B9684D]">Inspire someone tomorrow.</span>
+                  </>
+                )
+              )}
             </h2>
+
             {content.description && (
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl">
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#65717C] sm:text-base">
                 {content.description}
               </p>
             )}
 
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-3.5">
               <Link
                 to={primaryHref}
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-slate-950 shadow-lg hover:bg-slate-100 transition-colors"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_-10px_rgba(25,43,58,0.45)] transition-colors hover:bg-[#B9684D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#192B3A]"
               >
                 <span>
-                  {isTutorUser ? "Edit Your Tutor Profile" : content.primaryCta?.label}
+                  {isTutorUser
+                    ? "Edit Your Tutor Profile"
+                    : content.primaryCta?.label || "Start Teaching"}
                 </span>
                 <ArrowRight
-                  size={15}
+                  size={16}
                   aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-0.5"
+                  className="motion-safe:transition-transform motion-safe:duration-200 group-hover:motion-safe:translate-x-0.5"
                 />
               </Link>
 
-              <a
-                href={content.secondaryCta?.href || "#how-it-works"}
-                onClick={scrollToProcess}
-                className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-white hover:bg-white/15 transition-colors"
-              >
-                {content.secondaryCta?.label || "Explore How It Works"}
-              </a>
+              {isHashLink ? (
+                <a
+                  href={secondaryHref}
+                  onClick={handleHashScroll}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#E6E2DA] bg-white px-6 py-3 text-sm font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A]"
+                >
+                  {content.secondaryCta?.label || "Explore Tutors"}
+                </a>
+              ) : (
+                <Link
+                  to={secondaryHref}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#E6E2DA] bg-white px-6 py-3 text-sm font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A]"
+                >
+                  {content.secondaryCta?.label || "Explore Tutors"}
+                </Link>
+              )}
             </div>
           </div>
 
-          {/* RIGHT: REFINED 3D CONNECTION VISUAL */}
-          <div className="lg:col-span-5 [perspective:1200px]">
-            <div className="rounded-3xl border border-white/15 bg-white/8 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
-              <div className="rounded-2xl border border-white/15 bg-slate-950/70 p-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0606cc] text-white">
-                    <UserCheck size={20} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-white">
-                      Your Tutor Profile
-                    </p>
-                    <p className="text-xs text-slate-300">
-                      Subjects · Experience · Fee
-                    </p>
-                  </div>
+          {/* Right Layered 3D Educational Composition */}
+          <div className="md:col-span-6 lg:col-span-6">
+            <div className="relative mx-auto max-w-lg md:max-w-none">
+              {/* Subtle Back Depth Plate */}
+              <div
+                className="pointer-events-none absolute -right-2 -top-2 hidden h-full w-full rounded-[28px] border border-[#DDE5DC] bg-[#DDE5DC]/45 sm:block lg:-right-3 lg:-top-3"
+                aria-hidden="true"
+              />
+
+              {/* Main White Layered Showcase Container */}
+              <div className="relative overflow-hidden rounded-[26px] border border-[#E6E2DA] bg-white p-3 shadow-[0_24px_54px_-24px_rgba(25,43,58,0.18)] sm:p-4">
+                <div className="overflow-hidden rounded-[18px] border border-[#E6E2DA]/70 bg-[#F7F5F0]">
+                  <img
+                    src={artworkSrc}
+                    alt={artworkAlt}
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 hover:motion-safe:scale-[1.02]"
+                  />
                 </div>
 
-                <div className="my-4 flex items-center gap-2">
-                  <div className="h-px flex-1 bg-white/15" />
-                  <span className="rounded-full border border-indigo-400/30 bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-200">
-                    Connects to
-                  </span>
-                  <div className="h-px flex-1 bg-white/15" />
+                {/* Mobile Inline Profile Card (prevents overlap/overflow at 360-640px) */}
+                <div className="mt-3 flex items-center gap-3 rounded-xl border border-[#E6E2DA] bg-[#F7F5F0]/75 px-3.5 py-2.5 sm:hidden">
+                  <div
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#192B3A] text-white"
+                    aria-hidden="true"
+                  >
+                    <GraduationCap size={18} strokeWidth={1.9} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#192B3A]">
+                      Your tutor journey
+                    </p>
+                    <p className="truncate text-[11px] text-[#65717C]">
+                      Start sharing your expertise
+                    </p>
+                  </div>
                 </div>
+              </div>
 
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
-                    <BookOpen size={18} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-white">
-                      Students &amp; Parents Searching
-                    </p>
-                    <p className="text-[11px] text-slate-300">
-                      Directory discovery &amp; tuition requests
-                    </p>
-                  </div>
+              {/* Tablet/Desktop Floating Layered Profile Element */}
+              <div className="relative z-10 hidden sm:mt-[-26px] sm:ml-5 sm:inline-flex sm:items-center sm:gap-3 sm:rounded-2xl sm:border sm:border-[#E6E2DA] sm:bg-white sm:px-4 sm:py-3 sm:shadow-[0_14px_30px_-14px_rgba(25,43,58,0.18)]">
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#192B3A] text-white"
+                  aria-hidden="true"
+                >
+                  <GraduationCap size={18} strokeWidth={1.9} />
                 </div>
+                <div>
+                  <p className="text-xs font-bold text-[#192B3A]">
+                    Your tutor journey
+                  </p>
+                  <p className="text-[11px] text-[#65717C]">
+                    Start sharing your expertise
+                  </p>
+                </div>
+                <span
+                  className="ml-2 h-2.5 w-2.5 rounded-full bg-[#B9684D]"
+                  aria-hidden="true"
+                />
               </div>
             </div>
           </div>

@@ -7,10 +7,10 @@ export const recentTuitionsPageContent = {
     canonical: "https://fasttutors.in/recent-tuitions",
   },
   hero: {
-    eyebrow: "TUITION OPPORTUNITIES",
-    title: "Find Your Next Teaching Opportunity.",
+    eyebrow: "TEACHING OPPORTUNITIES",
+    title: "Find your next teaching opportunity.",
     description:
-      "Explore the latest tuition requirements from students and parents. Find opportunities that match your subjects, location, and teaching preferences.",
+      "Explore tuition requirements from learners and parents looking for the right tutor. Find opportunities that match your expertise and availability.",
     searchPlaceholder: "Search by subject, class, or location...",
     searchButtonLabel: "Search",
   },
@@ -36,9 +36,9 @@ export const recentTuitionsPageContent = {
     ],
   },
   states: {
-    emptyTitle: "No tuition opportunities found",
+    emptyTitle: "No matching tuition requirements found.",
     emptyDescription:
-      "Try adjusting your search keywords or clearing a few active filters.",
+      "Try adjusting your filters or searching for another subject or location.",
     emptyCta: "Clear filters",
     errorTitle: "Unable to load tuition opportunities",
     errorDescription:

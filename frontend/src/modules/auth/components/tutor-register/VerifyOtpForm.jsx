@@ -1,9 +1,6 @@
-// src/modules/auth/components/tutor-register/VerifyOtpForm.jsx
-
 import { useEffect, useRef, useState, useCallback } from "react";
 import toast from "react-hot-toast";
 import { ShieldCheck, RotateCcw, ArrowLeft, Clock, Loader2 } from "lucide-react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../../context/AuthContext.jsx";
 import { verifyForgotOtpApi } from "../../api/authApi";
@@ -12,15 +9,13 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
   const navigate = useNavigate();
   const { verifyOtp, resendOtp, loading } = useAuth();
 
-  /* ---------------- STATE MANAGEMENT ---------------- */
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
-  const [timer, setTimer] = useState(120); // 2-MINUTE COUNTDOWN (120 SECONDS)
+  const [timer, setTimer] = useState(120);
   const [isVerifying, setIsVerifying] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const inputRefs = useRef([]);
   const hasTriggeredRef = useRef(false);
 
-  /* ---------------- 2-MINUTE COUNTDOWN TIMER ---------------- */
   useEffect(() => {
     if (timer <= 0) return;
     const interval = setInterval(() => {
@@ -29,19 +24,16 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
     return () => clearInterval(interval);
   }, [timer]);
 
-  // Focus the first input box on initial mount
   useEffect(() => {
     inputRefs.current[0]?.focus();
   }, []);
 
-  // Format seconds to mm:ss
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   };
 
-  /* ---------------- AUTO-VERIFICATION ENGINE ---------------- */
   const triggerAutoVerify = useCallback(
     async (codeToVerify) => {
       if (hasTriggeredRef.current || isVerifying || loading) return;
@@ -66,7 +58,9 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
       } catch (error) {
         if (type !== "register") {
           toast.error(
-            error.response?.data?.message || error.message || "Invalid OTP. Please check and try again."
+            error.response?.data?.message ||
+              error.message ||
+              "Invalid OTP. Please check and try again."
           );
         }
         hasTriggeredRef.current = false;
@@ -77,11 +71,9 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
     [email, type, verifyOtp, navigate, setStep, isVerifying, loading]
   );
 
-  /* ---------------- OTP CHANGE & AUTO-ADVANCE ---------------- */
   const handleOtpChange = (value, index) => {
     const cleanDigits = value.replace(/\D/g, "");
 
-    // If multiple digits were input (e.g. from mobile autocomplete or paste)
     if (cleanDigits.length > 1) {
       const digits = cleanDigits.slice(0, 6);
       const updatedOtp = [...otp];
@@ -104,19 +96,16 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
     updatedOtp[index] = singleDigit;
     setOtp(updatedOtp);
 
-    // Auto-advance focus to next input box
     if (singleDigit && index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
 
-    // Auto-verify if all 6 digits are filled
     const fullCode = updatedOtp.join("");
     if (fullCode.length === 6 && updatedOtp.every((d) => d !== "")) {
       triggerAutoVerify(fullCode);
     }
   };
 
-  /* ---------------- COPY-PASTE OTP HANDLER ---------------- */
   const handlePaste = (e) => {
     e.preventDefault();
     const pastedData = e.clipboardData.getData("text/plain").trim();
@@ -129,17 +118,14 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
     }
     setOtp(updatedOtp);
 
-    // Focus the next empty input or the last input
     const nextIndex = Math.min(digits.length, 5);
     inputRefs.current[nextIndex]?.focus();
 
-    // Auto-verify if all 6 digits were pasted
     if (digits.length === 6) {
       triggerAutoVerify(digits);
     }
   };
 
-  /* ---------------- KEYBOARD NAVIGATION (BACKSPACE) ---------------- */
   const handleKeyDown = (e, index) => {
     if (e.key === "Backspace") {
       if (!otp[index] && index > 0) {
@@ -149,7 +135,6 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
     }
   };
 
-  /* ---------------- MANUAL FORM SUBMIT ---------------- */
   const handleVerifyOtp = (e) => {
     e.preventDefault();
     const finalOtp = otp.join("");
@@ -159,27 +144,22 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
     triggerAutoVerify(finalOtp);
   };
 
-  /* ---------------- RESEND OTP: RESET INPUTS & REGENERATE ---------------- */
   const handleResendOtp = async () => {
     if (timer > 0 || isResending) return;
 
     try {
       setIsResending(true);
-      // 1. Reset OTP input fields in frontend
       setOtp(["", "", "", "", "", ""]);
       hasTriggeredRef.current = false;
-
-      // 2. Focus first input box
       inputRefs.current[0]?.focus();
-
-      // 3. Reset 2-minute countdown timer
       setTimer(120);
 
-      // 4. Generate & send new OTP via backend
       const res = await resendOtp(email);
       toast.success(res?.message || "New OTP generated & sent to your email!");
     } catch (error) {
-      toast.error(error.response?.data?.message || error.message || "Failed to resend OTP");
+      toast.error(
+        error.response?.data?.message || error.message || "Failed to resend OTP"
+      );
     } finally {
       setIsResending(false);
     }
@@ -188,109 +168,101 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
   const isFormLoading = loading || isVerifying || isResending;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="w-full max-w-md mx-auto px-1"
-    >
-      {/* BRAND & STATUS CONTEXT HEADER */}
-      <div className="mb-6 sm:mb-8 text-center">
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          className="mx-auto mb-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-slate-900 text-white shadow-lg shadow-indigo-500/15"
-        >
-          <ShieldCheck size={28} />
-        </motion.div>
+    <div className="mx-auto w-full max-w-md">
+      {/* Header */}
+      <div className="mb-7 text-center">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E6E2DA] bg-[#F7F5F0] text-[#192B3A]">
+          <ShieldCheck size={26} strokeWidth={1.9} className="text-[#B9684D]" aria-hidden="true" />
+        </div>
 
-        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+        <h2 className="text-2xl font-bold tracking-tight text-[#192B3A] sm:text-3xl">
           Verify Email OTP
         </h2>
 
-        <p className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+        <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-[#65717C] sm:text-sm">
           Enter the 6-digit verification code sent to{" "}
-          <span className="block font-bold text-slate-900 mt-0.5 truncate max-w-full">
+          <span className="mt-0.5 block max-w-full truncate font-semibold text-[#192B3A]">
             {email}
           </span>
         </p>
 
-        {/* 2-MINUTE COUNTDOWN BADGE */}
-        <div className="mt-3.5 inline-flex items-center gap-1.5 rounded-full border border-indigo-150 bg-indigo-50/70 px-3.5 py-1 text-xs font-bold text-indigo-900">
-          <Clock size={13} className="text-indigo-600" />
+        <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#E6E2DA] bg-[#F7F5F0] px-3.5 py-1 text-xs font-semibold text-[#192B3A]">
+          <Clock size={13} className="text-[#B9684D]" aria-hidden="true" />
           <span>
             {timer > 0 ? (
-              <>Expires in <span className="font-mono text-indigo-700">{formatTime(timer)}</span></>
+              <>
+                Expires in{" "}
+                <span className="font-mono text-[#192B3A]">{formatTime(timer)}</span>
+              </>
             ) : (
-              <span className="text-amber-800">OTP Expired</span>
+              <span className="text-[#B9684D]">OTP Expired</span>
             )}
           </span>
         </div>
       </div>
 
-      {/* CORE VERIFICATION FORM MODULE */}
-      <form onSubmit={handleVerifyOtp} className="space-y-5 sm:space-y-6">
-        {/* RESPONSIVE SEGMENTED OTP BLOCK GRID WITH PASTE SUPPORT */}
+      {/* Form */}
+      <form onSubmit={handleVerifyOtp} className="space-y-6">
         <div
           onPaste={handlePaste}
-          className="flex items-center justify-center gap-2 sm:gap-2.5 text-black"
+          className="flex items-center justify-center gap-1.5 sm:gap-2.5"
         >
           {otp.map((digit, index) => (
-            <motion.input
-              whileFocus={{ scale: 1.03 }}
+            <input
               key={index}
               ref={(el) => (inputRefs.current[index] = el)}
               type="text"
               inputMode="numeric"
               autoComplete="one-time-code"
               maxLength={1}
+              aria-label={`Digit ${index + 1}`}
               value={digit}
               disabled={isFormLoading}
               onChange={(e) => handleOtpChange(e.target.value, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               onPaste={handlePaste}
-              className={`h-12 w-11 sm:h-14 sm:w-13 rounded-2xl border text-center text-xl sm:text-2xl font-black outline-none transition-all duration-200 ${
+              className={`h-12 w-10 rounded-xl border text-center text-lg font-bold outline-none transition-colors sm:h-14 sm:w-12 sm:text-xl ${
                 digit
-                  ? "border-indigo-600 bg-indigo-50/30 text-indigo-950 ring-2 ring-indigo-500/10"
-                  : "border-slate-200 bg-white text-slate-900 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100"
+                  ? "border-[#192B3A] bg-[#F7F5F0]/80 text-[#192B3A]"
+                  : "border-[#E6E2DA] bg-white text-[#192B3A] focus:border-[#192B3A] focus:ring-2 focus:ring-[#192B3A]/10"
               }`}
             />
           ))}
         </div>
 
-        {/* AUTO-VERIFYING STATUS FEEDBACK */}
         {isVerifying && (
-          <div className="flex items-center justify-center gap-2 text-xs font-bold text-indigo-600">
-            <Loader2 size={15} className="animate-spin" />
+          <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#B9684D]">
+            <Loader2 size={15} className="animate-spin" aria-hidden="true" />
             <span>Verifying OTP automatically...</span>
           </div>
         )}
 
-        {/* PRIMARY SUBMIT ACTION BUTTON */}
-        <motion.button
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
+        <button
           type="submit"
           disabled={isFormLoading || otp.join("").length !== 6}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 py-3.5 sm:py-4 text-base font-bold text-white shadow-md shadow-slate-900/10 transition-all hover:bg-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#192B3A] py-3 text-sm sm:text-base font-semibold text-white transition-colors hover:bg-[#B9684D] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
         >
           {isFormLoading ? (
-            <div className="flex items-center gap-2">
-              <Loader2 size={18} className="animate-spin" />
+            <>
+              <Loader2 size={17} className="animate-spin" aria-hidden="true" />
               <span>Verifying...</span>
-            </div>
+            </>
           ) : (
-            <span>Verify & Continue</span>
+            <span>Verify &amp; Continue</span>
           )}
-        </motion.button>
+        </button>
 
-        {/* RESEND MANAGEMENT PANEL */}
-        <div className="flex items-center justify-between text-xs sm:text-sm border-t border-slate-100 pt-4">
-          <p className="text-slate-500 font-medium">
+        <div className="flex items-center justify-between border-t border-[#E6E2DA] pt-4 text-xs sm:text-sm">
+          <p className="font-medium text-[#65717C]">
             {timer > 0 ? (
-              <>Resend available in <span className="font-mono font-bold text-slate-800">{formatTime(timer)}</span></>
+              <>
+                Resend in{" "}
+                <span className="font-mono font-semibold text-[#192B3A]">
+                  {formatTime(timer)}
+                </span>
+              </>
             ) : (
-              "Didn't receive the OTP code?"
+              "Didn't receive the code?"
             )}
           </p>
 
@@ -298,28 +270,33 @@ const VerifyOtpForm = ({ email, setStep, type = "register" }) => {
             type="button"
             disabled={timer > 0 || isResending}
             onClick={handleResendOtp}
-            className="flex items-center gap-1.5 font-bold text-indigo-600 hover:text-indigo-800 disabled:no-underline disabled:cursor-not-allowed disabled:opacity-40 transition-all"
+            className="inline-flex min-h-[36px] items-center gap-1.5 font-semibold text-[#B9684D] transition-colors hover:text-[#192B3A] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
           >
             {isResending ? (
-              <Loader2 size={14} className="animate-spin" />
+              <Loader2 size={14} className="animate-spin" aria-hidden="true" />
             ) : (
-              <RotateCcw size={14} />
+              <RotateCcw size={14} aria-hidden="true" />
             )}
             <span>Resend OTP</span>
           </button>
         </div>
 
-        {/* RETURN NAVIGATION */}
         <button
           type="button"
-          onClick={() => setStep(type === "register" ? "register" : "forgot-password")}
-          className="flex w-full items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-800 transition-colors pt-1"
+          onClick={() =>
+            setStep(type === "register" ? "register" : "forgot-password")
+          }
+          className="flex min-h-[40px] w-full items-center justify-center gap-1.5 text-xs font-semibold text-[#65717C] transition-colors hover:text-[#192B3A] sm:text-sm cursor-pointer"
         >
-          <ArrowLeft size={14} />
-          <span>Return to registration form</span>
+          <ArrowLeft size={14} aria-hidden="true" />
+          <span>
+            {type === "register"
+              ? "Return to registration form"
+              : "Back to login"}
+          </span>
         </button>
       </form>
-    </motion.div>
+    </div>
   );
 };
 

@@ -338,29 +338,29 @@ function TuitionDetailsContent({ id }) {
 
   if (apiError) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#FAFAFB] px-4 py-16">
-        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700">
-            <AlertCircle className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-white px-4 py-16">
+        <div className="w-full max-w-md rounded-2xl border border-[#E6E2DA] bg-[#F7F5F0]/60 p-8 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6E2DA] bg-white text-[#B9684D]">
+            <AlertCircle className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
           </div>
-          <h1 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">
+          <h1 className="mt-5 text-xl font-bold tracking-tight text-[#192B3A]">
             Unable to load tuition details
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-[#65717C]">
             {apiError}
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E1B4B] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-950"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B9684D] cursor-pointer"
             >
-              <RotateCcw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <RotateCcw className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
               <span>Try Again</span>
             </button>
             <Link
               to="/recent-tuitions"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E6E2DA] bg-white px-5 py-2.5 text-sm font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A]"
             >
               Browse Recent Tuitions
             </Link>
@@ -372,20 +372,20 @@ function TuitionDetailsContent({ id }) {
 
   if (notFound || !tuition) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#FAFAFB] px-4 py-16">
-        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700">
-            <BookOpen className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-white px-4 py-16">
+        <div className="w-full max-w-md rounded-2xl border border-[#E6E2DA] bg-[#F7F5F0]/60 p-8 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6E2DA] bg-white text-[#192B3A]">
+            <BookOpen className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
           </div>
-          <h1 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">
+          <h1 className="mt-5 text-xl font-bold tracking-tight text-[#192B3A]">
             Tuition Requirement Not Found
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-[#65717C]">
             This tuition requirement may have been filled, closed, or removed.
           </p>
           <Link
             to="/recent-tuitions"
-            className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-[#1E1B4B] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-950"
+            className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#192B3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B9684D]"
           >
             Back to Recent Tuitions
           </Link>
@@ -395,11 +395,11 @@ function TuitionDetailsContent({ id }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAFAFB] py-8 sm:py-10">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-white py-8 sm:py-10">
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
         <TuitionBreadcrumbBar onShare={handleShare} />
 
-        <div className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-y-0">
+        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-x-10 lg:gap-y-0 xl:grid-cols-[minmax(0,1fr)_370px] xl:gap-x-12">
           <div className="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
             <TuitionDetailsHeader
               tuition={tuition}

@@ -6,62 +6,48 @@ export default function TuitionPagination({
   totalItems,
   onPageChange,
 }) {
-  if (totalItems === 0) return null;
-
-  const handleSelect = (newPage) => {
-    if (newPage < 1 || newPage > totalPages || newPage === page) return;
-    onPageChange(newPage);
-    window.scrollTo({ top: 120, behavior: "smooth" });
-  };
+  if (!totalItems) return null;
 
   return (
     <nav
-      aria-label="Tuition opportunities summary and pagination"
-      className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)]"
+      aria-label="Tuition results pagination"
+      className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#E6E2DA] bg-[#F7F5F0]/55 px-5 py-4 sm:flex-row"
     >
-      <p className="text-xs sm:text-sm text-slate-600">
+      <p className="text-xs font-medium text-[#65717C]">
         Showing{" "}
-        <span className="font-bold text-slate-950">{totalItems}</span>{" "}
-        tuition {totalItems === 1 ? "opportunity" : "opportunities"}
+        <span className="font-bold text-[#192B3A] tabular-nums">{totalItems}</span>{" "}
+        {totalItems === 1 ? "tuition opportunity" : "tuition opportunities"}
       </p>
 
-      <div className="flex items-center gap-2">
-        {totalPages > 1 && (
-          <div className="flex items-center gap-1.5 mr-1">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => handleSelect(page - 1)}
-              aria-label="Previous page"
-              className={`inline-flex items-center justify-center h-8 w-8 rounded-lg border transition-colors ${
-                page > 1
-                  ? "border-slate-200 bg-white text-slate-800 hover:bg-slate-50 cursor-pointer"
-                  : "border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed"
-              }`}
-            >
-              <ChevronLeft size={15} aria-hidden="true" />
-            </button>
+      {totalPages > 1 && (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => onPageChange(page - 1)}
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-[#E6E2DA] bg-white px-3.5 py-2 text-xs font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+          >
+            <ChevronLeft size={14} aria-hidden="true" />
+            <span>Previous</span>
+          </button>
 
-            <button
-              type="button"
-              disabled={page >= totalPages}
-              onClick={() => handleSelect(page + 1)}
-              aria-label="Next page"
-              className={`inline-flex items-center justify-center h-8 w-8 rounded-lg border transition-colors ${
-                page < totalPages
-                  ? "border-slate-200 bg-white text-slate-800 hover:bg-slate-50 cursor-pointer"
-                  : "border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed"
-              }`}
-            >
-              <ChevronRight size={15} aria-hidden="true" />
-            </button>
-          </div>
-        )}
+          <span className="px-2.5 text-xs font-medium text-[#65717C]">
+            Page{" "}
+            <strong className="font-bold text-[#192B3A] tabular-nums">{page}</strong>{" "}
+            of <span className="tabular-nums">{totalPages}</span>
+          </span>
 
-        <span className="inline-flex items-center rounded-lg border border-emerald-200/70 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 tabular-nums">
-          Page {page} of {totalPages}
-        </span>
-      </div>
+          <button
+            type="button"
+            disabled={page >= totalPages}
+            onClick={() => onPageChange(page + 1)}
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-[#E6E2DA] bg-white px-3.5 py-2 text-xs font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+          >
+            <span>Next</span>
+            <ChevronRight size={14} aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </nav>
   );
 }

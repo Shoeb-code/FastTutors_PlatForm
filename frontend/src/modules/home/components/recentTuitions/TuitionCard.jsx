@@ -13,6 +13,7 @@ import {
   Users,
   ArrowRight,
   Coins,
+  Clock,
 } from "lucide-react";
 
 function getCategoryMeta(subjects = []) {
@@ -21,34 +22,39 @@ function getCategoryMeta(subjects = []) {
     return {
       label: "Coding & Tech",
       icon: Code2,
-      iconBox: "bg-violet-50 text-violet-700 border-violet-200/70",
+      iconTone: "text-[#192B3A]",
+      badgeTone: "border-[#E6E2DA] bg-[#F7F5F0] text-[#192B3A]",
     };
   }
   if (/(guitar|singing|music|violin|tabla|yoga|fitness|photography)/.test(joined)) {
     return {
       label: "Creative & Skills",
       icon: Music,
-      iconBox: "bg-rose-50 text-rose-700 border-rose-200/70",
+      iconTone: "text-[#B9684D]",
+      badgeTone: "border-[#E6E2DA] bg-[#F7F5F0] text-[#B9684D]",
     };
   }
   if (/(english|hindi|french|spanish|german|language)/.test(joined)) {
     return {
       label: "Language Learning",
       icon: Languages,
-      iconBox: "bg-emerald-50 text-emerald-700 border-emerald-200/70",
+      iconTone: "text-[#192B3A]",
+      badgeTone: "border-[#DDE5DC] bg-[#DDE5DC]/60 text-[#192B3A]",
     };
   }
   if (/(jee|neet|upsc|gate|cat|competitive|olympiad)/.test(joined)) {
     return {
       label: "Exam Prep",
       icon: Target,
-      iconBox: "bg-amber-50 text-amber-700 border-amber-200/70",
+      iconTone: "text-[#B9684D]",
+      badgeTone: "border-[#E6E2DA] bg-[#F7F5F0] text-[#B9684D]",
     };
   }
   return {
     label: "Academic Tuition",
     icon: BookOpen,
-    iconBox: "bg-indigo-50 text-[#0606cc] border-indigo-200/70",
+    iconTone: "text-[#B9684D]",
+    badgeTone: "border-[#E6E2DA] bg-[#F7F5F0] text-[#192B3A]",
   };
 }
 
@@ -111,48 +117,47 @@ export default function TuitionCard({ tuition }) {
   const isLongDesc = description.length > 105;
 
   return (
-    <article className="group flex flex-col justify-between rounded-[18px] border border-slate-200/85 bg-white p-5 sm:p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300/80 hover:shadow-[0_14px_32px_-12px_rgba(15,23,42,0.09)]">
+    <article className="group flex flex-col justify-between rounded-2xl border border-[#E6E2DA] bg-white p-5 sm:p-6 shadow-[0_2px_10px_rgba(25,43,58,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#192B3A]/35 hover:shadow-[0_14px_30px_-14px_rgba(25,43,58,0.12)]">
       <div>
-        {/* A. TOP SECTION */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3 min-w-0">
-            <div
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${category.iconBox}`}
-            >
-              <CategoryIcon size={20} aria-hidden="true" />
+        {/* Top Identity & Category */}
+        <div className="flex items-start gap-3.5">
+          <div
+            className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6E2DA] bg-[#F7F5F0] shadow-[0_3px_0_0_#E6E2DA] ${category.iconTone}`}
+          >
+            <CategoryIcon size={19} strokeWidth={1.9} aria-hidden="true" />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B9684D]">
+                {category.label}
+              </span>
+              {isNew && (
+                <span className="rounded-full border border-[#DDE5DC] bg-[#DDE5DC]/65 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#192B3A]">
+                  New
+                </span>
+              )}
             </div>
 
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  {category.label}
-                </span>
-                {isNew && (
-                  <span className="rounded-md bg-emerald-50 border border-emerald-200/70 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                    New
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-1 text-base sm:text-lg font-bold tracking-tight text-slate-950 leading-snug group-hover:text-[#0606cc] transition-colors">
-                {title}
-              </h3>
-            </div>
+            <h3 className="mt-1 text-base sm:text-[17px] font-bold tracking-tight text-[#192B3A] leading-snug group-hover:text-[#B9684D] transition-colors">
+              {title}
+            </h3>
+
+            {postedLabel && (
+              <p className="mt-1 text-xs text-[#65717C]">{postedLabel}</p>
+            )}
           </div>
         </div>
 
-        {postedLabel && (
-          <p className="mt-2 text-xs text-slate-400">{postedLabel}</p>
-        )}
-
-        {/* B. KEY REQUIREMENT DETAILS (2-Column Grid) */}
-        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-xl border border-slate-100 bg-slate-50/60 p-3.5 text-xs">
+        {/* Structured Metadata Grid */}
+        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-xl border border-[#E6E2DA]/80 bg-[#F7F5F0]/65 p-3.5 text-xs">
           {tuition.studentClass && (
             <div className="min-w-0">
-              <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                <GraduationCap size={12} aria-hidden="true" />
+              <span className="flex items-center gap-1 text-[11px] text-[#65717C]">
+                <GraduationCap size={12} aria-hidden="true" className="shrink-0" />
                 Class / Board
               </span>
-              <p className="mt-0.5 font-semibold text-slate-800 truncate">
+              <p className="mt-0.5 font-semibold text-[#192B3A] truncate">
                 Class {tuition.studentClass}
                 {tuition.board ? ` · ${tuition.board}` : ""}
               </p>
@@ -161,33 +166,33 @@ export default function TuitionCard({ tuition }) {
 
           {subjects.length > 0 && (
             <div className="min-w-0">
-              <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                <BookOpen size={12} aria-hidden="true" />
+              <span className="flex items-center gap-1 text-[11px] text-[#65717C]">
+                <BookOpen size={12} aria-hidden="true" className="shrink-0" />
                 Subjects
               </span>
-              <p className="mt-0.5 font-semibold text-slate-800 truncate">
+              <p className="mt-0.5 font-semibold text-[#192B3A] truncate">
                 {subjects.join(", ")}
               </p>
             </div>
           )}
 
           <div className="min-w-0">
-            <span className="flex items-center gap-1 text-[11px] text-slate-400">
-              <MapPin size={12} aria-hidden="true" />
+            <span className="flex items-center gap-1 text-[11px] text-[#65717C]">
+              <MapPin size={12} aria-hidden="true" className="shrink-0" />
               Location
             </span>
-            <p className="mt-0.5 font-semibold text-slate-800 truncate">
+            <p className="mt-0.5 font-semibold text-[#192B3A] truncate">
               {locationText}
             </p>
           </div>
 
           {modeLabel && (
             <div className="min-w-0">
-              <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                <Laptop size={12} aria-hidden="true" />
+              <span className="flex items-center gap-1 text-[11px] text-[#65717C]">
+                <Laptop size={12} aria-hidden="true" className="shrink-0" />
                 Mode
               </span>
-              <p className="mt-0.5 font-semibold text-slate-800 truncate">
+              <p className="mt-0.5 font-semibold text-[#192B3A] truncate">
                 {modeLabel}
               </p>
             </div>
@@ -195,60 +200,72 @@ export default function TuitionCard({ tuition }) {
 
           {tuition.classesPerWeek > 0 && (
             <div className="min-w-0">
-              <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                <CalendarDays size={12} aria-hidden="true" />
+              <span className="flex items-center gap-1 text-[11px] text-[#65717C]">
+                <CalendarDays size={12} aria-hidden="true" className="shrink-0" />
                 Schedule
               </span>
-              <p className="mt-0.5 font-semibold text-slate-800 truncate">
+              <p className="mt-0.5 font-semibold text-[#192B3A] truncate">
                 {tuition.classesPerWeek} classes / wk
+              </p>
+            </div>
+          )}
+
+          {tuition.preferredTime && (
+            <div className="min-w-0">
+              <span className="flex items-center gap-1 text-[11px] text-[#65717C]">
+                <Clock size={12} aria-hidden="true" className="shrink-0" />
+                Timing
+              </span>
+              <p className="mt-0.5 font-semibold text-[#192B3A] truncate">
+                {tuition.preferredTime}
               </p>
             </div>
           )}
 
           {tuition.preferredTutorGender && tuition.preferredTutorGender !== "any" && (
             <div className="min-w-0">
-              <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                <Users size={12} aria-hidden="true" />
+              <span className="flex items-center gap-1 text-[11px] text-[#65717C]">
+                <Users size={12} aria-hidden="true" className="shrink-0" />
                 Preference
               </span>
-              <p className="mt-0.5 font-semibold text-slate-800 capitalize truncate">
+              <p className="mt-0.5 font-semibold text-[#192B3A] capitalize truncate">
                 {tuition.preferredTutorGender} tutor
               </p>
             </div>
           )}
         </div>
 
-        {/* C. BUDGET SECTION */}
-        <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-slate-200/75 bg-slate-50/40 px-3.5 py-2.5">
+        {/* Budget Strip */}
+        <div className="mt-3.5 flex items-center justify-between gap-2 rounded-xl border border-[#E6E2DA] bg-white px-3.5 py-2.5">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#65717C]">
               Monthly Budget
             </p>
             {hasFee ? (
-              <p className="mt-0.5 text-lg font-extrabold text-slate-950 leading-none tabular-nums">
+              <p className="mt-0.5 text-lg font-extrabold leading-none tracking-tight text-[#192B3A] tabular-nums">
                 ₹{feeAmount.toLocaleString("en-IN")}
-                <span className="text-xs font-normal text-slate-500"> / month</span>
+                <span className="text-xs font-medium text-[#65717C]"> / month</span>
               </p>
             ) : (
-              <p className="mt-0.5 text-sm font-bold text-slate-900">
+              <p className="mt-0.5 text-sm font-bold text-[#192B3A]">
                 Negotiable / Flexible
               </p>
             )}
           </div>
 
           {tuition.fastCoins > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 shrink-0">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#E6E2DA] bg-[#F7F5F0] px-2.5 py-1 text-[11px] font-semibold text-[#B9684D]">
               <Coins size={12} aria-hidden="true" />
               {tuition.fastCoins} coins
             </span>
           )}
         </div>
 
-        {/* D. ADDITIONAL DETAILS */}
+        {/* Description Preview */}
         {description && (
           <div className="mt-3.5">
             <p
-              className={`text-xs sm:text-[13px] leading-relaxed text-slate-600 ${
+              className={`text-xs sm:text-[13px] leading-relaxed text-[#65717C] ${
                 expanded ? "" : "line-clamp-2"
               }`}
             >
@@ -257,8 +274,8 @@ export default function TuitionCard({ tuition }) {
             {isLongDesc && (
               <button
                 type="button"
-                onClick={() => setExpanded(!expanded)}
-                className="mt-1 text-xs font-semibold text-[#0606cc] hover:underline cursor-pointer"
+                onClick={() => setExpanded((prev) => !prev)}
+                className="mt-1 text-xs font-semibold text-[#B9684D] hover:underline cursor-pointer"
               >
                 {expanded ? "Show less" : "Read more"}
               </button>
@@ -267,15 +284,15 @@ export default function TuitionCard({ tuition }) {
         )}
       </div>
 
-      {/* E. BOTTOM ACTION AREA */}
-      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-        <span className="text-[11px] font-medium text-slate-400">
+      {/* Footer CTA */}
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E6E2DA]/70 pt-4">
+        <span className="text-[11px] font-medium tracking-wide text-[#65717C]">
           Ref #{String(tuition._id).slice(-6).toUpperCase()}
         </span>
 
         <Link
           to={`/tuition/${tuition._id}`}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] px-4 py-2.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#0606cc]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#192B3A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#B9684D]"
         >
           <span>View Details</span>
           <ArrowRight size={13} aria-hidden="true" />

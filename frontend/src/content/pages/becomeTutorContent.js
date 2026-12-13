@@ -1,4 +1,6 @@
 import tutorHeroPhoto from "../../assets/about/audience-teachers.jpg";
+import trustMentorshipPhoto from "../../assets/about/action-main-mentorship.jpg";
+import startToday3dArt from "../../assets/becomeTutor/start-today-3d.jpg";
 
 export const becomeTutorPageContent = {
   page: "become-tutor",
@@ -185,39 +187,31 @@ export const becomeTutorPageContent = {
   },
   credibility: {
     eyebrow: "TRUST & QUALITY",
-    title: "Built Around Trust. Driven by Quality.",
+    titlePrefix: "A better teaching experience starts with ",
+    titleHighlight: "trust.",
     subtitle:
-      "A professional teaching profile helps students and parents understand your expertise and teaching approach.",
-    featured: {
-      key: "accuracy",
-      title: "Accurate Information",
-      detail: "Present accurate personal and professional information so parents and students can evaluate your fit clearly.",
-    },
+      "Build your teaching presence with a professional profile and connect with learners through a more transparent learning experience.",
+    image: trustMentorshipPhoto,
+    imageAlt:
+      "Educator guiding a student through a notebook lesson beside a laptop in a bright, sunlit study environment",
     pillars: [
       {
-        key: "expertise",
-        title: "Subject Expertise",
-        detail: "Clearly communicate the subjects and topics you teach.",
-      },
-      {
-        key: "experience",
-        title: "Teaching Experience",
-        detail: "Showcase relevant experience and qualifications.",
-      },
-      {
         key: "identity",
-        title: "Professional Identity",
-        detail: "Use a clear profile photo and a well-written introduction.",
+        title: "Professional Tutor Profiles",
+        detail:
+          "Present accurate qualifications, teaching experience, and a personal introduction so parents and students can evaluate your fit clearly.",
       },
       {
-        key: "pricing",
-        title: "Transparent Pricing",
-        detail: "Communicate your teaching fees clearly.",
+        key: "expertise",
+        title: "Clear Subject & Teaching Info",
+        detail:
+          "Showcase your subjects, class levels, teaching modes, and transparent fee expectations upfront.",
       },
       {
-        key: "feedback",
-        title: "Genuine Feedback",
-        detail: "Build credibility through authentic student feedback where available.",
+        key: "connection",
+        title: "Transparent Learning Connections",
+        detail:
+          "Connect directly with students looking for your expertise and strengthen credibility through authentic feedback where available.",
       },
     ],
   },
@@ -268,18 +262,22 @@ export const becomeTutorPageContent = {
     ],
   },
   cta: {
-    eyebrow: "START TODAY",
-    title: "Ready to Make Your Knowledge Count?",
+    eyebrow: "YOUR TEACHING JOURNEY BEGINS",
+    titlePrefix: "Start today. ",
+    titleHighlight: "Inspire someone tomorrow.",
     description:
-      "Your next teaching opportunity could start with a great profile. Join FastTutors and showcase what you know.",
+      "Your knowledge has the power to make a difference. Take the first step towards building your teaching journey with FastTutors.",
+    image: startToday3dArt,
+    imageAlt:
+      "3D educational illustration showing an open hardcover book beneath a graduation cap, warm knowledge bulb, stacked books, pencil, and geometric shapes",
     primaryCta: {
-      label: "Create Your Tutor Profile",
+      label: "Start Teaching",
       href: "/tutor-register",
       authTutorHref: "/tutor/edit-profile",
     },
     secondaryCta: {
-      label: "Explore How It Works",
-      href: "#how-it-works",
+      label: "Explore Tutors",
+      href: "/find-tutors",
     },
   },
 };
