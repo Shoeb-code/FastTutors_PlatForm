@@ -1,344 +1,496 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { Search, ArrowRight, MapPin, Star, SlidersHorizontal, ArrowUpRight } from "lucide-react";
-import { getAllTutorsApi } from "../../../modules/home/service/tuitionApi";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CalendarDays,
+  GraduationCap,
+  MapPin,
+  Star,
+} from "lucide-react";
+import { useHomePreviewData } from "../../../hooks/useHomePreviewData";
+
+function getInitials(name = "") {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "FT";
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function formatClassText(studentClass) {
+  if (!studentClass) return null;
+  const trimmed = String(studentClass).trim();
+  return /^class\b/i.test(trimmed) ? trimmed : `Class ${trimmed}`;
+}
 
 export default function HeroDiscovery({ id, content }) {
-  const navigate = useNavigate();
-  const shouldReduceMotion = useReducedMotion();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeSubject, setActiveSubject] = useState("All");
-  const [tutors, setTutors] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-    const params =
-      activeSubject === "All"
-        ? { page: 1, limit: 3 }
-        : { page: 1, limit: 3, subject: activeSubject };
-
-    getAllTutorsApi(params)
-      .then((res) => {
-        if (active) {
-          setTutors(Array.isArray(res?.tutors) ? res.tutors.slice(0, 3) : []);
-          setLoading(false);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setTutors([]);
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [activeSubject]);
-
-  const handleSelectSubject = (subj) => {
-    if (subj !== activeSubject) {
-      setLoading(true);
-      setActiveSubject(subj);
-    }
-  };
+  const { tutors, recentTuition, loading } = useHomePreviewData();
 
   if (!content) return null;
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    const trimmed = searchQuery.trim();
-    if (trimmed) {
-      navigate(`/find-tutors?search=${encodeURIComponent(trimmed)}`);
-    } else if (activeSubject !== "All") {
-      navigate(`/subject/${activeSubject.toLowerCase()}`);
-    } else {
-      navigate("/find-tutors");
-    }
-  };
+  const primaryTutor = tutors[0] || null;
+  const secondaryTutor = tutors[1] || null;
+
+  const primaryName =
+    primaryTutor?.userId?.name || primaryTutor?.name || "Educator Profile";
+  const primarySubjects = Array.isArray(primaryTutor?.subjects)
+    ? primaryTutor.subjects.filter(Boolean)
+    : [];
+  const primaryCity = [
+    primaryTutor?.location?.city,
+    primaryTutor?.location?.state,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const primaryRate = Number(primaryTutor?.pricing?.hourlyRate || 0);
+  const primaryMonthly = Number(primaryTutor?.pricing?.monthlyRate || 0);
+  const hasRealRating =
+    Number(primaryTutor?.averageRating || 0) > 0 &&
+    Number(primaryTutor?.totalReviews || 0) > 0;
+
+  const tuitionSubjects = Array.isArray(recentTuition?.subject)
+    ? recentTuition.subject.filter(Boolean)
+    : recentTuition?.subject
+    ? [String(recentTuition.subject)]
+    : [];
+  const tuitionClassLabel = formatClassText(recentTuition?.studentClass);
+  const tuitionTitle = tuitionClassLabel
+    ? `${tuitionClassLabel} ${tuitionSubjects[0] || "Subject"} Tuition`
+    : `${tuitionSubjects[0] || "Subject"} Tuition Requirement`;
+
+  const quickSubjects = content.quickSubjects || [
+    { label: "Mathematics", href: "/subject/maths" },
+    { label: "Physics", href: "/subject/physics" },
+    { label: "Chemistry", href: "/subject/chemistry" },
+    { label: "English", href: "/subject/english" },
+  ];
 
   return (
     <section
       id={id}
       aria-labelledby="hero-discovery-heading"
-      className="relative overflow-hidden bg-white border-b border-slate-200/80"
+      className="relative overflow-hidden border-b border-[#E6E2DA] bg-[#F7F5F0]"
     >
-      {/* Clean hairline architectural grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_85%_65%_at_50%_0%,#000_55%,transparent_100%)]"
-      />
-
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-18 sm:pb-24">
-        {/* TOP AREA: EDITORIAL LOCKUP + DUAL CTA */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          {content.eyebrow && (
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0606cc]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0606cc]" aria-hidden="true" />
-              <span>{content.eyebrow}</span>
-            </div>
-          )}
-
-          <h1
-            id="hero-discovery-heading"
-            className="mt-5 text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-[-0.035em] text-slate-950 leading-[1.06]"
-          >
-            {content.title}{" "}
-            {content.titleHighlight && (
-              <span className="text-[#0606cc]">{content.titleHighlight}</span>
-            )}
-          </h1>
-
-          {content.description && (
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 max-w-2xl mx-auto">
-              {content.description}
-            </p>
-          )}
-
-          <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
-            {content.primaryCta && (
-              <Link
-                to={content.primaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#0606cc] px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-white shadow-sm shadow-indigo-900/15 transition-colors hover:bg-[#0505a8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0606cc] focus-visible:ring-offset-2"
-              >
-                <span>{content.primaryCta.label}</span>
-                <ArrowRight
-                  size={15}
+      <div className="mx-auto max-w-[1380px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] lg:gap-14">
+          {/* LEFT (~48%): EDITORIAL MESSAGING & CONVERSION HIERARCHY */}
+          <div className="min-w-0">
+            {content.eyebrow && (
+              <div className="flex items-center gap-3">
+                <span
                   aria-hidden="true"
-                  className="transition-transform duration-150 group-hover:translate-x-0.5"
+                  className="h-[2px] w-7 bg-[#B9684D]"
                 />
-              </Link>
-            )}
-
-            {content.secondaryCta && (
-              <Link
-                to={content.secondaryCta.href}
-                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-slate-900 shadow-2xs transition-colors hover:bg-slate-50 hover:border-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
-              >
-                {content.secondaryCta.label}
-              </Link>
-            )}
-          </div>
-        </motion.div>
-
-        {/* MAIN VISUAL AREA: LAYERED INTERACTIVE TUTOR DISCOVERY INTERFACE */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto mt-12 sm:mt-16 max-w-6xl"
-        >
-          {/* Subtle UI depth backdrop layer */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block absolute -inset-x-4 -bottom-4 top-6 rounded-3xl border border-slate-200/70 bg-slate-50/80"
-          />
-
-          {/* Main Product Surface */}
-          <div className="relative overflow-hidden rounded-2xl border border-slate-200/95 bg-white shadow-[0_24px_70px_-15px_rgba(15,23,42,0.1)]">
-            {/* Browser/App Window Top Bar */}
-            <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50/70 px-4 sm:px-6 py-3">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="ml-2 text-xs font-medium text-slate-500">
-                  Tutor Discovery
-                </span>
+                <p className="text-[11px] font-semibold tracking-[0.16em] text-[#65717C] uppercase">
+                  {content.eyebrow}
+                </p>
               </div>
-              <Link
-                to="/find-tutors"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0606cc] hover:underline"
-              >
-                <span>Open Full Directory</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-            </div>
+            )}
 
-            {/* Functional Search + Subject Filter Bar */}
-            <div className="border-b border-slate-200/80 p-4 sm:p-6">
-              <form
-                onSubmit={handleSearch}
-                role="search"
-                aria-label="Search FastTutors directory"
-                className="flex flex-col sm:flex-row gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 p-1.5 focus-within:border-[#0606cc]/50 focus-within:bg-white transition-colors"
-              >
-                <div className="flex flex-1 items-center gap-2.5 px-3 py-2">
-                  <Search size={17} className="shrink-0 text-slate-400" aria-hidden="true" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={content.searchPlaceholder}
-                    aria-label="Search by subject, class, or city"
-                    className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-950 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+            <h1
+              id="hero-discovery-heading"
+              className="mt-5 max-w-[560px] text-[34px] leading-[1.12] font-semibold tracking-[-0.028em] text-[#192B3A] sm:text-[42px] lg:text-[46px] xl:text-[50px]"
+            >
+              {content.title}{" "}
+              {content.titleHighlight && (
+                <span className="text-[#B9684D]">{content.titleHighlight}</span>
+              )}
+            </h1>
+
+            {content.description && (
+              <p className="mt-5 max-w-[490px] text-base leading-[1.68] text-[#65717C] sm:text-[17px]">
+                {content.description}
+              </p>
+            )}
+
+            {/* Primary deep-ink CTA + Restrained secondary link/outline */}
+            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+              {content.primaryCta && (
+                <Link
+                  to={content.primaryCta.href}
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-6 text-sm font-semibold text-[#F7F5F0] shadow-xs transition-colors duration-200 hover:bg-[#111F2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] sm:text-[15px]"
                 >
-                  <span>Search Tutors</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-              </form>
+                  <span>{content.primaryCta.label}</span>
+                  <ArrowRight
+                    size={15}
+                    aria-hidden="true"
+                    className="transition-transform duration-150 group-hover:translate-x-0.5"
+                  />
+                </Link>
+              )}
 
-              {/* Subject Filter Pills */}
-              <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 shrink-0 mr-1">
-                  <SlidersHorizontal size={12} aria-hidden="true" />
-                  Subject:
-                </span>
-                {(content.filterSubjects || []).map((subj) => {
-                  const isSelected = activeSubject === subj;
-                  return (
-                    <button
-                      key={subj}
-                      type="button"
-                      onClick={() => handleSelectSubject(subj)}
-                      className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                        isSelected
-                          ? "bg-[#0606cc] text-white"
-                          : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
-                      }`}
-                    >
-                      {subj}
-                    </button>
-                  );
-                })}
-              </div>
+              {content.secondaryCta && (
+                <Link
+                  to={content.secondaryCta.href}
+                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl border border-[#E6E2DA] bg-white/80 px-5 text-sm font-medium text-[#192B3A] transition-colors duration-200 hover:border-[#192B3A]/35 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] sm:text-[15px]"
+                >
+                  <span>{content.secondaryCta.label}</span>
+                  <ArrowUpRight
+                    size={15}
+                    aria-hidden="true"
+                    className="text-[#65717C]"
+                  />
+                </Link>
+              )}
             </div>
 
-            {/* Live Tutor Profile Previews Grid */}
-            <div className="p-4 sm:p-6 bg-slate-50/30">
-              {loading ? (
-                <div className="grid gap-4 md:grid-cols-3">
-                  {[1, 2, 3].map((n) => (
-                    <div
-                      key={n}
-                      className="h-40 rounded-xl border border-slate-200/80 bg-white p-4 animate-pulse"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 rounded-xl bg-slate-200" />
-                        <div className="flex-1 space-y-2">
-                          <div className="h-3.5 w-2/3 rounded bg-slate-200" />
-                          <div className="h-3 w-1/2 rounded bg-slate-100" />
+            {/* Quiet editorial divider + real route exploration */}
+            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#E6E2DA] pt-5 text-xs text-[#65717C]">
+              <Link
+                to="/tutors/city"
+                className="font-medium text-[#192B3A] underline decoration-[#E6E2DA] underline-offset-4 transition-colors hover:decoration-[#B9684D]"
+              >
+                Explore by city
+              </Link>
+              <span aria-hidden="true" className="text-[#D4CFC5]">
+                /
+              </span>
+              <Link
+                to="/recent-tuitions"
+                className="font-medium text-[#192B3A] underline decoration-[#E6E2DA] underline-offset-4 transition-colors hover:decoration-[#B9684D]"
+              >
+                Browse recent tuitions
+              </Link>
+              <span aria-hidden="true" className="text-[#D4CFC5]">
+                /
+              </span>
+              <Link
+                to="/post-tuition"
+                className="font-medium text-[#192B3A] underline decoration-[#E6E2DA] underline-offset-4 transition-colors hover:decoration-[#B9684D]"
+              >
+                Post a tuition request
+              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT (~52%): ART-DIRECTED PRODUCT-LED COMPOSITION */}
+          <div className="relative">
+            {/* Warm sage & subtle editorial backdrop container */}
+            <div className="relative rounded-[28px] border border-[#E6E2DA] bg-[#EFECE5]/75 p-4 sm:p-6 lg:p-7">
+              {/* Soft sage architectural accent block */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 right-4 bottom-20 left-16 hidden rounded-2xl bg-[#DDE5DC]/65 sm:block"
+              />
+
+              {/* Subtle connecting SVG curve behind product panels */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 520 380"
+                fill="none"
+                className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
+              >
+                <path
+                  d="M 110 88 C 230 88, 250 185, 360 185 C 430 185, 435 280, 320 305"
+                  stroke="#B9684D"
+                  strokeOpacity="0.28"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                />
+              </svg>
+
+              <div className="relative space-y-4">
+                {/* 1. COMPACT SUBJECT DISCOVERY PANEL + HEADER */}
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="rounded-2xl border border-[#E6E2DA] bg-white px-4 py-3 shadow-[0_8px_24px_-12px_rgba(25,43,58,0.12)] sm:max-w-xs">
+                    <p className="text-[10px] font-semibold tracking-[0.12em] text-[#65717C] uppercase">
+                      Subject Discovery
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {quickSubjects.map((item) => (
+                        <Link
+                          key={item.label}
+                          to={item.href}
+                          className="rounded-lg border border-[#E6E2DA] bg-[#F7F5F0] px-2.5 py-1 text-[11.5px] font-medium text-[#192B3A] transition-colors hover:border-[#B9684D]/50 hover:bg-white"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Subtle typographic quotation accent (desktop/tablet) */}
+                  <span
+                    aria-hidden="true"
+                    className="hidden pr-2 font-serif text-5xl leading-none text-[#B9684D]/35 select-none sm:block"
+                  >
+                    “
+                  </span>
+                </div>
+
+                {/* 2. PRIMARY REFINED TUTOR PROFILE PREVIEW */}
+                {loading ? (
+                  <div
+                    aria-hidden="true"
+                    className="min-h-[178px] rounded-2xl border border-[#E6E2DA] bg-white p-5 shadow-[0_16px_42px_-14px_rgba(25,43,58,0.14)] sm:min-h-[192px] sm:p-6"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        <div className="h-16 w-16 shrink-0 rounded-2xl bg-[#EAE6DD] sm:h-20 sm:w-20" />
+                        <div className="space-y-2 py-1">
+                          <div className="h-5 w-40 rounded bg-[#EAE6DD]" />
+                          <div className="h-3.5 w-32 rounded bg-[#F2EFE9]" />
+                          <div className="h-3.5 w-24 rounded bg-[#F2EFE9]" />
                         </div>
                       </div>
+                      <div className="hidden space-y-1.5 sm:block">
+                        <div className="ml-auto h-3 w-8 rounded bg-[#F2EFE9]" />
+                        <div className="h-5 w-16 rounded bg-[#EAE6DD]" />
+                      </div>
                     </div>
-                  ))}
-                </div>
-              ) : tutors.length > 0 ? (
-                <div className="grid gap-4 md:grid-cols-3">
-                  {tutors.map((tutor) => {
-                    const name = tutor.name || tutor.userId?.name || "Educator";
-                    const subjects = tutor.subjects?.slice(0, 3) || [];
-                    const modes = tutor.teachingModes?.slice(0, 2) || [];
-                    const city = tutor.location?.city;
-                    const rate = tutor.pricing?.hourlyRate;
-                    const hasReviews = tutor.totalReviews > 0 && tutor.averageRating > 0;
-
-                    return (
-                      <Link
-                        key={tutor._id}
-                        to={`/tutor/${tutor._id}`}
-                        className="group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="flex items-center gap-3 min-w-0">
-                              <img
-                                src={
-                                  tutor.profilePhoto ||
-                                  `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                    name
-                                  )}&background=0606cc&color=ffffff&bold=true`
-                                }
-                                alt={name}
-                                className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-slate-200 bg-slate-100"
-                              />
-                              <div className="min-w-0">
-                                <p className="text-sm font-bold text-slate-950 truncate group-hover:text-[#0606cc]">
-                                  {name}
-                                </p>
-                                {tutor.headline ? (
-                                  <p className="text-xs text-slate-500 truncate mt-0.5">
-                                    {tutor.headline}
-                                  </p>
-                                ) : (
-                                  city && (
-                                    <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-slate-500 truncate">
-                                      <MapPin size={11} aria-hidden="true" />
-                                      {city}
-                                    </p>
-                                  )
-                                )}
-                              </div>
-                            </div>
-
-                            {hasReviews && (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 shrink-0">
-                                <Star size={11} className="fill-amber-500 text-amber-500" aria-hidden="true" />
-                                {tutor.averageRating.toFixed(1)}
-                              </span>
-                            )}
-                          </div>
-
-                          {subjects.length > 0 && (
-                            <div className="mt-3.5 flex flex-wrap gap-1.5">
-                              {subjects.map((s) => (
-                                <span
-                                  key={s}
-                                  className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700"
-                                >
-                                  {s}
-                                </span>
-                              ))}
+                    <div className="mt-4 flex items-center justify-between border-t border-[#E6E2DA]/80 pt-3.5">
+                      <div className="flex gap-1.5">
+                        <div className="h-6 w-20 rounded-lg bg-[#F2EFE9]" />
+                        <div className="h-6 w-18 rounded-lg bg-[#F2EFE9]" />
+                      </div>
+                      <div className="h-4 w-20 rounded bg-[#EAE6DD]" />
+                    </div>
+                  </div>
+                ) : primaryTutor ? (
+                  <div className="min-h-[178px] rounded-2xl border border-[#E6E2DA] bg-white p-5 shadow-[0_16px_42px_-14px_rgba(25,43,58,0.14)] transition-colors duration-200 hover:border-[#192B3A]/25 sm:min-h-[192px] sm:p-6">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex min-w-0 items-center gap-4">
+                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#E6E2DA] bg-[#F7F5F0] sm:h-20 sm:w-20">
+                          {primaryTutor.profilePhoto ? (
+                            <img
+                              src={primaryTutor.profilePhoto}
+                              alt={`${primaryName} - Educator on FastTutors`}
+                              width={80}
+                              height={80}
+                              loading="eager"
+                              fetchPriority="high"
+                              decoding="async"
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-[#192B3A] text-lg font-semibold text-[#F7F5F0]">
+                              {getInitials(primaryName)}
                             </div>
                           )}
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                          <span className="text-slate-500 capitalize">
-                            {modes.length > 0 ? modes.join(" · ") : city || "1-on-1 Tuition"}
-                          </span>
-                          <span className="font-semibold text-slate-900 tabular-nums">
-                            {rate > 0 ? `₹${rate}/hr` : "View Profile →"}
-                          </span>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h2 className="truncate text-base font-semibold text-[#192B3A] sm:text-lg">
+                              {primaryName}
+                            </h2>
+                            {primaryTutor.experience > 0 && (
+                              <span className="rounded-md bg-[#DDE5DC] px-2 py-0.5 text-[11px] font-medium text-[#192B3A]">
+                                {primaryTutor.experience} yrs exp
+                              </span>
+                            )}
+                          </div>
+
+                          <p className="mt-0.5 truncate text-xs font-medium text-[#65717C] sm:text-[13px]">
+                            {primaryTutor.headline?.trim() ||
+                              (primarySubjects.length > 0
+                                ? `${primarySubjects.slice(0, 2).join(" & ")} Educator`
+                                : "FastTutors Educator")}
+                          </p>
+
+                          <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[#65717C]">
+                            {primaryCity && (
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin
+                                  size={12}
+                                  className="text-[#B9684D]"
+                                  aria-hidden="true"
+                                />
+                                <span>{primaryCity}</span>
+                              </span>
+                            )}
+                            {hasRealRating && (
+                              <span className="inline-flex items-center gap-1 font-medium text-[#192B3A]">
+                                <Star
+                                  size={11}
+                                  className="fill-[#B9684D] text-[#B9684D]"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  {Number(primaryTutor.averageRating).toFixed(1)} (
+                                  {primaryTutor.totalReviews})
+                                </span>
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white px-5 py-6">
-                  <div>
-                    <p className="text-sm font-semibold text-slate-950">
-                      Explore educators for {activeSubject === "All" ? "every subject" : activeSubject}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Open the full tutor directory to browse profiles by city, class, and teaching mode.
-                    </p>
+                      </div>
+
+                      {(primaryRate > 0 || primaryMonthly > 0) && (
+                        <div className="shrink-0 text-left sm:text-right">
+                          <p className="text-[10px] font-semibold tracking-wider text-[#65717C] uppercase">
+                            Fee
+                          </p>
+                          <p className="text-base font-bold text-[#192B3A] tabular-nums sm:text-lg">
+                            {primaryRate > 0
+                              ? `₹${primaryRate.toLocaleString("en-IN")}`
+                              : `₹${primaryMonthly.toLocaleString("en-IN")}`}
+                            <span className="ml-0.5 text-xs font-normal text-[#65717C]">
+                              {primaryRate > 0 ? "/hr" : "/mo"}
+                            </span>
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    {primarySubjects.length > 0 && (
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E2DA]/80 pt-3.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {primarySubjects.slice(0, 3).map((subj) => (
+                            <span
+                              key={subj}
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#F7F5F0] px-2.5 py-1 text-[11.5px] font-medium text-[#192B3A]"
+                            >
+                              <BookOpen
+                                size={11}
+                                className="text-[#B9684D]"
+                                aria-hidden="true"
+                              />
+                              <span>{subj}</span>
+                            </span>
+                          ))}
+                          {primarySubjects.length > 3 && (
+                            <span className="rounded-lg bg-[#F7F5F0] px-2 py-1 text-[11.5px] font-medium text-[#65717C]">
+                              +{primarySubjects.length - 3}
+                            </span>
+                          )}
+                        </div>
+
+                        <Link
+                          to={`/tutors/${primaryTutor._id}`}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#192B3A] transition-colors hover:text-[#B9684D]"
+                        >
+                          <span>View Profile</span>
+                          <ArrowRight size={12} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    )}
                   </div>
-                  <Link
-                    to={activeSubject === "All" ? "/find-tutors" : `/subject/${activeSubject.toLowerCase()}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0606cc] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0505a8] shrink-0"
-                  >
-                    <span>Browse Directory</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
+                ) : null}
+
+                {/* 3. BOTTOM SUPPORTING ROW: SECONDARY TUTOR + LEARNING REQUIREMENT PREVIEW */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {/* Small Secondary Tutor Preview */}
+                  {loading ? (
+                    <div
+                      aria-hidden="true"
+                      className="flex min-h-[84px] items-center gap-3 rounded-2xl border border-[#E6E2DA] bg-white p-4 shadow-[0_8px_24px_-14px_rgba(25,43,58,0.12)]"
+                    >
+                      <div className="h-11 w-11 shrink-0 rounded-xl bg-[#EAE6DD]" />
+                      <div className="flex-1 space-y-2">
+                        <div className="h-3.5 w-28 rounded bg-[#EAE6DD]" />
+                        <div className="h-3 w-36 rounded bg-[#F2EFE9]" />
+                      </div>
+                    </div>
+                  ) : secondaryTutor ? (
+                    <Link
+                      to={`/tutors/${secondaryTutor._id}`}
+                      className="group flex min-h-[84px] items-center justify-between gap-3 rounded-2xl border border-[#E6E2DA] bg-white p-4 shadow-[0_8px_24px_-14px_rgba(25,43,58,0.12)] transition-colors hover:border-[#192B3A]/30"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#E6E2DA] bg-[#F7F5F0]">
+                          {secondaryTutor.profilePhoto ? (
+                            <img
+                              src={secondaryTutor.profilePhoto}
+                              alt={
+                                secondaryTutor.userId?.name ||
+                                secondaryTutor.name ||
+                                "Tutor"
+                              }
+                              width={44}
+                              height={44}
+                              loading="eager"
+                              decoding="async"
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-[#192B3A] text-xs font-semibold text-[#F7F5F0]">
+                              {getInitials(
+                                secondaryTutor.userId?.name ||
+                                  secondaryTutor.name
+                              )}
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-semibold text-[#192B3A] group-hover:text-[#B9684D]">
+                            {secondaryTutor.userId?.name ||
+                              secondaryTutor.name ||
+                              "Educator"}
+                          </p>
+                          <p className="truncate text-[11px] text-[#65717C]">
+                            {[
+                              secondaryTutor.subjects?.[0],
+                              secondaryTutor.location?.city,
+                            ]
+                              .filter(Boolean)
+                              .join(" · ") || "FastTutors Educator"}
+                          </p>
+                        </div>
+                      </div>
+
+                      <ArrowUpRight
+                        size={14}
+                        className="shrink-0 text-[#65717C] transition-colors group-hover:text-[#192B3A]"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ) : null}
+
+                  {/* Learning Requirement Preview from live /tuition/recent */}
+                  {loading ? (
+                    <div
+                      aria-hidden="true"
+                      className="flex min-h-[84px] flex-col justify-between rounded-2xl border border-[#E6E2DA] bg-white p-4 shadow-[0_8px_24px_-14px_rgba(25,43,58,0.12)]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="h-3 w-28 rounded bg-[#EAE6DD]" />
+                        <div className="h-3.5 w-14 rounded bg-[#EAE6DD]" />
+                      </div>
+                      <div className="h-3.5 w-40 rounded bg-[#EAE6DD]" />
+                      <div className="h-3 w-32 rounded bg-[#F2EFE9]" />
+                    </div>
+                  ) : recentTuition ? (
+                    <Link
+                      to={`/tuition/${recentTuition._id}`}
+                      className="group flex min-h-[84px] flex-col justify-between rounded-2xl border border-[#E6E2DA] bg-white p-4 shadow-[0_8px_24px_-14px_rgba(25,43,58,0.12)] transition-colors hover:border-[#192B3A]/30"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-wider text-[#B9684D] uppercase">
+                          <GraduationCap size={11} aria-hidden="true" />
+                          <span>Tuition Requirement</span>
+                        </span>
+                        {recentTuition.fee > 0 && (
+                          <span className="text-xs font-bold text-[#192B3A] tabular-nums">
+                            ₹{Number(recentTuition.fee).toLocaleString("en-IN")}
+                            /mo
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="mt-1.5 truncate text-xs font-semibold text-[#192B3A] group-hover:text-[#B9684D]">
+                        {tuitionTitle}
+                      </p>
+
+                      <div className="mt-1.5 flex items-center gap-2 truncate text-[11px] text-[#65717C]">
+                        <CalendarDays size={11} className="shrink-0" aria-hidden="true" />
+                        <span className="truncate">
+                          {[
+                            recentTuition.board,
+                            recentTuition.address?.city,
+                            recentTuition.teachingMode,
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </div>
+                    </Link>
+                  ) : null}
                 </div>
-              )}
+              </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

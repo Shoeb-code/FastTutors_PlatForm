@@ -1,26 +1,10 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
-import { getAllTutorsApi } from "../../../modules/home/service/tuitionApi";
+import { useHomePreviewData } from "../../../hooks/useHomePreviewData";
 
 export default function ParentShowcase({ id, content }) {
-  const shouldReduceMotion = useReducedMotion();
-  const [sampleTutor, setSampleTutor] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-    getAllTutorsApi({ page: 1, limit: 1 })
-      .then((res) => {
-        if (active && res?.tutors?.length > 0) {
-          setSampleTutor(res.tutors[0]);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { tutors, loading } = useHomePreviewData();
+  const sampleTutor = tutors[0] || null;
 
   if (!content) return null;
 
@@ -37,31 +21,22 @@ export default function ParentShowcase({ id, content }) {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* LEFT: FULL-BLEED EDITORIAL PHOTOGRAPH */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 aspect-[16/11]">
               <img
                 src={content.image}
                 alt={content.imageAlt}
+                width={1152}
+                height={864}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* RIGHT: MINIMAL COPY + PRODUCT PREVIEW */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             {content.eyebrow && (
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
                 {content.eyebrow}
@@ -81,11 +56,25 @@ export default function ParentShowcase({ id, content }) {
               </p>
             )}
 
-            {/* Minimal Real Tutor Profile Preview */}
-            {tutorName && (
+            {/* Minimal Real Tutor Profile Preview (reserved height prevents CLS) */}
+            {loading ? (
+              <div
+                aria-hidden="true"
+                className="mt-7 flex min-h-[70px] items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-2xs"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 shrink-0 rounded-lg bg-slate-200/70" />
+                  <div className="space-y-1.5">
+                    <div className="h-3.5 w-28 rounded bg-slate-200/80" />
+                    <div className="h-3 w-36 rounded bg-slate-100" />
+                  </div>
+                </div>
+                <div className="h-3 w-16 rounded bg-slate-100" />
+              </div>
+            ) : tutorName ? (
               <Link
-                to={`/tutor/${sampleTutor._id}`}
-                className="mt-7 flex items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-2xs transition-colors hover:border-slate-300"
+                to={`/tutors/${sampleTutor._id}`}
+                className="mt-7 flex min-h-[70px] items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-2xs transition-colors hover:border-slate-300"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
@@ -96,6 +85,10 @@ export default function ParentShowcase({ id, content }) {
                       )}&background=0f172a&color=ffffff`
                     }
                     alt={tutorName}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
                     className="h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-slate-200"
                   />
                   <div className="min-w-0">
@@ -114,7 +107,7 @@ export default function ParentShowcase({ id, content }) {
                   </span>
                 )}
               </Link>
-            )}
+            ) : null}
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               {content.primaryCta && (
@@ -140,7 +133,7 @@ export default function ParentShowcase({ id, content }) {
                 </Link>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

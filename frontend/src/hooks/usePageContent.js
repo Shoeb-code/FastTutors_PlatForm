@@ -10,7 +10,7 @@ export function usePageContent(slug) {
     getPageContent(slug)
       .then((data) => {
         if (active && data) {
-          setContent(data);
+          setContent((prev) => (prev === data ? prev : data));
         }
       })
       .catch((err) => {

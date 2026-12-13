@@ -4,6 +4,9 @@ import { becomeTutorPageContent } from "../content/pages/becomeTutorContent";
 import { recentTuitionsPageContent } from "../content/pages/recentTuitionsContent";
 import { pricingPageContent } from "../content/pages/pricingContent";
 import { subjectPageContent } from "../content/pages/subjectPageContent";
+import { tutorProfileContent } from "../content/pages/tutorProfileContent";
+import { cityTutorsContent } from "../content/pages/cityTutorsContent";
+import { parentLoginContent } from "../content/pages/parentLoginContent";
 
 const LOCAL_PAGE_REGISTRY = {
   home: homePageContent,
@@ -12,6 +15,9 @@ const LOCAL_PAGE_REGISTRY = {
   "recent-tuitions": recentTuitionsPageContent,
   pricing: pricingPageContent,
   "subject-tuitions": subjectPageContent,
+  "tutor-profile": tutorProfileContent,
+  "tutors-by-city": cityTutorsContent,
+  "parent-login": parentLoginContent,
 };
 
 /**

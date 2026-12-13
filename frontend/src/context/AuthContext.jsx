@@ -13,7 +13,9 @@ export const AuthProvider =({children,}) => {
 
   /* STATE */
   const [user,setUser,] = useState(null);
-  const [loading,setLoading,] = useState(true);
+  const [loading,setLoading,] = useState(
+    () => typeof window !== "undefined" && localStorage.getItem("isLoggedIn") === "true"
+  );
   const [isAuthenticated,setIsAuthenticated,] = useState(false);
 
   

@@ -34,7 +34,15 @@ export default function Navbar() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [activeMegaMenu, setActiveMegaMenu] = useState(null);
   const [scrolled, setScrolled] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
+  const [cartCount, setCartCount] = useState(() => getLocalSavedTutors().length);
+  const [trackedPathname, setTrackedPathname] = useState(location.pathname);
+
+  if (trackedPathname !== location.pathname) {
+    setTrackedPathname(location.pathname);
+    if (mobileMenuOpen) setMobileMenuOpen(false);
+    if (profileOpen) setProfileOpen(false);
+    if (activeMegaMenu) setActiveMegaMenu(null);
+  }
 
   const profileRef = useRef(null);
   const navRef = useRef(null);
@@ -55,13 +63,6 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Close menus on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setProfileOpen(false);
-    setActiveMegaMenu(null);
-  }, [location.pathname]);
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -169,6 +170,10 @@ export default function Navbar() {
             <img
               src={logo}
               alt="FastTutors"
+              width={47}
+              height={32}
+              loading="eager"
+              decoding="async"
               className="h-8 w-auto object-contain"
             />
           </Link>

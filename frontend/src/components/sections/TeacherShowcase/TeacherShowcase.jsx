@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 export default function TeacherShowcase({ id, content }) {
-  const shouldReduceMotion = useReducedMotion();
   if (!content) return null;
 
   return (
@@ -15,13 +13,7 @@ export default function TeacherShowcase({ id, content }) {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* LEFT: EDITORIAL MESSAGING & HAIRLINE FEATURE LIST */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             {content.eyebrow && (
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {content.eyebrow}
@@ -80,25 +72,22 @@ export default function TeacherShowcase({ id, content }) {
                 </Link>
               )}
             </div>
-          </motion.div>
+          </div>
 
           {/* RIGHT: LARGE EDUCATOR PHOTOGRAPH */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900 aspect-[16/11]">
               <img
                 src={content.image}
                 alt={content.imageAlt}
+                width={1248}
+                height={832}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

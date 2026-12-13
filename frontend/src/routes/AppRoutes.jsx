@@ -1,54 +1,48 @@
-import { createBrowserRouter,} from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
-/* HOME */
+/* HOME (Eager for immediate first-paint rendering) */
 import HomePage from "../modules/home/pages/HomePage";
-import BecomeTutorPage from "../modules/home/pages/BecomeTutor";
-import AboutPage from "../modules/home/pages/AboutPage";
-import FindTutorsPage from "../modules/home/pages/FindTutorsPage";
 
-/* AUTH */
-import RegisterPage from "../modules/auth/pages/RegisterPage";
-import LoginPage from "../modules/auth/pages/LoginPage";
-
-/* TUTORS */
-import TutorDashboard from "../modules/tutors/pages/TutorDashboard";
-import EditTutorProfile from "../modules/tutors/pages/EditTutorProfile";
-
-
-/* FAST COINS */
-import FastCoinsPage from "../modules/fastCoins/pages/FastCoinsPage";
-
-/* PARENT */
-import PostTuitionPage from "../modules/parent/pages/PostTuitionPage";
-import MyEnquiry from "../modules/parent/pages/MyEnquiry";
-import ParentLoginPage from "../modules/parent/pages/ParentLoginPage";
-
-import ParentDashboardPage from "../modules/parent/pages/ParentDashboardPage";
-import DashboardHome from "../modules/parent/pages/DashboardHome";
-import MyTuitionPosts from "../modules/parent/pages/MyTuitionPosts";
-import ParentProfile from "../modules/parent/pages/ParentProfile";
-import Settings from "../modules/parent/pages/Settings";
-import ParentQuickTuitionPage from "../modules/parent/pages/ParentQuickTuitionPage";
-import ParentSubscriptionPage from "../modules/parent/pages/ParentSubscriptionPage";
-import ParentSubscriptionDashboard from "../modules/parent/pages/ParentSubscriptionDashboard";
-import RecentTuitionsPage from "../modules/home/pages/RecentTuitionsPage";
-import SubjectTuitionsPage from "../modules/home/pages/SubjectTuitionsPage";
-import AppliedTuitions from "../modules/tutors/pages/AppliedTuitions";
-import AppliedTuitionDetailsPage from "../modules/tutors/pages/AppliedTuitionDetailsPage";
-import FindTutors from "../modules/parent/pages/FindTutors";
-import TutorProfilePage from "../modules/home/pages/TutorProfilePage";
-import TuitionDetailsPage from "../modules/home/pages/TuitionDetailsPage";
-import ViewPost from "../modules/parent/components/posts/ViewPost";
-import EditPost from "../modules/parent/components/posts/EditPost";
-
-import CityTutorsPage from "../modules/home/pages/CityTutorsPage";
-import SavedTutorsPage from "../modules/parent/pages/SavedTutorsPage";
-import UnsubscribeAlertsPage from "../modules/home/pages/UnsubscribeAlertsPage";
-import PrivacyPolicyPage from "../modules/home/pages/PrivacyPolicyPage";
+/* SECONDARY ROUTES (Code-split to keep initial homepage bundle lean) */
+import {
+  AboutPage,
+  AppliedTuitionDetailsPage,
+  AppliedTuitions,
+  BecomeTutorPage,
+  CityTutorsPage,
+  DashboardHome,
+  EditPost,
+  EditTutorProfile,
+  FastCoinsPage,
+  FindTutors,
+  FindTutorsPage,
+  LoginPage,
+  MyEnquiry,
+  MyTuitionPosts,
+  ParentDashboardPage,
+  ParentLoginPage,
+  ParentProfile,
+  ParentQuickTuitionPage,
+  ParentSubscriptionDashboard,
+  ParentSubscriptionPage,
+  PostTuitionPage,
+  PrivacyPolicyPage,
+  RecentTuitionsPage,
+  RegisterPage,
+  RouteSuspense,
+  SavedTutorsPage,
+  Settings,
+  SubjectTuitionsPage,
+  TuitionDetailsPage,
+  TutorDashboard,
+  TutorProfilePage,
+  UnsubscribeAlertsPage,
+  ViewPost,
+} from "./lazyPages";
 
 const router = createBrowserRouter([
     /* ================= HOME ================= */
@@ -314,7 +308,11 @@ const router = createBrowserRouter([
       children: [
         {
           path: "/parent",
-          element: <ParentDashboardPage />,
+          element: (
+            <RouteSuspense>
+              <ParentDashboardPage />
+            </RouteSuspense>
+          ),
           children: [
             {
               index: true,

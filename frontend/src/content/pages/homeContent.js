@@ -4,6 +4,14 @@ import mainMentorshipPhoto from "../../assets/about/action-main-mentorship.jpg";
 import parentChildPhoto from "../../assets/about/action-parent-child.jpg";
 import studentDeskPhoto from "../../assets/home/home-student-desk.jpg";
 import missionLearningPhoto from "../../assets/about/mission-learning.jpg";
+import mathsThumb from "../../assets/subjects/thumbs/maths.webp";
+import physicsThumb from "../../assets/subjects/thumbs/physics.webp";
+import chemistryThumb from "../../assets/subjects/thumbs/chemistry.webp";
+import biologyThumb from "../../assets/subjects/thumbs/biology.webp";
+import englishThumb from "../../assets/subjects/thumbs/english.webp";
+import computerThumb from "../../assets/subjects/thumbs/computer.webp";
+import historyThumb from "../../assets/subjects/thumbs/history.webp";
+import geographyThumb from "../../assets/subjects/thumbs/geography.webp";
 
 export const homePageContent = {
   page: "home",
@@ -21,21 +29,25 @@ export const homePageContent = {
       order: 1,
       theme: "light",
       content: {
-        eyebrow: "FastTutors Platform",
-        title: "Find the right guidance.",
-        titleHighlight: "Unlock every possibility.",
+        eyebrow: "THE FASTTUTORS EXPERIENCE",
+        title: "Great learning starts with",
+        titleHighlight: "the right connection.",
         description:
-          "Discover learning support that fits your goals and connect with educators who inspire growth.",
+          "Discover experienced educators, explore learning opportunities, and connect with the right people to move forward.",
         primaryCta: {
-          label: "Find a Tutor",
+          label: "Find Your Tutor",
           href: "/find-tutors",
         },
         secondaryCta: {
           label: "Become a Tutor",
           href: "/become-tutor",
         },
-        searchPlaceholder: "Search by subject, class, or city...",
-        filterSubjects: ["All", "Maths", "Physics", "English", "Coding", "Chemistry", "Biology"],
+        quickSubjects: [
+          { label: "Mathematics", href: "/subject/maths" },
+          { label: "Physics", href: "/subject/physics" },
+          { label: "Chemistry", href: "/subject/chemistry" },
+          { label: "English", href: "/subject/english" },
+        ],
       },
     },
     {
@@ -45,19 +57,77 @@ export const homePageContent = {
       order: 2,
       theme: "white",
       content: {
-        eyebrow: "Subjects",
+        eyebrow: "EXPLORE SUBJECTS",
         title: "Explore learning across disciplines.",
+        description:
+          "From academic foundations to creative skills, discover subjects that match your learning goals.",
         viewAllLabel: "Browse all tutors",
         viewAllHref: "/find-tutors",
         subjects: [
-          { name: "Mathematics", slug: "maths", subtitle: "Algebra, Calculus & Boards" },
-          { name: "Physics", slug: "physics", subtitle: "Mechanics, Optics & Numericals" },
-          { name: "Chemistry", slug: "chemistry", subtitle: "Organic, Physical & Lab Prep" },
-          { name: "Biology", slug: "biology", subtitle: "Life Sciences & Medical Prep" },
-          { name: "English", slug: "english", subtitle: "Grammar, Writing & Fluency" },
-          { name: "Computer Science", slug: "computer", subtitle: "Programming & Foundations" },
-          { name: "History", slug: "history", subtitle: "Modern, World & Civics" },
-          { name: "Geography", slug: "geography", subtitle: "Physical & Human Geography" },
+          {
+            name: "Mathematics",
+            slug: "maths",
+            subtitle: "Algebra, Calculus & Boards",
+            detailSubtitle: "Teach algebra, geometry and problem solving.",
+            image: mathsThumb,
+            highlights: ["Algebra & Geometry", "Problem Solving", "Expert Tutors"],
+          },
+          {
+            name: "Physics",
+            slug: "physics",
+            subtitle: "Mechanics, Optics & Numericals",
+            detailSubtitle: "Teach numericals, concepts and practical applications.",
+            image: physicsThumb,
+            highlights: ["Numericals", "Practical Concepts", "Trusted Tutors"],
+          },
+          {
+            name: "Chemistry",
+            slug: "chemistry",
+            subtitle: "Organic, Physical & Lab Prep",
+            detailSubtitle: "Teach reactions, formulas and practical chemistry.",
+            image: chemistryThumb,
+            highlights: ["Organic Chemistry", "Lab Concepts", "Trusted Tutors"],
+          },
+          {
+            name: "Biology",
+            slug: "biology",
+            subtitle: "Life Sciences & Medical Prep",
+            detailSubtitle: "Teach biology with visual learning and concepts.",
+            image: biologyThumb,
+            highlights: ["Human Biology", "Plant Science", "Verified Tutors"],
+          },
+          {
+            name: "English",
+            slug: "english",
+            subtitle: "Grammar, Writing & Fluency",
+            detailSubtitle: "Teach grammar, communication and confidence.",
+            image: englishThumb,
+            highlights: ["Spoken English", "Grammar & Writing", "Verified Tutors"],
+          },
+          {
+            name: "Computer Science",
+            slug: "computer",
+            subtitle: "Programming & Foundations",
+            detailSubtitle: "Teach computer basics, software and digital skills.",
+            image: computerThumb,
+            highlights: ["Basic to Advanced", "Practical Skills", "Expert Trainers"],
+          },
+          {
+            name: "History",
+            slug: "history",
+            subtitle: "Modern, World & Civics",
+            detailSubtitle: "Understand historical events and civilizations.",
+            image: historyThumb,
+            highlights: ["Ancient History", "Modern History", "Trusted Tutors"],
+          },
+          {
+            name: "Geography",
+            slug: "geography",
+            subtitle: "Physical & Human Geography",
+            detailSubtitle: "Teach maps, earth science and global concepts.",
+            image: geographyThumb,
+            highlights: ["Maps & Locations", "Earth Science", "Verified Tutors"],
+          },
         ],
       },
     },
@@ -128,9 +198,10 @@ export const homePageContent = {
       order: 5,
       theme: "white",
       content: {
-        eyebrow: "How It Works",
-        title: "Learning, made simpler.",
-        subtitle: "Four clear steps from finding support to lasting progress.",
+        eyebrow: "HOW IT WORKS",
+        title: "Your Journey to Better Learning",
+        subtitle:
+          "A simple journey from discovering the right tutor to starting a meaningful learning experience.",
         steps: [
           {
             number: "01",
@@ -147,7 +218,7 @@ export const homePageContent = {
           {
             number: "03",
             key: "learn",
-            title: "Learn",
+            title: "Start Learning",
             description: "Make learning more meaningful.",
           },
           {
@@ -238,21 +309,48 @@ export const homePageContent = {
       type: "final-cta",
       enabled: true,
       order: 8,
-      theme: "navy",
+      theme: "ivory",
       content: {
         eyebrow: "READY TO GET STARTED?",
-        title: "Your next great learning connection starts here.",
+        title: "Your next chapter in",
+        titleHighlight: "learning",
+        titleSuffix: "starts here.",
         description:
-          "Find the right learning support or turn your teaching experience into something meaningful.",
+          "Whether you're looking for the right tutor or ready to share your expertise, FastTutors helps bring the right people together.",
         image: missionLearningPhoto,
         imageAlt: "Tutor and student engaged in a focused one-to-one mentoring session",
         primaryCta: {
-          label: "Find a Tutor",
+          label: "Find Your Tutor",
           href: "/find-tutors",
         },
         secondaryCta: {
           label: "Become a Tutor",
           href: "/become-tutor",
+        },
+        studentPathway: {
+          eyebrow: "For Students & Parents",
+          title: "Find your tutor",
+          description: "Discover educators who match your learning goals.",
+          ctaLabel: "Explore Tutors",
+          ctaHref: "/find-tutors",
+          subjectsPreview: [
+            { label: "Mathematics", href: "/subject/maths" },
+            { label: "Physics", href: "/subject/physics" },
+            { label: "English", href: "/subject/english" },
+          ],
+        },
+        tutorPathway: {
+          eyebrow: "For Educators",
+          title: "Become a tutor",
+          description: "Showcase your expertise and connect with learners.",
+          ctaLabel: "Create Your Profile",
+          ctaHref: "/become-tutor",
+          profilePreviewTitle: "Educator Profile",
+          profileFields: [
+            "Subjects & Class Levels",
+            "Home, Online & Hybrid",
+            "City & Locality Reach",
+          ],
         },
       },
     },

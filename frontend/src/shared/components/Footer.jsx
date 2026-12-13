@@ -60,6 +60,10 @@ export default function Footer() {
                          <img
                                 src={logo}
                                 alt="FastTutors"
+                                width={93}
+                                height={64}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-16 w-auto object-contain" />
                          </a>
 
