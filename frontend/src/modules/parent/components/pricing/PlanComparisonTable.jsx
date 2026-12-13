@@ -11,7 +11,7 @@ export default function PlanComparisonTable({ content, plans = [] }) {
         {
           label: "Tutor contact unlocks",
           render: (p) => (
-            <span className="font-semibold text-slate-950 tabular-nums">
+            <span className="font-semibold text-[#192B3A] tabular-nums">
               {p.contactLimit} contacts
             </span>
           ),
@@ -49,7 +49,7 @@ export default function PlanComparisonTable({ content, plans = [] }) {
         {
           label: "Plan validity period",
           render: (p) => (
-            <span className="text-slate-700 tabular-nums">
+            <span className="font-medium text-[#65717C] tabular-nums">
               {p.durationDays || 30} days
             </span>
           ),
@@ -70,43 +70,53 @@ export default function PlanComparisonTable({ content, plans = [] }) {
   return (
     <section
       aria-labelledby="compare-plans-heading"
-      className="bg-white py-16 sm:py-22 border-b border-slate-200/80"
+      className="border-b border-[#E6E2DA] bg-white py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           {content.eyebrow && (
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0606cc]">
-              {content.eyebrow}
-            </p>
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-[2px] w-7 bg-[#B9684D]"
+              />
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-[#65717C] uppercase">
+                {content.eyebrow}
+              </p>
+            </div>
           )}
           <h2
             id="compare-plans-heading"
-            className="mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950"
+            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#192B3A] sm:text-3xl"
           >
             {content.title}
           </h2>
           {content.subtitle && (
-            <p className="mt-2 text-sm sm:text-base text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-[#65717C] sm:text-base">
               {content.subtitle}
             </p>
           )}
         </div>
 
         {/* Responsive Comparison Table */}
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white">
+        <div className="mt-10 overflow-x-auto rounded-2xl border border-[#E6E2DA] bg-white">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70">
-                <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-slate-500 w-[38%]">
+              <tr className="border-b border-[#E6E2DA] bg-[#F7F5F0]">
+                <th className="w-[38%] px-5 py-4 text-xs font-semibold tracking-wider text-[#65717C] uppercase">
                   Feature
                 </th>
                 {plans.map((plan) => (
                   <th
                     key={plan.id || plan._id}
-                    className="py-4 px-5 text-center"
+                    className={`px-5 py-4 text-center ${
+                      plan.highlighted ? "bg-[#EFECE5]" : ""
+                    }`}
                   >
-                    <p className="text-sm font-bold text-slate-950">{plan.name}</p>
-                    <p className="mt-0.5 text-xs font-semibold text-[#0606cc] tabular-nums">
+                    <p className="text-sm font-semibold text-[#192B3A]">
+                      {plan.name}
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-[#B9684D] tabular-nums">
                       ₹{plan.priceFormatted ?? Math.round((plan.price || 0) / 100)}
                     </p>
                   </th>
@@ -114,26 +124,28 @@ export default function PlanComparisonTable({ content, plans = [] }) {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-100 text-sm">
+            <tbody className="divide-y divide-[#E6E2DA]/70 text-sm">
               {featureGroups.map((grp) => (
                 <Fragment key={grp.group}>
-                  <tr className="bg-slate-50/40">
+                  <tr className="bg-[#F7F5F0]/55">
                     <td
                       colSpan={plans.length + 1}
-                      className="py-2.5 px-5 text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                      className="px-5 py-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#65717C] uppercase"
                     >
                       {grp.group}
                     </td>
                   </tr>
                   {grp.rows.map((row) => (
-                    <tr key={row.label} className="hover:bg-slate-50/50">
-                      <td className="py-3.5 px-5 text-slate-700 font-medium">
+                    <tr key={row.label} className="hover:bg-[#F7F5F0]/40">
+                      <td className="px-5 py-3.5 font-medium text-[#192B3A]">
                         {row.label}
                       </td>
                       {plans.map((plan) => (
                         <td
                           key={plan.id || plan._id}
-                          className="py-3.5 px-5 text-center text-xs sm:text-sm"
+                          className={`px-5 py-3.5 text-center text-xs sm:text-sm ${
+                            plan.highlighted ? "bg-[#F7F5F0]/45" : ""
+                          }`}
                         >
                           <div className="flex justify-center">
                             {row.render(plan)}
@@ -156,9 +168,9 @@ function CheckIcon() {
   return (
     <span
       aria-label="Included"
-      className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-indigo-50 text-[#0606cc]"
+      className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#DDE5DC] text-[#192B3A]"
     >
-      <Check size={12} strokeWidth={2.75} aria-hidden="true" />
+      <Check size={12} strokeWidth={2.5} aria-hidden="true" />
     </span>
   );
 }
@@ -167,7 +179,7 @@ function MinusIcon() {
   return (
     <span
       aria-label="Not included"
-      className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-slate-400"
+      className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F7F5F0] text-[#65717C]/70"
     >
       <Minus size={12} aria-hidden="true" />
     </span>

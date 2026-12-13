@@ -10,13 +10,14 @@ export const becomeTutorPageContent = {
   },
   hero: {
     eyebrow: "TEACH WITH FASTTUTORS",
-    title: "Turn Your Knowledge Into Opportunity.",
+    title: "Turn your knowledge into",
+    titleHighlight: "someone else's success.",
     description:
-      "Create your tutor profile, showcase your expertise, connect with students, and start building your teaching journey with FastTutors.",
+      "Connect with learners, share what you know, and build meaningful teaching opportunities with FastTutors.",
     image: tutorHeroPhoto,
     imageAlt: "Young professional tutor explaining a concept in a notebook to a student in a bright modern study room",
     primaryCta: {
-      label: "Create Your Tutor Profile",
+      label: "Start Teaching",
       href: "/tutor-register",
       authTutorHref: "/tutor/edit-profile",
     },
@@ -24,11 +25,12 @@ export const becomeTutorPageContent = {
       label: "Explore How It Works",
       href: "#how-it-works",
     },
-    highlights: [
-      "Build your teaching profile",
-      "Showcase your expertise",
-      "Explore teaching opportunities",
-    ],
+    trustStatement: "Built for educators who want to make a difference.",
+    profileBadge: {
+      title: "Educator Profile",
+      subtitle: "Subjects, experience & fees",
+    },
+    modeTag: "Home · Online · Hybrid",
   },
   earnings: {
     eyebrow: "ILLUSTRATIVE EARNINGS PLANNER",

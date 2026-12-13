@@ -8,9 +8,10 @@ export const pricingPageContent = {
   },
   hero: {
     eyebrow: "SIMPLE & TRANSPARENT PRICING",
-    title: "Choose the Right Plan for Your Journey.",
+    title: "The right plan for",
+    titleHighlight: "every learning journey.",
     description:
-      "Flexible plans designed to help students find the right learning support and tutors grow their teaching opportunities.",
+      "Choose a plan that fits your goals and get more out of your learning experience with FastTutors.",
   },
   comparison: {
     eyebrow: "DETAILED BREAKDOWN",
@@ -96,9 +97,8 @@ export const pricingPageContent = {
   },
   cta: {
     eyebrow: "GET STARTED",
-    title: "Start Your Next Chapter with FastTutors.",
-    description:
-      "Find the plan that fits your goals and take the next step with FastTutors.",
+    title: "Ready to take the next step?",
+    description: "Find the right learning experience with FastTutors.",
     ctaLabel: "Explore Plans",
     ctaHref: "#pricing-plans",
     secondaryLabel: "Browse Tutors",

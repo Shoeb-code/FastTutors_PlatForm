@@ -1,148 +1,131 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Sparkles, Star, BookOpen, GraduationCap } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import heroStudy3D from "../../../../assets/about/hero-3d-study.jpg";
 
 export default function AboutHero() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       aria-labelledby="about-hero-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50/70 to-white border-b border-slate-200/80"
+      className="border-b border-[#E6E2DA] bg-[#F7F5F0]"
     >
-      {/* Subtle architectural dot grid + ambient light */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] opacity-40" />
-      <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-indigo-100/60 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-0 h-[360px] w-[360px] rounded-full bg-blue-50/80 blur-3xl" />
-
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT: EMOTIONAL MESSAGING */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center lg:text-left lg:col-span-6"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#0606cc]">
-              <Sparkles size={13} aria-hidden="true" />
-              <span>Learning Made Personal</span>
+      <div className="mx-auto max-w-[1300px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* LEFT: EDITORIAL MESSAGING */}
+          <div className="min-w-0 lg:col-span-6">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-[2px] w-7 bg-[#B9684D]"
+              />
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-[#65717C] uppercase">
+                Learning Made Personal
+              </p>
             </div>
 
             <h1
               id="about-hero-heading"
-              className="mt-5 text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] text-slate-950 leading-[1.08]"
+              className="mt-5 max-w-[520px] text-[34px] leading-[1.13] font-semibold tracking-[-0.028em] text-[#192B3A] sm:text-[42px] lg:text-[46px]"
             >
               Every learner deserves a{" "}
-              <span className="text-[#0606cc]">chance to shine.</span>
+              <span className="text-[#B9684D]">chance to shine.</span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 max-w-xl mx-auto lg:mx-0">
-              Connecting curious minds with passionate educators to make learning more personal, meaningful, and rewarding.
+            <p className="mt-5 max-w-[470px] text-base leading-[1.68] text-[#65717C] sm:text-[17px]">
+              Connecting curious minds with passionate educators to make learning
+              more personal, meaningful, and rewarding.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            {/* Primary CTA (dominant) + Secondary CTA (understated outline) */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5">
               <Link
                 to="/find-tutors"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#0606cc] px-6 py-3.5 text-[15px] font-semibold text-white shadow-sm shadow-indigo-900/15 hover:bg-[#0505a8] transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0606cc] focus-visible:ring-offset-2"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-6 text-sm font-semibold text-[#F7F5F0] shadow-xs transition-colors duration-200 hover:bg-[#111F2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] sm:w-auto sm:text-[15px]"
               >
                 <span>Explore Learning</span>
                 <ArrowRight
-                  size={16}
+                  size={15}
                   aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
                 />
               </Link>
 
               <Link
                 to="/become-tutor"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-[15px] font-semibold text-slate-800 shadow-2xs hover:bg-slate-50 hover:border-slate-400 transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+                className="inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#D8D2C7] bg-white/85 px-5 text-sm font-medium text-[#192B3A] transition-colors duration-200 hover:border-[#192B3A]/40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] sm:w-auto sm:text-[15px]"
               >
                 <span>Become a Tutor</span>
+                <ArrowUpRight
+                  size={15}
+                  aria-hidden="true"
+                  className="text-[#65717C]"
+                />
               </Link>
             </div>
 
-            {/* Subtle audience bridge pills */}
-            <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs font-medium text-slate-600">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white px-3 py-1.5 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
+            {/* Quiet audience anchors */}
+            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-[#E6E2DA] pt-5 text-xs font-medium text-[#65717C]">
+              <span className="inline-flex items-center gap-2 text-[#192B3A]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#B9684D]"
+                />
                 Trusted by Parents
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white px-3 py-1.5 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-[#0606cc]" aria-hidden="true" />
+              <span aria-hidden="true" className="text-[#D4CFC5]">
+                /
+              </span>
+              <span className="inline-flex items-center gap-2 text-[#192B3A]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#192B3A]"
+                />
                 Engaging for Students
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white px-3 py-1.5 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span aria-hidden="true" className="text-[#D4CFC5]">
+                /
+              </span>
+              <span className="inline-flex items-center gap-2 text-[#192B3A]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#7A947B]"
+                />
                 Empowering for Tutors
               </span>
             </div>
-          </motion.div>
+          </div>
 
-          {/* RIGHT: 3D VISUAL COMPOSITION */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="relative lg:col-span-6 [perspective:1200px]"
-          >
-            <div className="relative mx-auto max-w-[580px] rounded-3xl border border-slate-200/90 bg-white p-2.5 shadow-2xl shadow-slate-900/10 transition-transform duration-500 hover:[transform:rotateY(-2deg)_rotateX(1.5deg)]">
-              <div className="relative overflow-hidden rounded-2xl bg-slate-100 aspect-[4/3]">
-                <img
-                  src={heroStudy3D}
-                  alt="3D illustration of a student studying at a modern desk with a laptop, floating books, and educational symbols"
-                  className="h-full w-full object-cover"
-                  loading="eager"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/15 via-transparent to-transparent" />
+          {/* RIGHT: ART-DIRECTED EXISTING HERO IMAGE */}
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto max-w-[560px] lg:ml-auto lg:mr-0">
+              {/* Restrained offset sage backing surface */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute top-4 -right-3 -bottom-3 left-4 rounded-[26px] border border-[#E6E2DA] bg-[#DDE5DC]/65"
+              />
+
+              {/* Delicate terracotta framing accent */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute -top-2 left-8 h-[3px] w-14 rounded-full bg-[#B9684D]"
+              />
+
+              {/* Crisp editorial image container (no overlapping badges) */}
+              <div className="relative rounded-[24px] border border-[#E6E2DA] bg-white p-2.5 shadow-[0_22px_54px_-20px_rgba(25,43,58,0.16)] sm:p-3">
+                <div className="overflow-hidden rounded-2xl border border-[#E6E2DA]/70 bg-[#F7F5F0] aspect-[4/3]">
+                  <img
+                    src={heroStudy3D}
+                    alt="3D illustration of a student studying at a modern desk with a laptop, floating books, and educational symbols"
+                    width={1152}
+                    height={864}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
-
-              {/* Floating glass card: Top Left */}
-              <motion.div
-                animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
-                transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-                className="hidden sm:flex absolute -left-5 top-8 items-center gap-2.5 rounded-2xl border border-white/80 bg-white/90 px-3.5 py-2.5 shadow-lg shadow-slate-900/8 backdrop-blur-md"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0606cc] text-white">
-                  <BookOpen size={15} aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-semibold text-slate-900 leading-tight">
-                    1-on-1 Focus
-                  </p>
-                  <p className="text-[10px] text-slate-500">Home &amp; Online</p>
-                </div>
-              </motion.div>
-
-              {/* Floating glass card: Bottom Right */}
-              <motion.div
-                animate={shouldReduceMotion ? undefined : { y: [0, 6, 0] }}
-                transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 0.4 }}
-                className="hidden sm:flex absolute -right-4 bottom-8 items-center gap-2.5 rounded-2xl border border-white/80 bg-white/90 px-3.5 py-2.5 shadow-lg shadow-slate-900/8 backdrop-blur-md"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500 text-white">
-                  <Star size={15} aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-semibold text-slate-900 leading-tight">
-                    Guided Progress
-                  </p>
-                  <p className="text-[10px] text-slate-500">Built for Confidence</p>
-                </div>
-              </motion.div>
-
-              {/* Floating subtle formula chip */}
-              <motion.div
-                animate={shouldReduceMotion ? undefined : { y: [0, -4, 0] }}
-                transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut", delay: 0.8 }}
-                className="hidden md:flex absolute right-8 -top-4 items-center gap-1.5 rounded-full border border-indigo-200/80 bg-white/95 px-3 py-1 text-xs font-semibold text-[#0606cc] shadow-md backdrop-blur-md"
-              >
-                <GraduationCap size={14} aria-hidden="true" />
-                <span>Mentorship</span>
-              </motion.div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

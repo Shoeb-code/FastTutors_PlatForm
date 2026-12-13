@@ -22,9 +22,21 @@ export const ROUTE_SEO = {
     robots: "index, follow",
   },
   "/tutors/city": {
-    title: "Tutors by City — Local Home & Online Tutors | FastTutors",
+    title: "Find Tutors by City in India | FastTutors",
     description:
-      "Explore verified home and online tutors available in your city on FastTutors.",
+      "Explore tutors by city on FastTutors. Discover tutor profiles, subjects, teaching experience, and learning options in your preferred location.",
+    robots: "index, follow",
+  },
+  "/tutors-by-city": {
+    title: "Find Tutors by City in India | FastTutors",
+    description:
+      "Explore tutors by city on FastTutors. Discover tutor profiles, subjects, teaching experience, and learning options in your preferred location.",
+    robots: "index, follow",
+  },
+  "/cities": {
+    title: "Find Tutors by City in India | FastTutors",
+    description:
+      "Explore tutors by city on FastTutors. Discover tutor profiles, subjects, teaching experience, and learning options in your preferred location.",
     robots: "index, follow",
   },
   "/recent-tuitions": {
@@ -86,8 +98,9 @@ export const ROUTE_SEO = {
     robots: "noindex, nofollow",
   },
   "/parent-login": {
-    title: "Parent Login | FastTutors",
-    description: "Log in to your FastTutors parent account.",
+    title: "Parent Sign In | FastTutors",
+    description:
+      "Sign in to your FastTutors parent account to discover tutors, manage tuition requirements, and track your child's learning progress.",
     robots: "noindex, nofollow",
   },
   "/forgot-password": {
@@ -122,6 +135,41 @@ export function getSeoForPath(pathname) {
     return {
       title: `${formatted} Tuitions & Teaching Opportunities | FastTutors`,
       description: `Explore ${formatted} tuition requirements and connect with ${formatted} tutors on FastTutors by class, city, and teaching mode.`,
+      robots: "index, follow",
+      canonical: `${SITE_URL}${pathname}`,
+    };
+  }
+
+  if (pathname.startsWith("/tuition/")) {
+    return {
+      title: "Tuition Requirement Details | FastTutors",
+      description:
+        "View tuition requirement details including subject, class, location, teaching mode, schedule, and budget on FastTutors.",
+      robots: "index, follow",
+      canonical: `${SITE_URL}${pathname}`,
+    };
+  }
+
+  if (pathname.startsWith("/tutors/city/")) {
+    const rawCity = decodeURIComponent(
+      pathname.replace("/tutors/city/", "")
+    ).replace(/-/g, " ").trim();
+    const formattedCity = rawCity
+      ? rawCity.replace(/\b\w/g, (c) => c.toUpperCase())
+      : "City";
+    return {
+      title: `Find Tutors in ${formattedCity} | FastTutors`,
+      description: `Explore tutors in ${formattedCity} on FastTutors. View subjects, teaching experience, qualifications, and fee details.`,
+      robots: "index, follow",
+      canonical: `${SITE_URL}${pathname}`,
+    };
+  }
+
+  if (pathname.startsWith("/tutors/") || pathname.startsWith("/tutor/")) {
+    return {
+      title: "Tutor Profile | FastTutors",
+      description:
+        "Explore verified tutor profiles on FastTutors. View qualifications, experience, subjects, teaching preferences, and tuition fees.",
       robots: "index, follow",
       canonical: `${SITE_URL}${pathname}`,
     };

@@ -1,172 +1,291 @@
-import { motion } from "framer-motion";
-import { 
-  Star, MapPin, CheckCircle2, Award, 
-  ArrowRight, Sparkles, BookOpen, ShieldCheck 
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BookOpen,
+  GraduationCap,
+  Languages,
+  Layers,
+  MapPin,
+  Star,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+
+function getInitials(name = "") {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "T";
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 export default function SmallTutorCard({ tutor }) {
-  const navigate = useNavigate();
-
   if (!tutor) return null;
 
   const tutorId = tutor._id || tutor.id || tutor.userId?._id;
-  const name = tutor.userId?.name || tutor.name || "Verified Tutor";
+  const tutorName = tutor.userId?.name || tutor.name || "Tutor";
   const photo = tutor.profilePhoto || tutor.userId?.profilePhoto;
-  const city = tutor.location?.city || "India";
-  const state = tutor.location?.state || "";
-  const rating = tutor.averageRating ? Number(tutor.averageRating).toFixed(1) : "4.8";
-  const totalReviews = tutor.totalReviews || tutor.analytics?.totalReviews || 12;
-  const experience = tutor.experience || 0;
-  const headline = tutor.headline || (tutor.subjects?.length ? `Expert in ${tutor.subjects.slice(0, 2).join(", ")}` : "Professional Private Tutor");
-  const hourlyRate = tutor.pricing?.hourlyRate;
-  const monthlyRate = tutor.pricing?.monthlyRate;
-  const isVerified = tutor.isVerified !== false;
-  const freeDemo = tutor.pricing?.freeDemoClass;
-  const subjects = Array.isArray(tutor.subjects) ? tutor.subjects : [];
+  const initials = getInitials(tutorName);
+
+  const city = tutor.location?.city;
+  const state = tutor.location?.state;
+  const country = tutor.location?.country;
+  const locationText =
+    [city, state].filter(Boolean).join(", ") || country || "India";
+
+  const subjects = Array.isArray(tutor.subjects)
+    ? tutor.subjects.filter(Boolean)
+    : [];
   const primarySubject = subjects[0] || "General Academic";
   const extraSubjectsCount = subjects.length > 1 ? subjects.length - 1 : 0;
-  const teachingModes = Array.isArray(tutor.teachingModes) ? tutor.teachingModes : [];
-  const primaryMode = teachingModes[0] || "Online / Offline";
 
-  const handleCardClick = () => {
-    if (tutorId) {
-      navigate(`/tutors/${tutorId}`);
-    }
-  };
+  const expYears = Number(tutor.experience || 0);
+  const modes = Array.isArray(tutor.teachingModes)
+    ? tutor.teachingModes.filter(Boolean)
+    : [];
+  const modeLabel =
+    modes.includes("online") && modes.includes("offline")
+      ? "Online / Offline"
+      : modes.includes("online") && modes.includes("hybrid")
+      ? "Online / Hybrid"
+      : modes.length > 0
+      ? modes.map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join(" / ")
+      : null;
+
+  const headline = tutor.headline?.trim();
+  const bio = tutor.bio?.trim();
+  const summaryText =
+    bio ||
+    headline ||
+    (subjects.length > 0
+      ? `Covers ${subjects.slice(0, 3).join(", ")}`
+      : "Personalized 1-on-1 tuition");
+
+  const firstEdu = tutor.education?.[0];
+  const qualificationText = firstEdu?.degree
+    ? [firstEdu.degree, firstEdu.specialization].filter(Boolean).join(" · ")
+    : null;
+
+  const classes = Array.isArray(tutor.classes)
+    ? tutor.classes.filter(Boolean)
+    : [];
+  const classesText =
+    classes.length > 0
+      ? classes.slice(0, 2).join(", ") +
+        (classes.length > 2 ? ` +${classes.length - 2}` : "")
+      : null;
+
+  const languages = Array.isArray(tutor.languages)
+    ? tutor.languages.filter(Boolean)
+    : [];
+  const languagesText =
+    languages.length > 0
+      ? languages.slice(0, 3).join(", ") +
+        (languages.length > 3 ? ` +${languages.length - 3}` : "")
+      : null;
+
+  const reviewsCount = Number(tutor.totalReviews || 0);
+  const averageRating = Number(tutor.averageRating || 0);
+  const hasRealRating = reviewsCount > 0 && averageRating > 0;
+  const isVerified = Boolean(tutor.isVerified);
+
+  const hourlyRate = Number(tutor.pricing?.hourlyRate || 0);
+  const monthlyRate = Number(tutor.pricing?.monthlyRate || 0);
+  const freeDemo = Boolean(tutor.pricing?.freeDemoClass);
+  const hasRealHourly = hourlyRate > 0;
+  const hasRealMonthly = monthlyRate > 0;
+
+  const profileHref = `/tutors/${tutorId}`;
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      onClick={handleCardClick}
-      className="group relative cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:border-indigo-500/50 hover:shadow-[0_12px_30px_-8px_rgba(79,70,229,0.15)]"
-    >
-      {/* Top Accent Gradient on Hover */}
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-      {/* Main Content Stack */}
-      <div className="space-y-3.5">
-        {/* Header: Compact Avatar + Name + Rating */}
+    <article className="group flex min-h-[340px] flex-col justify-between rounded-[20px] border border-slate-200/85 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400/80 hover:shadow-[0_16px_36px_-12px_rgba(30,27,75,0.14)]">
+      <div>
+        {/* TOP: ENLARGED SQUARE AVATAR + IDENTITY + RATING */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            {/* Avatar Frame */}
-            <div className="relative flex-shrink-0">
+          <div className="flex min-w-0 items-center gap-4">
+            <Link
+              to={profileHref}
+              className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[18px] border border-slate-200/80 bg-slate-100 shadow-xs md:h-20 md:w-20 xl:h-24 xl:w-24"
+            >
               {photo ? (
                 <img
                   src={photo}
-                  alt={name}
-                  className="h-12 w-12 rounded-xl object-cover ring-2 ring-slate-100 group-hover:ring-indigo-100 transition-all"
+                  alt={`${tutorName} profile photo`}
+                  loading="lazy"
+                  width={96}
+                  height={96}
+                  className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-base font-bold text-white shadow-inner">
-                  {name.charAt(0).toUpperCase()}
+                <div className="flex h-full w-full items-center justify-center bg-[#1E1B4B] text-2xl font-bold text-white select-none">
+                  {initials}
                 </div>
               )}
-              {isVerified && (
-                <span 
-                  title="Verified Tutor"
-                  className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-white ring-2 ring-white shadow-xs"
-                >
-                  <CheckCircle2 size={11} className="stroke-[3]" />
-                </span>
+            </Link>
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <h3 className="truncate text-base font-bold text-slate-950 transition-colors group-hover:text-indigo-700 sm:text-[17px]">
+                  <Link to={profileHref}>{tutorName}</Link>
+                </h3>
+                {isVerified && (
+                  <BadgeCheck
+                    size={15}
+                    className="shrink-0 text-indigo-600"
+                    aria-label="Verified Tutor"
+                  />
+                )}
+              </div>
+
+              <p className="mt-1 flex items-center gap-1.5 truncate text-[13px] text-slate-500">
+                <MapPin
+                  size={13}
+                  className="shrink-0 text-rose-500"
+                  aria-hidden="true"
+                />
+                <span className="truncate">{locationText}</span>
+              </p>
+
+              {hasRealRating && (
+                <div className="mt-2 inline-flex items-center gap-1 rounded-lg border border-amber-200/80 bg-amber-50/90 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                  <Star
+                    size={11}
+                    className="fill-amber-400 text-amber-400"
+                    aria-hidden="true"
+                  />
+                  <span>{averageRating.toFixed(1)}</span>
+                  <span className="text-[11px] font-normal text-amber-700/80">
+                    ({reviewsCount})
+                  </span>
+                </div>
               )}
             </div>
-
-            {/* Name + City */}
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <h3 className="truncate text-[18px] font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug">
-                  {name}
-                </h3>
-              </div>
-              <div className="mt-0.5 flex items-center gap-1 text-[13px] font-normal text-slate-500">
-                <MapPin size={12} className="text-rose-500 flex-shrink-0" />
-                <span className="truncate">{city}{state ? `, ${state}` : ""}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Rating Pill */}
-          <div className="flex flex-shrink-0 items-center gap-1 rounded-lg border border-amber-200/80 bg-amber-50/80 px-2 py-1 shadow-xs">
-            <Star size={13} className="fill-amber-400 text-amber-400" />
-            <span className="text-[12px] font-semibold text-amber-800">{rating}</span>
-            <span className="text-[11px] font-normal text-amber-600/80">({totalReviews})</span>
           </div>
         </div>
 
-        {/* Compact Headline */}
-        <p className="line-clamp-1 text-[13px] font-normal text-slate-600 leading-relaxed">
-          {headline}
-        </p>
+        {/* MIDDLE: HEADLINE + 2-LINE BIO */}
+        <div className="mt-4">
+          {headline && bio && headline !== bio && (
+            <p className="truncate text-[13px] font-semibold text-slate-900">
+              {headline}
+            </p>
+          )}
+          <p className="mt-1 line-clamp-2 text-[13.5px] leading-relaxed text-slate-600">
+            {summaryText}
+          </p>
+        </div>
 
-        {/* Compact Tags Row */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {/* Main Subject Tag */}
-          <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 text-[12px] font-medium text-indigo-700 border border-indigo-100/80">
-            <BookOpen size={11} />
-            <span className="truncate max-w-[120px]">{primarySubject}</span>
+        {/* TAGS ROW */}
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200/70 bg-indigo-50/75 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+            <BookOpen size={12} aria-hidden="true" />
+            <span>{primarySubject}</span>
           </span>
 
           {extraSubjectsCount > 0 && (
-            <span className="rounded-md bg-slate-100 px-1.5 py-1 text-[12px] font-medium text-slate-600">
+            <span className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-600">
               +{extraSubjectsCount}
             </span>
           )}
 
-          {/* Experience or Mode Tag */}
-          {experience > 0 ? (
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-1 text-[12px] font-medium text-slate-700">
-              <Award size={11} className="text-slate-500" />
-              {experience} yrs exp
+          {expYears > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
+              <Award size={12} className="text-slate-400" aria-hidden="true" />
+              <span>{expYears} yrs exp</span>
             </span>
-          ) : (
-            <span className="rounded-md bg-slate-100 px-2 py-1 text-[12px] font-medium text-slate-600 capitalize">
-              {primaryMode}
+          )}
+
+          {modeLabel && (
+            <span className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
+              {modeLabel}
             </span>
           )}
 
           {freeDemo && (
-            <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-50 px-2 py-1 text-[12px] font-medium text-emerald-700 border border-emerald-100">
-              <Sparkles size={10} />
+            <span className="inline-flex items-center rounded-lg border border-indigo-200/80 bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700">
               Free Demo
             </span>
           )}
         </div>
+
+        {/* CREDENTIALS / CLASSES / LANGUAGES */}
+        {(qualificationText || classesText || languagesText) && (
+          <div className="mt-4 space-y-1.5 border-t border-slate-100 pt-3.5 text-[12.5px] text-slate-600">
+            {qualificationText && (
+              <p className="flex items-center gap-2 truncate">
+                <GraduationCap
+                  size={14}
+                  className="shrink-0 text-slate-400"
+                  aria-hidden="true"
+                />
+                <span className="truncate">{qualificationText}</span>
+              </p>
+            )}
+            {classesText && (
+              <p className="flex items-center gap-2 truncate">
+                <Layers
+                  size={14}
+                  className="shrink-0 text-slate-400"
+                  aria-hidden="true"
+                />
+                <span className="truncate">{classesText}</span>
+              </p>
+            )}
+            {languagesText && (
+              <p className="flex items-center gap-2 truncate">
+                <Languages
+                  size={14}
+                  className="shrink-0 text-slate-400"
+                  aria-hidden="true"
+                />
+                <span className="truncate capitalize">{languagesText}</span>
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Footer: Price & Compact Action Button */}
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-        <div>
-          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400 block">
-            Fee
-          </span>
-          <div className="flex items-baseline gap-1">
-            <span className="text-[22px] font-bold text-slate-900 leading-tight">
-              {hourlyRate ? `₹${Number(hourlyRate).toLocaleString("en-IN")}` : monthlyRate ? `₹${Number(monthlyRate).toLocaleString("en-IN")}` : "Flexible"}
-            </span>
-            <span className="text-[12px] font-normal text-slate-500">
-              {hourlyRate ? "/hr" : monthlyRate ? "/mo" : ""}
-            </span>
-          </div>
+      {/* BOTTOM: DIVIDER + FEE + VIEW PROFILE */}
+      <div className="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
+        <div className="min-w-0">
+          <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            FEE
+          </p>
+          {hasRealHourly ? (
+            <div className="mt-0.5">
+              <p className="whitespace-nowrap text-xl leading-none font-extrabold text-slate-950 tabular-nums">
+                ₹{hourlyRate.toLocaleString("en-IN")}
+                <span className="ml-1 text-xs font-medium text-slate-500">
+                  /hr
+                </span>
+              </p>
+              {hasRealMonthly && (
+                <p className="mt-1 whitespace-nowrap text-[11.5px] font-medium text-slate-500 tabular-nums">
+                  ₹{monthlyRate.toLocaleString("en-IN")} /mo
+                </p>
+              )}
+            </div>
+          ) : hasRealMonthly ? (
+            <p className="mt-0.5 whitespace-nowrap text-xl leading-none font-extrabold text-slate-950 tabular-nums">
+              ₹{monthlyRate.toLocaleString("en-IN")}
+              <span className="ml-1 text-xs font-medium text-slate-500">
+                /mo
+              </span>
+            </p>
+          ) : (
+            <p className="mt-0.5 text-base leading-none font-bold text-slate-950">
+              Flexible
+            </p>
+          )}
         </div>
 
-        {/* View Profile Action */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            handleCardClick();
-          }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-[14px] font-semibold text-white shadow-xs transition-all duration-200 group-hover:bg-indigo-600 group-hover:shadow-md"
+        <Link
+          to={profileHref}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0f172a] px-4 py-2.5 text-xs font-semibold text-white transition-colors group-hover:bg-indigo-700"
         >
           <span>View Profile</span>
-          <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-        </button>
+          <ArrowRight size={13} aria-hidden="true" />
+        </Link>
       </div>
-    </motion.div>
+    </article>
   );
 }

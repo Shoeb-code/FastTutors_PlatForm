@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SearchX, RotateCcw, MapPin, Sparkles, UserPlus } from "lucide-react";
+import { SearchX, RotateCcw, MapPin, UserPlus } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function CityEmptyState({

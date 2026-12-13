@@ -1,87 +1,162 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, GraduationCap } from "lucide-react";
-import ctaJourney3D from "../../../../assets/about/cta-3d-journey.jpg";
+import { ArrowRight } from "lucide-react";
+
+function Discovery3DMark() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="h-13 w-13 shrink-0"
+    >
+      {/* Pedestal surface */}
+      <rect x="6" y="6" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#E6E2DA" />
+      {/* 3D Open Book (Isometric Flat-Shaded Planes) */}
+      <path d="M14 23L31 20V42L14 45V23Z" fill="#192B3A" />
+      <path d="M47 23L31 20V42L47 45V23Z" fill="#2A4358" />
+      <path d="M16.5 22L31 19.5V39.5L16.5 42V22Z" fill="#F7F5F0" />
+      <path d="M44.5 22L31 19.5V39.5L44.5 42V22Z" fill="#EAE4D8" />
+      {/* Book Spine & Terracotta Bookmark */}
+      <path d="M31 19.5V41" stroke="#D3CCC0" strokeWidth="1.2" />
+      <path d="M36 20.4H40.5V34L38.25 32L36 34V20.4Z" fill="#B9684D" />
+      {/* Magnifying Lens Accent */}
+      <circle cx="43" cy="39" r="8.5" fill="#DDE5DC" stroke="#192B3A" strokeWidth="2.4" />
+      <circle cx="41" cy="37" r="2.2" fill="#FFFFFF" />
+      <path d="M49 45L53.5 49.5" stroke="#B9684D" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Mentorship3DMark() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="h-13 w-13 shrink-0"
+    >
+      {/* Pedestal surface */}
+      <rect x="6" y="6" width="52" height="52" rx="14" fill="#F7F5F0" stroke="#E6E2DA" />
+      {/* 3D Mortarboard Cap (Flat-Shaded Architectural Planes) */}
+      <path d="M32 16L50 24L32 32L14 24L32 16Z" fill="#192B3A" />
+      <path d="M32 16L50 24L32 24V16Z" fill="#284054" />
+      {/* Cap Crown Base */}
+      <path d="M22 27.6V37C22 39.8 26.5 42 32 42C37.5 42 42 39.8 42 37V27.6L32 32L22 27.6Z" fill="#243B4E" />
+      <path d="M32 32V42C37.5 42 42 39.8 42 37V27.6L32 32Z" fill="#192B3A" />
+      {/* Sage Highlight Ribbon & Terracotta Tassel */}
+      <circle cx="32" cy="24" r="2.3" fill="#DDE5DC" />
+      <path d="M47 25.5V37" stroke="#B9684D" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="47" cy="39" r="3.2" fill="#B9684D" />
+      {/* Secondary Knowledge Block */}
+      <rect x="17" y="45" width="30" height="4.5" rx="2.25" fill="#DDE5DC" />
+    </svg>
+  );
+}
 
 export default function AboutCTA() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       aria-labelledby="about-cta-heading"
-      className="relative overflow-hidden bg-slate-950 py-16 sm:py-24"
+      className="bg-white py-16 sm:py-24 lg:py-28"
     >
-      {/* Premium ambient gradient glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-[#0606cc]/40 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-indigo-500/25 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/90 via-[#0b1140]/90 to-[#0606cc]/60 shadow-2xl">
-          <div className="grid items-center gap-10 lg:grid-cols-12 p-8 sm:p-12 lg:p-14">
-            {/* LEFT: CONVERSION COPY */}
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-7 text-center lg:text-left"
-            >
-              <h2
-                id="about-cta-heading"
-                className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.03em] text-white leading-[1.12]"
-              >
-                Your next learning journey starts here.
-              </h2>
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl mx-auto lg:mx-0">
-                Whether you&apos;re a parent, student, or teacher, there&apos;s a place for you at FastTutors.
+      <div className="mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8">
+        {/* Editorial Header (Primary Visual Focus) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-[2px] w-7 bg-[#B9684D]"
+              />
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-[#65717C] uppercase">
+                Your Journey Starts Here
               </p>
+            </div>
 
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-                <Link
-                  to="/find-tutors"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-semibold text-slate-950 shadow-lg hover:bg-slate-100 transition-all active:scale-[0.98]"
-                >
-                  <span>Find Your Learning Path</span>
-                  <ArrowRight
-                    size={16}
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  />
-                </Link>
-
-                <Link
-                  to="/become-tutor"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-md hover:bg-white/15 transition-all active:scale-[0.98]"
-                >
-                  <GraduationCap size={17} aria-hidden="true" />
-                  <span>Join as a Tutor</span>
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* RIGHT: 3D EDUCATION ILLUSTRATION */}
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-5"
+            <h2
+              id="about-cta-heading"
+              className="mt-5 max-w-[600px] text-[32px] leading-[1.13] font-semibold tracking-[-0.028em] text-[#192B3A] sm:text-[42px] lg:text-[46px]"
             >
-              <div className="relative mx-auto max-w-[440px] overflow-hidden rounded-2xl border border-white/15 bg-slate-900/50 shadow-2xl">
-                <img
-                  src={ctaJourney3D}
-                  alt="3D illustration of floating open books, a graduation cap, and glowing stars representing a learning journey"
-                  loading="lazy"
-                  className="h-full w-full object-cover aspect-[4/3]"
-                />
+              Your next learning journey{" "}
+              <span className="text-[#B9684D]">starts here.</span>
+            </h2>
+          </div>
+
+          <div className="lg:col-span-5 lg:pb-1">
+            <p className="max-w-[460px] text-base leading-[1.68] text-[#65717C]">
+              Find the right tutor for your goals or turn your knowledge into
+              meaningful learning experiences. Take your next step with
+              FastTutors.
+            </p>
+          </div>
+        </div>
+
+        {/* Two Elegant Horizontal Action Pathways */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:gap-8">
+          {/* Pathway 1: Find Your Tutor */}
+          <div className="group flex flex-col justify-between gap-6 rounded-2xl border border-[#E6E2DA] bg-[#F7F5F0] p-6 transition-colors duration-200 hover:border-[#192B3A]/35 sm:p-7">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+              <Discovery3DMark />
+              <div className="min-w-0 flex-1">
+                <p className="text-[10.5px] font-semibold tracking-[0.14em] text-[#B9684D] uppercase">
+                  For Learners &amp; Parents
+                </p>
+                <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-[#192B3A]">
+                  Find Your Tutor
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#65717C]">
+                  Connect with experienced educators who understand your
+                  learning goals.
+                </p>
               </div>
-            </motion.div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#E6E2DA] pt-5 sm:pl-[72px]">
+              <Link
+                to="/find-tutors"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-5 text-sm font-semibold text-[#F7F5F0] transition-colors duration-200 hover:bg-[#111F2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] sm:w-auto"
+              >
+                <span>Explore Tutors</span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                />
+              </Link>
+            </div>
+          </div>
+
+          {/* Pathway 2: Become a Tutor */}
+          <div className="group flex flex-col justify-between gap-6 rounded-2xl border border-[#E6E2DA] bg-white p-6 transition-colors duration-200 hover:border-[#B9684D]/55 sm:p-7">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+              <Mentorship3DMark />
+              <div className="min-w-0 flex-1">
+                <p className="text-[10.5px] font-semibold tracking-[0.14em] text-[#65717C] uppercase">
+                  For Educators
+                </p>
+                <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-[#192B3A]">
+                  Become a Tutor
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#65717C]">
+                  Share your expertise, inspire learners, and build your
+                  teaching journey.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#E6E2DA] pt-5 sm:pl-[72px]">
+              <Link
+                to="/become-tutor"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#192B3A]/25 bg-[#F7F5F0] px-5 text-sm font-semibold text-[#192B3A] transition-colors duration-200 hover:border-[#192B3A] hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:w-auto"
+              >
+                <span>Start Teaching</span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
