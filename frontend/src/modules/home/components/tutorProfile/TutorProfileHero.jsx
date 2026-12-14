@@ -8,6 +8,7 @@ import {
   Check,
   ChevronRight,
   Globe,
+  GraduationCap,
   Laptop,
   MapPin,
   Phone,
@@ -26,14 +27,6 @@ import {
   isTutorSaved,
   removeTutorFromCart,
 } from "../../../../shared/utils/cartManager.js";
-import {
-  Certificate3D,
-  EducationCap3D,
-  ExperienceTrophy3D,
-  LocationPin3D,
-  SubjectsBook3D,
-  TeachingLaptop3D,
-} from "./TutorProfile3DIcons";
 
 function getInitials(name = "") {
   const parts = String(name).trim().split(/\s+/).filter(Boolean);
@@ -59,7 +52,7 @@ export default function TutorProfileHero({
   const tutorName = tutor?.userId?.name || tutor?.name || "Tutor Profile";
   const headline = tutor?.headline?.trim();
   const bio = tutor?.bio?.trim() || "";
-  const isLongBio = bio.length > 180;
+  const isLongBio = bio.length > 210;
   const isVerified = Boolean(tutor?.isVerified);
   const hourlyRate = Number(tutor?.pricing?.hourlyRate || 0);
   const monthlyRate = Number(tutor?.pricing?.monthlyRate || 0);
@@ -100,16 +93,6 @@ export default function TutorProfileHero({
       : null;
   const highestInstitution =
     educationList.length > 0 ? educationList[0].institution : null;
-
-  const workList = Array.isArray(tutor?.workExperience)
-    ? tutor.workExperience.filter(
-        (w) => Boolean(w?.organization?.trim()) || Boolean(w?.role?.trim())
-      )
-    : [];
-  const latestWorkSummary =
-    workList.length > 0
-      ? [workList[0].role, workList[0].organization].filter(Boolean).join(" · ")
-      : null;
 
   const areasList = Array.isArray(tutor?.location?.areas)
     ? tutor.location.areas.filter(Boolean)
@@ -174,10 +157,6 @@ export default function TutorProfileHero({
     toast.success(`Welcome ${parent?.name || ""}! ${tutorName} added to your shortlist.`);
   };
 
-  const handleContactClick = () => {
-    setContactModalOpen(true);
-  };
-
   const primaryPrice =
     hourlyRate > 0
       ? { amount: `₹${hourlyRate.toLocaleString("en-IN")}`, unit: "/ hour" }
@@ -185,61 +164,26 @@ export default function TutorProfileHero({
       ? { amount: `₹${monthlyRate.toLocaleString("en-IN")}`, unit: "/ month" }
       : { amount: "Fee on Request", unit: null };
 
-  const underPhotoItems = [
+  const credentialsRows = [
     experience > 0 && {
       key: "exp",
-      icon: ExperienceTrophy3D,
-      label: "Teaching Experience",
-      value: `${experience}+ Years${latestWorkSummary ? ` · ${latestWorkSummary}` : ""}`,
+      icon: Award,
+      label: "Experience",
+      value: `${experience}+ Years`,
     },
     highestQualification && {
       key: "qual",
-      icon: Certificate3D,
+      icon: GraduationCap,
       label: "Qualification",
       value: highestInstitution
-        ? `${highestQualification}, ${highestInstitution}`
+        ? `${highestQualification} · ${highestInstitution}`
         : highestQualification,
     },
     languages.length > 0 && {
       key: "lang",
-      icon: SubjectsBook3D,
+      icon: Globe,
       label: "Languages",
       value: languages.join(", "),
-    },
-  ].filter(Boolean);
-
-  const middleDetailItems = [
-    classes.length > 0 && {
-      key: "classes",
-      icon: EducationCap3D,
-      label: "Classes & Levels",
-      value: classes.join(", "),
-    },
-    expertise.length > 0 && {
-      key: "expertise",
-      icon: SubjectsBook3D,
-      label: "Boards & Highlights",
-      value: expertise.join(", "),
-    },
-    teachingModes.length > 0 && {
-      key: "modes",
-      icon: TeachingLaptop3D,
-      label: "Teaching Preferences",
-      value: teachingModes
-        .map((m) => m.charAt(0).toUpperCase() + m.slice(1))
-        .join(", "),
-    },
-    (areasList.length > 0 || tutor?.location?.pincode) && {
-      key: "areas",
-      icon: LocationPin3D,
-      label: "Preferred Areas",
-      value: [
-        ...areasList,
-        tutor?.location?.city,
-        tutor?.location?.pincode ? `(${tutor.location.pincode})` : null,
-      ]
-        .filter(Boolean)
-        .join(", "),
     },
   ].filter(Boolean);
 
@@ -267,224 +211,253 @@ export default function TutorProfileHero({
 
       <section
         aria-label="Tutor profile overview"
-        className="border-b border-slate-200/80 bg-white pt-6 pb-10 sm:pt-8 sm:pb-12"
+        className="border-b border-[#E6E2DA] bg-white pt-6 pb-10 sm:pt-8 sm:pb-12 min-[1200px]:pt-9 min-[1200px]:pb-14"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500 sm:text-sm">
+        <div className="profile-page-container">
+          <nav aria-label="Breadcrumb" className="mb-6 sm:mb-7">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#65717C] sm:text-[13px]">
               <li>
-                <Link to="/" className="hover:text-slate-900">
+                <Link to="/" className="transition-colors hover:text-[#192B3A]">
                   {breadcrumbs?.homeLabel || "Home"}
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronRight className="h-3.5 w-3.5 text-[#E6E2DA]" />
               </li>
               <li>
-                <Link to="/find-tutors" className="hover:text-slate-900">
+                <Link to="/find-tutors" className="transition-colors hover:text-[#192B3A]">
                   {breadcrumbs?.directoryLabel || "Find Tutors"}
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronRight className="h-3.5 w-3.5 text-[#E6E2DA]" />
               </li>
-              <li aria-current="page" className="truncate font-semibold text-slate-900">
+              <li aria-current="page" className="truncate font-semibold text-[#192B3A]">
                 {tutorName}
               </li>
             </ol>
           </nav>
 
-          {/* 3-COLUMN BALANCED DESKTOP / 2-COL TABLET / 1-COL MOBILE HERO */}
-          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[270px_minmax(0,1fr)_320px] xl:grid-cols-[300px_minmax(0,1fr)_350px] xl:gap-10">
-            {/* LEFT COLUMN: LARGE PROFILE IMAGE + COMPACT DETAILS UNDERNEATH */}
-            <div className="flex flex-col items-center md:items-start">
-              <div className="relative w-fit">
-                <div className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50/80 via-white to-blue-50/70 p-2 shadow-sm">
-                  {tutor?.profilePhoto && !imgError ? (
-                    <img
-                      src={tutor.profilePhoto}
-                      alt={`${tutorName} - Tutor on FastTutors`}
-                      onError={() => setImgError(true)}
-                      className="aspect-square h-60 w-60 rounded-2xl object-cover sm:h-64 sm:w-64 md:h-[224px] md:w-[224px] lg:h-[252px] lg:w-[252px] xl:h-[284px] xl:w-[284px]"
-                    />
-                  ) : (
-                    <div className="flex aspect-square h-60 w-60 items-center justify-center rounded-2xl bg-[#1E1B4B] text-4xl font-bold text-white sm:h-64 sm:w-64 md:h-[224px] md:w-[224px] lg:h-[252px] lg:w-[252px] xl:h-[284px] xl:w-[284px]">
-                      {getInitials(tutorName)}
+          {/* Editorial 3-Column Profile Composition */}
+          <div className="profile-hero-grid">
+            {/* LEFT COLUMN: Editorial Tutor Portrait + Compact Credentials */}
+            <div className="profile-left-col">
+              <div className="profile-portrait-frame profile-order-photo">
+                {tutor?.profilePhoto && !imgError ? (
+                  <img
+                    src={tutor.profilePhoto}
+                    alt={`${tutorName} - Tutor on FastTutors`}
+                    width={300}
+                    height={330}
+                    loading="eager"
+                    decoding="async"
+                    onError={() => setImgError(true)}
+                  />
+                ) : (
+                  <div className="profile-portrait-fallback flex items-center justify-center bg-[#192B3A] text-4xl font-bold text-white sm:text-5xl">
+                    {getInitials(tutorName)}
+                  </div>
+                )}
+              </div>
+
+              {credentialsRows.length > 0 && (
+                <div className="profile-credentials-panel profile-order-credentials divide-y divide-[#E6E2DA]">
+                  {credentialsRows.map((item) => {
+                    const IconComp = item.icon;
+                    return (
+                      <div
+                        key={item.key}
+                        className="flex items-start gap-3 px-4 py-4 sm:px-[18px]"
+                      >
+                        <IconComp
+                          className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#B9684D]"
+                          strokeWidth={1.9}
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[12px] font-medium uppercase tracking-wider text-[#65717C]">
+                            {item.label}
+                          </p>
+                          <p className="mt-0.5 break-words text-[14.5px] font-semibold leading-snug text-[#192B3A] sm:text-[15px]">
+                            {item.value}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* CENTER COLUMN: Identity, Subject Expertise, About, Classes & Levels */}
+            <div className="profile-center-col profile-center-body">
+              <div className="profile-order-identity min-w-0">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h1 className="text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#192B3A] sm:text-[34px] min-[1200px]:text-[40px]">
+                    {tutorName}
+                  </h1>
+
+                  {isVerified && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#DDE5DC] bg-[#DDE5DC]/75 px-3 py-1 text-xs font-semibold text-[#192B3A]">
+                      <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Verified</span>
+                    </span>
+                  )}
+                </div>
+
+                {headline && (
+                  <p className="mt-[6px] text-[19px] font-semibold leading-snug text-[#B9684D] sm:text-[21px] min-[1200px]:text-[23px]">
+                    {headline}
+                  </p>
+                )}
+
+                {/* Location & Teaching Mode Metadata */}
+                <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium text-[#65717C] sm:text-[16px]">
+                  {locationText && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin
+                        className="h-[17px] w-[17px] shrink-0 text-[#B9684D]"
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
+                      <span>{locationText}</span>
+                    </span>
+                  )}
+
+                  {teachingModes.length > 0 && (
+                    <span className="inline-flex items-center gap-1.5 capitalize">
+                      <Laptop
+                        className="h-[17px] w-[17px] shrink-0 text-[#192B3A]"
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
+                      <span>{teachingModes.join(" · ")}</span>
+                    </span>
+                  )}
+
+                  {totalReviews > 0 && averageRating > 0 && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E2DA] bg-[#F7F5F0] px-2.5 py-0.5 text-sm font-semibold text-[#192B3A]">
+                      <Star className="h-3.5 w-3.5 fill-[#B9684D] text-[#B9684D]" aria-hidden="true" />
+                      <span>
+                        {averageRating.toFixed(1)} ({totalReviews}{" "}
+                        {totalReviews === 1 ? "review" : "reviews"})
+                      </span>
+                    </span>
+                  )}
+                </div>
+
+                {/* B. Subject Expertise */}
+                {subjects.length > 0 && (
+                  <div className="mt-6">
+                    <h2 className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#65717C]">
+                      SUBJECT EXPERTISE
+                    </h2>
+                    <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                      {subjects.map((subj) => (
+                        <span
+                          key={subj}
+                          className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#E6E2DA] bg-[#F3F1EC] px-4 py-1.5 text-[14px] font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A]/35 hover:bg-[#F7F5F0] sm:text-[14.5px]"
+                        >
+                          <BookOpen
+                            className="h-4 w-4 shrink-0 text-[#B9684D]"
+                            strokeWidth={1.9}
+                            aria-hidden="true"
+                          />
+                          <span>{subj}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* C & D: About the Tutor + Classes & Levels */}
+              {(bio || classes.length > 0 || expertise.length > 0) && (
+                <div className="profile-order-details min-w-0">
+                  {bio && (
+                    <div className="mt-6 border-t border-[#E6E2DA] pt-6">
+                      <h2 className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#65717C]">
+                        ABOUT THE TUTOR
+                      </h2>
+                      <p
+                        className={`mt-2.5 max-w-prose whitespace-pre-line text-[16px] leading-[1.7] text-[#192B3A]/90 sm:text-[16.5px] ${
+                          !bioExpanded && isLongBio ? "line-clamp-4" : ""
+                        }`}
+                      >
+                        {bio}
+                      </p>
+                      {isLongBio && (
+                        <button
+                          type="button"
+                          onClick={() => setBioExpanded((prev) => !prev)}
+                          className="mt-2 inline-flex min-h-[36px] items-center text-sm font-semibold text-[#B9684D] hover:underline cursor-pointer"
+                        >
+                          {bioExpanded ? "Show Less" : "Read More"}
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {(classes.length > 0 || expertise.length > 0) && (
+                    <div className="mt-6 space-y-5 border-t border-[#E6E2DA] pt-6">
+                      {classes.length > 0 && (
+                        <div>
+                          <h2 className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#65717C]">
+                            CLASSES &amp; LEVELS
+                          </h2>
+                          <div className="mt-2.5 flex flex-wrap gap-2">
+                            {classes.map((cls) => (
+                              <span
+                                key={cls}
+                                className="inline-flex items-center rounded-lg border border-[#E6E2DA] bg-white px-3 py-1 text-[13.5px] font-medium text-[#192B3A]"
+                              >
+                                {cls}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {expertise.length > 0 && (
+                        <div>
+                          <h2 className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#65717C]">
+                            BOARDS &amp; SPECIALTIES
+                          </h2>
+                          <div className="mt-2.5 flex flex-wrap gap-2">
+                            {expertise.map((item) => (
+                              <span
+                                key={item}
+                                className="inline-flex items-center rounded-lg border border-[#E6E2DA] bg-[#F7F5F0] px-3 py-1 text-[13.5px] font-medium text-[#192B3A]"
+                              >
+                                {item}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-3 -right-3 rounded-2xl border border-indigo-100 bg-white p-1 shadow-md"
-                >
-                  <EducationCap3D className="h-9 w-9 sm:h-10 sm:w-10" />
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-3 -left-3 rounded-2xl border border-blue-100 bg-white p-1 shadow-md"
-                >
-                  <SubjectsBook3D className="h-9 w-9 sm:h-10 sm:w-10" />
-                </div>
-              </div>
-
-              {underPhotoItems.length > 0 && (
-                <div className="mt-5 w-full max-w-[300px] divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-slate-50/60 px-4 py-1 md:max-w-none">
-                  {underPhotoItems.map((item) => {
-                    const IconComp = item.icon;
-                    return (
-                      <div key={item.key} className="flex items-start gap-3 py-3">
-                        <IconComp className="h-8 w-8 shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                            {item.label}
-                          </p>
-                          <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-900 sm:text-[13px]">
-                            {item.value}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
               )}
             </div>
 
-            {/* MIDDLE COLUMN: TUTOR IDENTITY + EXPERTISE & BIO FILLING SPACE */}
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl lg:text-[34px] lg:leading-[1.15]">
-                  {tutorName}
-                </h1>
-
-                {isVerified && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
-                    <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Verified</span>
-                  </span>
-                )}
-              </div>
-
-              {headline && (
-                <p className="mt-1.5 text-center text-base font-medium text-slate-600 md:text-left sm:text-lg">
-                  {headline}
-                </p>
-              )}
-
-              {/* Metadata Row */}
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-600 md:justify-start">
-                {locationText && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 shrink-0 text-rose-500" aria-hidden="true" />
-                    <span>{locationText}</span>
-                  </span>
-                )}
-
-                {experience > 0 && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Award className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
-                    <span className="font-medium text-slate-800">
-                      {experience}+ yrs experience
-                    </span>
-                  </span>
-                )}
-
-                {totalReviews > 0 && averageRating > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/80 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" aria-hidden="true" />
-                    <span>
-                      {averageRating.toFixed(1)} ({totalReviews}{" "}
-                      {totalReviews === 1 ? "review" : "reviews"})
-                    </span>
-                  </span>
-                )}
-              </div>
-
-              {/* Subject Tags */}
-              {subjects.length > 0 && (
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                  {subjects.map((subj) => (
-                    <span
-                      key={subj}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-100 bg-indigo-50/70 px-3 py-1 text-xs font-semibold text-indigo-900 sm:text-sm"
-                    >
-                      <BookOpen className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
-                      <span>{subj}</span>
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              {/* Short Bio / Introduction */}
-              {bio && (
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                    Professional Introduction
-                  </p>
-                  <p
-                    className={`mt-1.5 text-sm leading-relaxed text-slate-700 ${
-                      !bioExpanded && isLongBio ? "line-clamp-3" : ""
-                    }`}
-                  >
-                    {bio}
-                  </p>
-                  {isLongBio && (
-                    <button
-                      type="button"
-                      onClick={() => setBioExpanded((prev) => !prev)}
-                      className="mt-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900"
-                    >
-                      {bioExpanded ? "Show Less" : "Read More"}
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {/* Compact 2-Column Structured Expertise & Preferences Grid */}
-              {middleDetailItems.length > 0 && (
-                <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
-                  {middleDetailItems.map((item) => {
-                    const IconComp = item.icon;
-                    return (
-                      <div key={item.key} className="flex items-start gap-3">
-                        <IconComp className="h-9 w-9 shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                            {item.label}
-                          </p>
-                          <p className="mt-0.5 text-xs font-medium leading-relaxed text-slate-800 sm:text-[13.5px]">
-                            {item.value}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Compact Status Line when optional narrative fields exist or verified/languages note */}
-              {languages.length > 0 && underPhotoItems.length === 0 && (
-                <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-600">
-                  <Globe className="h-4 w-4 text-indigo-600" aria-hidden="true" />
-                  <span>Speaks {languages.join(", ")}</span>
-                </div>
-              )}
-            </div>
-
-            {/* RIGHT COLUMN: TUITION SUMMARY PANEL */}
-            <aside className="md:col-span-2 lg:col-span-1">
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_8px_28px_rgba(15,23,42,0.06)]">
-                <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div>
-                    <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-                      Tuition Fee
+            {/* RIGHT COLUMN: Premium Booking / Conversion Card (360px Desktop) */}
+            <aside
+              aria-label="Tuition fee and contact actions"
+              className="profile-right-col"
+            >
+              <div className="profile-conversion-card">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E6E2DA] bg-[#F7F5F0] p-6">
+                  <div className="min-w-0">
+                    <p className="text-[12px] font-bold uppercase tracking-[1.4px] text-[#B9684D]">
+                      TUITION FEE
                     </p>
-                    <div className="mt-1 flex items-baseline gap-1.5">
-                      <span className="text-3xl font-bold tracking-tight text-[#1E1B4B] tabular-nums">
+                    <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                      <span className="text-[36px] font-bold leading-none tracking-tight text-[#192B3A] tabular-nums sm:text-[40px]">
                         {primaryPrice.amount}
                       </span>
                       {primaryPrice.unit && (
-                        <span className="text-sm font-medium text-slate-500">
+                        <span className="whitespace-nowrap text-[15.5px] font-medium text-[#65717C] sm:text-[16px]">
                           {primaryPrice.unit}
                         </span>
                       )}
@@ -492,96 +465,92 @@ export default function TutorProfileHero({
                   </div>
 
                   {freeDemo && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE5DC] bg-[#DDE5DC]/85 px-3 py-1 text-xs font-semibold text-[#192B3A]">
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Free Demo</span>
                     </span>
                   )}
                 </div>
 
-                <div className="mt-4 space-y-2.5 text-xs text-slate-600 sm:text-sm">
-                  {hourlyRate > 0 && monthlyRate > 0 && (
-                    <div className="flex items-center justify-between">
-                      <span className="text-slate-500">Monthly Option</span>
-                      <span className="font-semibold text-slate-900">
-                        ₹{monthlyRate.toLocaleString("en-IN")} / month
-                      </span>
-                    </div>
-                  )}
+                <div className="p-6">
+                  <dl className="space-y-3.5 text-[15px]">
+                    {hourlyRate > 0 && monthlyRate > 0 && (
+                      <div className="profile-fee-row">
+                        <dt className="shrink-0 text-[#65717C]">Monthly Package</dt>
+                        <dd className="text-right text-[15.5px] font-semibold text-[#192B3A] tabular-nums">
+                          ₹{monthlyRate.toLocaleString("en-IN")} / month
+                        </dd>
+                      </div>
+                    )}
 
-                  {teachingModes.length > 0 && (
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 text-slate-500">
-                        <Laptop className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Teaching Mode</span>
-                      </span>
-                      <span className="font-semibold capitalize text-slate-900">
-                        {teachingModes.join(", ")}
-                      </span>
-                    </div>
-                  )}
+                    {teachingModes.length > 0 && (
+                      <div className="profile-fee-row">
+                        <dt className="shrink-0 text-[#65717C]">Teaching Mode</dt>
+                        <dd className="text-right text-[15.5px] font-semibold capitalize text-[#192B3A]">
+                          {teachingModes.join(", ")}
+                        </dd>
+                      </div>
+                    )}
 
-                  {tutor?.location?.city && (
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 text-slate-500">
-                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>City</span>
-                      </span>
-                      <span className="font-semibold text-slate-900">
-                        {tutor.location.city}
-                      </span>
-                    </div>
-                  )}
-                </div>
+                    {tutor?.location?.city && (
+                      <div className="profile-fee-row">
+                        <dt className="shrink-0 text-[#65717C]">City</dt>
+                        <dd className="text-right text-[15.5px] font-semibold text-[#192B3A]">
+                          {tutor.location.city}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
 
-                <div className="mt-5 space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={handleContactClick}
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1E1B4B] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
-                  >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    <span>Contact Tutor</span>
-                  </button>
-
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="mt-6">
                     <button
                       type="button"
-                      onClick={handleShortlist}
-                      className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                        saved
-                          ? "border-indigo-300 bg-indigo-50 text-indigo-800"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                      }`}
+                      onClick={() => setContactModalOpen(true)}
+                      className="flex h-[58px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#192B3A] px-5 text-[16px] font-semibold text-white transition-colors hover:bg-[#B9684D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 cursor-pointer"
                     >
-                      {saved ? (
-                        <>
-                          <Check className="h-4 w-4" aria-hidden="true" />
-                          <span>Shortlisted</span>
-                        </>
-                      ) : (
-                        <>
-                          <Bookmark className="h-4 w-4" aria-hidden="true" />
-                          <span>Shortlist</span>
-                        </>
-                      )}
+                      <Phone className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                      <span>Contact Tutor</span>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={handleShare}
-                      className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:text-sm"
-                    >
-                      <Share2 className="h-4 w-4" aria-hidden="true" />
-                      <span>Share Profile</span>
-                    </button>
+                    <div className="mt-3.5 grid grid-cols-2 gap-[13px]">
+                      <button
+                        type="button"
+                        onClick={handleShortlist}
+                        className={`flex h-[50px] items-center justify-center gap-2 rounded-[12px] border px-3 text-[14.5px] font-semibold transition-colors cursor-pointer ${
+                          saved
+                            ? "border-[#DDE5DC] bg-[#DDE5DC]/65 text-[#192B3A]"
+                            : "border-[#E6E2DA] bg-white text-[#192B3A] hover:border-[#192B3A]"
+                        }`}
+                      >
+                        {saved ? (
+                          <>
+                            <Check className="h-[17px] w-[17px] text-[#192B3A]" aria-hidden="true" />
+                            <span>Shortlisted</span>
+                          </>
+                        ) : (
+                          <>
+                            <Bookmark className="h-[17px] w-[17px] text-[#B9684D]" aria-hidden="true" />
+                            <span>Shortlist</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleShare}
+                        className="flex h-[50px] items-center justify-center gap-2 rounded-[12px] border border-[#E6E2DA] bg-white px-3 text-[14.5px] font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A] cursor-pointer"
+                      >
+                        <Share2 className="h-[17px] w-[17px] text-[#B9684D]" aria-hidden="true" />
+                        <span>Share Profile</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
 
-                <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
-                  <span>Direct connect via FastTutors</span>
-                </p>
+                  <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-xs font-medium text-[#65717C]">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-[#B9684D]" aria-hidden="true" />
+                    <span>Direct connect via FastTutors</span>
+                  </p>
+                </div>
               </div>
             </aside>
           </div>

@@ -42,11 +42,11 @@ export default function TutorSectionNav() {
   };
 
   return (
-    <div className="sticky top-[68px] z-20 border-b border-slate-200/80 bg-white/95">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="sticky top-[68px] z-20 border-b border-[#E6E2DA] bg-white/95 backdrop-blur-xs">
+      <div className="profile-page-container">
         <nav
           aria-label="Tutor profile sections"
-          className="flex items-center gap-1.5 overflow-x-auto py-3 no-scrollbar"
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-3"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -55,10 +55,10 @@ export default function TutorSectionNav() {
                 key={item.id}
                 type="button"
                 onClick={() => handleScrollTo(item.id)}
-                className={`shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`min-h-[38px] shrink-0 rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors sm:text-[13px] cursor-pointer ${
                   isActive
-                    ? "bg-[#1E1B4B] text-white"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-[#192B3A] text-white"
+                    : "text-[#65717C] hover:bg-[#F7F5F0] hover:text-[#192B3A]"
                 }`}
               >
                 {item.label}

@@ -270,17 +270,17 @@ function TutorProfileContent({ id }) {
     const statesCopy = cms?.states || {};
 
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#F8FAFC] px-4 py-16">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700">
+      <main className="flex min-h-[70vh] items-center justify-center bg-white px-4 py-16">
+        <div className="w-full max-w-md rounded-2xl border border-[#E6E2DA] bg-[#F7F5F0]/60 p-8 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E6E2DA] bg-white text-[#B9684D]">
             <AlertCircle className="h-7 w-7" aria-hidden="true" />
           </div>
-          <h1 className="mt-5 text-xl font-bold tracking-tight text-slate-950">
+          <h1 className="mt-5 text-xl font-bold tracking-tight text-[#192B3A]">
             {isError
               ? statesCopy.errorTitle || "Unable to Load Tutor Profile"
               : statesCopy.notFoundTitle || "Tutor Profile Not Found"}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-[#65717C]">
             {isError
               ? apiError
               : statesCopy.notFoundDescription ||
@@ -290,7 +290,7 @@ function TutorProfileContent({ id }) {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#E6E2DA] bg-white px-4 py-2.5 text-sm font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A] cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Go Back</span>
@@ -299,7 +299,7 @@ function TutorProfileContent({ id }) {
               <button
                 type="button"
                 onClick={handleRetry}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E1B4B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-900"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B9684D] cursor-pointer"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 <span>{statesCopy.retryLabel || "Try Again"}</span>
@@ -307,7 +307,7 @@ function TutorProfileContent({ id }) {
             ) : (
               <Link
                 to="/find-tutors"
-                className="inline-flex flex-1 items-center justify-center rounded-xl bg-[#1E1B4B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-900"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[#192B3A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B9684D]"
               >
                 {statesCopy.browseLabel || "Browse Find Tutors"}
               </Link>
@@ -321,7 +321,7 @@ function TutorProfileContent({ id }) {
   const sectionCopy = cms?.sections || {};
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] pb-20">
+    <main className="min-h-screen overflow-x-clip bg-white pb-20">
       <TutorProfileHero
         tutor={tutor}
         breadcrumbs={cms?.breadcrumbs}
@@ -331,7 +331,7 @@ function TutorProfileContent({ id }) {
 
       <TutorSectionNav />
 
-      <div className="mx-auto max-w-7xl space-y-8 px-4 pt-8 sm:px-6 lg:px-8 lg:pt-10">
+      <div className="profile-page-container space-y-8 pt-8 lg:pt-10">
         <TutorOverviewSection tutor={tutor} sectionCopy={sectionCopy} />
 
         <TutorSubjectsSection tutor={tutor} sectionCopy={sectionCopy} />

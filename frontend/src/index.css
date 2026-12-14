@@ -246,3 +246,202 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ----------------------------------------------------
+   TUTOR PROFILE — EDITORIAL SAAS LAYOUT & GRID
+---------------------------------------------------- */
+.profile-page-container {
+  width: min(100% - 32px, 1480px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.profile-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+.profile-hero-grid > *,
+.profile-left-col,
+.profile-center-col,
+.profile-right-col {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile (< 768px): flatten left & center wrappers for 1..8 stacking order */
+.profile-left-col,
+.profile-center-col {
+  display: contents;
+}
+
+.profile-order-photo {
+  order: 1;
+}
+
+.profile-order-identity {
+  order: 2;
+}
+
+.profile-order-credentials {
+  order: 3;
+}
+
+.profile-order-details {
+  order: 4;
+}
+
+.profile-right-col {
+  order: 5;
+  width: 100%;
+}
+
+.profile-portrait-frame {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 10 / 11;
+  border-radius: 18px;
+  border: 1px solid #E6E2DA;
+  background: #F3F1EC;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin-inline: auto;
+}
+
+.profile-portrait-frame img,
+.profile-portrait-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.profile-credentials-panel {
+  width: 100%;
+  box-sizing: border-box;
+  background: #F7F5F0;
+  border: 1px solid #E6E2DA;
+  border-radius: 16px;
+}
+
+.profile-center-body {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.profile-conversion-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid #E6E2DA;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -18px rgba(25, 43, 58, 0.14);
+}
+
+.profile-fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-fee-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet: 768px to 1199px */
+@media (min-width: 768px) {
+  .profile-page-container {
+    width: min(100% - 48px, 1480px);
+  }
+
+  .profile-hero-grid {
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .profile-left-col {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .profile-center-col {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-right-col {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: 0;
+    width: 100%;
+  }
+
+  .profile-order-photo,
+  .profile-order-identity,
+  .profile-order-credentials,
+  .profile-order-details {
+    order: 0;
+  }
+
+  .profile-portrait-frame {
+    max-width: 272px;
+    margin-inline: 0;
+  }
+
+  .profile-credentials-panel {
+    max-width: 272px;
+    margin-top: 16px;
+  }
+}
+
+/* Desktop: 1200px and above (including 1280px, 1440px, 1600px, 1920px) */
+@media (min-width: 1200px) {
+  .profile-page-container {
+    width: min(100% - 64px, 1480px);
+  }
+
+  .profile-hero-grid {
+    grid-template-columns: 300px minmax(0, 1fr) 360px;
+    gap: 32px;
+  }
+
+  .profile-portrait-frame {
+    width: 300px;
+    max-width: 300px;
+    height: 330px;
+  }
+
+  .profile-credentials-panel {
+    width: 300px;
+    max-width: 300px;
+    margin-top: 16px;
+  }
+
+  .profile-right-col {
+    grid-column: 3;
+    grid-row: 1;
+    width: 360px;
+    max-width: 360px;
+    position: sticky;
+    top: 96px;
+  }
+
+  .profile-conversion-card {
+    max-width: 360px;
+  }
+}
