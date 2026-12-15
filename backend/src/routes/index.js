@@ -8,6 +8,7 @@ import tutorProfile from '../modules/tutors/tutor.routes.js';
 import locationRoutes from "../modules/locations/location.routes.js";
 import subscriptionRoutes from "../modules/subscriptions/subscription.routes.js";
 import paymentRoutes from "../modules/payments/payment.routes.js";
+import { adminCmsRouter, publicCmsRouter } from "../modules/cms/cms.routes.js";
  
 const router =express.Router()
 router.get('/health',(req,res)=>{
@@ -26,6 +27,8 @@ router.use("/tuition",tuitionRoutes);
 router.use("/location", locationRoutes);
 router.use("/subscription", subscriptionRoutes);
 router.use("/payments", paymentRoutes);
+router.use("/admin/cms", adminCmsRouter);
+router.use("/public/cms", publicCmsRouter);
 
 export default router;
 

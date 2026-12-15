@@ -6,6 +6,15 @@ import HowItWorks from "./HowItWorks/HowItWorks";
 import FeatureShowcase from "./FeatureShowcase/FeatureShowcase";
 import LearningGallery from "./LearningGallery/LearningGallery";
 import FinalCTA from "./FinalCTA/FinalCTA";
+import {
+  CmsCtaSection,
+  CmsFaqSection,
+  CmsFeaturesSection,
+  CmsHeroSection,
+  CmsImageGallerySection,
+  CmsImageTextSection,
+  CmsRichTextSection,
+} from "./CmsCustomSection";
 
 const sectionRegistry = {
   "hero-discovery": HeroDiscovery,
@@ -16,6 +25,13 @@ const sectionRegistry = {
   "feature-showcase": FeatureShowcase,
   "learning-gallery": LearningGallery,
   "final-cta": FinalCTA,
+  hero: CmsHeroSection,
+  "image-text": CmsImageTextSection,
+  features: CmsFeaturesSection,
+  cta: CmsCtaSection,
+  faq: CmsFaqSection,
+  "rich-text": CmsRichTextSection,
+  "image-gallery": CmsImageGallerySection,
 };
 
 export default function SectionRenderer({ sections = [] }) {
@@ -32,10 +48,11 @@ export default function SectionRenderer({ sections = [] }) {
         if (!Component) {
           return null;
         }
+        const key = section.id || section.sectionId || `${section.type}-${section.order}`;
         return (
           <Component
-            key={section.id}
-            id={section.id}
+            key={key}
+            id={key}
             theme={section.theme}
             content={section.content}
           />

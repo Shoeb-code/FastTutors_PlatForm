@@ -21,6 +21,8 @@ export default function LoginPage({ initialStep }) {
 
       if (redirectTo) {
         navigate(redirectTo, { state: { tuitionId }, replace: true });
+      } else if (user?.role === "admin") {
+        navigate("/admin/cms", { replace: true });
       } else if (user?.role === "parent") {
         navigate("/parent/dashboard", { replace: true });
       } else if (user?.role === "tutor") {

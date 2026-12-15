@@ -10,10 +10,22 @@ import HomePage from "../modules/home/pages/HomePage";
 /* SECONDARY ROUTES (Code-split to keep initial homepage bundle lean) */
 import {
   AboutPage,
+  AdminLayout,
   AppliedTuitionDetailsPage,
   AppliedTuitions,
   BecomeTutorPage,
   CityTutorsPage,
+  CmsCustomPage,
+  CmsFaqManagerPage,
+  CmsFooterPage,
+  CmsGlobalSettingsPage,
+  CmsMediaLibraryPage,
+  CmsNavigationPage,
+  CmsOverviewPage,
+  CmsPageBuilderPage,
+  CmsPagesPage,
+  CmsPricingManagerPage,
+  CmsSeoManagerPage,
   DashboardHome,
   EditPost,
   EditTutorProfile,
@@ -435,6 +447,46 @@ const router = createBrowserRouter([
               index: true,
               element:<FastCoinsPage />,
             },
+          ],
+        },
+      ],
+    },
+
+    /* ================= CMS CUSTOM STATIC PAGES ================= */
+    {
+      path: "/pages/:slug",
+      element: <MainLayout />,
+      children: [
+        {
+          index: true,
+          element: <CmsCustomPage />,
+        },
+      ],
+    },
+
+    /* ================= ADMIN CMS PROTECTED ================= */
+    {
+      element: <ProtectedRoute allowedRoles={["admin"]} />,
+      children: [
+        {
+          path: "/admin/cms",
+          element: (
+            <RouteSuspense>
+              <AdminLayout />
+            </RouteSuspense>
+          ),
+          children: [
+            { index: true, element: <CmsOverviewPage /> },
+            { path: "pages", element: <CmsPagesPage /> },
+            { path: "builder", element: <CmsPageBuilderPage /> },
+            { path: "builder/:id", element: <CmsPageBuilderPage /> },
+            { path: "media", element: <CmsMediaLibraryPage /> },
+            { path: "navigation", element: <CmsNavigationPage /> },
+            { path: "footer", element: <CmsFooterPage /> },
+            { path: "faqs", element: <CmsFaqManagerPage /> },
+            { path: "pricing", element: <CmsPricingManagerPage /> },
+            { path: "seo", element: <CmsSeoManagerPage /> },
+            { path: "settings", element: <CmsGlobalSettingsPage /> },
           ],
         },
       ],

@@ -91,6 +91,44 @@ export const UnsubscribeAlertsPage = lazy(() =>
 export const PrivacyPolicyPage = lazy(() =>
   import("../modules/home/pages/PrivacyPolicyPage")
 );
+export const CmsCustomPage = lazy(() =>
+  import("../modules/home/pages/CmsCustomPage")
+);
+
+/* ADMIN CMS PAGES (Code-split & protected) */
+export const AdminLayout = lazy(() =>
+  import("../modules/admin/layouts/AdminLayout")
+);
+export const CmsOverviewPage = lazy(() =>
+  import("../modules/admin/pages/CmsOverviewPage")
+);
+export const CmsPagesPage = lazy(() =>
+  import("../modules/admin/pages/CmsPagesPage")
+);
+export const CmsPageBuilderPage = lazy(() =>
+  import("../modules/admin/pages/CmsPageBuilderPage")
+);
+export const CmsMediaLibraryPage = lazy(() =>
+  import("../modules/admin/pages/CmsMediaLibraryPage")
+);
+export const CmsNavigationPage = lazy(() =>
+  import("../modules/admin/pages/CmsNavigationPage")
+);
+export const CmsFooterPage = lazy(() =>
+  import("../modules/admin/pages/CmsFooterPage")
+);
+export const CmsFaqManagerPage = lazy(() =>
+  import("../modules/admin/pages/CmsFaqManagerPage")
+);
+export const CmsPricingManagerPage = lazy(() =>
+  import("../modules/admin/pages/CmsPricingManagerPage")
+);
+export const CmsSeoManagerPage = lazy(() =>
+  import("../modules/admin/pages/CmsSeoManagerPage")
+);
+export const CmsGlobalSettingsPage = lazy(() =>
+  import("../modules/admin/pages/CmsGlobalSettingsPage")
+);
 
 export function RouteSuspense({ children }) {
   return (

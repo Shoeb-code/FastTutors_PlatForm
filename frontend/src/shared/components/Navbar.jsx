@@ -15,8 +15,15 @@ import {
   Plus,
   ShoppingCart,
   GraduationCap,
+  Search,
+  MapPin,
+  FilePlus2,
+  Bookmark,
+  BookOpen,
+  UserPlus,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { useCmsBootstrap } from "../../hooks/useCmsBootstrap.js";
 import { getLocalSavedTutors } from "../utils/cartManager.js";
 import logo from "../../../src/assets/logo.svg";
 import TutorNotificationDropdown from "./TutorNotificationDropdown.jsx";
@@ -30,7 +37,47 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, isAuthenticated, logoutUser } = useAuth();
+  const cmsBootstrap = useCmsBootstrap();
   const shouldReduceMotion = useReducedMotion();
+
+  const ICON_MAP = {
+    Search,
+    MapPin,
+    FilePlus2,
+    Bookmark,
+    GraduationCap,
+    BookOpen,
+    UserPlus,
+  };
+
+  const cmsNav = cmsBootstrap?.navigation;
+  const effectiveMegaMenus = Array.isArray(cmsNav?.megaMenus)
+    ? cmsNav.megaMenus
+        .filter((m) => m && m.enabled !== false)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        .map((m) => ({
+          ...m,
+          items: (m.items || [])
+            .filter((it) => it && it.enabled !== false)
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+            .map((it) => ({
+              ...it,
+              icon: ICON_MAP[it.iconName] || Search,
+            })),
+        }))
+    : Object.values(PUBLIC_MEGA_MENUS);
+
+  const effectiveDirectLinks = Array.isArray(cmsNav?.directLinks)
+    ? cmsNav.directLinks
+        .filter((l) => l && l.enabled !== false)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    : PUBLIC_DIRECT_LINKS;
+
+  const loginLabel = cmsNav?.loginLabel || "Log in";
+  const primaryCtaLabel = cmsNav?.primaryCtaLabel || "Get Started";
+  const primaryCtaHref = cmsNav?.primaryCtaHref || "/tutor-register";
+  const siteLogoUrl = cmsBootstrap?.settings?.logoUrl || logo;
+  const announcementBanner = cmsBootstrap?.settings?.announcementBanner;
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState(null);
@@ -122,8 +169,17 @@ export default function Navbar() {
     { name: "Find Tutors", path: "/find-tutors" },
   ];
 
+  const adminLinks = [
+    { name: "CMS Overview", path: "/admin/cms" },
+    { name: "Pages", path: "/admin/cms/pages" },
+    { name: "Page Builder", path: "/admin/cms/builder" },
+    { name: "Media Library", path: "/admin/cms/media" },
+  ];
+
   const authNavLinks =
-    user?.role === "tutor"
+    user?.role === "admin"
+      ? adminLinks
+      : user?.role === "tutor"
       ? tutorLinks
       : user?.role === "parent"
       ? parentLinks
@@ -175,6 +231,19 @@ export default function Navbar() {
 
   return (
     <>
+      {announcementBanner?.enabled && announcementBanner?.text && (
+        <div className="border-b border-[#E6E2DA] bg-[#192B3A] px-4 py-2 text-center text-xs font-medium text-white">
+          <span>{announcementBanner.text}</span>
+          {announcementBanner.ctaLabel && announcementBanner.ctaHref && (
+            <Link
+              to={announcementBanner.ctaHref}
+              className="ml-2.5 font-semibold text-[#F7F5F0] underline decoration-[#B9684D] underline-offset-4 hover:text-white"
+            >
+              {announcementBanner.ctaLabel}
+            </Link>
+          )}
+        </div>
+      )}
       <header
         className={`ft-navbar ${scrolled ? "ft-navbar--scrolled" : ""}`}
       >
@@ -187,7 +256,7 @@ export default function Navbar() {
               className="inline-flex shrink-0 items-center rounded-md py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2"
             >
               <img
-                src={logo}
+                src={siteLogoUrl}
                 alt="FastTutors"
                 width={52}
                 height={36}
@@ -204,7 +273,7 @@ export default function Navbar() {
               aria-label="Main navigation"
               className="hidden items-center justify-self-center gap-[26px] xl:gap-[32px] lg:flex"
             >
-              {Object.values(PUBLIC_MEGA_MENUS).map((menu) => {
+              {effectiveMegaMenus.map((menu) => {
                 const isOpen = activeMegaMenu === menu.id;
                 const isActive = isPublicMenuActive(menu.id, location.pathname);
 
@@ -305,7 +374,7 @@ export default function Navbar() {
                 );
               })}
 
-              {PUBLIC_DIRECT_LINKS.map((link) => (
+              {effectiveDirectLinks.map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
@@ -370,13 +439,13 @@ export default function Navbar() {
                   onClick={() => setLoginDrawerOpen(true)}
                   className="whitespace-nowrap px-2 py-2 text-[14.5px] font-medium text-[#65717C] transition-colors hover:text-[#192B3A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2"
                 >
-                  Log in
+                  {loginLabel}
                 </button>
                 <Link
-                  to="/tutor-register"
+                  to={primaryCtaHref}
                   className="inline-flex h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[11px] bg-[#192B3A] px-[19px] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#B9684D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2"
                 >
-                  <span>Get Started</span>
+                  <span>{primaryCtaLabel}</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
@@ -422,7 +491,7 @@ export default function Navbar() {
 
                 {user?.role === "tutor" ? (
                   <TutorNotificationDropdown />
-                ) : (
+                ) : user?.role === "parent" ? (
                   <button
                     type="button"
                     onClick={() => navigate("/parent/dashboard")}
@@ -431,7 +500,7 @@ export default function Navbar() {
                   >
                     <Bell size={16} strokeWidth={1.85} aria-hidden="true" />
                   </button>
-                )}
+                ) : null}
 
                 {/* USER PROFILE DROPDOWN */}
                 <div className="relative" ref={profileRef}>
@@ -473,7 +542,9 @@ export default function Navbar() {
                       >
                         <Link
                           to={
-                            user?.role === "tutor"
+                            user?.role === "admin"
+                              ? "/admin/cms"
+                              : user?.role === "tutor"
                               ? "/tutor/dashboard"
                               : "/parent/dashboard"
                           }
@@ -482,11 +553,13 @@ export default function Navbar() {
                           className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#192B3A] transition-colors hover:bg-[#F7F5F0]"
                         >
                           <LayoutDashboard size={15} className="text-[#65717C]" aria-hidden="true" />
-                          <span>Dashboard</span>
+                          <span>{user?.role === "admin" ? "Website CMS" : "Dashboard"}</span>
                         </Link>
                         <Link
                           to={
-                            user?.role === "tutor"
+                            user?.role === "admin"
+                              ? "/admin/cms/settings"
+                              : user?.role === "tutor"
                               ? "/tutor/edit-profile"
                               : "/parent/settings"
                           }
@@ -595,7 +668,7 @@ export default function Navbar() {
               <div className="flex-1 space-y-2.5 overflow-y-auto px-4 py-5">
                 {!isAuthenticated ? (
                   <>
-                    {Object.values(PUBLIC_MEGA_MENUS).map((menu) => {
+                    {effectiveMegaMenus.map((menu) => {
                       const isExpanded = mobileAccordion === menu.id;
                       const menuActive = isPublicMenuActive(menu.id, location.pathname);
 
@@ -667,7 +740,7 @@ export default function Navbar() {
                     })}
 
                     <div className="space-y-1 pt-1">
-                      {PUBLIC_DIRECT_LINKS.map((link) => (
+                      {effectiveDirectLinks.map((link) => (
                         <NavLink
                           key={link.path}
                           to={link.path}
@@ -718,7 +791,9 @@ export default function Navbar() {
 
                     <Link
                       to={
-                        user?.role === "tutor"
+                        user?.role === "admin"
+                          ? "/admin/cms/settings"
+                          : user?.role === "tutor"
                           ? "/tutor/edit-profile"
                           : "/parent/settings"
                       }
@@ -745,14 +820,14 @@ export default function Navbar() {
                       }}
                       className="flex h-11 w-full items-center justify-center rounded-[11px] border border-[#E6E2DA] bg-white text-sm font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A] cursor-pointer"
                     >
-                      Log in
+                      {loginLabel}
                     </button>
                     <Link
-                      to="/tutor-register"
+                      to={primaryCtaHref}
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex h-11 w-full items-center justify-center gap-2 rounded-[11px] bg-[#192B3A] text-sm font-semibold text-white transition-colors hover:bg-[#B9684D]"
                     >
-                      <span>Get Started</span>
+                      <span>{primaryCtaLabel}</span>
                       <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </>

@@ -10,21 +10,16 @@ import "./services/interceptors";
 import router from "./routes/AppRoutes.jsx";
 
 import { AuthProvider } from "./context/AuthContext.jsx";
+import { CmsBootstrapProvider } from "./context/CmsBootstrapContext.jsx";
 import AppToaster from "./shared/ui/AppToaster.jsx";
 
-
-createRoot(
-  document.getElementById(
-    "root"
-  )
-).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <AuthProvider>
-      
-      <AppToaster />
-      <RouterProvider
-        router={router}
-      />
+      <CmsBootstrapProvider>
+        <AppToaster />
+        <RouterProvider router={router} />
+      </CmsBootstrapProvider>
     </AuthProvider>
   </StrictMode>
 );

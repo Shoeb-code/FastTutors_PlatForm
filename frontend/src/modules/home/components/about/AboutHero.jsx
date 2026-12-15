@@ -2,7 +2,18 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import heroStudy3D from "../../../../assets/about/hero-3d-study.jpg";
 
-export default function AboutHero() {
+export default function AboutHero({ content }) {
+  const eyebrow = content?.eyebrow || "Learning Made Personal";
+  const title = content?.title || "Every learner deserves a";
+  const titleHighlight = content?.titleHighlight || "chance to shine.";
+  const description =
+    content?.description ||
+    "Connecting curious minds with passionate educators to make learning more personal, meaningful, and rewarding.";
+  const primaryLabel = content?.primaryLabel || "Explore Learning";
+  const primaryHref = content?.primaryHref || "/find-tutors";
+  const secondaryLabel = content?.secondaryLabel || "Become a Tutor";
+  const secondaryHref = content?.secondaryHref || "/become-tutor";
+
   return (
     <section
       aria-labelledby="about-hero-heading"
@@ -18,7 +29,7 @@ export default function AboutHero() {
                 className="h-[2px] w-7 bg-[#B9684D]"
               />
               <p className="text-[11px] font-semibold tracking-[0.16em] text-[#65717C] uppercase">
-                Learning Made Personal
+                {eyebrow}
               </p>
             </div>
 
@@ -26,22 +37,21 @@ export default function AboutHero() {
               id="about-hero-heading"
               className="mt-5 max-w-[520px] text-[34px] leading-[1.13] font-semibold tracking-[-0.028em] text-[#192B3A] sm:text-[42px] lg:text-[46px]"
             >
-              Every learner deserves a{" "}
-              <span className="text-[#B9684D]">chance to shine.</span>
+              {title}{" "}
+              <span className="text-[#B9684D]">{titleHighlight}</span>
             </h1>
 
             <p className="mt-5 max-w-[470px] text-base leading-[1.68] text-[#65717C] sm:text-[17px]">
-              Connecting curious minds with passionate educators to make learning
-              more personal, meaningful, and rewarding.
+              {description}
             </p>
 
             {/* Primary CTA (dominant) + Secondary CTA (understated outline) */}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5">
               <Link
-                to="/find-tutors"
+                to={primaryHref}
                 className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#192B3A] px-6 text-sm font-semibold text-[#F7F5F0] shadow-xs transition-colors duration-200 hover:bg-[#111F2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] sm:w-auto sm:text-[15px]"
               >
-                <span>Explore Learning</span>
+                <span>{primaryLabel}</span>
                 <ArrowRight
                   size={15}
                   aria-hidden="true"
@@ -50,10 +60,10 @@ export default function AboutHero() {
               </Link>
 
               <Link
-                to="/become-tutor"
+                to={secondaryHref}
                 className="inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#D8D2C7] bg-white/85 px-5 text-sm font-medium text-[#192B3A] transition-colors duration-200 hover:border-[#192B3A]/40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F0] sm:w-auto sm:text-[15px]"
               >
-                <span>Become a Tutor</span>
+                <span>{secondaryLabel}</span>
                 <ArrowUpRight
                   size={15}
                   aria-hidden="true"

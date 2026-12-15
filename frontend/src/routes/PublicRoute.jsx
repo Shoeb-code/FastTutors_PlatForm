@@ -26,6 +26,9 @@ export default function PublicRoute() {
 
   /* Already authenticated users are redirected to their respective dashboard */
   if (isAuthenticated) {
+    if (user?.role === "admin") {
+      return <Navigate to="/admin/cms" replace />;
+    }
     if (user?.role === "parent") {
       return <Navigate to="/parent/dashboard" replace />;
     }

@@ -53,7 +53,13 @@ function Mentorship3DMark() {
   );
 }
 
-export default function AboutCTA() {
+export default function AboutCTA({ content }) {
+  const eyebrow = content?.eyebrow || "Your Journey Starts Here";
+  const title = content?.title || "Your next learning journey starts here.";
+  const description =
+    content?.description ||
+    "Find the right tutor for your goals or turn your knowledge into meaningful learning experiences. Take your next step with FastTutors.";
+
   return (
     <section
       aria-labelledby="about-cta-heading"
@@ -69,7 +75,7 @@ export default function AboutCTA() {
                 className="h-[2px] w-7 bg-[#B9684D]"
               />
               <p className="text-[11px] font-semibold tracking-[0.16em] text-[#65717C] uppercase">
-                Your Journey Starts Here
+                {eyebrow}
               </p>
             </div>
 
@@ -77,16 +83,13 @@ export default function AboutCTA() {
               id="about-cta-heading"
               className="mt-5 max-w-[600px] text-[32px] leading-[1.13] font-semibold tracking-[-0.028em] text-[#192B3A] sm:text-[42px] lg:text-[46px]"
             >
-              Your next learning journey{" "}
-              <span className="text-[#B9684D]">starts here.</span>
+              {title}
             </h2>
           </div>
 
           <div className="lg:col-span-5 lg:pb-1">
             <p className="max-w-[460px] text-base leading-[1.68] text-[#65717C]">
-              Find the right tutor for your goals or turn your knowledge into
-              meaningful learning experiences. Take your next step with
-              FastTutors.
+              {description}
             </p>
           </div>
         </div>

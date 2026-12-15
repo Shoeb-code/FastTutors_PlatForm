@@ -112,7 +112,9 @@ export default function LoginForm({ setStep }) {
         }
 
         const role = response?.data?.user?.role;
-        if (role === "parent") {
+        if (role === "admin") {
+          navigate("/admin/cms", { replace: true });
+        } else if (role === "parent") {
           navigate("/parent/dashboard", { replace: true });
         } else {
           navigate("/tutor/dashboard", { replace: true });

@@ -3,6 +3,21 @@ import { useLocation } from "react-router-dom";
 import { getSeoForPath } from "./seoConfig";
 import { becomeTutorPageContent } from "../../content/pages/becomeTutorContent";
 import { pricingPageContent } from "../../content/pages/pricingContent";
+import { getPageContent } from "../../services/contentService";
+import { useCmsBootstrap } from "../../hooks/useCmsBootstrap";
+
+const STATIC_ROUTE_SLUG_MAP = {
+  "/": "home",
+  "/about": "about",
+  "/find-tutors": "find-tutors",
+  "/become-tutor": "become-tutor",
+  "/recent-tuitions": "recent-tuitions",
+  "/pricing": "pricing",
+  "/parent-plans": "pricing",
+  "/post-tuition": "post-tuition",
+  "/tutors/city": "tutors-by-city",
+  "/parent-login": "parent-login",
+};
 
 function upsertMeta(attrName, attrValue, content) {
   let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -26,21 +41,73 @@ function upsertCanonical(href) {
 
 export default function SeoManager() {
   const { pathname } = useLocation();
+  const cmsBootstrap = useCmsBootstrap();
 
   useEffect(() => {
+    let active = true;
     const seo = getSeoForPath(pathname);
+    const globalSettings = cmsBootstrap?.settings;
 
-    document.title = seo.title;
-    upsertMeta("name", "description", seo.description);
-    upsertMeta("name", "robots", seo.robots);
-    upsertCanonical(seo.canonical);
+    const applyHeadTags = (resolvedSeo) => {
+      document.title =
+        resolvedSeo.title ||
+        globalSettings?.defaultSeoTitle ||
+        seo.title;
+      upsertMeta(
+        "name",
+        "description",
+        resolvedSeo.description ||
+          globalSettings?.defaultMetaDescription ||
+          seo.description
+      );
+      upsertMeta("name", "robots", resolvedSeo.robots || seo.robots);
+      upsertCanonical(resolvedSeo.canonical || seo.canonical);
 
-    upsertMeta("property", "og:title", seo.title);
-    upsertMeta("property", "og:description", seo.description);
-    upsertMeta("property", "og:url", seo.canonical);
+      upsertMeta("property", "og:title", resolvedSeo.ogTitle || resolvedSeo.title || seo.title);
+      upsertMeta(
+        "property",
+        "og:description",
+        resolvedSeo.ogDescription || resolvedSeo.description || seo.description
+      );
+      upsertMeta("property", "og:url", resolvedSeo.canonical || seo.canonical);
+      if (resolvedSeo.ogImage || globalSettings?.defaultOgImage) {
+        upsertMeta(
+          "property",
+          "og:image",
+          resolvedSeo.ogImage || globalSettings?.defaultOgImage
+        );
+      }
 
-    upsertMeta("name", "twitter:title", seo.title);
-    upsertMeta("name", "twitter:description", seo.description);
+      upsertMeta("name", "twitter:title", resolvedSeo.ogTitle || resolvedSeo.title || seo.title);
+      upsertMeta(
+        "name",
+        "twitter:description",
+        resolvedSeo.ogDescription || resolvedSeo.description || seo.description
+      );
+    };
+
+    applyHeadTags(seo);
+
+    const cmsSlug = STATIC_ROUTE_SLUG_MAP[pathname];
+    if (cmsSlug) {
+      getPageContent(cmsSlug)
+        .then((pageData) => {
+          if (!active || !pageData?.seo) return;
+          applyHeadTags({
+            title: pageData.seo.title || seo.title,
+            description: pageData.seo.description || seo.description,
+            canonical: pageData.seo.canonicalUrl || seo.canonical,
+            ogTitle: pageData.seo.ogTitle || pageData.seo.title || seo.title,
+            ogDescription:
+              pageData.seo.ogDescription ||
+              pageData.seo.description ||
+              seo.description,
+            ogImage: pageData.seo.ogImage || "",
+            robots: pageData.seo.noIndex ? "noindex, nofollow" : seo.robots,
+          });
+        })
+        .catch(() => {});
+    }
 
     // BreadcrumbList JSON-LD for non-home public pages
     const existingScript = document.getElementById("route-breadcrumb-ld");
@@ -224,7 +291,11 @@ export default function SeoManager() {
       });
       document.head.appendChild(script);
     }
-  }, [pathname]);
+
+    return () => {
+      active = false;
+    };
+  }, [pathname, cmsBootstrap]);
 
   return null;
 }
