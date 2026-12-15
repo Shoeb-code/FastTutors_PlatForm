@@ -42,7 +42,7 @@ export default function TutorSectionNav() {
   };
 
   return (
-    <div className="sticky top-[68px] z-20 border-b border-[#E6E2DA] bg-white/95 backdrop-blur-xs">
+    <div className="sticky top-[66px] lg:top-[78px] z-20 border-b border-[#E6E2DA] bg-white">
       <div className="profile-page-container">
         <nav
           aria-label="Tutor profile sections"

@@ -1,126 +1,135 @@
 // src/modules/auth/components/login/ForgotPasswordForm.jsx
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, Mail } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { forgotPasswordApi } from "../../api/authApi";
 import AuthAlert from "../tutor-register/AuthAlert";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ForgotPasswordForm({ setStep, setEmail }) {
   const [loading, setLoading] = useState(false);
   const [email, setEmailValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  /* ---------------- ASYNC PASSWORD RECOVERY RUNNER ---------------- */
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      setErrorMessage("Please enter your registered email address.");
+      return;
+    }
+    if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
     try {
       setLoading(true);
       setErrorMessage("");
 
-      if (!email.trim()) {
-        return setErrorMessage("Email is required");
-      }
-      const response = await forgotPasswordApi({ email });
+      const response = await forgotPasswordApi({ email: trimmedEmail });
       toast.success(response.message || "OTP sent successfully");
-      
-      setEmail(email);
+
+      setEmail(trimmedEmail);
       setStep("verify-otp");
     } catch (error) {
-      const message = error.response?.data?.message || error.message || "Something went wrong";
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "Unable to send verification code. Please try again.";
       setErrorMessage(message);
-      toast.error(message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="w-full max-w-md mx-auto px-1"
-    >
-      {/* BRAND & NAVIGATION HEADER */}
-      <div className="mb-6">
-        <motion.button
-          whileHover={{ x: -3 }}
-          type="button"
-          onClick={() => setStep("login")}
-          className="mb-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 transition hover:text-slate-900"
-        >
-          <ArrowLeft size={16} className="text-slate-600" />
-          Back to Login
-        </motion.button>
-        
-        <div className="mb-3 block">
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 tracking-wide uppercase">
-            <ShieldCheck size={14} className="text-emerald-500" />
-            Secure Recovery
-          </div>
-        </div>
-
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900 mb-1.5">
-          Forgot Password?
-        </h2>
-
-        <p className="text-sm font-normal text-slate-600 leading-relaxed max-w-sm">
-          Enter your registered email and we’ll send you a verification OTP to reset your password.
+    <div className="w-full">
+      <header className="mb-8 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B9684D]">
+          ACCOUNT RECOVERY
         </p>
-      </div>
 
-      {/* RECOVERY INTERACTION FORM */}
-      <form onSubmit={handleSubmit} className="space-y-3.5">
-        
-        {/* COMPONENT ALIGNED ERROR SYSTEM */}
-        {errorMessage && (
-          <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }}>
-            <AuthAlert type="error" message={errorMessage} />
-          </motion.div>
-        )}
+        <h1 className="mt-2.5 text-[32px] font-bold leading-[1.15] tracking-[-0.025em] text-[#192B3A] sm:text-[36px]">
+          Reset your password.
+        </h1>
 
-        {/* EMAIL ADDRESS CONTROLLER */}
-        <div className="space-y-1">
-          <label className="block text-[13px] font-bold text-slate-700 tracking-wide uppercase">
-            Email Address
+        <p className="mx-auto mt-2.5 max-w-[380px] text-[15px] leading-[1.6] text-[#65717C]">
+          Enter your registered email and we&apos;ll send a verification OTP to reset your password.
+        </p>
+      </header>
+
+      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {errorMessage && <AuthAlert type="error" message={errorMessage} />}
+
+        <div>
+          <label
+            htmlFor="tutor-forgot-email"
+            className="mb-1.5 block text-[13.5px] font-medium text-[#192B3A]"
+          >
+            Email address
           </label>
-
-          <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-2 h-11 sm:h-13 transition-all focus-within:border-black">
-            <Mail size={18} className="text-blue-600 shrink-0 mr-2.5" />
+          <div className="group relative flex h-[54px] items-center rounded-[11px] border border-[#E6E2DA] bg-white px-3.5 transition-all focus-within:border-[#192B3A] focus-within:ring-[3px] focus-within:ring-[#192B3A]/8">
+            <Mail
+              size={17}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="mr-2.5 shrink-0 text-[#65717C] transition-colors group-focus-within:text-[#192B3A]"
+            />
             <input
+              id="tutor-forgot-email"
               type="email"
-              placeholder="name@example.com"
+              autoComplete="email"
+              placeholder="Enter your email address"
               value={email}
-              onChange={(e) => setEmailValue(e.target.value)}
-              className="w-full bg-transparent text-[15px] sm:text-[18px] outline-none text-black placeholder:text-slate-400"
+              onChange={(e) => {
+                setEmailValue(e.target.value);
+                if (errorMessage) setErrorMessage("");
+              }}
+              className="h-full w-full bg-transparent text-[15px] text-[#192B3A] outline-none placeholder:text-[#65717C]/70"
             />
           </div>
         </div>
 
-        {/* SUBMIT TRANSACTION ACTION ENGINE */}
-        <motion.button
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
+        <button
           disabled={loading}
           type="submit"
-          className="group flex h-11 sm:h-13 w-full items-center justify-center gap-2 rounded-xl bg-black text-sm sm:text-base font-semibold text-white transition-all hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-70 shadow-xs"
+          className="group flex h-[54px] w-full items-center justify-center gap-2 rounded-[11px] bg-[#192B3A] px-5 text-[15.5px] font-semibold text-white transition-colors hover:bg-[#22394D] disabled:cursor-not-allowed disabled:opacity-65 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 cursor-pointer"
         >
           {loading ? (
-            "Sending OTP..."
+            <>
+              <Loader2 size={18} className="animate-spin" aria-hidden="true" />
+              <span>Sending OTP...</span>
+            </>
           ) : (
             <>
-              Send OTP
+              <span>Send Verification OTP</span>
               <ArrowRight
                 size={16}
-                className="transition-transform group-hover:translate-x-0.5"
+                strokeWidth={2}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5"
               />
             </>
           )}
-        </motion.button>
+        </button>
       </form>
-    </motion.div>
+
+      <div className="mt-6 text-center">
+        <button
+          type="button"
+          onClick={() => setStep("login")}
+          className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#65717C] transition-colors hover:text-[#192B3A] cursor-pointer"
+        >
+          <ArrowLeft size={15} strokeWidth={1.8} aria-hidden="true" />
+          <span>Back to sign in</span>
+        </button>
+      </div>
+    </div>
   );
 }

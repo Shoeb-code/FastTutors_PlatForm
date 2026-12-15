@@ -16,7 +16,12 @@ export default function LoginPage({ initialStep }) {
 
   useEffect(() => {
     if (!loading && isAuthenticated) {
-      if (user?.role === "parent") {
+      const redirectTo = location.state?.redirectTo;
+      const tuitionId = location.state?.tuitionId;
+
+      if (redirectTo) {
+        navigate(redirectTo, { state: { tuitionId }, replace: true });
+      } else if (user?.role === "parent") {
         navigate("/parent/dashboard", { replace: true });
       } else if (user?.role === "tutor") {
         navigate("/tutor/dashboard", { replace: true });
@@ -24,24 +29,20 @@ export default function LoginPage({ initialStep }) {
         navigate("/", { replace: true });
       }
     }
-  }, [loading, isAuthenticated, user, navigate]);
+  }, [loading, isAuthenticated, user, navigate, location.state]);
 
-  const getInitialStep = () => {
-    if (initialStep) return initialStep;
-    if (location.pathname === "/forgot-password") return "forgot-password";
-    return "login";
-  };
+  const routeDefaultStep =
+    initialStep ||
+    (location.pathname === "/forgot-password" ? "forgot-password" : "login");
 
-  const [step, setStep] = useState(getInitialStep);
+  const [step, setStep] = useState(routeDefaultStep);
+  const [prevRouteStep, setPrevRouteStep] = useState(routeDefaultStep);
   const [email, setEmail] = useState("");
 
-  useEffect(() => {
-    if (location.pathname === "/forgot-password") {
-      setStep("forgot-password");
-    } else if (location.pathname === "/login" && !initialStep) {
-      setStep("login");
-    }
-  }, [location.pathname, initialStep]);
+  if (routeDefaultStep !== prevRouteStep) {
+    setPrevRouteStep(routeDefaultStep);
+    setStep(routeDefaultStep);
+  }
 
   return (
     <LoginLayout>

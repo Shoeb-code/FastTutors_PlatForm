@@ -69,3 +69,45 @@ export const PUBLIC_DIRECT_LINKS = [
   { name: "Pricing", path: "/pricing" },
   { name: "About", path: "/about" },
 ];
+
+const TUTOR_ACCOUNT_SUBPATHS = [
+  "/tutors/applied-tuitions",
+  "/tutors/fastcoins",
+];
+
+export function isPublicMenuActive(menuId, pathname = "") {
+  if (!pathname) return false;
+
+  if (menuId === "find-tutors") {
+    if (
+      pathname.startsWith("/find-tutors") ||
+      pathname.startsWith("/tutors/city") ||
+      pathname.startsWith("/subject/") ||
+      pathname === "/post-tuition" ||
+      pathname === "/cart"
+    ) {
+      return true;
+    }
+
+    // Match public tutor profile pages (/tutors/:id) while excluding tutor account pages
+    if (
+      pathname.startsWith("/tutors/") &&
+      !TUTOR_ACCOUNT_SUBPATHS.some((sub) => pathname.startsWith(sub))
+    ) {
+      return true;
+    }
+
+    return false;
+  }
+
+  if (menuId === "for-tutors") {
+    return (
+      pathname.startsWith("/become-tutor") ||
+      pathname.startsWith("/recent-tuitions") ||
+      pathname.startsWith("/tuition/") ||
+      pathname.startsWith("/tutor-register")
+    );
+  }
+
+  return false;
+}

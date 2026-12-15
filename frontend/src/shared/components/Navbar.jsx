@@ -20,7 +20,11 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { getLocalSavedTutors } from "../utils/cartManager.js";
 import logo from "../../../src/assets/logo.svg";
 import TutorNotificationDropdown from "./TutorNotificationDropdown.jsx";
-import { PUBLIC_MEGA_MENUS, PUBLIC_DIRECT_LINKS } from "./NavbarMenus.jsx";
+import {
+  PUBLIC_MEGA_MENUS,
+  PUBLIC_DIRECT_LINKS,
+  isPublicMenuActive,
+} from "./NavbarMenus.jsx";
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -59,12 +63,12 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
+    const handleScroll = () => setScrolled(window.scrollY > 10);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile drawer is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -76,7 +80,6 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Close dropdowns on outside click or Escape key
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (profileRef.current && !profileRef.current.contains(e.target)) {
@@ -129,6 +132,7 @@ export default function Navbar() {
   const handleLogout = () => {
     logoutUser();
     setProfileOpen(false);
+    setMobileMenuOpen(false);
     navigate("/");
   };
 
@@ -137,55 +141,73 @@ export default function Navbar() {
     user?.profilePhoto ||
     `https://ui-avatars.com/api/?name=${encodeURIComponent(
       user?.name || "User"
-    )}&background=0f172a&color=ffffff&bold=true`;
+    )}&background=192B3A&color=ffffff&bold=true`;
 
   const dropdownMotion = shouldReduceMotion
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.1 } }
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0 },
+        transition: { duration: 0.08 },
+      }
     : {
-        initial: { opacity: 0, y: 8, scale: 0.98 },
+        initial: { opacity: 0, y: 6, scale: 0.985 },
         animate: { opacity: 1, y: 0, scale: 1 },
-        exit: { opacity: 0, y: 6, scale: 0.98 },
+        exit: { opacity: 0, y: 4, scale: 0.985 },
         transition: { duration: 0.16, ease: [0.16, 1, 0.3, 1] },
       };
+
+  const isAuthLinkActive = (linkPath) => {
+    if (linkPath === "/find-tutors") {
+      return isPublicMenuActive("find-tutors", location.pathname);
+    }
+    if (linkPath === "/recent-tuitions") {
+      return (
+        location.pathname.startsWith("/recent-tuitions") ||
+        location.pathname.startsWith("/tuition/")
+      );
+    }
+    return (
+      location.pathname === linkPath ||
+      location.pathname.startsWith(`${linkPath}/`)
+    );
+  };
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
-          scrolled
-            ? "bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-2xs"
-            : "bg-white/95 backdrop-blur-xs border-b border-slate-200/60"
-        }`}
+        className={`ft-navbar ${scrolled ? "ft-navbar--scrolled" : ""}`}
       >
-        <div
-          ref={navRef}
-          className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8"
-        >
+        <div ref={navRef} className="ft-navbar-inner">
           {/* LEFT: BRAND LOGO */}
-          <Link
-            to="/"
-            aria-label="FastTutors Home"
-            className="flex items-center gap-2.5 shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
-          >
-            <img
-              src={logo}
-              alt="FastTutors"
-              width={47}
-              height={32}
-              loading="eager"
-              decoding="async"
-              className="h-8 w-auto object-contain"
-            />
-          </Link>
+          <div className="flex items-center justify-self-start">
+            <Link
+              to="/"
+              aria-label="FastTutors Home"
+              className="inline-flex shrink-0 items-center rounded-md py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2"
+            >
+              <img
+                src={logo}
+                alt="FastTutors"
+                width={52}
+                height={36}
+                loading="eager"
+                decoding="async"
+                className="h-[32px] w-auto object-contain lg:h-[36px]"
+              />
+            </Link>
+          </div>
 
-          {/* CENTER: DESKTOP NAVIGATION */}
+          {/* CENTER: DESKTOP NAVIGATION (MATHEMATICALLY CENTERED VIA 1FR AUTO 1FR) */}
           {!isAuthenticated ? (
             <nav
               aria-label="Main navigation"
-              className="hidden md:flex items-center gap-1"
+              className="hidden items-center justify-self-center gap-[26px] xl:gap-[32px] lg:flex"
             >
               {Object.values(PUBLIC_MEGA_MENUS).map((menu) => {
                 const isOpen = activeMegaMenu === menu.id;
+                const isActive = isPublicMenuActive(menu.id, location.pathname);
+
                 return (
                   <div
                     key={menu.id}
@@ -200,19 +222,30 @@ export default function Navbar() {
                       onClick={() =>
                         setActiveMegaMenu(isOpen ? null : menu.id)
                       }
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
-                        isOpen
-                          ? "bg-slate-100 text-slate-950"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                      className={`relative inline-flex items-center gap-1.5 whitespace-nowrap py-2 text-[14.5px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-4 ${
+                        isActive || isOpen
+                          ? "font-semibold text-[#192B3A]"
+                          : "text-[#65717C] hover:text-[#192B3A]"
                       }`}
                     >
                       <span>{menu.label}</span>
                       <ChevronDown
                         size={14}
-                        className={`text-slate-400 transition-transform duration-150 ${
-                          isOpen ? "rotate-180 text-slate-700" : ""
+                        aria-hidden="true"
+                        className={`transition-transform duration-150 ${
+                          isOpen
+                            ? "rotate-180 text-[#192B3A]"
+                            : isActive
+                            ? "text-[#B9684D]"
+                            : "text-[#65717C]/75"
                         }`}
                       />
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute right-0 -bottom-[2px] left-0 h-[2px] rounded-full bg-[#B9684D]"
+                        />
+                      )}
                     </button>
 
                     <AnimatePresence>
@@ -221,28 +254,42 @@ export default function Navbar() {
                           {...dropdownMotion}
                           role="menu"
                           aria-label={`${menu.label} submenu`}
-                          className="absolute left-0 top-full pt-2 w-[380px] z-50"
+                          className="absolute left-1/2 top-full z-50 w-[372px] -translate-x-1/2 pt-3"
                         >
-                          <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xl shadow-slate-900/8 ring-1 ring-slate-950/5">
+                          <div className="rounded-[14px] border border-[#E6E2DA] bg-white p-2 shadow-[0_16px_38px_-14px_rgba(25,43,58,0.16)]">
                             <div className="grid gap-1">
                               {menu.items.map((item) => {
                                 const Icon = item.icon;
+                                const itemSelected =
+                                  location.pathname === item.to ||
+                                  location.pathname.startsWith(`${item.to}/`);
+
                                 return (
                                   <Link
                                     key={item.to}
                                     to={item.to}
                                     role="menuitem"
                                     onClick={() => setActiveMegaMenu(null)}
-                                    className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-900"
+                                    className={`group flex items-start gap-3 rounded-[10px] p-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] ${
+                                      itemSelected
+                                        ? "bg-[#F7F5F0]"
+                                        : "hover:bg-[#F7F5F0]"
+                                    }`}
                                   >
-                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-slate-50 text-slate-600 transition-colors group-hover:border-slate-300 group-hover:bg-white group-hover:text-slate-950">
-                                      <Icon size={17} />
+                                    <div
+                                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                                        itemSelected
+                                          ? "border-[#E6E2DA] bg-white text-[#B9684D]"
+                                          : "border-[#E6E2DA] bg-[#F7F5F0] text-[#65717C] group-hover:bg-white group-hover:text-[#B9684D]"
+                                      }`}
+                                    >
+                                      <Icon size={17} strokeWidth={1.85} aria-hidden="true" />
                                     </div>
                                     <div className="min-w-0">
-                                      <p className="text-[13.5px] font-semibold text-slate-900 group-hover:text-slate-950">
+                                      <p className="text-[13.5px] font-semibold text-[#192B3A]">
                                         {item.title}
                                       </p>
-                                      <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                      <p className="mt-0.5 text-xs leading-relaxed text-[#65717C]">
                                         {item.description}
                                       </p>
                                     </div>
@@ -263,69 +310,85 @@ export default function Navbar() {
                   key={link.path}
                   to={link.path}
                   className={({ isActive }) =>
-                    `rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                    `relative inline-flex items-center whitespace-nowrap py-2 text-[14.5px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-4 ${
                       isActive
-                        ? "bg-slate-100 text-slate-950 font-semibold"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                        ? "font-semibold text-[#192B3A]"
+                        : "text-[#65717C] hover:text-[#192B3A]"
                     }`
                   }
                 >
-                  {link.name}
+                  {({ isActive }) => (
+                    <>
+                      <span>{link.name}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute right-0 -bottom-[2px] left-0 h-[2px] rounded-full bg-[#B9684D]"
+                        />
+                      )}
+                    </>
+                  )}
                 </NavLink>
               ))}
             </nav>
           ) : (
             <nav
               aria-label="Account navigation"
-              className="hidden md:flex items-center gap-1 rounded-xl border border-slate-200/70 bg-slate-50/80 p-1"
+              className="hidden items-center justify-self-center gap-5 xl:gap-7 lg:flex"
             >
-              {authNavLinks.map((link) => (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  end={link.path === "/"}
-                  className={({ isActive }) =>
-                    `rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
-                      isActive
-                        ? "bg-white text-slate-950 font-semibold shadow-2xs ring-1 ring-slate-200/70"
-                        : "text-slate-600 hover:text-slate-950 hover:bg-white/60"
-                    }`
-                  }
-                >
-                  {link.name}
-                </NavLink>
-              ))}
+              {authNavLinks.map((link) => {
+                const active = isAuthLinkActive(link.path);
+                return (
+                  <NavLink
+                    key={link.path}
+                    to={link.path}
+                    className={`relative inline-flex items-center whitespace-nowrap py-2 text-[14px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-4 ${
+                      active
+                        ? "font-semibold text-[#192B3A]"
+                        : "text-[#65717C] hover:text-[#192B3A]"
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-0 -bottom-[2px] left-0 h-[2px] rounded-full bg-[#B9684D]"
+                      />
+                    )}
+                  </NavLink>
+                );
+              })}
             </nav>
           )}
 
-          {/* RIGHT: ACTIONS & USER PROFILE */}
-          <div className="hidden md:flex items-center gap-2.5">
+          {/* RIGHT: ACCOUNT ACTIONS (DESKTOP >= 1024px) */}
+          <div className="hidden items-center justify-self-end gap-3 lg:flex">
             {!isAuthenticated ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4">
                 <button
                   type="button"
                   onClick={() => setLoginDrawerOpen(true)}
-                  className="rounded-lg px-3.5 py-2 text-[13.5px] font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                  className="whitespace-nowrap px-2 py-2 text-[14.5px] font-medium text-[#65717C] transition-colors hover:text-[#192B3A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2"
                 >
                   Log in
                 </button>
                 <Link
                   to="/tutor-register"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 px-3.5 py-2 text-[13.5px] font-semibold text-white shadow-xs hover:bg-slate-800 transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+                  className="inline-flex h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[11px] bg-[#192B3A] px-[19px] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#B9684D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2"
                 >
                   <span>Get Started</span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             ) : (
               <div className="flex items-center gap-2.5">
                 {user?.role === "parent" && (
-                  <div className="flex items-center gap-2">
+                  <>
                     <Link
                       to="/parent/post-tuition"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 transition active:scale-[0.98]"
+                      className="inline-flex h-[40px] items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#192B3A] px-3.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B9684D]"
                     >
-                      <Plus size={14} strokeWidth={2.5} />
+                      <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
                       <span>Post Tuition</span>
                     </Link>
 
@@ -333,31 +396,27 @@ export default function Navbar() {
                       type="button"
                       onClick={() => navigate("/parent/saved-tutors")}
                       aria-label="Shortlisted Tutors"
-                      className="relative flex items-center justify-center rounded-lg border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+                      className="relative flex h-[40px] w-[40px] items-center justify-center rounded-[10px] border border-[#E6E2DA] bg-white text-[#192B3A] transition-colors hover:border-[#192B3A] cursor-pointer"
                     >
-                      <ShoppingCart size={17} />
+                      <ShoppingCart size={17} strokeWidth={1.85} aria-hidden="true" />
                       {cartCount > 0 && (
-                        <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white shadow-xs">
+                        <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#B9684D] px-1 text-[10px] font-bold text-white">
                           {cartCount}
                         </span>
                       )}
                     </button>
-                  </div>
+                  </>
                 )}
 
                 {user?.role === "tutor" && (
                   <button
                     type="button"
                     onClick={() => navigate("/tutors/fastcoins")}
-                    className="group inline-flex items-center gap-2 rounded-lg border border-slate-200/90 bg-white hover:border-blue-400 hover:bg-blue-50/20 pl-2 pr-2.5 py-1.5 transition-all shadow-2xs cursor-pointer"
+                    className="inline-flex h-[40px] items-center gap-2 rounded-[10px] border border-[#E6E2DA] bg-[#F7F5F0] px-3 text-xs font-bold text-[#192B3A] transition-colors hover:border-[#192B3A] cursor-pointer"
                     title="FastCoins Wallet"
                   >
-                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-amber-400 to-amber-600 text-white shrink-0">
-                      <Coins size={13} />
-                    </div>
-                    <span className="text-xs font-bold text-slate-900 tabular-nums">
-                      {user?.fastCoins ?? 0}
-                    </span>
+                    <Coins size={15} className="text-[#B9684D]" aria-hidden="true" />
+                    <span className="tabular-nums">{user?.fastCoins ?? 0}</span>
                   </button>
                 )}
 
@@ -368,9 +427,9 @@ export default function Navbar() {
                     type="button"
                     onClick={() => navigate("/parent/dashboard")}
                     aria-label="Dashboard Notifications"
-                    className="relative rounded-lg border border-slate-200/80 bg-white p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+                    className="flex h-[40px] w-[40px] items-center justify-center rounded-[10px] border border-[#E6E2DA] bg-white text-[#65717C] transition-colors hover:border-[#192B3A] hover:text-[#192B3A] cursor-pointer"
                   >
-                    <Bell size={16} />
+                    <Bell size={16} strokeWidth={1.85} aria-hidden="true" />
                   </button>
                 )}
 
@@ -381,25 +440,26 @@ export default function Navbar() {
                     aria-expanded={profileOpen}
                     aria-haspopup="true"
                     onClick={() => setProfileOpen(!profileOpen)}
-                    className="flex items-center gap-2 rounded-lg border border-slate-200/80 bg-white p-1.5 hover:border-slate-300 hover:bg-slate-50/80 transition-all text-left shadow-2xs cursor-pointer"
+                    className="flex h-[40px] items-center gap-2 rounded-[10px] border border-[#E6E2DA] bg-white px-2 text-left transition-colors hover:border-[#192B3A] cursor-pointer"
                   >
                     <img
                       src={avatarUrl}
                       alt={user?.name || "User avatar"}
-                      className="h-7 w-7 rounded-md object-cover ring-1 ring-slate-200 bg-slate-100"
+                      className="h-7 w-7 rounded-md bg-[#F7F5F0] object-cover ring-1 ring-[#E6E2DA]"
                     />
-                    <div className="hidden lg:block pr-1 min-w-0">
-                      <p className="text-xs font-semibold text-slate-900 max-w-[110px] truncate leading-tight">
+                    <div className="hidden min-w-0 pr-0.5 xl:block">
+                      <p className="max-w-[105px] truncate text-xs font-semibold leading-tight text-[#192B3A]">
                         {user?.name || "Account"}
                       </p>
-                      <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+                      <p className="text-[10px] font-medium uppercase tracking-wider text-[#65717C]">
                         {user?.role || "Member"}
                       </p>
                     </div>
                     <ChevronDown
                       size={14}
-                      className={`text-slate-400 transition-transform duration-150 ${
-                        profileOpen ? "rotate-180 text-slate-700" : ""
+                      aria-hidden="true"
+                      className={`text-[#65717C] transition-transform duration-150 ${
+                        profileOpen ? "rotate-180 text-[#192B3A]" : ""
                       }`}
                     />
                   </button>
@@ -409,7 +469,7 @@ export default function Navbar() {
                       <motion.div
                         {...dropdownMotion}
                         role="menu"
-                        className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200/90 bg-white p-1.5 shadow-xl shadow-slate-900/8 z-50"
+                        className="absolute right-0 z-50 mt-2.5 w-56 rounded-[12px] border border-[#E6E2DA] bg-white p-1.5 shadow-[0_14px_34px_-14px_rgba(25,43,58,0.16)]"
                       >
                         <Link
                           to={
@@ -418,9 +478,10 @@ export default function Navbar() {
                               : "/parent/dashboard"
                           }
                           role="menuitem"
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                          onClick={() => setProfileOpen(false)}
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#192B3A] transition-colors hover:bg-[#F7F5F0]"
                         >
-                          <LayoutDashboard size={15} />
+                          <LayoutDashboard size={15} className="text-[#65717C]" aria-hidden="true" />
                           <span>Dashboard</span>
                         </Link>
                         <Link
@@ -430,21 +491,22 @@ export default function Navbar() {
                               : "/parent/settings"
                           }
                           role="menuitem"
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                          onClick={() => setProfileOpen(false)}
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#192B3A] transition-colors hover:bg-[#F7F5F0]"
                         >
-                          <Settings size={15} />
+                          <Settings size={15} className="text-[#65717C]" aria-hidden="true" />
                           <span>
                             {user?.role === "tutor" ? "Edit Profile" : "Settings"}
                           </span>
                         </Link>
-                        <div className="my-1 border-t border-slate-100" />
+                        <div className="my-1.5 border-t border-[#E6E2DA]" />
                         <button
                           type="button"
                           onClick={handleLogout}
                           role="menuitem"
-                          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 cursor-pointer"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#B9684D] transition-colors hover:bg-[#F7F5F0] cursor-pointer"
                         >
-                          <LogOut size={15} />
+                          <LogOut size={15} aria-hidden="true" />
                           <span>Log out</span>
                         </button>
                       </motion.div>
@@ -455,18 +517,18 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* MOBILE HAMBURGER BUTTON */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* MOBILE & TABLET HEADER CONTROLS (< 1024px) */}
+          <div className="flex items-center gap-2 lg:hidden">
             {isAuthenticated && user?.role === "parent" && (
               <button
                 type="button"
                 onClick={() => navigate("/parent/saved-tutors")}
                 aria-label="Shortlisted Tutors"
-                className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-700"
+                className="relative flex h-11 w-11 items-center justify-center rounded-[10px] border border-[#E6E2DA] bg-white text-[#192B3A] hover:bg-[#F7F5F0] cursor-pointer"
               >
-                <ShoppingCart size={18} />
+                <ShoppingCart size={19} strokeWidth={1.85} aria-hidden="true" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#B9684D] px-1 text-[10px] font-bold text-white">
                     {cartCount}
                   </span>
                 )}
@@ -477,61 +539,70 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-[#E6E2DA] bg-white text-[#192B3A] transition-colors hover:bg-[#F7F5F0] cursor-pointer"
             >
-              <Menu size={20} />
+              <Menu size={24} strokeWidth={1.85} aria-hidden="true" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* MOBILE SLIDE-IN DRAWER */}
+      {/* MOBILE / TABLET SLIDE-IN DRAWER (< 1024px) */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden">
+          <div className="fixed inset-0 z-50 lg:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0.05 : 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0.05 : 0.18 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#192B3A]/40"
             />
             <motion.aside
               initial={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
               animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: shouldReduceMotion ? 0.05 : 0.22, ease: [0.16, 1, 0.3, 1] }}
               aria-label="Mobile navigation"
-              className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl"
+              className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-[#E6E2DA] bg-white shadow-2xl"
             >
-              <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5">
+              <div className="flex h-[66px] items-center justify-between border-b border-[#E6E2DA] px-5">
                 <Link
                   to="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2"
+                  aria-label="FastTutors Home"
+                  className="inline-flex items-center"
                 >
-                  <img src={logo} alt="FastTutors" className="h-7 w-auto" />
+                  <img
+                    src={logo}
+                    alt="FastTutors"
+                    width={47}
+                    height={32}
+                    className="h-[32px] w-auto object-contain"
+                  />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                  className="flex h-11 w-11 items-center justify-center rounded-[10px] text-[#65717C] transition-colors hover:bg-[#F7F5F0] hover:text-[#192B3A] cursor-pointer"
                 >
-                  <X size={20} />
+                  <X size={22} strokeWidth={1.85} aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-4 py-5 space-y-2">
+              <div className="flex-1 space-y-2.5 overflow-y-auto px-4 py-5">
                 {!isAuthenticated ? (
                   <>
                     {Object.values(PUBLIC_MEGA_MENUS).map((menu) => {
                       const isExpanded = mobileAccordion === menu.id;
+                      const menuActive = isPublicMenuActive(menu.id, location.pathname);
+
                       return (
                         <div
                           key={menu.id}
-                          className="rounded-xl border border-slate-200/70 bg-slate-50/50 overflow-hidden"
+                          className="overflow-hidden rounded-[12px] border border-[#E6E2DA] bg-[#F7F5F0]/70"
                         >
                           <button
                             type="button"
@@ -539,28 +610,52 @@ export default function Navbar() {
                             onClick={() =>
                               setMobileAccordion(isExpanded ? null : menu.id)
                             }
-                            className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-slate-900 cursor-pointer"
+                            className={`flex min-h-[48px] w-full items-center justify-between px-4 py-3 text-[15px] font-semibold cursor-pointer ${
+                              menuActive ? "text-[#192B3A]" : "text-[#192B3A]"
+                            }`}
                           >
-                            <span>{menu.label}</span>
+                            <span className="flex items-center gap-2">
+                              <span>{menu.label}</span>
+                              {menuActive && (
+                                <span
+                                  className="h-1.5 w-1.5 rounded-full bg-[#B9684D]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </span>
                             <ChevronDown
                               size={16}
-                              className={`text-slate-400 transition-transform ${
-                                isExpanded ? "rotate-180" : ""
+                              aria-hidden="true"
+                              className={`text-[#65717C] transition-transform ${
+                                isExpanded ? "rotate-180 text-[#192B3A]" : ""
                               }`}
                             />
                           </button>
+
                           {isExpanded && (
-                            <div className="border-t border-slate-200/60 bg-white px-2 py-2 space-y-1">
+                            <div className="space-y-1 border-t border-[#E6E2DA] bg-white p-2">
                               {menu.items.map((item) => {
                                 const Icon = item.icon;
+                                const active =
+                                  location.pathname === item.to ||
+                                  location.pathname.startsWith(`${item.to}/`);
+
                                 return (
                                   <Link
                                     key={item.to}
                                     to={item.to}
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                                    className={`flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors ${
+                                      active
+                                        ? "bg-[#F7F5F0] font-semibold text-[#192B3A]"
+                                        : "text-[#65717C] hover:bg-[#F7F5F0] hover:text-[#192B3A]"
+                                    }`}
                                   >
-                                    <Icon size={16} className="text-slate-500" />
+                                    <Icon
+                                      size={17}
+                                      className={active ? "text-[#B9684D]" : "text-[#65717C]"}
+                                      aria-hidden="true"
+                                    />
                                     <span>{item.title}</span>
                                   </Link>
                                 );
@@ -571,17 +666,17 @@ export default function Navbar() {
                       );
                     })}
 
-                    <div className="pt-1 space-y-1">
+                    <div className="space-y-1 pt-1">
                       {PUBLIC_DIRECT_LINKS.map((link) => (
                         <NavLink
                           key={link.path}
                           to={link.path}
                           onClick={() => setMobileMenuOpen(false)}
                           className={({ isActive }) =>
-                            `flex items-center rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                            `flex min-h-[48px] items-center justify-between rounded-[12px] px-4 py-3 text-[15px] font-medium transition-colors ${
                               isActive
-                                ? "bg-slate-100 text-slate-950"
-                                : "text-slate-700 hover:bg-slate-50"
+                                ? "border-l-2 border-[#B9684D] bg-[#F7F5F0] font-semibold text-[#192B3A]"
+                                : "text-[#65717C] hover:bg-[#F7F5F0] hover:text-[#192B3A]"
                             }`
                           }
                         >
@@ -591,28 +686,55 @@ export default function Navbar() {
                     </div>
                   </>
                 ) : (
-                  <div className="space-y-1">
-                    {authNavLinks.map((link) => (
-                      <NavLink
-                        key={link.path}
-                        to={link.path}
+                  <div className="space-y-1.5">
+                    {authNavLinks.map((link) => {
+                      const active = isAuthLinkActive(link.path);
+                      return (
+                        <NavLink
+                          key={link.path}
+                          to={link.path}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`flex min-h-[48px] items-center rounded-[12px] px-4 py-3 text-[15px] font-medium transition-colors ${
+                            active
+                              ? "border-l-2 border-[#B9684D] bg-[#F7F5F0] font-semibold text-[#192B3A]"
+                              : "text-[#65717C] hover:bg-[#F7F5F0] hover:text-[#192B3A]"
+                          }`}
+                        >
+                          {link.name}
+                        </NavLink>
+                      );
+                    })}
+
+                    {user?.role === "parent" && (
+                      <Link
+                        to="/parent/post-tuition"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={({ isActive }) =>
-                          `flex items-center rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-                            isActive
-                              ? "bg-slate-100 text-slate-950"
-                              : "text-slate-700 hover:bg-slate-50"
-                          }`
-                        }
+                        className="mt-2 flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[#192B3A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#B9684D]"
                       >
-                        {link.name}
-                      </NavLink>
-                    ))}
+                        <Plus size={16} aria-hidden="true" />
+                        <span>Post Tuition</span>
+                      </Link>
+                    )}
+
+                    <Link
+                      to={
+                        user?.role === "tutor"
+                          ? "/tutor/edit-profile"
+                          : "/parent/settings"
+                      }
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex min-h-[48px] items-center gap-2.5 rounded-[12px] px-4 py-3 text-[15px] font-medium text-[#65717C] hover:bg-[#F7F5F0] hover:text-[#192B3A]"
+                    >
+                      <Settings size={17} aria-hidden="true" />
+                      <span>
+                        {user?.role === "tutor" ? "Edit Profile" : "Settings"}
+                      </span>
+                    </Link>
                   </div>
                 )}
               </div>
 
-              <div className="border-t border-slate-200/80 p-4 space-y-2.5 bg-slate-50/60">
+              <div className="space-y-2.5 border-t border-[#E6E2DA] bg-[#F7F5F0]/75 p-4">
                 {!isAuthenticated ? (
                   <>
                     <button
@@ -621,26 +743,26 @@ export default function Navbar() {
                         setMobileMenuOpen(false);
                         setLoginDrawerOpen(true);
                       }}
-                      className="flex h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
+                      className="flex h-11 w-full items-center justify-center rounded-[11px] border border-[#E6E2DA] bg-white text-sm font-semibold text-[#192B3A] transition-colors hover:border-[#192B3A] cursor-pointer"
                     >
                       Log in
                     </button>
                     <Link
                       to="/tutor-register"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 text-sm font-semibold text-white hover:bg-slate-800"
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-[11px] bg-[#192B3A] text-sm font-semibold text-white transition-colors hover:bg-[#B9684D]"
                     >
                       <span>Get Started</span>
-                      <ArrowRight size={15} />
+                      <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </>
                 ) : (
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 text-sm font-semibold text-rose-600 hover:bg-rose-100 cursor-pointer"
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-[11px] border border-[#E6E2DA] bg-white text-sm font-semibold text-[#B9684D] transition-colors hover:border-[#B9684D] cursor-pointer"
                   >
-                    <LogOut size={16} />
+                    <LogOut size={16} aria-hidden="true" />
                     <span>Log out</span>
                   </button>
                 )}
@@ -659,24 +781,24 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setLoginDrawerOpen(false)}
-              className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#192B3A]/45"
             />
             <motion.div
               {...dropdownMotion}
               role="dialog"
               aria-modal="true"
               aria-labelledby="login-modal-title"
-              className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+              className="relative z-10 w-full max-w-md rounded-2xl border border-[#E6E2DA] bg-white p-6 shadow-2xl"
             >
-              <div className="flex items-center justify-between mb-5">
+              <div className="mb-5 flex items-center justify-between">
                 <div>
                   <h2
                     id="login-modal-title"
-                    className="text-lg font-bold text-slate-950"
+                    className="text-lg font-bold text-[#192B3A]"
                   >
                     Log in to FastTutors
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="mt-0.5 text-xs text-[#65717C]">
                     Choose your account type to continue
                   </p>
                 </div>
@@ -684,9 +806,9 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setLoginDrawerOpen(false)}
                   aria-label="Close login dialog"
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#65717C] transition-colors hover:bg-[#F7F5F0] hover:text-[#192B3A] cursor-pointer"
                 >
-                  <X size={18} />
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
 
@@ -694,16 +816,16 @@ export default function Navbar() {
                 <Link
                   to="/parent-login"
                   onClick={() => setLoginDrawerOpen(false)}
-                  className="flex items-center gap-3.5 rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition-all"
+                  className="flex items-center gap-3.5 rounded-xl border border-[#E6E2DA] p-4 transition-colors hover:border-[#192B3A] hover:bg-[#F7F5F0]"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                    <User size={20} />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E6E2DA] bg-[#F7F5F0] text-[#B9684D]">
+                    <User size={20} strokeWidth={1.85} aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-950">
+                    <p className="text-sm font-semibold text-[#192B3A]">
                       Parent / Student
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#65717C]">
                       Manage tuition posts and shortlisted tutors
                     </p>
                   </div>
@@ -712,16 +834,14 @@ export default function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setLoginDrawerOpen(false)}
-                  className="flex items-center gap-3.5 rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition-all"
+                  className="flex items-center gap-3.5 rounded-xl border border-[#E6E2DA] p-4 transition-colors hover:border-[#192B3A] hover:bg-[#F7F5F0]"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-900">
-                    <GraduationCap size={20} />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E6E2DA] bg-[#F7F5F0] text-[#192B3A]">
+                    <GraduationCap size={20} strokeWidth={1.85} aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-950">
-                      Tutor
-                    </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-sm font-semibold text-[#192B3A]">Tutor</p>
+                    <p className="text-xs text-[#65717C]">
                       Access tuition leads, FastCoins, and profile
                     </p>
                   </div>

@@ -1,8 +1,7 @@
 // src/modules/auth/components/login/CreateNewPassword.jsx
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Lock, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { resetPasswordApi } from "../../api/authApi";
@@ -18,32 +17,36 @@ const CreateNewPassword = ({ email, setStep }) => {
   });
   const [errorMessage, setErrorMessage] = useState("");
 
-  /* ---------------- FORM CHANGE INTERACTION ---------------- */
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
+    if (errorMessage) setErrorMessage("");
   };
 
-  /* ---------------- ASYNC UPDATE RUNNER ---------------- */
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
+    if (!formData.password || !formData.confirmPassword) {
+      setErrorMessage("Please enter and confirm your new password.");
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setErrorMessage("Password must be at least 6 characters.");
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      setErrorMessage("Passwords do not match.");
+      return;
+    }
+
     try {
       setLoading(true);
       setErrorMessage("");
-
-      if (!formData.password || !formData.confirmPassword) {
-        return setErrorMessage("All fields are required");
-      }
-
-      if (formData.password.length < 6) {
-        return setErrorMessage("Password must be at least 6 characters");
-      }
-
-      if (formData.password !== formData.confirmPassword) {
-        return setErrorMessage("Passwords do not match");
-      }
 
       const response = await resetPasswordApi({
         email,
@@ -53,119 +56,143 @@ const CreateNewPassword = ({ email, setStep }) => {
       toast.success(response.message || "Password updated successfully");
       setStep("login");
     } catch (error) {
-      const message = error.response?.data?.message || error.message || "Something went wrong";
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "Unable to update password. Please try again.";
       setErrorMessage(message);
-      toast.error(message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="w-full max-w-md mx-auto px-1"
-    >
-      {/* BRAND & ACTION HEADER */}
-      <div className="mb-6 sm:mb-8 text-center">
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          className="mx-auto mb-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 text-white shadow-md shadow-emerald-500/10"
-        >
-          <ShieldCheck size={26} />
-        </motion.div>
-
-        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-          Create New Password
-        </h2>
-
-        <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-xs mx-auto">
-          Ensure your account stays secure by choosing a strong credential.
+    <div className="w-full">
+      <header className="mb-8 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B9684D]">
+          SET NEW PASSWORD
         </p>
-      </div>
 
-      {/* CORE DATA INTERACTION FORM */}
-      <form onSubmit={handleSubmit} className="space-y-3.5 text-slate-900">
-        
-        {/* COMPONENT ALIGNED ERROR SYSTEM */}
-        {errorMessage && (
-          <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }}>
-            <AuthAlert type="error" message={errorMessage} />
-          </motion.div>
-        )}
+        <h1 className="mt-2.5 text-[32px] font-bold leading-[1.15] tracking-[-0.025em] text-[#192B3A] sm:text-[36px]">
+          Create new password.
+        </h1>
 
-        {/* NEW PASSWORD CONTROLLER */}
-        <div className="space-y-1">
-          <label className="block text-xs font-bold text-slate-700 tracking-wide uppercase">
-            New Password
+        <p className="mx-auto mt-2.5 max-w-[380px] text-[15px] leading-[1.6] text-[#65717C]">
+          Choose a strong password for your tutor account.
+        </p>
+      </header>
+
+      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {errorMessage && <AuthAlert type="error" message={errorMessage} />}
+
+        <div>
+          <label
+            htmlFor="tutor-new-password"
+            className="mb-1.5 block text-[13.5px] font-medium text-[#192B3A]"
+          >
+            New password
           </label>
-          <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-3 h-11 sm:h-13 transition-all focus-within:border-black focus-within:shadow-xs">
-            <Lock size={18} className="text-slate-400 shrink-0 mr-2.5" />
+          <div className="group relative flex h-[54px] items-center rounded-[11px] border border-[#E6E2DA] bg-white pl-3.5 pr-1.5 transition-all focus-within:border-[#192B3A] focus-within:ring-[3px] focus-within:ring-[#192B3A]/8">
+            <Lock
+              size={17}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="mr-2.5 shrink-0 text-[#65717C] transition-colors group-focus-within:text-[#192B3A]"
+            />
             <input
+              id="tutor-new-password"
               type={showPassword ? "text" : "password"}
               name="password"
+              autoComplete="new-password"
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter new password"
-              className="w-full bg-transparent text-xs sm:text-sm outline-none text-black placeholder:text-slate-400"
+              className="h-full w-full bg-transparent text-[15px] text-[#192B3A] outline-none placeholder:text-[#65717C]/70"
             />
             <button
               type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="text-slate-400 hover:text-slate-600 transition active:scale-95 ml-1 shrink-0"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide new password" : "Show new password"}
+              aria-pressed={showPassword}
+              className="ml-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#65717C] transition-colors hover:bg-[#F7F5F0] hover:text-[#192B3A] cursor-pointer"
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showPassword ? (
+                <EyeOff size={17} strokeWidth={1.8} aria-hidden="true" />
+              ) : (
+                <Eye size={17} strokeWidth={1.8} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* CONFIRM PASSWORD CONTROLLER */}
-        <div className="space-y-1">
-          <label className="block text-xs font-bold text-slate-700 tracking-wide uppercase">
-            Confirm Password
+        <div>
+          <label
+            htmlFor="tutor-confirm-password"
+            className="mb-1.5 block text-[13.5px] font-medium text-[#192B3A]"
+          >
+            Confirm password
           </label>
-          <div className="relative flex items-center rounded-xl border border-slate-200 bg-white px-3 h-11 sm:h-13 transition-all focus-within:border-black focus-within:shadow-xs">
-            <Lock size={18} className="text-slate-400 shrink-0 mr-2.5" />
+          <div className="group relative flex h-[54px] items-center rounded-[11px] border border-[#E6E2DA] bg-white pl-3.5 pr-1.5 transition-all focus-within:border-[#192B3A] focus-within:ring-[3px] focus-within:ring-[#192B3A]/8">
+            <Lock
+              size={17}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="mr-2.5 shrink-0 text-[#65717C] transition-colors group-focus-within:text-[#192B3A]"
+            />
             <input
+              id="tutor-confirm-password"
               type={showConfirmPassword ? "text" : "password"}
               name="confirmPassword"
+              autoComplete="new-password"
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="Confirm your password"
-              className="w-full bg-transparent text-xs sm:text-sm outline-none text-black placeholder:text-slate-400"
+              className="h-full w-full bg-transparent text-[15px] text-[#192B3A] outline-none placeholder:text-[#65717C]/70"
             />
             <button
               type="button"
-              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="text-slate-400 hover:text-slate-600 transition active:scale-95 ml-1 shrink-0"
+              onClick={() => setShowConfirmPassword((prev) => !prev)}
+              aria-label={
+                showConfirmPassword
+                  ? "Hide confirm password"
+                  : "Show confirm password"
+              }
+              aria-pressed={showConfirmPassword}
+              className="ml-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#65717C] transition-colors hover:bg-[#F7F5F0] hover:text-[#192B3A] cursor-pointer"
             >
-              {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showConfirmPassword ? (
+                <EyeOff size={17} strokeWidth={1.8} aria-hidden="true" />
+              ) : (
+                <Eye size={17} strokeWidth={1.8} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* SUBMIT TRANSACTION ACTION ENGINE */}
-        <motion.button
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
+        <button
           disabled={loading}
           type="submit"
-          className="flex h-11 sm:h-13 w-full items-center justify-center gap-2 rounded-xl bg-black text-sm sm:text-base font-semibold text-white transition hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-70 shadow-xs"
+          className="group flex h-[54px] w-full items-center justify-center gap-2 rounded-[11px] bg-[#192B3A] px-5 text-[15.5px] font-semibold text-white transition-colors hover:bg-[#22394D] disabled:cursor-not-allowed disabled:opacity-65 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192B3A] focus-visible:ring-offset-2 cursor-pointer"
         >
           {loading ? (
-            "Updating credentials..."
+            <>
+              <Loader2 size={18} className="animate-spin" aria-hidden="true" />
+              <span>Updating password...</span>
+            </>
           ) : (
             <>
-              Update Password
-              <ArrowRight size={18} />
+              <span>Update Password</span>
+              <ArrowRight
+                size={16}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5"
+              />
             </>
           )}
-        </motion.button>
+        </button>
       </form>
-    </motion.div>
+    </div>
   );
 };
 
