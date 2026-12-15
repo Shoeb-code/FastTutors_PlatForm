@@ -9,14 +9,14 @@ import ParentVerifyOtpForm from "../components/login/ParentVerifyOtpForm";
 export default function ParentLoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, isAuthenticated, loading } = useAuth();
+  const { user, isAuthenticated, authChecking } = useAuth();
   const { content: cms } = usePageContent("parent-login");
 
   const [step, setStep] = useState("login");
   const [email, setEmail] = useState("");
 
   useEffect(() => {
-    if (!loading && isAuthenticated) {
+    if (!authChecking && isAuthenticated) {
       const redirectTo = location.state?.redirectTo;
       if (redirectTo) {
         navigate(redirectTo, { replace: true });
@@ -28,7 +28,7 @@ export default function ParentLoginPage() {
         navigate("/", { replace: true });
       }
     }
-  }, [loading, isAuthenticated, user, navigate, location.state]);
+  }, [authChecking, isAuthenticated, user, navigate, location.state]);
 
   return (
     <ParentLoginLayout brandCopy={cms?.brand}>

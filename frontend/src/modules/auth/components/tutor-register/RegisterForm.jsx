@@ -39,14 +39,23 @@ export default function RegisterForm({ setStep, setEmail }) {
         return;
       }
 
-      await registerUser({
+      const response = await registerUser({
         name: trimmedName,
         email: trimmedEmail,
         phone: trimmedPhone,
         password: formData.password,
         role: "tutor",
       });
-      setEmail(trimmedEmail);
+
+      if (!response?.success) {
+        setErrorMessage(
+          response?.message || "Unable to send OTP right now. Please try again."
+        );
+        return;
+      }
+
+      const resolvedEmail = response?.data?.email || trimmedEmail;
+      setEmail(resolvedEmail);
       setStep("verify-otp");
     } catch (error) {
       const msg =

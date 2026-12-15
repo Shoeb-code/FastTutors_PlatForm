@@ -83,12 +83,12 @@ function RegistrationProgress({ currentStep }) {
 
 export default function TutorRegisterPage() {
   const navigate = useNavigate();
-  const { user, isAuthenticated, loading } = useAuth();
+  const { user, isAuthenticated, authChecking } = useAuth();
   const [step, setStep] = useState("register");
   const [email, setEmail] = useState("");
 
   useEffect(() => {
-    if (!loading && isAuthenticated) {
+    if (!authChecking && isAuthenticated) {
       if (user?.role === "tutor") {
         navigate("/tutor/dashboard", { replace: true });
       } else if (user?.role === "parent") {
@@ -97,7 +97,7 @@ export default function TutorRegisterPage() {
         navigate("/", { replace: true });
       }
     }
-  }, [loading, isAuthenticated, user, navigate]);
+  }, [authChecking, isAuthenticated, user, navigate]);
 
   return (
     <AuthLayout

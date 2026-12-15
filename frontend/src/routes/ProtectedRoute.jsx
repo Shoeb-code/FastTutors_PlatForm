@@ -2,10 +2,10 @@ import {Navigate,Outlet,} from "react-router-dom";
 import { useAuth }from "../context/AuthContext";
   
   export default function ProtectedRoute({ allowedRoles = [],}) {
-    const { user,isAuthenticated,loading,} = useAuth();
+    const { user, isAuthenticated, authChecking } = useAuth();
 
     /* Loader */
-    if ( loading) {
+    if (authChecking) {
       return (
         <div className="flex min-h-screen items-center justify-center bg-slate-50">
   

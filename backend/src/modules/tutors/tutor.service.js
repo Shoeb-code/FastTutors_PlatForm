@@ -77,7 +77,7 @@ export const updateTutorProfileService = async (userId,payload) => {
     const updatedTutor = await Tutor.findOneAndUpdate(
         { userId,},
         { $set: payload,},
-        { new: true, runValidators: true, }
+        { returnDocument: "after", runValidators: true, }
       );
 
     return updatedTutor;

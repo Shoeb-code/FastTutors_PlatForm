@@ -488,7 +488,7 @@ export const unlockTutorContactService = async (parentId, tutorId) => {
       contactsUsed: { $lt: activeSub.contactLimitSnapshot },
     },
     { $inc: { contactsUsed: 1 } },
-    { new: true }
+    { returnDocument: "after" }
   );
 
   if (!updatedSub) {

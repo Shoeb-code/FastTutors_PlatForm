@@ -18,23 +18,30 @@ api.interceptors.response.use((response) =>response,async (error) => {
       return Promise.reject(error);
     }
 
-    const originalRequest =error.config;
+    const originalRequest = error.config;
     const isUnauthorized = error.response?.status === 401;
 
-    const isRefreshRoute =originalRequest?.url?.includes( "/auth/refresh-token");
+    const reqUrl = originalRequest?.url || "";
+    const isPublicAuthAction =
+      reqUrl.includes("/auth/refresh-token") ||
+      reqUrl.includes("/auth/login") ||
+      reqUrl.includes("/auth/register") ||
+      reqUrl.includes("/auth/verify-otp") ||
+      reqUrl.includes("/auth/resend-otp") ||
+      reqUrl.includes("/auth/forgot-password") ||
+      reqUrl.includes("/auth/verify-forgot-otp") ||
+      reqUrl.includes("/auth/reset-password");
 
-    /* PREVENT LOOP */
-    if ( isUnauthorized && originalRequest &&!originalRequest._retry &&!isRefreshRoute)
-       {  originalRequest._retry = true;
+    /* PREVENT LOOP & PRESERVE CREDENTIAL/OTP ERRORS */
+    if (isUnauthorized && originalRequest && !originalRequest._retry && !isPublicAuthAction) {
+      originalRequest._retry = true;
       try {
-
         /* REFRESH TOKEN */
         await refreshTokenApi();
 
         /* RETRY ORIGINAL REQUEST */
         return api(originalRequest);
       } catch (refreshError) {
-
         /* SESSION EXPIRED */
         return Promise.reject(refreshError);
       }

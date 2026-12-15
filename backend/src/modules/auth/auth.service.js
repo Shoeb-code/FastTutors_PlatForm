@@ -18,22 +18,32 @@ import jwt from "jsonwebtoken";
     const {name, email, phone, password, role } =payload;
 
     if(! name || ! email || ! phone || !password || !role ){
-         throw new Error("User info Missing")
-    };
+         const err = new Error("User info Missing");
+         err.status = 400;
+         throw err;
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+    const normalizedPhone = String(phone).trim();
 
      const existingUser= await User.findOne({
-        $or:[{email},{phone}],
+        $or:[{email: normalizedEmail},{phone: normalizedPhone}],
      });
 
      if (existingUser) {
-        throw new Error("User already exists");
+        const msg =
+          existingUser.email === normalizedEmail
+            ? "An account with this email already exists."
+            : "An account with this phone number already exists.";
+        const err = new Error(msg);
+        err.status = 409;
+        throw err;
       }
 
     /* ---------------- HASH PASSWORD ---------------- */
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const otp = generateOtp();
-    const normalizedEmail = email.toLowerCase().trim();
     const redisKey = `otp:${normalizedEmail}`;
     const attemptKey = `otp:attempts:${normalizedEmail}`;
 
@@ -43,7 +53,7 @@ import jwt from "jsonwebtoken";
       120, // 2 MINUTES (120 SECONDS)
       JSON.stringify({
         otp,
-        userData: { name, email: normalizedEmail, phone, password: hashedPassword, role },
+        userData: { name: name.trim(), email: normalizedEmail, phone: normalizedPhone, password: hashedPassword, role },
       })
     );
 

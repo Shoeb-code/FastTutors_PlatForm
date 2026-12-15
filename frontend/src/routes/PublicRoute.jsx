@@ -8,10 +8,10 @@ import { useAuth } from "../context/AuthContext";
  * Redirects authenticated parents to /parent/dashboard and tutors to /tutor/dashboard.
  */
 export default function PublicRoute() {
-  const { user, isAuthenticated, loading } = useAuth();
+  const { user, isAuthenticated, authChecking } = useAuth();
 
-  /* While verifying auth state, show minimalist loader */
-  if (loading) {
+  /* While verifying initial auth session, show minimalist loader */
+  if (authChecking) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
         <div className="text-center">

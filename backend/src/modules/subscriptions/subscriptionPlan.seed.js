@@ -71,7 +71,7 @@ export const seedDefaultSubscriptionPlans = async () => {
       await SubscriptionPlan.findOneAndUpdate(
         { slug: planData.slug },
         { $setOnInsert: planData },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: "after" }
       );
     }
     console.log("[SubscriptionPlans] Default plans verified/seeded successfully.");

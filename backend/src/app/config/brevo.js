@@ -6,7 +6,7 @@ const defaultClient = SibApiV3Sdk.ApiClient.instance;
 
 const apiKey = defaultClient.authentications["api-key"];
 
-apiKey.apiKey = env.BREVO_API_KEY;
+apiKey.apiKey = (env.BREVO_API_KEY || "").trim();
 
 const apiInstance = new SibApiV3Sdk.TransactionalEmailsApi();
 

@@ -278,8 +278,22 @@ color:#94a3b8;
     await apiInstance.sendTransacEmail(sendSmtpEmail);
 
   } catch (error) {
-    console.log("❌ Brevo Email Error");
-    console.log(error.message);
+    const status = error?.status || error?.response?.statusCode;
+    const detail =
+      error?.response?.body?.message ||
+      error?.response?.text ||
+      error.message ||
+      status ||
+      "Unknown error";
+    console.log("❌ Brevo Email Error:", detail);
+
+    if (env.NODE_ENV !== "production") {
+      console.warn(
+        `[DEV OTP FALLBACK] Brevo delivery skipped in non-production (${status || error.message}). Verification OTP for ${email}: ${otp}`
+      );
+      return;
+    }
+
     throw new Error("Failed to send OTP email");
   }
 };

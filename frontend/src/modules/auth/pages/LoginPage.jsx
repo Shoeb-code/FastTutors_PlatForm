@@ -12,10 +12,10 @@ import VerifyOtpForm from "../components/tutor-register/VerifyOtpForm.jsx";
 export default function LoginPage({ initialStep }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, isAuthenticated, loading } = useAuth();
+  const { user, isAuthenticated, authChecking } = useAuth();
 
   useEffect(() => {
-    if (!loading && isAuthenticated) {
+    if (!authChecking && isAuthenticated) {
       const redirectTo = location.state?.redirectTo;
       const tuitionId = location.state?.tuitionId;
 
@@ -31,7 +31,7 @@ export default function LoginPage({ initialStep }) {
         navigate("/", { replace: true });
       }
     }
-  }, [loading, isAuthenticated, user, navigate, location.state]);
+  }, [authChecking, isAuthenticated, user, navigate, location.state]);
 
   const routeDefaultStep =
     initialStep ||

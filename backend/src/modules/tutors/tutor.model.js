@@ -258,7 +258,6 @@ const tutorSchema= new mongoose.Schema({
         pincode: {
           type: String,
           trim: true,
-          index: true,
         },
 
         areas: [

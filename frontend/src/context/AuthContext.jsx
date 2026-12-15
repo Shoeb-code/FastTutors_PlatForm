@@ -13,9 +13,10 @@ export const AuthProvider =({children,}) => {
 
   /* STATE */
   const [user,setUser,] = useState(null);
-  const [loading,setLoading,] = useState(
+  const [authChecking, setAuthChecking] = useState(
     () => typeof window !== "undefined" && localStorage.getItem("isLoggedIn") === "true"
   );
+  const [loading,setLoading,] = useState(false);
   const [isAuthenticated,setIsAuthenticated,] = useState(false);
 
   
@@ -26,7 +27,7 @@ export const AuthProvider =({children,}) => {
       } catch (error) {
         throw (error.response?.data ||error.message );
       } finally {
-        setLoading(false);
+        setAuthChecking(false);
       }
     };
 
@@ -36,16 +37,25 @@ export const AuthProvider =({children,}) => {
       setLoading(true);
       const response = await verifyUserOtp(otpData);
       const verifiedUser = response?.user || response?.data?.user;
-      if (verifiedUser) {
-        setUser(verifiedUser);
-        setIsAuthenticated(true);
-        localStorage.setItem("isLoggedIn", "true");
+
+      if (!response?.success || !verifiedUser) {
+        throw new Error(response?.message || "OTP verification failed");
       }
+
+      setUser(verifiedUser);
+      setIsAuthenticated(true);
+      localStorage.setItem("isLoggedIn", "true");
       return response;
     } catch (error) {
-      const msg = error.response?.data?.message || error.message || "OTP verification failed";
+      const isTimeout = error?.code === "ECONNABORTED";
+      const isNetworkError = !error?.response && error?.request;
+      const msg = isTimeout
+        ? "Verification request timed out. Please try again."
+        : isNetworkError
+        ? "Network error. Please check your connection and try again."
+        : error?.response?.data?.message || error?.message || "OTP verification failed";
       toast.error(msg);
-      throw error;
+      throw new Error(msg, { cause: error });
     } finally {
       setLoading(false);
     }
@@ -121,7 +131,7 @@ export const AuthProvider =({children,}) => {
       if (!hasSession) {
         setUser(null);
         setIsAuthenticated(false);
-        setLoading(false);
+        setAuthChecking(false);
         setCurrentCartUser(null);
         return;
       }
@@ -136,7 +146,7 @@ export const AuthProvider =({children,}) => {
             setCurrentCartUser(null);
             return;
           }
-        } catch (error) {
+        } catch {
           // Tutor auth failed
         }
 
@@ -149,7 +159,7 @@ export const AuthProvider =({children,}) => {
             setCurrentCartUser(parent.parent._id || parent.parent.id);
             return;
           }
-        } catch (error) {
+        } catch {
           // Parent auth failed
         }
 
@@ -158,13 +168,13 @@ export const AuthProvider =({children,}) => {
         setUser(null);
         setIsAuthenticated(false);
         setCurrentCartUser(null);
-      } catch (error) {
+      } catch {
         localStorage.removeItem("isLoggedIn");
         setUser(null);
         setIsAuthenticated(false);
         setCurrentCartUser(null);
       } finally {
-        setLoading(false);
+        setAuthChecking(false);
       }
     };
 
@@ -193,6 +203,7 @@ export const AuthProvider =({children,}) => {
     <AuthContext.Provider
       value={{
         user,
+        authChecking,
         loading,
         isAuthenticated,
 
@@ -214,4 +225,5 @@ export const AuthProvider =({children,}) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);

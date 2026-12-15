@@ -393,7 +393,7 @@ export const updateTuitionService =async (tuitionId,parentId,payload) => {
 
   const tuition = await Tuition.findOneAndUpdate(
       {_id:tuitionId,parentId,},
-      updateData,{ new: true, runValidators: true,}
+      updateData,{ returnDocument: "after", runValidators: true,}
     );
 
   if (!tuition) {
